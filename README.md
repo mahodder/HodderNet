@@ -2,7 +2,7 @@
 
 **Your friendly, 100% offline corner of the internet for curious kids.**
 
-HodderNet is a zero-dependency static web portal featuring **64 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **14 interactive mini-games & labs**, sensory-friendly themes, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, optional **Read-Aloud** & **SFX**, favorites, and **9 built-in tools & sandboxes**.
+HodderNet is a zero-dependency static web portal featuring **64 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **16 interactive mini-games & labs**, sensory-friendly themes, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **10 built-in tools & sandboxes**.
 
 No internet connection, no tracking, no ads, no external CDNs, and no build toolchains beyond Python 3's standard library.
 
@@ -23,10 +23,11 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
   - **Explorer Ranks, Trophies & Daily 3-Mission Quests**: Earn ranks (`Curious Explorer` → `HodderNet Legend`), unlock 6 category trophies, and check off 3 date-seeded daily quests
   - **🗣️ Read-Aloud & 🔊 Global SFX Toggle**: Optional browser `speechSynthesis` narration on fact cards and gentle Web Audio chimes
   - **❤️ Favorites**, instant search, category filters, and **🎲 Surprise Me!**
-- **9 Built-in Fun Tools & Sandboxes**:
-  - ⚛️ **Mini Periodic Table Explorer** — 42 clickable elements with facts, search, and Mystery Element Quiz
-  - 🧱 **Brick & Block Builder** — 16×11 Minecraft & LEGO-style canvas with **3 localStorage Save/Load slots**, grid toggle & Save PNG
-  - 🎲 **Wild Fact Machine** — **1,216** curated facts with live search, category filters, and non-repeating deck
+- **10 Built-in Fun Tools & Sandboxes**:
+  - ⚛️ **Full 118-Element Periodic Table & Atom Builder** — all 118 elements with search & Mystery Quiz, plus an interactive Bohr Atom Builder (`+Proton`, `+Neutron`, `+Electron`)
+  - 🧱 **Brick & Block Builder** — 16×11 Minecraft & LEGO-style canvas with **Undo**, **Day/Night/Nether skies**, **Tree & House stamps**, **3 localStorage Save/Load slots**, & Save PNG
+  - 🎲 **Wild Fact Machine** — **1,216** curated facts with live search, category filters, **❤️ Save Favorite Facts**, and non-repeating deck
+  - 🏆 **Trivia Boss Battle** — endless 3-heart streak challenge pulling from all 150+ site quiz questions with best-streak tracking
   - 📡 **Morse Code Telegraph** — instant text-to-Morse translator with live Web Audio beeps and blinking signal lamp
   - ⏱️ **Quest Focus Timer** — 5/10/15/25m presets, custom quest label, visual progress bar, and optional Web Audio chime
   - 📝 **Site Creator** — design your own HodderNet mini-site with live preview & ready-to-paste Python code

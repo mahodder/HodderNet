@@ -57,6 +57,9 @@ SITES.append(dict(
         ("How many hearts does an octopus have?", ["One", "Two", "Three"], 2),
         ("What do we call a group of fish?", ["A school", "A herd", "A flock"], 0),
     ],
+    deep_dive=[
+        ("Hydrothermal Vents & Chemosynthesis", "Miles below sunlight, giant tube worms and yeti crabs thrive around 400°C volcanic sea-floor vents using bacteria that turn hydrogen sulfide into food — proving life doesn't even need sunlight!"),
+    ],
 ))
 SITES.append(dict(
     slug="dinosaurs", emoji="🦖", title="Dinosaurs",
@@ -109,6 +112,9 @@ SITES.append(dict(
         ("Who can carry 50 times its body weight?", ["Spider", "Ant", "Butterfly"], 1),
         ("Who tastes with its feet?", ["Beetle", "Bee", "Grasshopper"], 2),
     ],
+    deep_dive=[
+        ("The Square-Cube Law (Why Ants Are So Strong)", "Muscle strength scales with cross-sectional area (width²), while weight scales with volume (width³). Shrinking down to ant-size makes strength-to-weight ratio skyrocket — if an ant were elephant-sized, its legs would collapse!"),
+    ],
 ))
 SITES.append(dict(
     slug="birds", emoji="🦅", title="Amazing Birds",
@@ -131,6 +137,9 @@ SITES.append(dict(
         ("Which bird flies backwards?", ["Owl", "Hummingbird", "Eagle"], 1),
         ("What do male emperor penguins give their mate?", ["A fish", "A pebble", "A leaf"], 1),
         ("Which bird has an eye bigger than its brain?", ["Ostrich", "Parrot", "Penguin"], 0),
+    ],
+    deep_dive=[
+        ("Hollow Bones & One-Way Lungs", "Flying birds have hollow bones reinforced with internal criss-cross struts (just like airplane wings!) AND a super-efficient one-way air-sac lung system that lets geese fly over Mount Everest!"),
     ],
 ))
 
@@ -255,6 +264,9 @@ SITES.append(dict(
         ("How many sides does a snowflake have?", ["Six", "Four", "Eight"], 0),
         ("What is a cloud made of?", ["Tiny water droplets", "Cotton wool", "Smoke"], 0),
     ],
+    deep_dive=[
+        ("Why Hurricanes Spin Opposite Ways", "Earth's rotation creates the Coriolis Effect, twisting hurricanes counter-clockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere — and preventing hurricanes from ever crossing the Equator!"),
+    ],
 ))
 SITES.append(dict(
     slug="human-body", emoji="🫀", title="The Human Body",
@@ -277,6 +289,9 @@ SITES.append(dict(
         ("How many bones does a grown-up have?", ["206", "300", "100"], 0),
         ("How many times does your heart beat in a day?", ["About 100,000", "About 100", "About a million"], 0),
         ("What is most of what we taste actually?", ["Smell", "Touch", "Sight"], 0),
+    ],
+    deep_dive=[
+        ("Your Brain's Electrical Speed", "Your brain contains ~86 billion neurons connected by over 100 trillion synapses — firing electrical signals up to 400 km/h while running on only about 20 watts of power (less than a dim lightbulb)!"),
     ],
 ))
 
@@ -301,6 +316,9 @@ SITES.append(dict(
         ("Where do peanuts grow?", ["Underground", "On trees", "In the sea"], 0),
         ("What is the fastest growing plant?", ["Bamboo", "Sunflower", "Rose"], 0),
         ("What do plants breathe out that we need?", ["Oxygen", "Carbon dioxide", "Nitrogen"], 0),
+    ],
+    deep_dive=[
+        ("The Wood Wide Web", "Underground forests are wired together by vast networks of mycorrhizal fungi connecting tree roots — mother trees actually pump extra carbon sugars to shaded baby seedlings through this fungal internet!"),
     ],
 ))
 
@@ -518,6 +536,9 @@ SITES.append(dict(
         ("What was the strongest room in a castle?", ["The keep", "The kitchen", "The dungeon"], 0),
         ("What was a dry ditch around a castle called?", ["A moat", "A drawbridge", "A tunnel"], 0),
     ],
+    deep_dive=[
+        ("Spiral Staircase Engineering", "Medieval castles deliberately built spiral staircases curving clockwise going UP — giving right-handed defenders at the top plenty of room to swing, while attackers climbing up had their sword arms cramped against the central pillar!"),
+    ],
 ))
 
 SITES.append(dict(
@@ -568,6 +589,9 @@ SITES.append(dict(
         ("Which country's flag is a square?", ["Switzerland", "Canada", "Japan"], 0),
         ("How many stars are on Brazil's flag?", ["27", "50", "10"], 0),
         ("Which flag has two triangles?", ["Nepal", "Australia", "Japan"], 0),
+    ],
+    deep_dive=[
+        ("Why Almost No Flags Use Purple", "Until 1856, purple dye ('Tyrian purple') had to be extracted from tens of thousands of tiny Mediterranean sea snails — making it more expensive than gold! Only two national flags (Dominica and Nicaragua) include purple today."),
     ],
 ))
 
@@ -620,6 +644,9 @@ SITES.append(dict(
         ("What helped sailors find their position?", ["The astrolabe", "A GPS", "A map of the sea floor"], 0),
         ("What disease did citrus fruit protect against?", ["Scurvy", "Colds", "Sea sickness"], 0),
         ("Who led the first voyage around the world?", ["Magellan's expedition", "Cook", "The Vikings"], 0),
+    ],
+    deep_dive=[
+        ("The Longitude Prize & Marine Clocks", "Measuring north-south (latitude) from the stars was easy, but measuring east-west (longitude) at sea was impossible until self-taught clockmaker John Harrison built the H4 marine chronometer in 1759!"),
     ],
 ))
 SITES.append(dict(
@@ -852,6 +879,9 @@ SITES.append(dict(
         ("What is the strongest shape for bridges?", ["Triangle", "Circle", "Heart"], 0),
         ("What is a pattern with no gaps called?", ["A tessellation", "A mosaic", "A maze"], 0),
     ],
+    deep_dive=[
+        ("The Honeycomb Conjecture Proof", "Mathematician Thomas Hales finally proved in 1999 what bees knew for millions of years: a regular hexagonal grid divides a flat plane into equal areas using the absolute MINIMUM total perimeter of wax!"),
+    ],
 ))
 
 SITES.append(dict(
@@ -899,6 +929,9 @@ SITES.append(dict(
         ("What was a 'foot' originally?", ["A real foot", "A shoe", "A step"], 0),
         ("What is a light-year?", ["A distance", "A time", "A speed"], 0),
         ("How many millimetres in a centimetre?", ["10", "100", "1000"], 0),
+    ],
+    deep_dive=[
+        ("How the Metre Is Defined Today", "Today, 1 metre isn't a metal bar in a vault — it is defined by the speed of light: the exact distance light travels in a vacuum in 1 / 299,792,458th of a second!"),
     ],
 ))
 SITES.append(dict(
@@ -1018,6 +1051,9 @@ SITES.append(dict(
         ("What animal can't walk backwards?", ["The kangaroo", "The koala", "The emu"], 0),
         ("How many hours a day does a koala sleep?", ["20 hours", "12 hours", "8 hours"], 0),
         ("What is Australia's national animal?", ["The kangaroo", "The koala", "The emu"], 0),
+    ],
+    deep_dive=[
+        ("Australia Moves 7 cm Every Year!", "Because the Indo-Australian tectonic plate is the fastest-moving continental plate on Earth, Australia drifts north-northeast by ~7 centimetres per year — forcing Australia to update its GPS coordinates in 2016 by 1.5 metres!"),
     ],
 ))
 SITES.append(dict(
@@ -1396,6 +1432,9 @@ SITES.append(dict(
         ("How many days are in a leap year?", ["366", "365", "364"], 0),
         ("Why do we count 60 minutes in an hour?", ["The ancient Babylonians counted in 60s", "Because of fingers", "It's random"], 0),
         ("What is a month based on?", ["The Moon's cycle", "The sun", "A star"], 0),
+    ],
+    deep_dive=[
+        ("The Missing 10 Days of 1582", "When Europe switched from the Julian calendar to the more accurate Gregorian calendar in October 1582, Thursday October 4 was immediately followed by Friday October 15 — 10 calendar days vanished overnight to fix seasonal drift!"),
     ],
 ))
 

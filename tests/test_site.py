@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 
 import build
 import content_data
+import elements_data
 import facts_data
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,6 +148,8 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "kidnet.js"),
             os.path.join(ROOT, "assets", "portal.js"),
             os.path.join(ROOT, "assets", "facts-data.js"),
+            os.path.join(ROOT, "assets", "elements-data.js"),
+            os.path.join(ROOT, "assets", "quiz-bank.js"),
         ]
         for path in files_to_check:
             with open(path, encoding="utf-8") as fh:
@@ -164,6 +167,7 @@ class TestHodderNet(unittest.TestCase):
             "tool-periodic",
             "tool-blocks",
             "tool-fact",
+            "tool-trivia",
             "tool-morse",
             "tool-timer",
             "tool-calc",
@@ -177,12 +181,18 @@ class TestHodderNet(unittest.TestCase):
 
     def test_deep_dive_cards_render(self):
         deep_sites = [s for s in content_data.SITES if s.get("deep_dive")]
-        self.assertGreaterEqual(len(deep_sites), 10)
+        self.assertGreaterEqual(len(deep_sites), 35)
         for s in deep_sites:
             path = os.path.join(ROOT, "sites", s["slug"], "index.html")
             with open(path, encoding="utf-8") as fh:
                 html_text = fh.read()
             self.assertIn("Genius Deep Dive", html_text, f"{s['slug']} missing Genius Deep Dive section")
+
+    def test_all_118_elements_and_quiz_bank(self):
+        self.assertEqual(len(elements_data.ELEMENTS), 118)
+        self.assertEqual([e[0] for e in elements_data.ELEMENTS], list(range(1, 119)))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "elements-data.js")))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "quiz-bank.js")))
 
     def test_fact_machine_data_integrity(self):
         self.assertGreaterEqual(len(facts_data.FACTS), 1126)

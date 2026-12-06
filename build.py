@@ -85,6 +85,8 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="portal-hero">
+  <h1>🌈 HodderNet</h1>
+  <div id="profile-greeting" class="profile-greeting"></div>
   <div class="hero-top-bar">
     <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
@@ -93,9 +95,14 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
-  <h1>🌈 HodderNet</h1>
-  <div id="profile-greeting" class="profile-greeting"></div>
 </header>
+
+<div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All ({site_count})</button>
+  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs ({lab_count})</button>
+  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
+{filter_buttons}
+</div>
 
 <div class="searchbar">
   <div class="search-wrap">
@@ -103,13 +110,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
-</div>
-
-<div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
-  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All ({site_count})</button>
-  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs ({lab_count})</button>
-  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
-{filter_buttons}
 </div>
 
 <div id="empty-state" class="empty-state" hidden>

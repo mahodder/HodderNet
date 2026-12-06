@@ -33,6 +33,12 @@
       <div class="fact">🧠 The winning pro strategy in 2048 is the &#x27;Corner Snake&#x27;: keep your biggest tile locked in ONE corner and line up smaller tiles in descending order beside it!</div>
       <div class="fact">💻 19-year-old Italian developer Gabriele Cirulli coded the original 2048 in a single weekend in 2014 — and millions of people played it within days!</div>
       <div class="fact">📈 Because each merge doubles the value, reaching 2048 takes at least 1,024 base &#x27;2&#x27; tiles combined in a giant binary tree!</div>
+      <div class="fact">🎮 Every time you slide tiles in 2048, a brand-new tile spawns in a random empty square — 90% of the time it&#x27;s a &#x27;2&#x27;, and 10% of the time it&#x27;s a &#x27;4&#x27;!</div>
+      <div class="fact">🔒 A golden rule of 2048 is to pick 3 directions you mostly use (for example Down, Left, Right) and almost NEVER press the 4th direction — so your anchor corner tile never slides away!</div>
+      <div class="fact">🧮 Notice the merge rule: each pair of equal tiles only merges ONCE per move! Sliding [2, 2, 4] left makes [4, 4, _] in one step, not [8, _, _]!</div>
+      <div class="fact">🏆 Reaching the 2048 tile isn&#x27;t even the end of the game — if you keep merging without filling the board, you can chase 4096, 8192, and beyond!</div>
+      <div class="fact">📊 Counting only &#x27;2&#x27; spawns, building one 2048 tile takes 2,048 total points of tiles — yet your game score is over 20,000 because every intermediate merge adds its new tile value to your score!</div>
+      <div class="fact">🧬 Asher Vollmer&#x27;s hit puzzle game Threes! inspired 2048&#x27;s sliding-grid mechanics, which Gabriele Cirulli streamlined into pure doubling powers of 2!</div>
     </div>
   </section>
   <section class="card">
@@ -42,10 +48,15 @@
     </div>
     <details class="reveal"><summary>What is the highest tile mathematically possible on a 4×4 board?</summary><p>131,072 (2¹⁷)! That would fill all 16 squares with 2, 4, 8, 16 ... all the way up to 65,536 merging into 131,072!</p></details>
     <details class="reveal"><summary>Why does 1,024 matter in computers?</summary><p>1,024 = 2¹⁰ is 1 Kibibyte (roughly 1 kilobyte) — computers love powers of 2 because memory addresses are counted in binary!</p></details>
+    <details class="reveal"><summary>Why is having a &#x27;2&#x27; stuck in your anchor corner so dangerous?</summary><p>Because your giant tiles (like 512 and 256) sit trapped one row away while tiny tiles pile between them — experts call this &#x27;corner inversion&#x27;, and it&#x27;s the #1 way good runs end!</p></details>
+    <details class="reveal"><summary>What is &#x27;monotonicity&#x27; on a 2048 board?</summary><p>Keeping numbers steadily rising or falling along every row and column like smooth stairs — instead of trapping a tiny &#x27;2&#x27; wedged between a &#x27;128&#x27; and a &#x27;64&#x27;!</p></details>
+    <details class="reveal"><summary>How fast do powers of 2 grow past 2048?</summary><p>At 2¹¹ = 2,048 you&#x27;re around two thousand; by 2¹⁶ = 65,536 you&#x27;re over sixty-five thousand; and 2²⁰ = 1,048,576 crosses ONE MILLION in just nine more doublings!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Exponential Scaling in Binary</summary><p>Going from 2 to 64 takes 6 doublings. Going from 64 to 2048 takes only 5 MORE doublings — yet 2048 is 32 TIMES larger than 64!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Expectimax AI: How Computers Beat 2048</summary><p>Strong 2048 AIs use &#x27;Expectimax&#x27; search: your move tries to MAXimize the board&#x27;s score (favouring empty cells and smooth corner snakes), while the game&#x27;s random 90%-2 / 10%-4 spawner acts as a chance node whose weighted average the AI plans around!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Information Entropy &amp; Empty Squares</summary><p>Every empty cell on the 4×4 grid is precious breathing room — having just 6 empty squares gives you huge freedom to merge safely, whereas dropping to 1 or 2 empty squares shrinks your options exponentially!</p></details>
   </section>
   <section class="card">
     <h2>🔢 2048 Powers-of-2 Arcade</h2>

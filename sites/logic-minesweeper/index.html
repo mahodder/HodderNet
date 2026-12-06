@@ -35,6 +35,12 @@
       <div class="fact">🔢 Mathematician Richard Kaye proved in 2000 that solving arbitrary giant Minesweeper boards is &#x27;NP-complete&#x27; — connected to one of the million-dollar Millennium Prize math problems!</div>
       <div class="fact">🔍 Corner squares only have 3 neighbours, edge squares have 5, and middle squares have 8 — spotting corners and &#x27;1-2-1&#x27; wall patterns is a pro-level superpower!</div>
       <div class="fact">🎯 If a square shows &#x27;0&#x27; (blank), it has ZERO mines around it — so the game automatically flood-fills all safe neighbours in one chain reaction!</div>
+      <div class="fact">🧩 Minesweeper hides two main skills: &#x27;local logic&#x27; (counting neighbours around one number) and &#x27;coupled logic&#x27; (subtracting two overlapping numbers to see what&#x27;s in the extra squares)!</div>
+      <div class="fact">📐 In the famous &#x27;1-2-2-1&#x27; wall pattern, the two mines MUST sit directly in front of the two &#x27;2&#x27;s — meaning the squares in front of both &#x27;1&#x27;s are guaranteed 100% safe!</div>
+      <div class="fact">✂️ Subtracting clues is a pro trick: if a &#x27;1&#x27; and a &#x27;2&#x27; sit side by side and share all neighbours except one extra square touching the &#x27;2&#x27;, that extra square MUST be a mine!</div>
+      <div class="fact">🌍 Minesweeper was inspired by earlier grid-puzzle games like &#x27;Cube&#x27; and &#x27;Relentless Logic&#x27; in the 1980s, before Robert Donner and Curt Johnson built the classic mouse-driven version!</div>
+      <div class="fact">⏱️ Top competitive Minesweeper players use &#x27;chording&#x27; (clicking a satisfied number with both buttons or middle click) to uncover all safe neighbours in a single move — clearing Expert boards in under 30 seconds!</div>
+      <div class="fact">🎲 Even great players occasionally hit a &#x27;50/50&#x27; guess near a corner where two arrangements satisfy every visible number equally — proving even pure logic games have edges where probability takes over!</div>
     </div>
   </section>
   <section class="card">
@@ -44,10 +50,15 @@
     </div>
     <details class="reveal"><summary>What is the famous &#x27;1-2-1&#x27; pattern?</summary><p>When three squares in a row along a flat edge read 1-2-1, the two mines MUST be directly in front of the two &#x27;1&#x27;s — and the square in front of the &#x27;2&#x27; is guaranteed 100% SAFE!</p></details>
     <details class="reveal"><summary>Can you lose on your very first click?</summary><p>Not in HodderNet Minesweeper! Mines are placed AFTER your first click so your opening move is always safe!</p></details>
+    <details class="reveal"><summary>What is the &#x27;1-1&#x27; edge reduction trick?</summary><p>If a &#x27;1&#x27; sits right against a wall and touches only 2 unclicked squares, AND the &#x27;1&#x27; right next to it touches those same 2 squares plus a third square — that third square is GUARANTEED safe!</p></details>
+    <details class="reveal"><summary>How does Flood-Fill (Zero Cascade) work under the hood?</summary><p>When you click an empty &#x27;0&#x27; square, the game puts it into a queue, reveals all 8 neighbours, and adds any neighbour that is ALSO &#x27;0&#x27; into the queue — repeating until a border of numbered tiles stops the wave!</p></details>
+    <details class="reveal"><summary>When should you count REMAINING mines in the counter?</summary><p>Near the very end of a board! If only 2 unclicked squares are left and the mine counter says 1, you can combine global mine count with local clues to crack the final corner!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Satisfiability &amp; Boolean Constraints</summary><p>Every numbered tile in Minesweeper is actually a Boolean algebra equation! Computer scientists use Minesweeper to teach &#x27;constraint satisfaction&#x27; — the exact same math used to schedule airline flights and solve Sudoku!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Graph Colouring &amp; Connected Components</summary><p>A computer solver splits the Minesweeper frontier into independent &#x27;islands&#x27; of touching clues. If two regions don&#x27;t share any unclicked squares, it can solve each small island separately instead of checking astronomical billions of combinations at once!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Probability When Logic Runs Out</summary><p>When no square is 100% guaranteed safe, an optimal Minesweeper AI counts EVERY valid mine layout across the frontier and picks the square that appears as a mine in the smallest fraction of valid boards!</p></details>
   </section>
   <section class="card">
     <h2>💣 Logic Minesweeper</h2>

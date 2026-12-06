@@ -35,6 +35,11 @@
       <div class="fact">🎯 An XOR (&#x27;exclusive OR&#x27;) gate turns ON only when its two inputs are DIFFERENT — it&#x27;s the secret ingredient computers use to add numbers together!</div>
       <div class="fact">🔬 A modern computer processor packs over 10 BILLION microscopic switches called transistors onto a silicon chip smaller than your fingernail!</div>
       <div class="fact">🧮 In binary, you count by powers of 2 (1, 2, 4, 8, 16...) instead of 10s. So the binary number 1001 equals 8 + 1 = 9!</div>
+      <div class="fact">🔁 To remember a single 1 or 0 even after a button is released, circuits use a &#x27;flip-flop&#x27; (SR latch): two cross-coupled gates feed their outputs back into each other&#x27;s inputs so the bit stays locked in memory!</div>
+      <div class="fact">⏱️ Inside every computer CPU, a crystal clock ticks billions of times per second (3 GHz = 3 billion ticks per second!) so millions of logic gates march in lockstep instead of tripping over each other.</div>
+      <div class="fact">🔤 Computers store text using number codes like ASCII and Unicode — in ASCII, capital &#x27;A&#x27; is 65 (01000001 in binary), &#x27;B&#x27; is 66, and every emoji is simply a larger binary number!</div>
+      <div class="fact">🎨 Every pixel on your screen mixes Red, Green, and Blue (RGB) light using three 8-bit numbers (0–255 each) — giving 256 × 256 × 256 = 16,777,216 possible colours from pure binary!</div>
+      <div class="fact">➕ A Full Adder upgrades a Half Adder by adding THREE bits at once (A + B + a Carry-In bit from the column to its right), letting chains of adders calculate huge 64-bit numbers in a single clock tick!</div>
     </div>
   </section>
   <section class="card">
@@ -45,11 +50,15 @@
     <details class="reveal"><summary>Why did computers choose binary instead of 0–9?</summary><p>Because electricity is super reliable when it only has to tell the difference between ON (high voltage) and OFF (low voltage) — no confusion from electrical noise!</p></details>
     <details class="reveal"><summary>What is a &#x27;byte&#x27;?</summary><p>8 binary digits (bits) grouped together! One byte can hold 256 different values (0 to 255) — enough to represent every letter, number, and symbol on your keyboard.</p></details>
     <details class="reveal"><summary>How does a computer add 1 + 1 in binary?</summary><p>With a &#x27;Half Adder&#x27; circuit made of just ONE XOR gate and ONE AND gate! 1 + 1 in binary equals 10 (which means 2 in regular decimal).</p></details>
+    <details class="reveal"><summary>What is De Morgan&#x27;s Law, and why do Redstone builders love it?</summary><p>Mathematician Augustus De Morgan proved that NOT(A AND B) equals (NOT A) OR (NOT B)! In Minecraft, that means you can replace bulky AND gates with simple inverted Redstone torches feeding into one wire!</p></details>
+    <details class="reveal"><summary>How do computers represent negative numbers using only 0s and 1s?</summary><p>Using &#x27;Two&#x27;s Complement&#x27;! The leftmost bit carries a negative value (for example -128 in an 8-bit number), which lets the exact same adder hardware perform both addition and subtraction seamlessly!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 NAND: The Universal Gate</summary><p>Mind-blowing computer science fact: you can build EVERY other logic gate (NOT, AND, OR, XOR) — and therefore an entire computer — using NOTHING except NAND (&#x27;NOT-AND&#x27;) gates!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Binary on One Hand</summary><p>Using binary, you can count up to 31 on just ONE hand (each finger is 1, 2, 4, 8, 16) — and up to 1,023 on two hands!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Finite State Machines: How Automatic Doors &amp; Boss AI Think</summary><p>A Finite State Machine (FSM) combines memory flip-flops with logic gates so a system chooses what to do based on BOTH current inputs AND its past state — just like a vending machine remembering how many coins you already inserted!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Hexadecimal: The Programmer&#x27;s Shortcut for Binary</summary><p>Writing 32 ones and zeros is exhausting, so programmers group 4 binary bits into one &#x27;nibble&#x27; using base-16 (0–9 then A–F). That&#x27;s why colour codes look like #FF8800 instead of 111111111000100000000000!</p></details>
   </section>
   <section class="card">
     <h2>⚡ Redstone Logic Gate &amp; Binary Lab</h2>

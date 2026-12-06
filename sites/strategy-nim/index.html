@@ -35,6 +35,12 @@
       <div class="fact">🔢 The ancient stone-taking game of Nim looks like guesswork, yet mathematicians proved it has a 100% unbeatable winning strategy using binary XOR!</div>
       <div class="fact">🐴 A chess Knight is the only piece that can jump over other pieces — and every single move it makes ALWAYS lands on the opposite square colour!</div>
       <div class="fact">👑 The longest possible chess game before a draw rule kicks in is over 5,000 moves, yet the fastest possible checkmate (&#x27;Fool&#x27;s Mate&#x27;) takes just TWO moves!</div>
+      <div class="fact">🔴 Connect Four was mathematically solved in 1988: with perfect play from both players, the FIRST player can ALWAYS force a win by starting in the exact middle column!</div>
+      <div class="fact">✂️ Rock-Paper-Scissors is a &#x27;zero-sum&#x27; game with no single best move — the only unbeatable strategy against a clever opponent is to pick each choice 1/3 of the time totally at random!</div>
+      <div class="fact">🤖 In 2016, DeepMind&#x27;s AlphaGo stunned the world by defeating 18-time Go champion Lee Sedol — Go has more board positions (~10¹⁷⁰) than chess, so the AI learned intuition by playing millions of games against itself!</div>
+      <div class="fact">🏰 On a 64-square chessboard, the &#x27;Eight Queens Puzzle&#x27; asks how to place 8 Queens so none can attack each other — mathematicians found there are exactly 92 different solutions!</div>
+      <div class="fact">🎲 In the board game Backgammon, players combine luck and math: you roll two dice, and knowing that &#x27;7&#x27; appears 6 out of 36 ways (the most common total!) guides every smart move.</div>
+      <div class="fact">📐 In a symmetric game like Nim or dots-on-a-circle, if the board has mirror symmetry, the second player can often use a &#x27;copycat&#x27; strategy — copying every move on the opposite side until they win!</div>
     </div>
   </section>
   <section class="card">
@@ -45,10 +51,15 @@
     <details class="reveal"><summary>What is the secret binary trick to winning Nim?</summary><p>Write the number of gems in each pile in binary and XOR them together (called the &#x27;nim-sum&#x27;). If you leave your opponent a nim-sum of 0 (like two equal piles: 3 and 3), you can copy their moves and ALWAYS win!</p></details>
     <details class="reveal"><summary>What is a &#x27;fork&#x27; in chess?</summary><p>A sneaky tactical move where ONE piece (especially a Knight!) attacks two of your opponent&#x27;s valuable pieces at the exact same time so they can only save one!</p></details>
     <details class="reveal"><summary>What is the &#x27;Prisoner&#x27;s Dilemma&#x27;?</summary><p>A famous Game Theory puzzle showing why two players cooperating together beats both acting selfishly — it explains why teamwork evolved in nature!</p></details>
+    <details class="reveal"><summary>What is a &#x27;Nash Equilibrium&#x27; in Game Theory?</summary><p>A state where nobody can improve their score by changing ONLY their own strategy — like two rival ice-cream carts parking right next to each other in the dead centre of a beach!</p></details>
+    <details class="reveal"><summary>Why do computers draw a &#x27;game tree&#x27; to plan moves?</summary><p>A game tree branches out from the current board to every legal move, then every opponent reply, and so on — letting an engine look ahead 10 or 20 moves using an algorithm called Minimax!</p></details>
+    <details class="reveal"><summary>What is &#x27;Misère Nim&#x27; and how does the rule flip?</summary><p>In regular Nim, taking the LAST gem wins. In Misère Nim, whoever is forced to take the last gem LOSES — and you play almost the exact same nim-sum strategy until only piles of size 1 are left!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Solved Games vs. Unsolved Games</summary><p>Tic-Tac-Toe and Checkers are &#x27;solved&#x27; (a computer knows the exact optimal play from move 1). Chess and Go are so astronomically huge that even the fastest supercomputers still rely on clever search and neural networks!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Alpha-Beta Pruning: Skipping Useless Branches</summary><p>A chess engine can&#x27;t check every single path in a 10¹²⁰-move tree! Alpha-Beta pruning slices away entire branches the instant it proves a move is worse than a safe option already found — searching ten times deeper in the same time!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 The Sprague-Grundy Theorem</summary><p>Mathematicians Roland Sprague and Patrick Grundy proved something astonishing: EVERY impartial two-player game with no draws (from Nim to Chomp) is mathematically equivalent to a single Nim heap of some size — called its &#x27;Grundy value&#x27;!</p></details>
   </section>
   <section class="card">
     <h2>♟️ Nim Gem Strategy Duel</h2>

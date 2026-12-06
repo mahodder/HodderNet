@@ -33,6 +33,12 @@
       <div class="fact">⚡ The minimum number of moves for N discs is ALWAYS 2ⁿ − 1: 3 discs = 7 moves, 4 discs = 15 moves, 5 discs = 31 moves!</div>
       <div class="fact">🤯 A legend says monks in a temple move a 64-disc golden tower at 1 move per second — how long would 2⁶⁴ − 1 moves take? Over 584 BILLION YEARS (42 times the age of the universe)!</div>
       <div class="fact">💻 Computer scientists use Tower of Hanoi to teach &#x27;recursion&#x27; — solving a giant problem by solving a slightly smaller copy of the exact same problem inside itself!</div>
+      <div class="fact">🧩 With 6 discs, the perfect Tower of Hanoi solution takes 63 moves; with 10 discs, it jumps to 1,023 moves; and with just 20 discs, it takes 1,048,575 moves!</div>
+      <div class="fact">🔺 Every legal state of a 3-disc Tower of Hanoi puzzle maps onto a corner of a famous fractal shape called the Sierpiński Triangle — with 27 vertices connected by legal single-disc moves!</div>
+      <div class="fact">⏳ Even if a supercomputer made ONE TRILLION moves every second on a 64-disc tower, it would still need about 213 days to finish all 18.4 quintillion moves!</div>
+      <div class="fact">🔄 The smallest disc makes slightly MORE than half of all moves in an optimal solution — for 3 discs (7 total moves), the tiny top disc moves 4 times!</div>
+      <div class="fact">🎯 Notice the parity pattern: for an ODD number of discs (3, 5, 7), send the smallest disc straight to the TARGET peg on move 1; for an EVEN number of discs (2, 4, 6), send it to the SPARE peg on move 1!</div>
+      <div class="fact">🧠 Psychologists use Tower of Hanoi to measure &#x27;planning ahead&#x27; (executive function) in the brain — because you have to picture sub-goals several moves before executing them!</div>
     </div>
   </section>
   <section class="card">
@@ -42,10 +48,15 @@
     </div>
     <details class="reveal"><summary>What is the secret trick to solving Tower of Hanoi?</summary><p>Move the smallest disc every OTHER turn in the exact same direction (A→C→B→A for odd discs, or A→B→C→A for even discs), then make the only other legal move!</p></details>
     <details class="reveal"><summary>Why is it always 2ⁿ − 1 moves?</summary><p>To move N discs, you must move the top (N−1) discs out of the way, move the bottom disc (1 move), then move the (N−1) discs back on top — doubling plus 1 every time!</p></details>
+    <details class="reveal"><summary>How many legal arrangements exist for N discs across 3 pegs?</summary><p>Exactly 3ⁿ! Since each of the N discs can sit on Peg A, Peg B, or Peg C — and their relative order on any peg is fixed by size — there are 3³ = 27 legal states for 3 discs and 3⁴ = 81 for 4 discs!</p></details>
+    <details class="reveal"><summary>What is the &#x27;Gray Code&#x27; connection to Tower of Hanoi?</summary><p>A Gray code lists all binary numbers so only ONE bit flips at a time — and walking a Tower of Hanoi solution flips one disc at a time along the exact corners of an N-dimensional hypercube!</p></details>
+    <details class="reveal"><summary>What happens if you add a 4th peg (the Reve&#x27;s Puzzle)?</summary><p>Adding just ONE extra peg slashes the moves dramatically! With 4 pegs, 4 discs drop from 15 moves down to just 9 moves, and 8 discs drop from 255 moves down to only 33!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Binary Counting Solves Tower of Hanoi!</summary><p>Count in binary: 001, 010, 011, 100, 101... Each time you add 1, look at WHICH binary bit flips from 0 to 1 — that tells you the EXACT disc to move next!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Recurrence Relations: T(n) = 2T(n−1) + 1</summary><p>In math, Tower of Hanoi defines a classic recurrence relation: moving n discs costs twice the work of moving (n−1) discs plus 1 bottom move. Solving T(n) = 2T(n−1) + 1 with T(1) = 1 telescopes neatly to the closed-form formula 2ⁿ − 1!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Fractals Inside the Hanoi Graph</summary><p>Draw a dot for every legal position of N discs on 3 pegs and connect any two dots separated by 1 legal move. For N = 1 you get a triangle; for N = 2, three triangles joined at corners; as N grows, the network converges into the self-similar Sierpiński gasket fractal!</p></details>
   </section>
   <section class="card">
     <h2>🗼 Interactive Tower of Hanoi</h2>

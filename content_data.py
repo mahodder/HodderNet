@@ -4103,3 +4103,19 @@ SITES.append(dict(
 })();'''
     ),
 ))
+
+
+# ==================== MERGE PER-SITE CONTENT EXPANSIONS ====================
+try:
+    from content_expansions import EXPANSIONS as _EXPANSIONS
+    for _site in SITES:
+        _extra = _EXPANSIONS.get(_site["slug"])
+        if not _extra:
+            continue
+        _site["facts"] = list(_site.get("facts", [])) + list(_extra.get("facts", []))
+        _site["reveals"] = list(_site.get("reveals", [])) + list(_extra.get("reveals", []))
+        _site["deep_dive"] = list(_site.get("deep_dive", [])) + list(_extra.get("deep_dive", []))
+        if not _site.get("custom_game") and _extra.get("quiz"):
+            _site["quiz"] = list(_site.get("quiz", [])) + list(_extra.get("quiz", []))
+except ImportError:
+    pass

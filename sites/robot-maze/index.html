@@ -35,6 +35,12 @@
       <div class="fact">🚀 NASA&#x27;s Perseverance rover on Mars can&#x27;t be steered with a live joystick because radio signals take up to 22 minutes — instead, engineers upload whole sequences of coded commands!</div>
       <div class="fact">🧱 LEGO Mindstorms and Spike robots use the exact same coding blocks (Move, Turn, Repeat, Sense) to navigate real-world obstacle courses!</div>
       <div class="fact">🧭 Breaking a big maze into tiny single-step moves is called &#x27;decomposition&#x27; — one of the superpowers of computational thinking!</div>
+      <div class="fact">🐞 The word &#x27;debugging&#x27; became famous in 1947 when engineers working on the Harvard Mark II computer found an actual moth stuck inside a relay switch — and taped it into their logbook!</div>
+      <div class="fact">🚦 &#x27;Conditionals&#x27; (IF / THEN / ELSE) let a robot make smart decisions on its own — like IF front sensor sees a wall, THEN turn right, ELSE roll forward one square!</div>
+      <div class="fact">📦 Inside a tiny microchip, billions of microscopic switches called transistors flip between ON (1) and OFF (0) billions of times every second to run robot code!</div>
+      <div class="fact">🦾 Real rescue and factory robots use &#x27;LIDAR&#x27; — spinning laser beams that bounce off walls millions of times per second to build an instant 3D map of any dark room!</div>
+      <div class="fact">🔁 A &#x27;function&#x27; (or subroutine) lets you bundle a whole dance of moves — like &#x27;Turn Around&#x27; or &#x27;Zigzag&#x27; — under one name so you can reuse it cleanly anywhere in your program!</div>
+      <div class="fact">🐢 In 1967, Seymour Papert and his team created the Logo programming language where kids steered a robotic &#x27;Turtle&#x27; carrying a pen to draw geometric stars, spirals, and mazes!</div>
     </div>
   </section>
   <section class="card">
@@ -45,10 +51,15 @@
     <details class="reveal"><summary>Why do computers need super exact instructions?</summary><p>Because computers take everything 100% literally — if you forget one &#x27;Turn Right&#x27; command, the robot happily marches straight into a wall!</p></details>
     <details class="reveal"><summary>What is pathfinding?</summary><p>Algorithms like A* (&#x27;A-star&#x27;) that video games (including Minecraft mobs!) use to calculate the shortest safe route around obstacles!</p></details>
     <details class="reveal"><summary>How do real warehouse robots navigate?</summary><p>They read tiny QR-code stickers on the floor and follow coded grid coordinates — just like the grid maze below!</p></details>
+    <details class="reveal"><summary>What is an infinite loop bug?</summary><p>When a robot&#x27;s repeat condition never becomes false — like &#x27;Repeat until you hit a wall&#x27; while spinning in circles — so the bot runs the exact same steps forever until you hit Stop!</p></details>
+    <details class="reveal"><summary>How does Breadth-First Search (BFS) guarantee the SHORTEST path in a grid maze?</summary><p>BFS spreads outward like ripples in a pond — checking every square 1 step away, then 2 steps away, then 3 steps away — so the very first time a ripple touches the goal, you&#x27;ve found the shortest route!</p></details>
+    <details class="reveal"><summary>Why do programmers write &#x27;pseudocode&#x27; before real code?</summary><p>Pseudocode is plain-English step-by-step thinking (&#x27;walk until wall, turn left&#x27;) that lets you test your logic on paper without worrying about semicolons or syntax typos!</p></details>
   </section>
   <section class="card card-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Left-Hand Maze Rule</summary><p>In any simple maze whose walls are all connected to the outer boundary, keeping your left hand continuously touching the wall is a guaranteed algorithm that will ALWAYS lead you to the exit!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 How Dijkstra&#x27;s Algorithm and A* Differ</summary><p>Dijkstra&#x27;s algorithm explores outward evenly in all directions to guarantee the lowest-cost path. A* (&#x27;A-star&#x27;) adds a &#x27;heuristic&#x27; — a clever straight-line compass estimate toward the goal — so it skips wandering backward and finds the exact same shortest path way faster!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Finite State Machines in Robotics</summary><p>Many robots behave like Finite State Machines: they stay in one clean mode at a time — like PATROL, AVOID_WALL, or CELEBRATE — and only jump between states when a specific sensor trigger fires, keeping complex behaviour bug-free!</p></details>
   </section>
   <section class="card">
     <h2>🤖 Robot Maze Coder v2.0 (12 Levels · F1 · Loops · IF · Maze Maker!)</h2>

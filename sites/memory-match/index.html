@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Matching Game — HodderNet</title>
+<link rel="stylesheet" href="../assets/kidnet.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <h1>🃏 Memory Matching Game</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>✨ Train your brain with pairs</h2>
+    <div class="factgrid">
+      <div class="fact">🧠 Your brain is like a muscle — puzzles and games make it stronger, just like sport makes muscles stronger!</div>
+      <div class="fact">🃏 Memory games use a skill called 'working memory' — holding information in your head while you use it.</div>
+      <div class="fact">⏱️ Players often get faster with practice — your brain builds patterns it can remember quickly.</div>
+      <div class="fact">🎴 Matching games were popular in Victorian England with printed cards called 'pairs'.</div>
+      <div class="fact">🔍 Eye-spotting training helps! Professional memory champions don't have superpowers — they use a technique called the 'memory palace'.</div>
+      <div class="fact">🎯 The game is hard when cards are far apart and easy when they're close — spacing changes the challenge!</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>🤔 Click to reveal a fun fact!</h2>
+    <details class="reveal"><summary>How does the memory palace trick work?</summary><p>You imagine a place you know well and mentally &#x27;put&#x27; each thing you need to remember in a different spot. Then you take a walk through it in your mind!</p></details>
+    <details class="reveal"><summary>Why is it easier to remember things in a story?</summary><p>Because your brain loves connections! A silly story links facts together, so pulling one out pulls the rest along with it.</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+
+    <div class="quiz-score" data-score></div>
+  </section>
+<section class="card">
+    <h2>🎮 Emoji Memory Match</h2>
+    <p style="margin-bottom:12px">Flip two cards — find all the matching pairs!</p>
+    <div id="memgrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto"></div>
+    <div class="quiz-score" data-score id="memscore"></div>
+  </section>
+</main>
+<script src="../assets/kidnet.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById("memgrid"),score=document.getElementById("memscore");
+  var emojis=["🐶","🐱","🦊","🐸","🐵","🦁"];
+  var deck=emojis.concat(emojis);
+  var first=null,lock=false,matched=0;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  shuffle(deck);
+  deck.forEach(function(e){
+    var c=document.createElement("button");
+    c.className="quiz-opt";
+    c.style.cssText="font-size:1.8rem;padding:14px;min-width:70px;text-align:center;background:#f3f0ff";
+    c.textContent="❓";
+    c.addEventListener("click",function(){
+      if(lock||c.dataset.done)return;
+      c.textContent=e;c.dataset.face=e;
+      if(!first){first=c;return;}
+      lock=true;
+      var a=first,b=c;first=null;
+      if(a.dataset.face===b.dataset.face){
+        a.dataset.done=b.dataset.done="1";
+        a.style.background="#b2f2bb";b.style.background="#b2f2bb";
+        matched++;lock=false;
+        score.textContent="🎉 Pair found! "+matched+" of 6";
+        if(matched===6)score.textContent="🏆 YOU WIN! All 6 pairs matched!";
+      }else{
+        setTimeout(function(){a.textContent="❓";b.textContent="❓";lock=false;},700);
+      }
+    });
+    grid.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Games Playground — HodderNet</title>
+<link rel="stylesheet" href="../assets/kidnet.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <h1>🧮 Math Games Playground</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>✨ Numbers are fun — play and practise!</h2>
+    <div class="factgrid">
+      <div class="fact">➕ The '+' sign was first used in 1489 — before that, people wrote 'et' (Latin for 'and')!</div>
+      <div class="fact">🔢 The number zero travelled to Europe from India about 1,000 years ago and changed maths forever.</div>
+      <div class="fact">🎲 Dice were invented about 3,000 years ago, and loading dice with uneven sides was already a thing back then.</div>
+      <div class="fact">🧮 An abacus can be FASTER than a calculator for simple addition — experts have raced them and the abacus sometimes wins!</div>
+      <div class="fact">🔍 A 'perfect number' is one where adding up all its divisors gives the number itself — 6 is the first one (1+2+3=6).</div>
+      <div class="fact">🎯 Roman numerals had no zero — try counting to 10 in Roman without one!</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>🤔 Click to reveal a fun fact!</h2>
+    <details class="reveal"><summary>What is the maths of a smile?</summary><p>Fibonacci! The spiral patterns in seashells, pinecones and sunflowers follow a number sequence where each number is the sum of the two before it.</p></details>
+    <details class="reveal"><summary>Why is 6 interesting?</summary><p>6 is a &#x27;perfect number&#x27; because its divisors 1, 2 and 3 add up to 6. Mathematicians have loved this ever since ancient Greece.</p></details>
+    <details class="reveal"><summary>How did people count without numbers?</summary><p>On their fingers, with tally sticks, with knots in string, and with pebbles — counting starts with the body!</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+
+    <div class="quiz-score" data-score></div>
+  </section>
+<section class="card">
+    <h2>🎮 Addition Machine</h2>
+    <p style="margin-bottom:12px">Tap the right answer — the machine gives you endless maths sums!</p>
+    <p id="sumq" style="font-size:2rem;font-weight:bold;text-align:center;margin:18px 0"></p>
+    <div class="quiz-opts" id="sumopts" style="justify-content:center"></div>
+    <div class="quiz-score" data-score id="sumscore"></div>
+  </section>
+</main>
+<script src="../assets/kidnet.js"></script>
+<script>
+(function(){
+  var q=document.getElementById("sumq"),opts=document.getElementById("sumopts"),score=document.getElementById("sumscore");
+  var correct=0,wrong=0;
+  function next(){
+    var a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;
+    q.textContent=a+" + "+b+" = ?";
+    opts.innerHTML="";
+    var ans=a+b,seen=[ans];
+    while(seen.length<3){var d=ans+Math.floor(Math.random()*11)-5;if(d>=0&&seen.indexOf(d)===-1)seen.push(d);}
+    seen.sort(function(){return Math.random()-0.5;});
+    seen.forEach(function(v){
+      var b2=document.createElement("button");
+      b2.className="quiz-opt"+(v===ans?" data-correct":"");
+      b2.textContent=v;
+      b2.addEventListener("click",function(){
+        var btns=opts.querySelectorAll(".quiz-opt");
+        btns.forEach(function(x){x.disabled=true;x.style.opacity=.6;});
+        b2.style.opacity=1;
+        if(v===ans){correct++;score.textContent="⭐ Correct! "+correct+" right";next();}
+        else{wrong++;score.textContent="😅 It was "+ans+" — you've got the next one! ("+correct+" right)";next();}
+      });
+      opts.appendChild(b2);
+    });
+  }
+  next();
+})();
+</script>
+</body>
+</html>

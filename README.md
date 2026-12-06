@@ -20,7 +20,8 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
   - 💛 People & Feelings (8 sites)
 - **Sensory & Focus-Friendly Portal (`index.html`)**:
   - **Theme Switcher**: 🌈 Pastel, 🌌 Space Dark (low-glare), and 🌿 Calm Focus modes persisted across every page
-  - **Explorer Ranks, Trophies & Daily 3-Mission Quests**: Earn ranks (`Curious Explorer` → `HodderNet Legend`), unlock 6 category trophies, and check off 3 date-seeded daily quests
+  - **🆕 What's New Board**: Live release highlights right on the portal with unread `NEW!` badge and quick-jump buttons to new sites & tools
+  - **Explorer Ranks, Trophies & Daily 3-Mission Quests**: Earn ranks (`Curious Explorer` → `HodderNet Legend`), unlock 7 category trophies, and check off 3 date-seeded daily quests
   - **🗣️ Read-Aloud & 🔊 Global SFX Toggle**: Optional browser `speechSynthesis` narration on fact cards and gentle Web Audio chimes
   - **❤️ Favorites**, instant search, category filters, and **🎲 Surprise Me!**
 - **13 Built-in Fun Tools & Sandboxes**:

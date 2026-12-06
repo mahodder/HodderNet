@@ -99,6 +99,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <p class="tagline">Your friendly offline corner of the internet — {site_count} fun places to explore, learn and play! 🎉</p>
   <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
   <div class="daily-quest-card" id="daily-quest-card"></div>
+{whats_new}
 </header>
 
 <div class="searchbar">
@@ -557,7 +558,48 @@ def build_site(site, prev_site, next_site, cat_map):
         fh.write(out)
 
 
-def build_portal(categories, sites):
+def build_whats_new_card(entries):
+    if not entries:
+        return ""
+    latest_id = esc(entries[0]["id"])
+    rows = []
+    for idx, item in enumerate(entries):
+        extra_cls = " wn-extra" if idx >= 3 else ""
+        hidden_attr = " hidden" if idx >= 3 else ""
+        link = item.get("link", "")
+        label = esc(item.get("link_label") or "Check it out →")
+        action = ""
+        if link.startswith("#tool-"):
+            tool_id = esc(link[1:])
+            action = f'<button type="button" class="mini-btn wn-link" data-open-tool="{tool_id}">{label}</button>'
+        elif link:
+            action = f'<a class="mini-btn wn-link" href="{esc(link)}">{label}</a>'
+        rows.append(
+            f'      <div class="wn-item{extra_cls}"{hidden_attr}>'
+            f'<div class="wn-body">'
+            f'<strong>{item["emoji"]} {esc(item["title"])}</strong> '
+            f'<span class="wn-date">{esc(item["date"])}</span>'
+            f'<div class="wn-summary">{esc(item["summary"])}</div>'
+            f'</div>{action}</div>'
+        )
+    toggle = (
+        f'<button type="button" class="mini-btn" id="wn-toggle">📜 All Updates ({len(entries)})</button>'
+        if len(entries) > 3 else ""
+    )
+    return (
+        f'  <section class="whats-new-card" id="whats-new-card" data-latest-id="{latest_id}" aria-label="What\'s New in HodderNet">\n'
+        '    <div class="wn-head">\n'
+        '      <h3>🆕 What\'s New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>\n'
+        f'      {toggle}\n'
+        '    </div>\n'
+        '    <div class="wn-list">\n'
+        f'{"\n".join(rows)}\n'
+        '    </div>\n'
+        '  </section>'
+    )
+
+
+def build_portal(categories, sites, whats_new):
     by_cat = {c["id"]: [] for c in categories}
     for s in sites:
         by_cat[s["category"]].append(s)
@@ -590,6 +632,7 @@ def build_portal(categories, sites):
 
     out = PORTAL_TEMPLATE.format(
         site_count=len(sites),
+        whats_new=build_whats_new_card(whats_new),
         filter_buttons=filter_buttons,
         sections="\n\n".join(sections),
     )
@@ -657,8 +700,18 @@ def main():
     import content_data
     import elements_data
     import facts_data
+    import whats_new_data
 
     errors = validate_data(content_data.CATEGORIES, content_data.SITES)
+    seen_wn = set()
+    for wi, item in enumerate(whats_new_data.WHATS_NEW):
+        for field in ("id", "date", "emoji", "title", "summary"):
+            if not item.get(field):
+                errors.append(f"whats_new_data.WHATS_NEW[{wi}]: missing '{field}'")
+        wid = item.get("id", "")
+        if wid in seen_wn:
+            errors.append(f"whats_new_data.WHATS_NEW[{wi}]: duplicate id '{wid}'")
+        seen_wn.add(wid)
     seen_facts = set()
     for fi, item in enumerate(facts_data.FACTS):
         if len(item) != 2 or not item[0] or not item[1]:
@@ -686,7 +739,7 @@ def main():
     for c in content_data.CATEGORIES:
         ordered.extend(s for s in content_data.SITES if s["category"] == c["id"])
 
-    build_portal(content_data.CATEGORIES, ordered)
+    build_portal(content_data.CATEGORIES, ordered, whats_new_data.WHATS_NEW)
     build_sites_index(ordered)
     build_facts_data(facts_data.FACTS)
     build_elements_data(elements_data.ELEMENTS)

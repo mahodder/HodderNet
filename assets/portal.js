@@ -340,6 +340,46 @@
     renderQuests();
   })();
 
+  /* ---------- What's New Board (unread badge, expand toggle, tool quick-jump) ---------- */
+  (function () {
+    var SEEN_KEY = "hoddernet-last-seen-update";
+    var card = document.getElementById("whats-new-card");
+    if (!card) return;
+    var latestId = card.dataset.latestId || "";
+    var pill = document.getElementById("wn-new-pill");
+    var toggleBtn = document.getElementById("wn-toggle");
+    var expanded = false;
+
+    function markSeen() {
+      if (pill) pill.hidden = true;
+      try { if (latestId) localStorage.setItem(SEEN_KEY, latestId); } catch (e) { /* ignore */ }
+    }
+    try {
+      if (latestId && localStorage.getItem(SEEN_KEY) !== latestId && pill) pill.hidden = false;
+    } catch (e) { /* ignore */ }
+
+    if (toggleBtn) {
+      var totalCount = card.querySelectorAll(".wn-item").length;
+      toggleBtn.addEventListener("click", function () {
+        expanded = !expanded;
+        card.querySelectorAll(".wn-extra").forEach(function (el) { el.hidden = !expanded; });
+        toggleBtn.textContent = expanded ? "🔼 Show Latest 3" : "📜 All Updates (" + totalCount + ")";
+        markSeen();
+      });
+    }
+
+    card.addEventListener("click", function (e) {
+      var toolBtn = e.target.closest("[data-open-tool]");
+      if (toolBtn) {
+        markSeen();
+        var target = document.getElementById(toolBtn.dataset.openTool);
+        if (target) target.click();
+      } else if (e.target.closest("a.wn-link")) {
+        markSeen();
+      }
+    });
+  })();
+
   /* ---------- Modals ---------- */
   [
     ["tool-periodic", "modal-periodic"],

@@ -13,6 +13,7 @@ import build
 import content_data
 import elements_data
 import facts_data
+import whats_new_data
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -199,6 +200,13 @@ class TestHodderNet(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "quiz-bank.js")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "manifest.json")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "sw.js")))
+
+    def test_whats_new_section_rendered(self):
+        self.assertGreaterEqual(len(whats_new_data.WHATS_NEW), 1)
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
+            portal = fh.read()
+        self.assertIn('id="whats-new-card"', portal)
+        self.assertIn(build.esc(whats_new_data.WHATS_NEW[0]["title"]), portal)
 
     def test_fact_machine_data_integrity(self):
         self.assertGreaterEqual(len(facts_data.FACTS), 1126)

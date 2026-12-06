@@ -1,0 +1,70 @@
+# HodderNet "What's New" feed — Single Source of Truth (newest first!)
+# Whenever you add a new site, tool, game, or major feature, prepend an entry here and run `python3 build.py`.
+#
+# Entry schema:
+#   dict(
+#       id="unique-slug",          # unique string ID (used to show/clear the NEW badge)
+#       date="YYYY-MM-DD",         # release date
+#       emoji="✨",                # representative emoji
+#       title="Short headline",    # concise kid-friendly title
+#       summary="1-sentence description of what's new!",
+#       link="sites/slug/index.html" or "#tool-id",  # optional quick-jump link
+#       link_label="Try it! →",    # optional button label
+#   )
+
+WHATS_NEW = [
+    dict(
+        id="whats-new-feed",
+        date="2026-12-06",
+        emoji="🆕",
+        title="New 'What's New' Board!",
+        summary="Check right here anytime to spot brand-new mini-sites, puzzles, and upgrades the moment they drop!",
+        link="",
+        link_label="",
+    ),
+    dict(
+        id="all-71-sites-content-bump",
+        date="2026-12-05",
+        emoji="📚",
+        title="Mega Content Bump Across All 71 Sites!",
+        summary="Every single mini-site now has 10–12 facts, 5–7 reveals, and 2–4 Genius Deep Dives — plus 231 Trivia Boss questions!",
+        link="#tool-trivia",
+        link_label="Play Trivia Boss →",
+    ),
+    dict(
+        id="robot-maze-v2",
+        date="2026-12-05",
+        emoji="🤖",
+        title="Robot Maze Coder v2.0 (12 Levels + F1 + Maze Maker!)",
+        summary="Program reusable F1 functions, 2×–4× loops, IF sensors, Keys, Portals & Ice slides — or build and share your own mazes!",
+        link="sites/robot-maze/index.html",
+        link_label="Launch Robot Maze →",
+    ),
+    dict(
+        id="v2-profile-arcade-sims",
+        date="2026-12-05",
+        emoji="🚀",
+        title="HodderNet v2.0: Physics Sims, Brain Arcade & Explorer Profile!",
+        summary="Added States of Matter Chamber, Rocket Orbit Simulator, Minesweeper, 2048, Tower of Hanoi, World Map, and Printable Certificates!",
+        link="sites/rocket-launch-sim/index.html",
+        link_label="Launch Rocket Sim →",
+    ),
+    dict(
+        id="periodic-118-scavenger",
+        date="2026-12-05",
+        emoji="⚛️",
+        title="All 118 Elements + Atom Builder + Scavenger Hunt!",
+        summary="Explore the true 18-column Periodic Table, build Bohr atoms, crack 10 cross-site Scavenger Hunt clues, and balance chemical equations!",
+        link="#tool-periodic",
+        link_label="Open Periodic Table →",
+    ),
+    dict(
+        id="codebreaker-23-facts-1216",
+        date="2026-12-05",
+        emoji="🔐",
+        title="23-Mission Codebreaker Academy & 1,216 Wild Facts!",
+        summary="Crack Binary ASCII, Vigenère, Morse & Caesar ciphers, and search over 1,200 wild science, history, LEGO & Minecraft facts!",
+        link="sites/world-war-codebreakers/index.html",
+        link_label="Crack Codes →",
+    ),
+]

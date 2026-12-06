@@ -31,10 +31,11 @@ SITE_TEMPLATE = """<!DOCTYPE html>
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">{cat_emoji} {cat_label}</span>
+    <span class="cat-chip" data-cat-id="{cat_id}">{cat_emoji} {cat_label}</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -65,13 +66,16 @@ SITE_TEMPLATE = """<!DOCTYPE html>
   </section>
 {deep_dive}{activity}
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../{prev_slug}/index.html">⬅️ {prev_emoji} {prev_title}</a>
+    <a class="nav-pill" href="../{prev_slug}/index.html" data-nav-slug="{prev_slug}" data-nav-dir="prev" data-nav-emoji="{prev_emoji}">⬅️ {prev_emoji} {prev_title}</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../{next_slug}/index.html">{next_emoji} {next_title} ➡️</a>
+    <a class="nav-pill" href="../{next_slug}/index.html" data-nav-slug="{next_slug}" data-nav-dir="next" data-nav-emoji="{next_emoji}">{next_emoji} {next_title} ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
-<script src="../../assets/kidnet.js"></script>{custom_script}
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {site_fr_json};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>{custom_script}
 </body>
 </html>
 """
@@ -96,6 +100,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
+    <button class="theme-btn" type="button" data-lang-toggle aria-pressed="false" title="Switch between English and Canadian French">🌐 EN / FR</button>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -147,6 +152,13 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button class="modal-close" type="button" aria-label="Close">✖</button>
     <h2 id="display-title">⚙️ Display, Sound &amp; Save Data</h2>
     <p class="modal-sub">Customise how HodderNet looks, sounds, and feels — saved automatically on this device.</p>
+    <div class="display-group">
+      <div class="display-label">🌐 Language / Langue</div>
+      <div class="theme-switcher" role="group" aria-label="Language">
+        <button class="theme-btn" type="button" data-lang-set="en">🇬🇧 English</button>
+        <button class="theme-btn" type="button" data-lang-set="fr">🇨🇦 Français (Canada)</button>
+      </div>
+    </div>
     <div class="display-group">
       <div class="display-label">🎨 Color Theme</div>
       <div class="theme-switcher" role="group" aria-label="Color theme">
@@ -466,7 +478,9 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <script src="assets/facts-data.js"></script>
 <script src="assets/elements-data.js"></script>
 <script src="assets/quiz-bank.js"></script>
+<script src="assets/i18n-fr.js"></script>
 <script src="assets/portal.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
 """
@@ -535,7 +549,7 @@ def build_quiz_card(site):
         btns = []
         for i, o in enumerate(opts):
             attr = " data-correct" if i == correct else ""
-            btns.append(f'          <button class="quiz-opt" type="button"{attr}>{esc(o)}</button>')
+            btns.append(f'          <button class="quiz-opt" type="button" data-opt-idx="{i}"{attr}>{esc(o)}</button>')
         quiz_items.append(
             '        <div class="quiz-item">\n'
             f'          <p class="quiz-q">{esc(q)}</p>\n'
@@ -575,7 +589,7 @@ def build_deep_dive_card(site):
     )
 
 
-def build_site(site, prev_site, next_site, cat_map):
+def build_site(site, prev_site, next_site, cat_map, sites_fr=None):
     facts = "\n".join(f'      <div class="fact">{esc(f)}</div>' for f in site["facts"])
     reveals = "\n".join(
         f'    <details class="reveal"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
@@ -606,10 +620,13 @@ def build_site(site, prev_site, next_site, cat_map):
     jump_links = "\n".join(jump_items)
 
     cat = cat_map[site["category"]]
+    site_fr = (sites_fr or {}).get(site["slug"], {})
+    site_fr_json = json.dumps(site_fr, ensure_ascii=False).replace("</", "<\\/")
     out = SITE_TEMPLATE.format(
         slug=esc(site["slug"]),
         title=esc(site["title"]),
         emoji=site["emoji"],
+        cat_id=esc(site["category"]),
         cat_emoji=cat["emoji"],
         cat_label=esc(cat["label"]),
         intro_emoji=site.get("intro_emoji", "✨"),
@@ -619,6 +636,7 @@ def build_site(site, prev_site, next_site, cat_map):
         reveals=reveals,
         deep_dive=deep_dive,
         activity=activity,
+        site_fr_json=site_fr_json,
         custom_script=custom_script,
         prev_slug=esc(prev_site["slug"]),
         prev_emoji=prev_site["emoji"],
@@ -650,9 +668,9 @@ def build_whats_new_card(entries):
         elif link:
             action = f'<a class="mini-btn wn-link" href="{esc(link)}">{label}</a>'
         rows.append(
-            f'      <div class="wn-item{extra_cls}"{hidden_attr}>'
+            f'      <div class="wn-item{extra_cls}" data-wn-id="{esc(item["id"])}"{hidden_attr}>'
             f'<div class="wn-body">'
-            f'<strong>{item["emoji"]} {esc(item["title"])}</strong> '
+            f'<strong>{item["emoji"]} <span class="wn-title-text">{esc(item["title"])}</span></strong> '
             f'<span class="wn-date">{esc(item["date"])}</span>'
             f'<div class="wn-summary">{esc(item["summary"])}</div>'
             f'</div>{action}</div>'
@@ -779,6 +797,28 @@ def build_quiz_bank(sites):
     return len(bank)
 
 
+def build_i18n_fr(sites, i18n_mod):
+    site_titles = {
+        slug: data.get("title", "")
+        for slug, data in i18n_mod.SITES_FR.items()
+        if data.get("title")
+    }
+    payload = {
+        "ui": i18n_mod.UI_FR,
+        "catsShort": i18n_mod.CATS_SHORT_FR,
+        "catsFull": i18n_mod.CATS_FULL_FR,
+        "siteTitles": site_titles,
+        "whatsNew": i18n_mod.WHATS_NEW_FR,
+        "elements": i18n_mod.ELEMENTS_FR,
+    }
+    js = (
+        "/* Auto-generated by build.py from i18n_fr/ — do not edit by hand */\n"
+        "window.HODDERNET_FR = " + json.dumps(payload, ensure_ascii=False) + ";\n"
+    )
+    with open(os.path.join(ROOT, "assets", "i18n-fr.js"), "w", encoding="utf-8") as fh:
+        fh.write(js)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build HodderNet static sites.")
     parser.add_argument("--check", action="store_true", help="Validate content_data.py without writing files")
@@ -787,6 +827,7 @@ def main():
     import content_data
     import elements_data
     import facts_data
+    import i18n_fr
     import whats_new_data
 
     errors = validate_data(content_data.CATEGORIES, content_data.SITES)
@@ -830,15 +871,17 @@ def main():
     build_sites_index(ordered)
     build_facts_data(facts_data.FACTS)
     build_elements_data(elements_data.ELEMENTS)
+    build_i18n_fr(ordered, i18n_fr)
     quiz_count = build_quiz_bank(ordered)
     for i, site in enumerate(ordered):
         prev_site = ordered[(i - 1) % len(ordered)]
         next_site = ordered[(i + 1) % len(ordered)]
-        build_site(site, prev_site, next_site, cat_map)
+        build_site(site, prev_site, next_site, cat_map, i18n_fr.SITES_FR)
 
     print(
         f"Built index.html, assets/sites-index.js, assets/facts-data.js "
-        f"({len(facts_data.FACTS)} facts), assets/quiz-bank.js ({quiz_count} questions), and {len(ordered)} sites."
+        f"({len(facts_data.FACTS)} facts), assets/quiz-bank.js ({quiz_count} questions), "
+        f"assets/i18n-fr.js ({len(i18n_fr.SITES_FR)} fr-CA sites), and {len(ordered)} sites."
     )
     return 0
 

@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -72,49 +73,49 @@
         <div class="quiz-item">
           <p class="quiz-q">What does &#x27;dinosaur&#x27; mean?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Fearfully great lizard</button>
-          <button class="quiz-opt" type="button">Giant bird</button>
-          <button class="quiz-opt" type="button">Old dragon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Fearfully great lizard</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Giant bird</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Old dragon</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What did Triceratops eat?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Meat</button>
-          <button class="quiz-opt" type="button" data-correct>Plants</button>
-          <button class="quiz-opt" type="button">Rocks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Meat</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Plants</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Rocks</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which modern animal is a dinosaur&#x27;s relative?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Frog</button>
-          <button class="quiz-opt" type="button">Snake</button>
-          <button class="quiz-opt" type="button" data-correct>Bird</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Frog</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Snake</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Bird</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How long ago did the Chicxulub asteroid hit Earth?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 66 million years ago</button>
-          <button class="quiz-opt" type="button">About 1 million years ago</button>
-          <button class="quiz-opt" type="button">About 10,000 years ago</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 66 million years ago</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 1 million years ago</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About 10,000 years ago</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">About how big was a real Velociraptor?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">As tall as a giraffe</button>
-          <button class="quiz-opt" type="button" data-correct>About the size of a turkey</button>
-          <button class="quiz-opt" type="button">As small as a mouse</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">As tall as a giraffe</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>About the size of a turkey</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">As small as a mouse</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What are fossilised dinosaur footprints called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Trace fossils</button>
-          <button class="quiz-opt" type="button">Amber rocks</button>
-          <button class="quiz-opt" type="button">Crystal prints</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Trace fossils</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Amber rocks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Crystal prints</button>
           </div>
         </div>
     </div>
@@ -124,12 +125,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../ocean-creatures/index.html">⬅️ 🐋 Ocean Creatures</a>
+    <a class="nav-pill" href="../ocean-creatures/index.html" data-nav-slug="ocean-creatures" data-nav-dir="prev" data-nav-emoji="🐋">⬅️ 🐋 Ocean Creatures</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../bugs/index.html">🐞 Bugs &amp; Insects ➡️</a>
+    <a class="nav-pill" href="../bugs/index.html" data-nav-slug="bugs" data-nav-dir="next" data-nav-emoji="🐞">🐞 Bugs &amp; Insects ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les dinosaures", "intro_title": "À grands pas à travers le temps", "facts": ["🦖 Le mot « dinosaure » signifie « lézard terriblement grand » — il a été inventé en 1842.", "🦕 Le Brachiosaurus avait un long cou et pouvait manger des feuilles d'arbres plus hauts qu'une maison !", "🦴 La plupart des dinosaures pondaient des œufs — certains œufs fossilisés ont même été trouvés avec des bébés dinosaures à l'intérieur !", "🌋 Les dinosaures ont parcouru la Terre pendant environ 165 millions d'années — les humains ne sont là que depuis une minuscule fraction de ce temps.", "🐦 Les oiseaux modernes SONT des dinosaures ! Les scientifiques savent que de petits dinosaures à plumes et les oiseaux d'aujourd'hui font partie de la même famille.", "🔍 Le tout premier fossile de dinosaure reconnu était l'Iguanodon, découvert dès 1822.", "🦕 L'Argentinosaurus était l'un des plus lourds animaux terrestres de tous les temps — pesant environ 70 tonnes, autant que dix éléphants d'Afrique réunis !", "🦖 Le T. rex avait une morsure plus de trois fois plus puissante que celle d'un grand requin blanc — assez forte pour broyer des os solides !", "🦔 L'Ankylosaurus était comme un char d'assaut vivant recouvert de plaques d'armure osseuses et maniait une lourde massue en os au bout de sa queue !", "🪶 Le vrai Velociraptor n'était pas plus grand qu'un adulte comme dans les films — il avait environ la taille d'un dindon et était couvert de plumes !", "🦶 Les empreintes de pas de dinosaures conservées dans la boue transformée en pierre s'appellent des traces fossiles — et l'espacement entre les pas révèle même à quelle vitesse les dinosaures couraient !"], "reveals": [["Que mangeait le Tricératops ?", "Le Tricératops était un mangeur de plantes ! Son bec semblable à celui d'un perroquet était parfait pour couper des fougères et des plantes coriaces."], ["Quelle taille avait un dinosaure ?", "Certains étaient plus longs que trois terrains de tennis. D'autres, comme le Microraptor, avaient seulement la taille d'une corneille !"], ["Pourquoi les dinosaures ont-ils disparu ?", "Il y a environ 66 millions d'années, un astéroïde géant a frappé la Terre. La poussière dans le ciel a rendu la planète froide et sombre, et la plupart des dinosaures ont disparu — mais les oiseaux ont survécu."], ["À quoi servaient les plaques sur le dos du Stégosaure ?", "Les scientifiques pensent que ces plaques osseuses aidaient peut-être le Stégosaure à se faire remarquer par d'autres dinosaures, à paraître plus gros devant les prédateurs, ou même à se réchauffer et se rafraîchir au soleil !"], ["Comment les paléontologues savent-ils de quelle couleur étaient certains dinosaures ?", "Dans de rares fossiles aux plumes bien conservées, les scientifiques ont utilisé de puissants microscopes pour trouver de minuscules sacs de pigments appelés mélanosomes — révélant des rayures rousses sur Sinosauropteryx et des plumes noires brillantes sur Microraptor !"]], "deep_dive": [["L'écart de temps entre le Stégosaure et le T. rex", "Le Stégosaure a vécu il y a environ 150 millions d'années, et le T. rex il y a environ 66 millions d'années — ce qui veut dire que le T. rex a vécu plus près dans le temps de NOUS que du Stégosaure !"], ["Les indices d'iridium dans la roche", "Les scientifiques ont prouvé qu'un astéroïde a mis fin à l'ère des dinosaures en trouvant partout dans le monde une mince couche d'iridium — un métal rare qui est super courant dans les astéroïdes !"], ["Comment fonctionne vraiment la fossilisation (la perminéralisation)", "Les os ne restent pas de vrais os pour toujours ! Lorsqu'un dinosaure est vite enfoui dans la boue ou le limon, de l'eau souterraine riche en minéraux s'infiltre lentement dans les pores microscopiques de l'os, remplaçant les tissus organiques molécule par molécule jusqu'à ce que le fossile devienne complètement de la roche."], ["À sang chaud ou à sang froid ? (La mésothermie)", "Pendant des décennies, on imaginait les dinosaures comme des lézards lents à sang froid. Aujourd'hui, les anneaux de croissance dans les os et des indices chimiques suggèrent que beaucoup de dinosaures étaient « mésothermes » — capables de produire de la chaleur interne comme les thons ou les tortues luths, ce qui leur permettait de rester actifs et de grandir vite !"]], "quiz": [["Que signifie « dinosaure » ?", ["Lézard terriblement grand", "Oiseau géant", "Vieux dragon"], 0], ["Que mangeait le Tricératops ?", ["De la viande", "Des plantes", "Des roches"], 1], ["Quel animal moderne est un parent des dinosaures ?", ["La grenouille", "Le serpent", "L'oiseau"], 2], ["Il y a combien de temps l'astéroïde de Chicxulub a-t-il frappé la Terre ?", ["Il y a environ 66 millions d'années", "Il y a environ 1 million d'années", "Il y a environ 10 000 ans"], 0], ["À peu près quelle taille avait un vrai Velociraptor ?", ["Aussi grand qu'une girafe", "Environ la taille d'un dindon", "Aussi petit qu'une souris"], 1], ["Comment appelle-t-on des empreintes de dinosaures fossilisées ?", ["Des traces fossiles", "Des roches d'ambre", "Des empreintes de cristal"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

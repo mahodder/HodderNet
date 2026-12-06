@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What is a palindrome?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A word that reads the same backwards</button>
-          <button class="quiz-opt" type="button">A type of poem</button>
-          <button class="quiz-opt" type="button">A silly name</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A word that reads the same backwards</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A type of poem</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A silly name</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is a portmanteau?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Two words smashed into one</button>
-          <button class="quiz-opt" type="button">A type of pun</button>
-          <button class="quiz-opt" type="button">A long word</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Two words smashed into one</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A type of pun</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A long word</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How many new words are added to English every day?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 10</button>
-          <button class="quiz-opt" type="button">About 100</button>
-          <button class="quiz-opt" type="button">About 1,000</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 10</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 100</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About 1,000</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What do linguists call a story or sentence written completely without using a chosen letter, like the letter &#x27;E&#x27;?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A lipogram</button>
-          <button class="quiz-opt" type="button">A palindrome</button>
-          <button class="quiz-opt" type="button">A spoonerism</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A lipogram</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A palindrome</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A spoonerism</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which pair of words is a true anagram (using the exact same letters rearranged)?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>LISTEN and SILENT</button>
-          <button class="quiz-opt" type="button">HAPPY and SAD</button>
-          <button class="quiz-opt" type="button">CAT and DOGHOUSE</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>LISTEN and SILENT</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">HAPPY and SAD</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">CAT and DOGHOUSE</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../legends/index.html">⬅️ 🐉 Mythical Creatures</a>
+    <a class="nav-pill" href="../legends/index.html" data-nav-slug="legends" data-nav-dir="prev" data-nav-emoji="🐉">⬅️ 🐉 Mythical Creatures</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../how-things-made/index.html">🏭 How Things Are Made ➡️</a>
+    <a class="nav-pill" href="../how-things-made/index.html" data-nav-slug="how-things-made" data-nav-dir="next" data-nav-emoji="🏭">🏭 How Things Are Made ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Jeux de mots rigolos", "intro_title": "Les mots aiment jouer — et les calembours sont drôlement sérieux !", "facts": ["🤣 Le plus long jeu de mots connu en anglais compte plus de 200 mots — c'est une devinette sur une devinette qui n'en finit plus !", "🔤 Un « palindrome » se lit de la même façon à l'endroit et à l'envers — comme « radar » et « kayak ». Des gens ont même écrit des poèmes palindromes longs de milliers de mots !", "🗣️ L'anglais compte plus de 170 000 mots — et environ 10 nouveaux mots s'y ajoutent chaque jour. Une langue, c'est vivant et ça respire !", "🎭 Un « mot-valise », c'est quand deux mots fusionnent ensemble — comme « courriel » (courrier + électronique, né au Québec !) ou « brunch » (breakfast + lunch).", "😂 Selon le dictionnaire Oxford, le mot anglais le plus propice aux jeux de mots est « pun » (jeu de mots) lui-même — parce que jouer sur les mots, c'est tout un art !", "🐝 Le mot anglais « wordplay » (jeu de mots) a été imprimé pour la première fois dans les années 1500 — les humains font des blagues de mots depuis au moins 500 ans.", "🔤 Un « pangramme » est une phrase qui utilise toutes les lettres de l'alphabet au moins une fois — comme en français « Portez ce vieux whisky au juge blond qui fume » (37 lettres) ou, en anglais, « Sphinx of black quartz, judge my vow » (29 lettres) !", "🪞 Un « ambigramme » est un jeu graphique astucieux dessiné pour qu'un mot reste identique — ou se transforme en un tout nouveau mot — quand tu retournes la page à l'envers !", "🐝 Une « contrepèterie » (ou « spoonerism » en anglais) échange accidentellement les sons de départ de deux mots pour un résultat rigolo — comme dire « tease my ears » au lieu de « ease my tears », d'après le professeur d'Oxford William Spooner !", "📚 L'auteur Ernest Vincent Wright a écrit en 1939 tout un roman de 50 000 mots appelé « Gadsby » sans utiliser la lettre « E » une seule fois — un immense défi littéraire appelé « lipogramme » !", "🔁 Les « contronymes » (ou énantiosèmes) sont des mots malicieux qui peuvent vouloir dire leur propre contraire selon le contexte — en français, « hôte » désigne aussi bien la personne qui invite que la personne invitée, et « louer » veut dire donner ou prendre en location !"], "reveals": [["Quelle est la différence entre un jeu de mots (calembour) et une blague ordinaire ?", "Un jeu de mots joue avec les sons et les doubles sens des mots, alors qu'une blague joue avec des situations. Un bon jeu de mots te fait gémir ET sourire en même temps !"], ["Pourquoi les gens adorent-ils les « blagues de papa » ?", "Parce que c'est le genre d'humour le plus prévisible — et c'est justement pour ça qu'elles sont si bonnes. Tu vois venir la chute à des kilomètres, et tu ris quand même !"], ["Peux-tu inventer ton propre mot ?", "Oui ! Les linguistes appellent ça un « néologisme ». En fait, « balado », « blogue » et « mème » ont tous commencé comme l'invention un peu folle de quelqu'un."], ["Qu'est-ce qu'une « anagramme », et quel est un exemple très astucieux ?", "Une anagramme réarrange toutes les lettres d'un mot ou d'une expression pour en former un autre — comme transformer « CHIEN » en « NICHE », « AIMER » en « MARIE », ou en anglais « LISTEN » en « SILENT » et « ASTRONOMER » en « MOON STARER » !"], ["Pourquoi les virelangues comme « Les chaussettes de l'archiduchesse » font-ils autant trébucher ta bouche ?", "Les virelangues collent l'un à côté de l'autre des sons qui demandent des mouvements de bouche presque identiques (comme « s » et « ch »), ce qui amène le planificateur de parole de ton cerveau à mélanger leurs signaux !"]], "deep_dive": [["Phrases « chemin de jardin » : quand ton cerveau lit de travers à mi-chemin", "Les linguistes adorent les phrases pièges (garden-path sentences) comme « La petite brise la glace » ou en anglais « The old man the boat ». Ton cerveau devine d'abord une structure grammaticale (« petite brise » = un léger vent), puis arrive à la fin et doit freiner d'un coup pour relire « brise » comme un verbe !"], ["Malapropismes et « eggcorns » : comment les erreurs inventent de nouvelles expressions", "Mélanger des mots qui se ressemblent crée de drôles de « malapropismes » (comme dire « prendre le taureau par les cordes » au lieu des « cornes »). Quand une expression mal entendue prend quand même un sens logique original — comme en anglais « acorn » (gland) devenu « eggcorn » — les linguistes appellent ça un « eggcorn » !"]], "quiz": [["Qu'est-ce qu'un palindrome ?", ["Un mot qui se lit de la même façon à l'envers", "Un type de poème", "Un prénom rigolo"], 0], ["Qu'est-ce qu'un mot-valise ?", ["Deux mots fusionnés en un seul", "Un type de devinette", "Un mot très long"], 0], ["Environ combien de nouveaux mots s'ajoutent à l'anglais chaque jour ?", ["Environ 10", "Environ 100", "Environ 1 000"], 0], ["Comment les linguistes appellent-ils une histoire ou une phrase écrite sans jamais utiliser une certaine lettre, comme la lettre « E » ?", ["Un lipogramme", "Un palindrome", "Une contrepèterie"], 0], ["Quelle paire de mots forme une véritable anagramme (avec exactement les mêmes lettres réarrangées) ?", ["CHIEN et NICHE (ou LISTEN et SILENT)", "HEUREUX et TRISTE", "CHAT et VOITURE"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

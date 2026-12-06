@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,41 +74,41 @@
         <div class="quiz-item">
           <p class="quiz-q">Did Vikings wear horned helmets?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>No, that came from opera!</button>
-          <button class="quiz-opt" type="button">Yes, always</button>
-          <button class="quiz-opt" type="button">Only kings</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>No, that came from opera!</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Yes, always</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Only kings</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What were Viking stories called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Sagas</button>
-          <button class="quiz-opt" type="button">Fables</button>
-          <button class="quiz-opt" type="button">Myths</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sagas</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Fables</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Myths</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which land did Vikings reach first?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>America (Vinland)</button>
-          <button class="quiz-opt" type="button">Australia</button>
-          <button class="quiz-opt" type="button">Japan</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>America (Vinland)</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Australia</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Japan</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What did the Old Norse word &#x27;laugardagr&#x27; (Saturday) literally mean?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Dragon day</button>
-          <button class="quiz-opt" type="button" data-correct>Washing day</button>
-          <button class="quiz-opt" type="button">Sailing day</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Dragon day</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Washing day</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Sailing day</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How did Viking merchants pay when they weighed chopped silver on scales?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">With wooden tokens</button>
-          <button class="quiz-opt" type="button" data-correct>With hacksilver</button>
-          <button class="quiz-opt" type="button">With seashells only</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">With wooden tokens</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>With hacksilver</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">With seashells only</button>
           </div>
         </div>
     </div>
@@ -117,12 +118,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../knights-castles/index.html">⬅️ 🏰 Knights &amp; Castles</a>
+    <a class="nav-pill" href="../knights-castles/index.html" data-nav-slug="knights-castles" data-nav-dir="prev" data-nav-emoji="🏰">⬅️ 🏰 Knights &amp; Castles</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../world-flags/index.html">🚩 World Flags Quiz ➡️</a>
+    <a class="nav-pill" href="../world-flags/index.html" data-nav-slug="world-flags" data-nav-dir="next" data-nav-emoji="🚩">🚩 World Flags Quiz ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "L'époque des Vikings", "intro_title": "Navigateurs venus du Nord", "facts": ["⛵ Les drakkars vikings étaient si rapides et avaient un tirant d'eau si faible qu'ils pouvaient remonter les rivières et débarquer directement sur une plage.", "🧢 Les Vikings ne portaient probablement pas de casques à cornes — cette image vient plutôt de costumes d'opéra du 19e siècle!", "🗺️ Les Vikings ont atteint l'Amérique près de 500 ans avant Christophe Colomb — leurs sagas racontent l'histoire d'une terre appelée le Vinland.", "✍️ Les Vikings gravaient des pierres runiques — des monuments de pierre portant des messages sculptés en runes d'apparence mystérieuse.", "🏔️ Les maisons vikings avaient souvent des toits recouverts de tourbe et d'herbe, ce qui gardait les familles au chaud durant les hivers glacials.", "⚖️ Les femmes vikings avaient plus de droits que dans bien d'autres régions à cette époque — elles pouvaient posséder des terres et demander le divorce!", "🧼 Loin d'être des brutes malpropres, les Vikings se baignaient chaque samedi — le mot vieux norrois « laugardagr » signifiait littéralement « jour de lavage », et les archéologues déterrent plus de peignes en os et de pincettes que d'épées!", "⚔️ Des archéologues ont découvert de célèbres épées vikings « Ulfberht » forgées dans un acier au creuset si pur et résistant qu'il égalait l'acier produit des siècles plus tard — sans doute à partir de lingots échangés depuis l'Asie centrale!", "🏛️ Des marchands vikings descendaient les fleuves de l'Est jusqu'à Constantinople (aujourd'hui Istanbul), où l'empereur byzantin engageait des guerriers nordiques comme sa garde d'élite varègue!", "♟️ Les Vikings jouaient à un jeu de plateau appelé Hnefatafl (« la table du roi »), où un petit groupe de défenseurs devait escorter son roi en sécurité du centre jusqu'à un coin avant que les assaillants ne l'encerclent.", "❄️ Après avoir été exilé d'Islande, Érik le Rouge nomma une île glacée « Groenland » (Terre verte) pour attirer des colons — et son fils Leif Erikson navigua plus tard encore plus à l'ouest jusqu'en Amérique du Nord!"], "reveals": [["Quels mots anglais viennent des Vikings?", "Des tonnes de mots de tous les jours! « Sky » (ciel), « window » (fenêtre), « egg » (œuf), « cake » (gâteau) et même « Thursday » (jeudi, nommé d'après Thor, le dieu nordique du tonnerre) viennent du vieux norrois!"], ["Comment les Vikings naviguaient-ils sans cartes?", "Ils observaient le Soleil, les étoiles, les vagues et même le comportement des oiseaux — et ils se racontaient des récits appelés sagas pour retenir les routes maritimes."], ["Tous les Vikings étaient-ils des pillards?", "Non! Beaucoup étaient agriculteurs, artisans, marchands et explorateurs qui traversaient les mers glaciales du Nord à la recherche de nouvelles terres et de marchandises."], ["Qu'utilisaient les Vikings à la place de pièces uniformes pour faire du commerce?", "De l'argent coupé (hacksilver)! Les marchands transportaient de minuscules balances pliantes et découpaient des bracelets, des broches et des pièces étrangères en argent pour payer au poids exact."], ["Pourquoi les navires vikings avaient-ils des têtes de dragon amovibles?", "Selon la loi islandaise, les marins enlevaient les proues en dragon près de chez eux pour ne pas effrayer les esprits protecteurs du pays, puis les remettaient en place avant d'attaquer des rivaux!"], ["Comment les archéologues ont-ils prouvé que les Vikings ont bel et bien atteint l'Amérique du Nord?", "En 1960, Helge et Anne Stine Ingstad ont mis au jour les fondations de huit bâtiments nordiques en tourbe, des clous en fer et une épingle de manteau en bronze à L'Anse aux Meadows, à Terre-Neuve-et-Labrador, au Canada!"]], "deep_dive": [["Pierres de soleil et lumière polarisée", "Les sagas vikings parlent d'une « pierre de soleil » magique pour repérer le Soleil par temps nuageux. Les scientifiques pensent qu'il s'agissait de vrai spath d'Islande (cristal de calcite), qui divise la lumière polarisée afin que les marins puissent retrouver la position du Soleil même à travers le brouillard!"], ["Le Bluetooth porte le nom d'un roi viking", "Le logo sans fil Bluetooth réunit en fait deux runes nordiques (ᚼ + ᛒ) — les initiales du roi Harald « à la dent bleue » (Bluetooth) Gormsson, qui a unifié le Danemark et la Norvège!"], ["Bateaux construits à clin : une ingénierie océanique souple", "Les charpentiers de marine vikings fendaient les troncs de chêne dans le sens naturel du fil du bois avec des coins et superposaient les planches comme des bardeaux de toit (« à clin »). Cela rendait les drakkars assez légers pour être portés sur terre, mais assez souples pour affronter d'énormes vagues de l'Atlantique sans casser!"], ["Pourquoi des pièces d'argent de Bagdad ont été retrouvées en Suède", "Plus de 80 000 dirhams islamiques en argent ont été découverts en Suède! Les Vikings de l'Est (les Rus') descendaient la Volga et le Dniepr pour échanger des fourrures et de l'ambre contre l'argent très pur des marchands abbassides."]], "quiz": [["Les Vikings portaient-ils des casques à cornes?", ["Non, cette idée vient de l'opéra!", "Oui, toujours", "Seulement les rois"], 0], ["Comment s'appelaient les grands récits vikings?", ["Des sagas", "Des fables", "Des mythes"], 0], ["Quelle terre lointaine les Vikings ont-ils atteinte en premier?", ["L'Amérique (Vinland)", "L'Australie", "Le Japon"], 0], ["Que signifiait littéralement le mot vieux norrois « laugardagr » (samedi)?", ["Jour du dragon", "Jour de lavage", "Jour de navigation"], 1], ["Avec quoi les marchands vikings payaient-ils lorsqu'ils pesaient de l'argent découpé sur une balance?", ["Avec des jetons en bois", "Avec de l'argent coupé (hacksilver)", "Avec des coquillages uniquement"], 1]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

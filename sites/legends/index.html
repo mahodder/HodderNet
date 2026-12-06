@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What was a narwhal tusk thought to be?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A unicorn horn</button>
-          <button class="quiz-opt" type="button">A dragon tooth</button>
-          <button class="quiz-opt" type="button">A mermaid&#x27;s comb</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A unicorn horn</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A dragon tooth</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A mermaid&#x27;s comb</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Where do dragon legends come from?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Almost every culture on Earth</button>
-          <button class="quiz-opt" type="button">Only Europe</button>
-          <button class="quiz-opt" type="button">Only Asia</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Almost every culture on Earth</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Only Europe</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Only Asia</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What does a phoenix symbolise?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Rebirth and renewal</button>
-          <button class="quiz-opt" type="button">Good luck</button>
-          <button class="quiz-opt" type="button">Speed</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Rebirth and renewal</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Good luck</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Speed</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which real animal skull has a giant central trunk opening that may have inspired legends of one-eyed Cyclops giants?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>An ancient dwarf elephant skull</button>
-          <button class="quiz-opt" type="button">A dolphin skull</button>
-          <button class="quiz-opt" type="button">A giraffe skull</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>An ancient dwarf elephant skull</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A dolphin skull</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A giraffe skull</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">In Japanese folklore, what special feature do wise &#x27;kitsune&#x27; foxes grow over the centuries?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Up to nine tails</button>
-          <button class="quiz-opt" type="button">Metallic wings</button>
-          <button class="quiz-opt" type="button">Twelve antlers</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Up to nine tails</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Metallic wings</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Twelve antlers</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../music/index.html">⬅️ 🎵 Music Basics</a>
+    <a class="nav-pill" href="../music/index.html" data-nav-slug="music" data-nav-dir="prev" data-nav-emoji="🎵">⬅️ 🎵 Music Basics</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../wordplay/index.html">🗣️ Silly Wordplay ➡️</a>
+    <a class="nav-pill" href="../wordplay/index.html" data-nav-slug="wordplay" data-nav-dir="next" data-nav-emoji="🗣️">🗣️ Silly Wordplay ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Créatures mythiques", "intro_title": "Dragons, licornes et créatures qui n'ont jamais existé", "facts": ["🐉 Des légendes de dragons existent dans presque TOUTES les cultures sur Terre — de l'Europe à la Chine en passant par l'Amérique du Sud.", "🦄 Le mot « licorne » vient du latin « unicornis » qui veut dire « une seule corne » — les premiers marins prenaient les défenses de narval pour des cornes de licorne !", "🐲 Les dragons chinois sont amicaux : ils apportent la pluie et contrôlent les rivières, contrairement aux dragons cracheurs de feu des légendes européennes.", "🦅 Le phénix renaît de ses cendres — un symbole de renaissance et de renouveau qui existe depuis 3 000 ans.", "🧜‍♀️ Les légendes de sirènes viennent peut-être de rencontres avec des lamantins — de douces « vaches marines » assez lentes qui remontent à la surface comme pour t'observer.", "🐉 La plus ancienne légende de dragon connue est gravée sur une tablette de pierre vieille de plus de 4 000 ans, en Mésopotamie antique.", "🦴 D'anciens voyageurs qui ont aperçu des fossiles de dinosaures Protoceratops à bec dans les déserts d'Asie centrale se sont peut-être inspirés d'eux pour inventer les griffons à corps de lion et à bec d'aigle !", "🐴 Dans la mythologie grecque, le cheval ailé Pégase a frappé le mont Hélicon de son sabot, faisant jaillir une source magique qui inspirait les poètes et les musiciens !", "🏔️ Les récits de créatures géantes et poilues des montagnes, comme le yéti de l'Himalaya et le sasquatch d'Amérique du Nord, ressemblent étonnamment à de rares observations d'ours marchant brièvement sur leurs deux pattes arrière !", "🦊 Dans le folklore japonais, les « kitsune » sont des renards rusés et métamorphes qui font pousser de nouvelles queues en gagnant de la sagesse — jusqu'à neuf queues après des siècles de vie !", "🐺 La mythologie nordique raconte l'histoire de Fenrir, un loup colossal, et de Jörmungandr, un serpent de mer si gigantesque qu'il faisait tout le tour du monde en se mordant la queue !"], "reveals": [["Pourquoi retrouve-t-on des dragons dans tant de cultures différentes ?", "Parce que partout dans le monde, les humains lèvent les yeux vers le ciel et se posent des questions — les dragons étaient peut-être une façon d'expliquer les orages, les volcans et l'inconnu."], ["Qu'est-ce qu'un kraken ?", "Un monstre marin légendaire du folklore scandinave, si gigantesque qu'il pouvait entraîner tout un navire sous l'eau avec ses tentacules. L'existence des vrais calmars géants n'a été confirmée que dans les années 2000 !"], ["Y a-t-il de vrais animaux qui ont inspiré des créatures mythiques ?", "Oui ! Le rhinocéros à une corne a inspiré la licorne, les pieuvres et calmars géants ont inspiré le kraken, et les os de dinosaures ont inspiré des légendes de dragons partout sur la planète."], ["Comment des crânes d'éléphants fossilisés ont-ils inspiré les légendes de géants cyclopes à un seul œil ?", "Un crâne d'éléphant possède un immense trou juste au milieu du front — c'est là que sa trompe était attachée, pas une orbite pour un œil ! Les anciens marins méditerranéens qui découvraient ces crânes sur des îles croyaient qu'ils appartenaient à des monstres géants borgnes."], ["Qu'est-ce que le « folklore » et comment les légendes changent-elles au fil des siècles ?", "Le folklore regroupe les histoires traditionnelles transmises de bouche à oreille avant l'invention de l'imprimerie. Comme dans un grand jeu du téléphone, chaque conteur ajoute des animaux locaux, de la météo effrayante ou de nouveaux rebondissements !"]], "deep_dive": [["Géomythologie : lire l'histoire cachée dans les légendes", "Des scientifiques appelés « géomythologues » étudient les mythes pour retrouver de vraies catastrophes anciennes ! Par exemple, des récits saisissants de monstres célestes en colère, d'îles disparues ou de lacs devenus soudainement mortels conservent souvent le souvenir de témoins d'éruptions volcaniques, de tsunamis ou d'impacts de météorites transmis pendant des millénaires."], ["Pourquoi les personnages de filous apparaissent-ils dans le folklore partout dans le monde ?", "D'Anansi l'araignée en Afrique de l'Ouest et du Corbeau sur la côte nord-ouest du Pacifique jusqu'à Loki dans les mythes nordiques et Coyote en Amérique du Nord, toutes les cultures adorent les « filous » rusés. Les anthropologues pensent que ces contes permettent aux communautés de rire sans danger de ceux qui brisent les règles tout en enseignant la débrouillardise !"]], "quiz": [["Pour quoi prenait-on autrefois une défense de narval ?", ["Une corne de licorne", "Une dent de dragon", "Un peigne de sirène"], 0], ["D'où viennent les légendes de dragons ?", ["De presque toutes les cultures sur Terre", "Uniquement d'Europe", "Uniquement d'Asie"], 0], ["Que symbolise le phénix ?", ["La renaissance et le renouveau", "La bonne chance", "La vitesse"], 0], ["Quel vrai crâne d'animal possède une grande ouverture centrale pour la trompe qui a peut-être inspiré les légendes de cyclopes ?", ["Un crâne d'ancien éléphant nain", "Un crâne de dauphin", "Un crâne de girafe"], 0], ["Dans le folklore japonais, quelle particularité les sages renards « kitsune » développent-ils au fil des siècles ?", ["Jusqu'à neuf queues", "Des ailes métalliques", "Douze bois de cerf"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

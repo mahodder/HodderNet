@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -87,12 +88,15 @@
     <script src="../../assets/chiptune-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../wild-random-facts/index.html">⬅️ 🤯 Wild &amp; Weird Facts</a>
+    <a class="nav-pill" href="../wild-random-facts/index.html" data-nav-slug="wild-random-facts" data-nav-dir="prev" data-nav-emoji="🤯">⬅️ 🤯 Wild &amp; Weird Facts</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../feelings/index.html">💗 Big Feelings ➡️</a>
+    <a class="nav-pill" href="../feelings/index.html" data-nav-slug="feelings" data-nav-dir="next" data-nav-emoji="💗">💗 Big Feelings ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Séquenceur chiptune 8 bits", "intro_title": "Comment les jeux vidéo rétro faisaient de la musique avec des maths!", "facts": ["🎮 Les consoles classiques des années 1980 comme la NES et la Game Boy ne lisaient PAS de fichiers MP3 enregistrés : elles avaient de minuscules puces sonores qui généraient des formes d'ondes mathématiques en temps réel!", "📈 Une onde carrée saute brusquement entre une tension haute et basse, donnant aux jeux rétro classiques leur son de mélodie principale percutant et bourdonnant!", "🔺 Une onde triangulaire monte et descend doucement comme des montagnes en zigzag, créant un son de basse chaud et creux sans demander beaucoup de mémoire!", "⚡ Une onde en dents de scie grimpe régulièrement puis chute comme une falaise — les synthétiseurs l'adorent pour des mélodies de science-fiction brillantes et futuristes!", "🎹 Notre séquenceur utilise une gamme pentatonique (5 notes par octave : Do, Ré, Mi, Sol, La), ce qui fait que presque N'IMPORTE QUELLE combinaison de carrés que tu touches sonne musicalement!", "⏱️ BPM signifie battements par minute : 120 BPM veut dire exactement 2 battements par seconde, le rythme idéal pour des niveaux entraînants de jeux vidéo!", "🥁 Les premiers compositeurs de jeux ont inventé des sons de batterie à partir de pur bruit blanc (des rafales de statique aléatoire) pour les cymbales charleston et des chutes rapides de hauteur pour les grosses caisses!", "💾 Tout le thème emblématique du monde principal de Super Mario Bros. prenait moins de 2 kilooctets de données — plus petit qu'une seule minuscule image d'émoji aujourd'hui!", "🌊 Le son est en fait de l'air qui vibre d'avant en arrière sous forme de pression : 440 vibrations par seconde (440 Hz) donnent la note musicale La4!", "🔁 Une boucle de 16 pas divise une mesure musicale en 16 tranches égales (des doubles croches), te permettant de bâtir vite des rythmes accrocheurs!"], "reveals": [["Pourquoi une gamme pentatonique sonne-t-elle presque jamais « faux »?", "Parce qu'elle saute les deux notes d'un demi-ton qui frottent fortement avec les autres notes — les musiciens partout dans le monde utilisent des gammes pentatoniques depuis des milliers d'années!"], ["Comment ton navigateur produit-il du son avec zéro fichier audio?", "Grâce à l'API Web Audio intégrée! Elle crée des oscillateurs virtuels qui calculent mathématiquement des ondes sinusoïdales, carrées, triangulaires et en dents de scie 44 100 fois par seconde!"], ["Qu'est-ce qui rend une grosse caisse si « percutante »?", "Une grosse caisse commence à une hauteur moyenne (~145 Hz) et plonge très vite vers une basse profonde (~42 Hz) en seulement un dixième de seconde!"], ["Pourquoi la musique des vieux jeux n'avait-elle que 3 ou 4 canaux?", "Parce que chaque canal sonore avait besoin de son propre circuit physique à transistors sur la puce de silicium de la console — les compositeurs devaient être de géniaux résolveurs de problèmes pour faire sonner 4 canaux comme un orchestre complet!"], ["Que se passe-t-il quand tu doubles la fréquence (Hz) d'une note?", "Tu montes exactement d'UNE OCTAVE : par exemple, Do4 est à 261,6 Hz et Do5 est à 523,3 Hz!"]], "deep_dive": [["Le secret de Fourier derrière la forme des ondes", "Le mathématicien Joseph Fourier a prouvé que TOUTE onde répétitive — comme une onde carrée ou en dents de scie — est en fait construite en empilant des ondes sinusoïdales pures invisibles (appelées harmoniques) les unes sur les autres! Les ondes carrées ne contiennent que des harmoniques impaires (fréquence 1×, 3×, 5×), ce qui leur donne leur timbre rétro creux proche de la clarinette."], ["Comment l'audio numérique échantillonne le son", "Le haut-parleur de ton ordinateur bouge de façon continue, donc pour transformer des maths en son, il calcule la hauteur de l'onde 44 100 ou 48 000 fois chaque seconde (la fréquence d'échantillonnage). Selon le théorème de Nyquist, c'est assez rapide pour reproduire toute fréquence jusqu'à 22 050 Hz — juste au-dessus du son le plus aigu que l'oreille humaine puisse entendre!"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

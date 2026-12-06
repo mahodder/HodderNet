@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How many paintings did Van Gogh sell in his lifetime?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>One</button>
-          <button class="quiz-opt" type="button">Ten</button>
-          <button class="quiz-opt" type="button">A hundred</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>One</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Ten</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A hundred</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is abstract art?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Art that expresses feelings with shapes and colours</button>
-          <button class="quiz-opt" type="button">A type of painting</button>
-          <button class="quiz-opt" type="button">A famous artist</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Art that expresses feelings with shapes and colours</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A type of painting</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A famous artist</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How old are the earliest cave paintings?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Over 40,000 years</button>
-          <button class="quiz-opt" type="button">1,000 years</button>
-          <button class="quiz-opt" type="button">100 years</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Over 40,000 years</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">1,000 years</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">100 years</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which rare blue stone was crushed for centuries to make expensive ultramarine paint?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Lapis lazuli</button>
-          <button class="quiz-opt" type="button">Limestone</button>
-          <button class="quiz-opt" type="button">Obsidian</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Lapis lazuli</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Limestone</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Obsidian</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What colour do you get when you mix red, green, and blue beams of LIGHT together on a screen?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>White</button>
-          <button class="quiz-opt" type="button">Muddy brown</button>
-          <button class="quiz-opt" type="button">Pitch black</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>White</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Muddy brown</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Pitch black</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../australia/index.html">⬅️ 🦘 Australia &amp; the Outback</a>
+    <a class="nav-pill" href="../australia/index.html" data-nav-slug="australia" data-nav-dir="prev" data-nav-emoji="🦘">⬅️ 🦘 Australia &amp; the Outback</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../music/index.html">🎵 Music Basics ➡️</a>
+    <a class="nav-pill" href="../music/index.html" data-nav-slug="music" data-nav-dir="next" data-nav-emoji="🎵">🎵 Music Basics ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "L'art pour les jeunes", "intro_title": "Tout le monde est un artiste — même toi!", "facts": ["🖌️ Van Gogh n'a vendu qu'UN SEUL tableau de son vivant — aujourd'hui, ses toiles se vendent des millions!", "🎨 Le bleu a été la couleur la plus difficile à fabriquer : avant les années 1800, la peinture bleue était rare et très chère.", "🖼️ Le plafond de la chapelle Sixtine a pris 4 ans à peindre : Michel-Ange se tenait sur un échafaudage et levait la tête chaque jour.", "✋ Ton empreinte de main est unique : personne au monde n'a jamais fait exactement la même empreinte que toi.", "🌈 Picasso savait dessiner comme un maître dès l'âge de 9 ans — mais il a passé le reste de sa vie à essayer de dessiner comme un enfant.", "🏛️ Les plus anciennes peintures rupestres datent de plus de 40 000 ans — faites avec du charbon, de l'ocre et de la salive!", "💎 Pendant des siècles, la plus riche peinture bleu outremer coûtait plus cher au gramme que l'or parce que les artistes devaient broyer de rares pierres bleues de lapis-lazuli extraites à des milliers de kilomètres, en Afghanistan!", "👁️ Les artistes de la Renaissance ont percé le secret de la profondeur 3D sur une feuille plate grâce à la « perspective linéaire » : en dessinant des rails ou des carreaux parallèles qui se rejoignent en un seul « point de fuite » lointain à l'horizon.", "✂️ Quand l'artiste français Henri Matisse est devenu trop malade pour rester debout devant un chevalet à la fin de sa vie, il a inventé « peindre avec des ciseaux » en découpant des formes de papier colorées pour créer de joyeux collages géants!", "🌀 Le célèbre artiste Katsushika Hokusai a créé « La Grande Vague de Kanagawa » vers l'âge de 70 ans — à l'aide de planches de bois gravées à l'envers et pressées sur du papier!", "🟡 Tes yeux mélangent automatiquement de minuscules points de couleur! Le peintre pointilliste Georges Seurat posait côte à côte des milliers de petits points purs rouges, bleus et jaunes pour que le cerveau des spectateurs les fusionne de loin."], "reveals": [["Qu'est-ce que l'art abstrait?", "De l'art qui n'essaie pas de ressembler exactement à la vraie vie : il utilise des formes et des couleurs pour exprimer des émotions. Est-ce que ça te fait ressentir quelque chose? Alors ça fonctionne!"], ["Pourquoi Michel-Ange a-t-il peint le plafond la tête en bas?", "En fait, il restait debout et penchait son cou vers l'arrière : il peignait en regardant vers le HAUT au plafond. Juste d'y penser, on a mal au cou!"], ["L'art doit-il absolument être « beau » ou « réussi »?", "L'art est fait pour être honnête. Le meilleur art n'est pas le plus parfait : c'est le plus courageux. Alors prends un crayon et crée quelque chose que toi seul peux faire!"], ["Pourquoi le rouge, le jaune et le bleu donnent-ils un résultat différent quand on mélange de la peinture plutôt que de la lumière colorée?", "La peinture absorbe la lumière (mélange soustractif : mélange toutes les peintures et tu obtiens un brun foncé boueux), tandis que les écrans et les projecteurs additionnent la lumière (mélange additif : lumière rouge + verte + bleue donnent du blanc pur!)."], ["Qu'est-ce que la « règle des tiers » utilisée par les photographes et les peintres?", "Imagine découper ta page en une grille de tic-tac-toe 3×3. Placer ton sujet principal le long d'une ligne ou sur un croisement — plutôt qu'en plein milieu — rend tout de suite une image plus vivante et équilibrée!"]], "deep_dive": [["Peinture soustractive contre lumière additive des écrans", "Quand tu mélanges des encres cyan, magenta et jaune (CMJN), chaque pigment absorbe différentes longueurs d'onde de lumière jusqu'à ce que presque plus rien ne rebondisse vers tes yeux. Les écrans numériques font l'inverse avec de minuscules sous-pixels RVB (rouge, vert, bleu) qui envoient de la lumière directement vers les cônes de tes yeux, additionnant les longueurs d'onde pour créer des millions de couleurs éclatantes!"], ["La révolution du point de fuite de Brunelleschi", "Vers 1415 à Florence, l'architecte Filippo Brunelleschi utilisa un miroir et un panneau peint d'un bâtiment pour démontrer mathématiquement la perspective linéaire. En rétrécissant les objets proportionnellement vers un point à l'horizon, des tableaux plats ont soudain pris l'allure de vraies fenêtres ouvertes sur un espace en 3D!"]], "quiz": [["Combien de tableaux Van Gogh a-t-il vendus de son vivant?", ["Un seul", "Dix", "Une centaine"], 0], ["Qu'est-ce que l'art abstrait?", ["De l'art qui exprime des émotions avec des formes et des couleurs", "Un type de pinceau", "Un artiste célèbre"], 0], ["Quel âge ont les plus anciennes peintures rupestres?", ["Plus de 40 000 ans", "1 000 ans", "100 ans"], 0], ["Quelle pierre bleue rare a été broyée pendant des siècles pour fabriquer la coûteuse peinture outremer?", ["Le lapis-lazuli", "Le calcaire", "L'obsidienne"], 0], ["Quelle couleur obtiens-tu quand tu mélanges des faisceaux de LUMIÈRE rouge, verte et bleue sur un écran?", ["Blanc", "Brun boueux", "Noir complet"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

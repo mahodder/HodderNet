@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -71,41 +72,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How many days are in a leap year?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>366</button>
-          <button class="quiz-opt" type="button">365</button>
-          <button class="quiz-opt" type="button">364</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>366</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">365</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">364</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why do we count 60 minutes in an hour?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The ancient Babylonians counted in 60s</button>
-          <button class="quiz-opt" type="button">Because of fingers</button>
-          <button class="quiz-opt" type="button">It&#x27;s random</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The ancient Babylonians counted in 60s</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Because of fingers</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">It&#x27;s random</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is a month based on?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The Moon&#x27;s cycle</button>
-          <button class="quiz-opt" type="button">The sun</button>
-          <button class="quiz-opt" type="button">A star</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Moon&#x27;s cycle</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The sun</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A star</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why is the year 2100 NOT a leap year under the Gregorian calendar?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Century years skip leap day unless divisible by 400</button>
-          <button class="quiz-opt" type="button">The Sun stops orbiting that year</button>
-          <button class="quiz-opt" type="button">Leap years only happen in odd centuries</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Century years skip leap day unless divisible by 400</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Sun stops orbiting that year</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Leap years only happen in odd centuries</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why do September through December sound like the Latin numbers 7 to 10?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Early Roman calendars began in March with 10 months</button>
-          <button class="quiz-opt" type="button">Romans couldn&#x27;t count past 10</button>
-          <button class="quiz-opt" type="button">They were named after 4 planets</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Early Roman calendars began in March with 10 months</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Romans couldn&#x27;t count past 10</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They were named after 4 planets</button>
           </div>
         </div>
     </div>
@@ -115,12 +116,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../how-things-made/index.html">⬅️ 🏭 How Things Are Made</a>
+    <a class="nav-pill" href="../how-things-made/index.html" data-nav-slug="how-things-made" data-nav-dir="prev" data-nav-emoji="🏭">⬅️ 🏭 How Things Are Made</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../wild-random-facts/index.html">🤯 Wild &amp; Weird Facts ➡️</a>
+    <a class="nav-pill" href="../wild-random-facts/index.html" data-nav-slug="wild-random-facts" data-nav-dir="next" data-nav-emoji="🤯">🤯 Wild &amp; Weird Facts ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Le temps et les calendriers", "intro_title": "Comment les humains ont appris à compter les jours", "facts": ["📅 Les anciens Égyptiens ont inventé le premier calendrier basé sur le Soleil et les étoiles — il y a environ 4 000 ans !", "⏰ Aujourd'hui, une journée dure 24 heures — mais autrefois, la Terre tournait plus vite sur elle-même, donc les journées étaient plus courtes !", "🗓️ Le premier calendrier romain n'avait que 10 mois — janvier et février ont été ajoutés plus tard, et juillet (July/juillet) porte le nom de Jules César !", "🕰️ Les premières horloges mécaniques étaient gigantesques : grandes comme une pièce entière, elles ne donnaient l'heure qu'à l'heure près !", "🌙 Un mois est basé sur le cycle de la Lune — en anglais comme dans plusieurs langues anciennes, les mots pour « mois » (month) et « lune » (moon) ont la même racine !", "⏳ Une heure compte 60 minutes parce que les anciens Babyloniens comptaient en base 60 — un système numérique qu'ils ont inventé il y a plus de 4 000 ans !", "⚛️ Les horloges atomiques les plus précises du monde mesurent le temps grâce aux vibrations d'atomes de césium-133 — ils vibrent 9 192 631 770 fois par seconde et ne dériveraient pas d'une seule seconde en plus de 100 millions d'années !", "🗓️ T'es-tu déjà demandé pourquoi septembre, octobre, novembre et décembre ressemblent aux chiffres latins 7, 8, 9 et 10 ? Dans l'ancien calendrier romain de 10 mois qui commençait en mars, ils étaient VRAIMENT les 7e, 8e, 9e et 10e mois !", "🏺 Avant les horloges mécaniques, les gens mesuraient le temps avec des horloges à eau appelées clepsydres, des bougies graduées et des sabliers — les tribunaux grecs antiques utilisaient même des clepsydres pour limiter le temps de parole des orateurs !", "🦖 À l'époque des dinosaures, il y a environ 70 millions d'années, la Terre tournait plus vite : un jour ne durait qu'environ 23,5 heures, ce qui donnait une année d'environ 372 jours au lieu de 365 !", "🛰️ Parce que les satellites GPS orbitent haut au-dessus de la Terre où la gravité est plus faible et filent à 14 000 km/h, leurs horloges atomiques avancent d'environ 38 microsecondes par jour par rapport aux horloges au sol — les ingénieurs doivent les corriger, sinon les cartes GPS dériveraient de 11 km par jour !"], "reveals": [["Pourquoi une année bissextile compte-t-elle 366 jours ?", "Parce que la Terre met en réalité environ 365,25 jours à faire le tour du Soleil — donc tous les 4 ans, on ajoute une journée supplémentaire pour rattraper le retard !"], ["Qui a inventé l'horloge ?", "Personne à lui tout seul ! Les horloges ont évolué pendant des milliers d'années, des cadrans solaires et clepsydres jusqu'aux premières horloges mécaniques dans les monastères européens vers l'an 1300."], ["Pourquoi avons-nous différents fuseaux horaires ?", "Parce que la Terre tourne sur elle-même ! Quand il est midi à Londres, il est minuit en Australie — on divise donc le monde en 24 fuseaux, chacun décalé d'une heure."], ["Pourquoi l'an 2100 n'est-il pas une année bissextile même si 2100 se divise exactement par 4 ?", "L'orbite de la Terre dure en réalité environ 365,2422 jours, pas 365,25 ! Ajouter un jour tous les 4 ans corrige un peu trop, alors la règle grégorienne saute les années bissextiles des siècles (comme 1900 et 2100) À MOINS qu'elles ne se divisent par 400 (comme l'an 2000) !"], ["Qu'est-ce qu'une « seconde intercalaire » ?", "Parce que la rotation de la Terre vacille légèrement à cause des marées océaniques, des séismes et des glaces qui bougent, les gardiens du temps ajoutent parfois 1 seconde supplémentaire aux horloges atomiques officielles à minuit (23:59:60 !) pour rester alignés avec le Soleil."]], "deep_dive": [["Les 10 jours manquants de 1582", "Quand l'Europe est passée du calendrier julien au calendrier grégorien, plus précis, en octobre 1582, le jeudi 4 octobre a été immédiatement suivi du vendredi 15 octobre — 10 jours ont disparu du calendrier en une nuit pour recaler les saisons !"], ["Le mécanisme d'Anticythère : un ordinateur calendrier antique", "En 1901, des plongeurs ont découvert une boîte en bronze corrodée vieille de 2 100 ans dans une épave grecque. À l'intérieur se trouvaient plus de 30 engrenages de précision qui calculaient les positions du Soleil et de la Lune, les éclipses et même le cycle de 4 ans des Jeux olympiques antiques !"], ["Comment le pendule a changé la mesure du temps pour toujours", "En 1583, le jeune Galilée a remarqué qu'une lampe suspendue dans une cathédrale prenait toujours le même temps pour osciller, peu importe l'ampleur de son balancement. En 1656, Christiaan Huygens s'en est servi pour bâtir la première horloge à pendule, réduisant l'erreur quotidienne de 15 minutes à environ 15 secondes !"]], "quiz": [["Combien de jours y a-t-il dans une année bissextile ?", ["366", "365", "364"], 0], ["Pourquoi compte-t-on 60 minutes dans une heure ?", ["Les anciens Babyloniens comptaient en base 60", "À cause des doigts", "C'est au hasard"], 0], ["Sur quoi un mois est-il basé ?", ["Le cycle de la Lune", "Le Soleil", "Une étoile"], 0], ["Pourquoi l'an 2100 n'est-il PAS une année bissextile selon le calendrier grégorien ?", ["Les années de fin de siècle sautent le 29 février sauf si elles sont divisibles par 400", "Le Soleil s'arrête de tourner cette année-là", "Les années bissextiles n'existent qu'aux siècles impairs"], 0], ["Pourquoi les noms de septembre à décembre ressemblent-ils aux chiffres latins de 7 à 10 ?", ["Les premiers calendriers romains commençaient en mars avec 10 mois", "Les Romains ne savaient pas compter après 10", "Ils ont été nommés d'après 4 planètes"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

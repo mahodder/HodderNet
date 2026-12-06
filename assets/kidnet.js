@@ -51,10 +51,13 @@
     } catch (e) { /* ignore */ }
   }
 
+  function isFr() { return window.HODDERNET_LANG === "fr"; }
+
   document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
     function renderSfx() {
       btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
-      btn.textContent = sfxOn ? "🔊 SFX" : "🔇 SFX";
+      if (isFr()) btn.textContent = sfxOn ? "🔊 Sons" : "🔇 Sons";
+      else btn.textContent = sfxOn ? "🔊 SFX" : "🔇 SFX";
     }
     btn.addEventListener("click", function () {
       sfxOn = !sfxOn;
@@ -62,6 +65,7 @@
       renderSfx();
       if (sfxOn) playChime([523, 659], 0.14);
     });
+    document.addEventListener("hoddernet:langchange", renderSfx);
     renderSfx();
   });
 
@@ -165,7 +169,8 @@
       var isFav = loadFavs().indexOf(slug) !== -1;
       btn.classList.toggle("active", isFav);
       btn.setAttribute("aria-pressed", isFav ? "true" : "false");
-      btn.textContent = isFav ? "❤️ Favorited" : "🤍 Favorite";
+      if (isFr()) btn.textContent = isFav ? "❤️ Favori !" : "🤍 Favori";
+      else btn.textContent = isFav ? "❤️ Favorited" : "🤍 Favorite";
     }
     btn.addEventListener("click", function () {
       if (!slug) return;
@@ -176,6 +181,7 @@
       saveFavs(favs);
       renderFav();
     });
+    document.addEventListener("hoddernet:langchange", renderFav);
     renderFav();
   });
 
@@ -203,21 +209,24 @@
 
     function updateScore() {
       if (!scoreEl) return;
+      var fr = isFr();
       if (answered === total && total > 0) {
-        var msg = "You got " + correct + " out of " + total + "! ";
+        var msg = fr
+          ? ("Tu as obtenu " + correct + " sur " + total + " ! ")
+          : ("You got " + correct + " out of " + total + "! ");
         if (correct === total) {
-          msg += "🌟 Perfect score! 🌟";
+          msg += fr ? "🌟 Score parfait ! 🌟" : "🌟 Perfect score! 🌟";
           markStar(slug);
           celebrate();
         } else if (correct >= total - 1) {
-          msg += "Great job! 🎉";
+          msg += fr ? "Bravo, super travail ! 🎉" : "Great job! 🎉";
         } else {
-          msg += "Have another go — try again!";
+          msg += fr ? "Essaie encore une fois !" : "Have another go — try again!";
         }
         scoreEl.textContent = msg;
         if (retryBtn) retryBtn.hidden = false;
       } else {
-        scoreEl.textContent = "Score so far: " + correct + " / " + total;
+        scoreEl.textContent = (fr ? "Score jusqu'ici : " : "Score so far: ") + correct + " / " + total;
       }
     }
 
@@ -264,6 +273,7 @@
     });
 
     if (retryBtn) retryBtn.addEventListener("click", resetQuiz);
+    document.addEventListener("hoddernet:langchange", updateScore);
     updateScore();
   });
 
@@ -276,22 +286,24 @@
       var allOpen = true;
       list.forEach(function (d) { if (!d.open) allOpen = false; });
       list.forEach(function (d) { d.open = !allOpen; });
-      btn.textContent = allOpen ? "👀 Reveal All" : "🙈 Hide All";
+      if (isFr()) btn.textContent = allOpen ? "👀 Tout révéler" : "🙈 Tout cacher";
+      else btn.textContent = allOpen ? "👀 Reveal All" : "🙈 Hide All";
     });
   });
 
-  /* ---------- Read Aloud (browser speechSynthesis, 100% offline) ---------- */
+  /* ---------- Read Aloud (browser speechSynthesis, 100% offline, EN & fr-CA) ---------- */
   document.querySelectorAll("[data-read-aloud]").forEach(function (btn) {
     if (!("speechSynthesis" in window)) {
       btn.hidden = true;
       return;
     }
     var speaking = false;
+    function idleLabel() { return isFr() ? "🗣️ Lire à voix haute" : "🗣️ Read Aloud"; }
     btn.addEventListener("click", function () {
       if (speaking) {
         window.speechSynthesis.cancel();
         speaking = false;
-        btn.textContent = "🗣️ Read Aloud";
+        btn.textContent = idleLabel();
         return;
       }
       var card = btn.closest(".card");
@@ -301,11 +313,12 @@
       if (!texts.length) return;
       window.speechSynthesis.cancel();
       var utter = new SpeechSynthesisUtterance(texts.join(". "));
+      utter.lang = isFr() ? "fr-CA" : "en-US";
       utter.rate = 0.96;
-      utter.onend = function () { speaking = false; btn.textContent = "🗣️ Read Aloud"; };
-      utter.onerror = function () { speaking = false; btn.textContent = "🗣️ Read Aloud"; };
+      utter.onend = function () { speaking = false; btn.textContent = idleLabel(); };
+      utter.onerror = function () { speaking = false; btn.textContent = idleLabel(); };
       speaking = true;
-      btn.textContent = "⏹️ Stop Reading";
+      btn.textContent = isFr() ? "⏹️ Arrêter la lecture" : "⏹️ Stop Reading";
       window.speechSynthesis.speak(utter);
     });
   });

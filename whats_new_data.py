@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="bilingual-canadian-french",
+        date="2026-12-06",
+        emoji="🇨🇦",
+        title="Full Canadian French (Français canadien) Mode!",
+        summary="Tap 🌐 EN / FR anytime to explore all 78 mini-sites, all 118 periodic table elements, quizzes, quests, and Read-Aloud in Canadian French (fr-CA)!",
+        link="",
+        link_label="",
+    ),
+    dict(
         id="lego-technic-gear-lab-v2",
         date="2026-12-06",
         emoji="⚙️",

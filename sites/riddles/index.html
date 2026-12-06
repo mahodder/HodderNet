@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <span class="cat-chip" data-cat-id="math">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -72,41 +73,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What has keys but no locks?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A piano</button>
-          <button class="quiz-opt" type="button">A keychain</button>
-          <button class="quiz-opt" type="button">A map</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A piano</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A keychain</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A map</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What building has the most stories?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A library</button>
-          <button class="quiz-opt" type="button">A skyscraper</button>
-          <button class="quiz-opt" type="button">A castle</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A library</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A skyscraper</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A castle</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What gets wetter the more it dries?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A towel</button>
-          <button class="quiz-opt" type="button">A sponge</button>
-          <button class="quiz-opt" type="button">A fish</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A towel</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A sponge</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A fish</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">The more you take away from it, the bigger it grows. What is it?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">A snowball</button>
-          <button class="quiz-opt" type="button" data-correct>A hole</button>
-          <button class="quiz-opt" type="button">A balloon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">A snowball</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>A hole</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A balloon</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What has cities without houses, mountains without trees, and water without fish?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A map</button>
-          <button class="quiz-opt" type="button">A desert</button>
-          <button class="quiz-opt" type="button">A cloud</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A map</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A desert</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A cloud</button>
           </div>
         </div>
     </div>
@@ -116,12 +117,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../shapes-patterns/index.html">⬅️ 🔷 Shapes &amp; Patterns</a>
+    <a class="nav-pill" href="../shapes-patterns/index.html" data-nav-slug="shapes-patterns" data-nav-dir="prev" data-nav-emoji="🔷">⬅️ 🔷 Shapes &amp; Patterns</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../measuring/index.html">📏 Measuring Basics ➡️</a>
+    <a class="nav-pill" href="../measuring/index.html" data-nav-slug="measuring" data-nav-dir="next" data-nav-emoji="📏">📏 Measuring Basics ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Devinettes et casse-têtes", "intro_title": "Pour se chatouiller les méninges et rigoler", "facts": ["🧠 Les devinettes font travailler ton cerveau d'une façon spéciale — tu dois penser aux mots d'une manière rusée et nouvelle!", "😂 Les meilleurs raconteurs de devinettes rient de leurs propres blagues — rire fait partie du plaisir de trouver!", "🔍 Résoudre des énigmes développe la « pensée latérale » — trouver des réponses de côté qui ne viennent pas en ligne droite.", "📚 Les devinettes sont TRÈS anciennes — certaines énigmes écrites ont plus de 3 000 ans!", "🎩 Une bonne devinette a deux parties : la mise en place et le retournement. C'est la surprise à la fin qui est amusante.", "🦁 L'une des devinettes les plus célèbres de l'histoire vient de la mythologie grecque : le Sphinx demandait ce qui marche à quatre pattes le matin, à deux à midi et à trois le soir — l'être humain (bébé, adulte, puis aîné avec une canne)!", "📖 Le Livre d'Exeter, copié en Angleterre il y a plus de 1 000 ans, conserve plus de 90 devinettes poétiques en vieil anglais qui décrivent des objets du quotidien comme des oignons, des ancres et des boucliers.", "🧙‍♂️ Dans « Le Hobbit » de J. R. R. Tolkien, Bilbo Baggins et Gollum s'affrontent dans un duel d'énigmes dans le noir — directement inspiré des vieilles énigmes nordiques des sagas vikings!", "🔀 Beaucoup de devinettes rusées jouent sur les homonymes — des mots qui se prononcent ou s'écrivent pareil avec deux sens complètement différents, comme « avocat » (le fruit ou le métier) ou « livre » (le bouquin ou la masse)!", "⚖️ Dans l'Antiquité, les énigmes n'étaient pas que des jeux de fête — rois, poètes et savants organisaient des concours de devinettes pour tester la vivacité d'esprit et la sagesse!", "💡 Les psychologues ont montré que résoudre des devinettes déclenchant un « eurêka! » entraîne ton cerveau à faire une pause, à ignorer la première réponse évidente et à repérer des liens cachés."], "reveals": [["Qu'est-ce qui a des « clés » (ou touches), mais ne peut ouvrir aucune serrure?", "Un piano! Il possède 88 touches (qu'on appelle « keys » en anglais) — mais aucune porte en vue."], ["Je parle sans bouche et j'entends sans oreilles. Qui suis-je?", "Un écho! Crie dans une grande grotte et il te répond tout de suite."], ["Quel bâtiment renferme le plus d'histoires?", "Une bibliothèque! Remplie d'histoires à lire — et elle n'a même pas besoin d'ascenseur pour ses étages."], ["Qu'est-ce qui peut faire le tour du monde tout en restant dans un coin?", "Un timbre! Il reste dans le coin d'une enveloppe, mais voyage partout où va la lettre."], ["Plus tu m'en enlèves, plus je deviens grand. Qui suis-je?", "Un trou! Chaque pelletée de terre que tu creuses rend le trou encore plus grand."], ["J'ai des villes sans maisons, des montagnes sans arbres et de l'eau sans poissons. Qui suis-je?", "Une carte géographique! Tout est dessiné sur papier, sans aucun vrai bâtiment ni vraie vague."], ["Qu'est-ce qui a une tête (côté face) et un revers, qui est brun ou argenté, et qui n'a pas de jambes?", "Une pièce de monnaie! Tu peux la lancer à pile ou face, mais elle ne se promène jamais toute seule."]], "deep_dive": [["Pourquoi la « fixation cognitive » piège ton cerveau", "Les devinettes exploitent la « fixité fonctionnelle » : dès que tu entends un mot comme « clé » ou « histoire », ton cerveau saute tout de suite sur le sens le plus courant. Le secret pour casser les devinettes difficiles est de lister tous les autres sens possibles de chaque mot indice!"], ["Poésie des kennings : les mini-devinettes des Vikings", "Les poètes nordiques anciens cachaient de minuscules devinettes dans des surnoms à deux mots appelés « kennings » — surnommant l'océan « la route des baleines », un navire « le destrier des vagues » et le Soleil « la chandelle du ciel ». Chaque poème devenait un jeu de décodage pour les auditeurs!"]], "quiz": [["Qu'est-ce qui a des « clés » (ou touches), mais aucune serrure?", ["Un piano", "Un porte-clés", "Une carte"], 0], ["Quel bâtiment renferme le plus d'histoires?", ["Une bibliothèque", "Un gratte-ciel", "Un château"], 0], ["Qu'est-ce qui devient de plus en plus mouillé en séchant?", ["Une serviette", "Une éponge", "Un poisson"], 0], ["Plus on lui en enlève, plus il grandit. Qu'est-ce que c'est?", ["Une boule de neige", "Un trou", "Un ballon"], 1], ["Qu'est-ce qui a des villes sans maisons, des montagnes sans arbres et de l'eau sans poissons?", ["Une carte", "Un désert", "Un nuage"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

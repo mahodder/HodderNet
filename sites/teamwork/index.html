@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <span class="cat-chip" data-cat-id="people">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">Why do geese fly in a V?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>To take turns leading and save energy</button>
-          <button class="quiz-opt" type="button">Because it looks cool</button>
-          <button class="quiz-opt" type="button">To stay in line</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>To take turns leading and save energy</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Because it looks cool</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">To stay in line</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is synergy?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Teamwork beats individual effort</button>
-          <button class="quiz-opt" type="button">A type of dance</button>
-          <button class="quiz-opt" type="button">A feeling</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Teamwork beats individual effort</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A type of dance</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A feeling</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What chemical does cooperation release?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Oxytocin</button>
-          <button class="quiz-opt" type="button">Adrenaline</button>
-          <button class="quiz-opt" type="button">Cortisol</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Oxytocin</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Adrenaline</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Cortisol</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">In MIT and Carnegie Mellon studies, what made problem-solving teams perform best?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Taking equal turns to speak and listening to cues</button>
-          <button class="quiz-opt" type="button">Having only one person talk the entire time</button>
-          <button class="quiz-opt" type="button">Working in complete silence without sharing ideas</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Taking equal turns to speak and listening to cues</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Having only one person talk the entire time</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Working in complete silence without sharing ideas</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How do thousands of starlings coordinate giant swirling murmurations?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Each bird follows simple rules based on its nearest neighbours</button>
-          <button class="quiz-opt" type="button">A single leader bird shouts directions from the front</button>
-          <button class="quiz-opt" type="button">They follow painted arrows on the ground</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Each bird follows simple rules based on its nearest neighbours</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A single leader bird shouts directions from the front</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They follow painted arrows on the ground</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../empathy/index.html">⬅️ 🤝 Empathy &amp; Understanding</a>
+    <a class="nav-pill" href="../empathy/index.html" data-nav-slug="empathy" data-nav-dir="prev" data-nav-emoji="🤝">⬅️ 🤝 Empathy &amp; Understanding</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../jobs/index.html">👩‍🚒 Jobs &amp; Helpers ➡️</a>
+    <a class="nav-pill" href="../jobs/index.html" data-nav-slug="jobs" data-nav-dir="next" data-nav-emoji="👩‍🚒">👩‍🚒 Jobs &amp; Helpers ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Travail d'équipe et coopération", "intro_title": "Ensemble, c'est mieux que tout seul", "facts": ["🐜 Les fourmis travaillent ensemble en supercolonies : des millions de fourmis peuvent coopérer pour bâtir un seul nid géant!", "🦆 Les oies volent en formation en V parce qu'en prenant leur tour pour mener devant, toute la volée se fatigue moins.", "🐝 Les abeilles ouvrières passent toute leur vie à aider la reine et la colonie : chaque abeille a un rôle précis.", "🏆 Les meilleures équipes ne sont pas forcément les plus talentueuses : ce sont celles qui communiquent bien et se font confiance.", "🤝 Quand tu coopères, ton cerveau libère de l'ocytocine, la même substance chimique qu'un câlin!", "🎯 Une équipe avec un but commun accomplit plus que la somme de chacun tout seul : on appelle ça la synergie.", "🐟 D'immenses bancs de sardines tourbillonnent en boules scintillantes géantes : des milliers de poissons bougent comme un seul super-organisme pour mêler les prédateurs affamés!", "🏥 Les pilotes d'avion et les équipes de chirurgie à l'hôpital lisent ensemble une courte liste de vérification à voix haute avant de commencer : juste nommer qui fait quoi réduit énormément les erreurs!", "🎶 Dans un orchestre, plus de 80 musiciens jouent de différents instruments sans qu'un patron crie des ordres : ils restent synchronisés en observant la baguette silencieuse du chef d'orchestre et en s'écoutant.", "🧩 Des études sur des groupes qui résolvent des problèmes ont montré que les équipes les plus intelligentes ne sont pas celles avec les meilleures notes aux examens, mais celles où tout le monde a autant de chances de parler!", "🪸 Les récifs de corail sont construits grâce au travail d'équipe entre de minuscules animaux coralliens et des algues microscopiques appelées zooxanthelles : les algues fabriquent de la nourriture avec le soleil pendant que le corail leur offre un abri sûr!"], "reveals": [["Quelle est la plus haute structure jamais bâtie par des fourmis?", "Une fourmilière au Brésil qui mesurait 8 mètres de haut : c'est comme une maison de 3 étages bâtie par de minuscules fourmis!"], ["Pourquoi les loups chassent-ils en meute?", "Parce qu'une meute peut attraper des animaux beaucoup plus gros qu'un seul loup : l'union fait la force, même chez les loups!"], ["Quelle est la meilleure façon d'apprendre le travail d'équipe?", "En pratiquant! Chaque jeu de groupe, chaque tâche partagée et chaque « on l'a fait ensemble! » rend la prochaine mission d'équipe plus facile."], ["Pourquoi parler à tour de rôle rend-il une équipe plus intelligente?", "Quand une seule personne garde le micro tout le temps, les bonnes idées des coéquipiers plus discrets ne sont jamais entendues! Partager le temps de parole permet au groupe de combiner les indices de tout le monde."], ["Qu'est-ce que la « division du travail » dans une équipe?", "Au lieu que tout le monde fasse exactement la même chose en même temps, les coéquipiers se partagent les rôles — par exemple un qui dessine, un qui cherche l'information et un qui construit — pour que le projet avance mieux et plus vite."]], "deep_dive": [["L'intelligence collective : qu'est-ce qui rend un groupe brillant?", "En 2010, des chercheurs du MIT et de Carnegie Mellon ont testé des centaines d'équipes sur des casse-têtes et des remue-méninges. Ils ont découvert que l'« intelligence collective » d'un groupe ne dépendait pas d'avoir un seul génie, mais plutôt de la sensibilité sociale (lire les signaux des coéquipiers) et du partage égal des tours de parole!"], ["L'émergence : comment les étourneaux dansent sans chef", "Quand des milliers d'étourneaux plongent ensemble dans d'immenses nuages tournoyants appelés murmurations, il n'y a aucun oiseau chef! Chaque oiseau suit simplement trois règles locales — garder la même vitesse que ses plus proches voisins, se diriger vers eux et ne pas se cogner — et une chorégraphie éblouissante apparaît toute seule."]], "quiz": [["Pourquoi les oies volent-elles en V?", ["Pour mener à tour de rôle et économiser de l'énergie", "Parce que ça a l'air cool", "Pour rester bien alignées"], 0], ["Qu'est-ce que la synergie?", ["Le travail d'équipe dépasse les efforts individuels", "Un style de danse", "Une émotion"], 0], ["Quelle substance chimique la coopération libère-t-elle?", ["L'ocytocine", "L'adrénaline", "Le cortisol"], 0], ["Dans les études du MIT et de Carnegie Mellon, qu'est-ce qui rendait les équipes les plus performantes?", ["Prendre la parole à tour de rôle de façon égale et écouter les autres", "Avoir une seule personne qui parle tout le temps", "Travailler en silence complet sans partager d'idées"], 0], ["Comment des milliers d'étourneaux coordonnent-ils leurs immenses vols tourbillonnants?", ["Chaque oiseau suit des règles simples selon ses voisins les plus proches", "Un seul oiseau chef crie les directions depuis l'avant", "Ils suivent des flèches peintes sur le sol"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

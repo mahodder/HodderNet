@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How far does a chocolate bar travel from tree to hand?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 2,000 km</button>
-          <button class="quiz-opt" type="button">About 100 km</button>
-          <button class="quiz-opt" type="button">About 10,000 km</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 2,000 km</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 100 km</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About 10,000 km</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How many parts are in a pair of trainers?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Over 250</button>
-          <button class="quiz-opt" type="button">About 50</button>
-          <button class="quiz-opt" type="button">About 1,000</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Over 250</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 50</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About 1,000</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What material can be recycled forever?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Glass</button>
-          <button class="quiz-opt" type="button">Plastic</button>
-          <button class="quiz-opt" type="button">Paper</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Glass</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Plastic</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Paper</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is actually inside the &#x27;lead&#x27; of a modern wooden pencil?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A baked mix of graphite and clay</button>
-          <button class="quiz-opt" type="button">Melted metallic lead</button>
-          <button class="quiz-opt" type="button">Compressed black chalk</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A baked mix of graphite and clay</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Melted metallic lead</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Compressed black chalk</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">About how many different elements from the Periodic Table are inside a smartphone?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Over 60 elements</button>
-          <button class="quiz-opt" type="button">Only 3 elements</button>
-          <button class="quiz-opt" type="button">Exactly 12 elements</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Over 60 elements</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Only 3 elements</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Exactly 12 elements</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../wordplay/index.html">⬅️ 🗣️ Silly Wordplay</a>
+    <a class="nav-pill" href="../wordplay/index.html" data-nav-slug="wordplay" data-nav-dir="prev" data-nav-emoji="🗣️">⬅️ 🗣️ Silly Wordplay</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../time-calendars/index.html">🕰️ Time &amp; Calendars ➡️</a>
+    <a class="nav-pill" href="../time-calendars/index.html" data-nav-slug="time-calendars" data-nav-dir="next" data-nav-emoji="🕰️">🕰️ Time &amp; Calendars ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Comment les objets sont fabriqués", "intro_title": "Des matières premières aux objets finis — suis le voyage !", "facts": ["🍫 Une seule barre de chocolat voyage sur environ 2 000 kilomètres du cacaoyer jusqu'à ta main.", "📄 Un sac en papier demande environ 20 % moins d'énergie à fabriquer qu'un sac de plastique — mais prend environ 1 mois à se décomposer au site d'enfouissement.", "🚗 Une voiture est composée d'environ 30 000 pièces individuelles — et chacune a un rôle précis à jouer.", "🛢️ Il faut des millions d'années pour que le pétrole se forme sous terre à partir d'anciennes plantes et de créatures marines — c'est pourquoi nous devons prendre soin des ressources de la Terre !", "👟 Une paire d'espadrilles compte plus de 250 pièces — lacets, œillets, semelles, coussinets et bien plus.", "🪑 Une chaise en bois passe par plus de 30 étapes de la forêt jusqu'au meuble — souvent réalisées par différents artisans et machines.", "✏️ Un crayon en bois ne contient pas du tout de plomb ! Sa « mine » est en fait un mélange de graphite (du carbone pur) et d'argile cuit au four à plus de 1 000 °C — plus il y a d'argile, plus le crayon est dur.", "📱 Un seul téléphone intelligent contient plus de 60 éléments différents du tableau périodique — dont de l'or, du cuivre, du lithium, du silicium et de minuscules quantités de terres rares qui font briller l'écran et vibrer le haut-parleur !", "🥫 Recycler une seule canette d'aluminium économise assez d'électricité pour faire fonctionner un ordinateur portable ou une télé pendant environ 3 heures, et une vieille canette peut être fondue et revenir sur les tablettes en canette neuve en environ 60 jours !", "👕 Avant qu'un t-shirt en coton n'arrive dans ton garde-robe, ses fibres sont filées, tricotées à des milliers de mailles par minute, teintes et cousues — utilisant environ 2 700 litres d'eau de la ferme au vêtement fini !", "🧱 Les briques d'argile rouge obtiennent leur couleur et leur solidité de roc dans d'immenses fours-tunnels chauffés à environ 1 000 °C, où la chaleur extrême soude les grains d'argile pour toujours par un procédé appelé vitrification !"], "reveals": [["Comment fabrique-t-on le papier ?", "Le bois est réduit en copeaux, bouilli, blanchi et pressé en immenses feuilles. La façon la plus rapide de recycler le papier est d'en refaire du papier neuf — mais après 5 à 7 cycles, les fibres deviennent trop courtes pour être réutilisées."], ["Pourquoi le verre est-il si exceptionnel pour le recyclage ?", "Parce que le verre peut être recyclé encore et encore à l'infini — il ne s'use jamais. Un bocal peut devenir une bouteille qui redevient un bocal pour toujours !"], ["Qu'est-ce qui est le plus difficile à recycler ?", "Les sacs et pellicules de plastique souple : ils s'emmêlent dans les machines de tri et bloquent le procédé. Vérifie toujours les consignes de ton bac de recyclage local pour que tes plastiques soient propres, secs et bien triés !"], ["Comment les usines transforment-elles la pâte de cacao granuleuse en barres de chocolat bien lisses ?", "De grandes machines appelées conches pétrissent et réchauffent le mélange de chocolat pendant des heures, parfois même des jours ! Cela enrobe chaque minuscule grain de sucre et de cacao de beurre de cacao et chasse les acides amers jusqu'à ce que le chocolat fonde tout doucement sur ta langue."], ["Comment fabrique-t-on des millions de billes en verre parfaitement rondes ?", "Du verre en fusion à plus de 1 000 °C tombe à travers des cisailles métalliques sur des rouleaux en spirale qui tournent. En roulant le long des rainures métalliques, les gouttes incandescentes refroidissent en formant des sphères bien lisses et brillantes !"]], "deep_dive": [["Puces de silicium : du sable de plage aux microprocesseurs", "Les puces d'ordinateur commencent comme du silicium ultra-pur raffiné à partir de sable de quartz jusqu'à ce qu'il reste moins d'un atome d'impureté sur un milliard ! Les ingénieurs le font pousser en un cylindre de cristal géant, le tranchent en galettes lisses comme un miroir et utilisent la lumière ultraviolette (photolithographie) pour y graver des milliards de circuits microscopiques."], ["Moulage par injection : comment naissent les pièces de plastique identiques", "T'es-tu déjà demandé comment on fabrique des millions de briques, de bouchons de bouteille ou de pièces de jouets identiques ? Des granules de plastique sont fondus et injectés sous haute pression dans des moules en acier de précision, refroidis en quelques secondes, puis éjectés — c'est le moulage par injection."]], "quiz": [["Sur quelle distance environ une barre de chocolat voyage-t-elle de l'arbre jusqu'à ta main ?", ["Environ 2 000 km", "Environ 100 km", "Environ 10 000 km"], 0], ["Combien de pièces composent une paire d'espadrilles ?", ["Plus de 250", "Environ 50", "Environ 1 000"], 0], ["Quel matériau peut être recyclé à l'infini ?", ["Le verre", "Le plastique", "Le papier"], 0], ["Qu'y a-t-il réellement à l'intérieur de la « mine » d'un crayon en bois moderne ?", ["Un mélange cuit de graphite et d'argile", "Du plomb métallique fondu", "De la craie noire compressée"], 0], ["Environ combien d'éléments différents du tableau périodique se trouvent dans un téléphone intelligent ?", ["Plus de 60 éléments", "Seulement 3 éléments", "Exactement 12 éléments"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

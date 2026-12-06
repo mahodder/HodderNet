@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -72,41 +73,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How old did boys start knight training?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Age 7</button>
-          <button class="quiz-opt" type="button">Age 30</button>
-          <button class="quiz-opt" type="button">Age 16</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Age 7</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Age 30</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Age 16</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What was the strongest room in a castle?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The keep</button>
-          <button class="quiz-opt" type="button">The kitchen</button>
-          <button class="quiz-opt" type="button">The dungeon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The keep</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The kitchen</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The dungeon</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What was a dry ditch around a castle called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A moat</button>
-          <button class="quiz-opt" type="button">A drawbridge</button>
-          <button class="quiz-opt" type="button">A tunnel</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A moat</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A drawbridge</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A tunnel</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why did knights paint colourful patterns and animals on their shields?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">To scare horses</button>
-          <button class="quiz-opt" type="button" data-correct>So people could recognise them inside closed helmets</button>
-          <button class="quiz-opt" type="button">To make shields waterproof</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">To scare horses</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>So people could recognise them inside closed helmets</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">To make shields waterproof</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why did castle builders switch from square towers to round towers?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Round walls resisted tunnelling and deflected shots better</button>
-          <button class="quiz-opt" type="button">Square stones hadn&#x27;t been invented</button>
-          <button class="quiz-opt" type="button">Round rooms held more beds</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Round walls resisted tunnelling and deflected shots better</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Square stones hadn&#x27;t been invented</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Round rooms held more beds</button>
           </div>
         </div>
     </div>
@@ -116,12 +117,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../ancient-rome/index.html">⬅️ 🏛️ Ancient Rome</a>
+    <a class="nav-pill" href="../ancient-rome/index.html" data-nav-slug="ancient-rome" data-nav-dir="prev" data-nav-emoji="🏛️">⬅️ 🏛️ Ancient Rome</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../vikings/index.html">⚔️ The Viking Age ➡️</a>
+    <a class="nav-pill" href="../vikings/index.html" data-nav-slug="vikings" data-nav-dir="next" data-nav-emoji="⚔️">⚔️ The Viking Age ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Chevaliers et châteaux", "intro_title": "Murs de pierre et armures étincelantes", "facts": ["🛡️ L'armure complète de tournoi d'un chevalier pouvait être si lourde qu'on utilisait parfois deux écuyers ou un palan pour l'installer sur son cheval de bataille!", "🏰 Les châteaux avaient des douves — mais elles n'étaient pas toujours remplies d'eau. Un fossé sec et profond fonctionnait tout aussi bien.", "🗝️ Le pont-levis permettait aux défenseurs de baisser un pont pour traverser les douves — et de le relever pour bloquer les ennemis à l'extérieur.", "👑 Les chevaliers commençaient leur formation dès l'âge de 7 ans : d'abord comme page, puis comme écuyer, avant d'être « adoubés » chevaliers lors d'une cérémonie.", "🏹 Le grand arc long pouvait lancer des flèches à plus de 200 mètres — beaucoup plus loin que la plupart des chevaliers pouvaient lancer une javeline!", "🔔 La pièce la plus solide d'un château était le donjon — la haute tour au centre où vivaient le seigneur et la dame.", "🎯 Les ingénieurs de siège du Moyen Âge bâtissaient des trébuchets géants à contrepoids qui laissaient tomber une énorme caisse de pierres pour fouetter une fronde et catapulter des rochers à plus de 300 mètres contre les murs!", "🏹 Les fentes verticales étroites dans les murs de pierre — appelées meurtrières — s'élargissaient en alcôves profondes à l'intérieur pour que les archers puissent viser sur les côtés tout en restant protégés des tirs ennemis.", "🤸 Une armure d'acier complète de combat était étonnamment souple et bien équilibrée : des tests en musée montrent qu'un chevalier en forme portant une armure bien ajustée pouvait encore courir, grimper aux échelles et même faire la roue!", "🦅 L'héraldique fonctionnait comme un chandail d'équipe sportive médiévale : comme les heaumes fermés cachaient les visages au combat, les chevaliers peignaient des motifs et des animaux audacieux sur leurs boucliers et leurs cottes d'armes.", "🪵 Les premiers châteaux n'étaient pas du tout en pierre : les Normands érigeaient des forts en bois sur une « motte castrale » artificielle en terre en seulement une ou deux semaines, avant de les rebâtir en pierre plus tard!"], "reveals": [["Que faisaient les gens pour s'amuser dans un château?", "Des tournois de joutes, de grands festins avec beaucoup de musique et des parties d'échecs! Les dames nobles aimaient aussi les jeux de table et la broderie."], ["Pourquoi construisait-on les châteaux sur des collines?", "Être en hauteur les rendait très difficiles à attaquer — les assaillants devaient grimper la pente pendant que les défenseurs faisaient pleuvoir des flèches d'en haut."], ["Qu'est-ce qu'un siège?", "Une armée encercle un château et attend en coupant les vivres jusqu'à ce que les habitants se rendent. Les généraux rusés savaient que la patience gagnait souvent les sièges!"], ["Qu'était une herse?", "Une lourde grille de bois garnie de pointes de fer, cachée au-dessus de la porte du château, qu'on pouvait laisser tomber tout droit en quelques secondes pour bloquer le passage d'entrée."], ["Que jetaient les défenseurs par les « assommoirs » au-dessus de la porte d'un château?", "À travers ces ouvertures dans le plafond du passage d'entrée, ils versaient de l'eau bouillante, du sable brûlant ou lâchaient de lourdes pierres droit sur les ennemis qui tentaient d'enfoncer la porte."], ["Comment fonctionnait un tournoi de joutes?", "Deux chevaliers galopaient l'un vers l'autre de part et d'autre d'une barrière en bois appelée la lice, en visant le bouclier de l'adversaire avec une lance en bois pour marquer des points ou le désarçonner."]], "deep_dive": [["L'ingénierie des escaliers en colimaçon", "Les bâtisseurs de châteaux médiévaux faisaient volontairement tourner les escaliers en colimaçon dans le sens des aiguilles d'une montre en MONTANT : ainsi, les défenseurs droitiers en haut avaient toute la place pour manier leur épée, tandis que les attaquants qui montaient avaient le bras coincé contre le pilier central!"], ["Pourquoi les tours carrées sont devenues rondes", "Les premiers donjons carrés avaient des coins fragiles que les attaquants pouvaient faire s'effondrer en creusant des tunnels dessous et en brûlant les étais en bois. Les ingénieurs sont passés aux tours rondes — des courbes tout autour — qui déviaient les projectiles et résistaient mieux au sapement!"], ["Trébuchets et leviers en action", "Contrairement aux catapultes à ressorts, un trébuchet à contrepoids fonctionne comme un levier géant de première classe muni d'une fronde : quand une lourde caisse de pierres descend sur une courte distance du côté court, le long bras et la fronde multiplient la vitesse de lancement!"]], "quiz": [["À quel âge les garçons commençaient-ils leur formation de chevalier?", ["À 7 ans", "À 30 ans", "À 16 ans"], 0], ["Quelle était la partie la plus solide d'un château?", ["Le donjon", "La cuisine", "Les cachots"], 0], ["Comment appelait-on le fossé autour d'un château, même s'il était sec?", ["Des douves", "Un pont-levis", "Un tunnel"], 0], ["Pourquoi les chevaliers peignaient-ils des motifs colorés et des animaux sur leurs boucliers?", ["Pour effrayer les chevaux", "Pour qu'on puisse les reconnaître malgré leur heaume fermé", "Pour rendre les boucliers imperméables"], 1], ["Pourquoi les bâtisseurs de châteaux sont-ils passés des tours carrées aux tours rondes?", ["Les murs ronds résistaient mieux aux tunnels et déviaient mieux les tirs", "Les pierres carrées n'existaient pas encore", "Les chambres rondes contenaient plus de lits"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

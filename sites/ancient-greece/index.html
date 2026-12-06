@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,41 +74,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How did Eratosthenes measure Earth&#x27;s size in 240 BCE?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Using shadows and geometry</button>
-          <button class="quiz-opt" type="button">Sailing around the world</button>
-          <button class="quiz-opt" type="button">Using a telescope</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Using shadows and geometry</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Sailing around the world</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Using a telescope</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What was the Antikythera Mechanism?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>An ancient bronze gear computer for astronomy</button>
-          <button class="quiz-opt" type="button">A Greek warship</button>
-          <button class="quiz-opt" type="button">A type of chariot</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>An ancient bronze gear computer for astronomy</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A Greek warship</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A type of chariot</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What does the Greek word &#x27;atomos&#x27; mean?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Indivisible (uncuttable)</button>
-          <button class="quiz-opt" type="button">Super tiny</button>
-          <button class="quiz-opt" type="button">Glowing</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Indivisible (uncuttable)</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Super tiny</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Glowing</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What did Athenians scratch names onto when voting to banish someone for 10 years?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Broken pottery shards called ostraka</button>
-          <button class="quiz-opt" type="button">Marble statues</button>
-          <button class="quiz-opt" type="button">Olive leaves</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Broken pottery shards called ostraka</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Marble statues</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Olive leaves</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How did Archimedes calculate an accurate range for pi?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>By trapping a circle between 96-sided polygons</button>
-          <button class="quiz-opt" type="button">By measuring chariot wheels</button>
-          <button class="quiz-opt" type="button">By weighing water</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>By trapping a circle between 96-sided polygons</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">By measuring chariot wheels</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">By weighing water</button>
           </div>
         </div>
     </div>
@@ -117,12 +118,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../explorers/index.html">⬅️ 🧭 Early Explorers</a>
+    <a class="nav-pill" href="../explorers/index.html" data-nav-slug="explorers" data-nav-dir="prev" data-nav-emoji="🧭">⬅️ 🧭 Early Explorers</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../world-war-codebreakers/index.html">🔐 Secret Codes &amp; History ➡️</a>
+    <a class="nav-pill" href="../world-war-codebreakers/index.html" data-nav-slug="world-war-codebreakers" data-nav-dir="next" data-nav-emoji="🔐">🔐 Secret Codes &amp; History ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Grèce antique et grands penseurs", "intro_title": "Mathématiciens antiques, inventeurs et grandes idées !", "facts": ["🌍 Vers 240 av. J.-C., le bibliothécaire grec Ératosthène a mesuré la circonférence de la Terre avec seulement DEUX bâtons, leurs ombres à midi et la géométrie — arrivant à environ 2 % de la vraie valeur !", "⚙️ Le mécanisme d'Anticythère (trouvé dans une épave vieille de 2 100 ans) est un « ordinateur analogique » en bronze à engrenages qui prédisait les éclipses solaires et les positions des planètes !", "🛁 Le mathématicien Archimède a découvert comment fonctionne la flottabilité dans son bain et aurait couru dans les rues en criant « Eurêka ! » (« J'ai trouvé ! »).", "🏅 Les Jeux olympiques antiques ont commencé vers 776 av. J.-C. à Olympie — les cités-États grecques mettaient même leurs guerres sur pause pour une « trêve olympique » afin que les athlètes voyagent en sécurité.", "🎭 Les Grecs de l'Antiquité ont inventé le théâtre (avec des masques de comédie et de tragédie), la démocratie (à Athènes) et le mot « atome » (« atomos », qui signifie « indivisible ») !", "🦉 Archimède a aussi conçu des poulies composées et des leviers, déclarant fièrement : « Donnez-moi un point d'appui, et je soulèverai la Terre ! »", "📐 Le livre « Les Éléments » d'Euclide, écrit vers 300 av. J.-C. à Alexandrie, expliquait la géométrie avec des preuves étape par étape si claires que des élèves l'étudiaient encore plus de 2 000 ans plus tard !", "🔺 Pythagore et ses disciples ont mis de l'avant la célèbre règle du triangle rectangle (a² + b² = c²), tout en restant stupéfaits qu'elle mène à des nombres « irrationnels » comme √2 impossibles à écrire sous forme de fractions !", "🏺 Les citoyens d'Athènes votaient directement sur les lois — et une fois par année, ils pouvaient graver le nom d'un politicien sur des tessons de poterie appelés « ostraca » pour le bannir pendant 10 ans (l'« ostracisme ») !", "🪝 Pendant le siège de Syracuse, Archimède a bâti des grues géantes (« griffes de fer ») et des catapultes qui ont tenu les navires de guerre romains à distance pendant des années — et des rayons X modernes ont récemment révélé ses écrits de maths cachés sous d'anciennes prières médiévales !", "🎭 Les potiers grecs signaient leurs vases d'argile et peignaient tout autour des scènes de leçons d'école, de professeurs de musique, de dauphins et de courses à pied olympiques."], "reveals": [["Comment Ératosthène a-t-il mesuré la Terre sans quitter l'Égypte ?", "Au solstice d'été, le Soleil éclairait tout droit le fond d'un puits à Syène (zéro ombre), tandis qu'à Alexandrie, 800 km au nord, il projetait une ombre de 7,2° — soit 1/50e d'un cercle complet de 360°. Donc 50 × 800 km = 40 000 km !"], ["Qu'était la Bibliothèque d'Alexandrie ?", "La plus grande bibliothèque du monde antique, dans l'Égypte gouvernée par les Grecs, renfermant des centaines de milliers de rouleaux de papyrus venus de toute la Méditerranée."], ["Comment des penseurs grecs ont-ils deviné que les atomes existaient il y a 2 400 ans ?", "Le philosophe Démocrite a raisonné qu'à force de couper un caillou en deux encore et encore, on finirait par atteindre une minuscule brique impossible à couper — qu'il a nommée « atomos » !"], ["Qu'était la « griffe d'Archimède » ?", "Un immense crochet semblable à une grue suspendu au-dessus des remparts maritimes de Syracuse, qui accrochait l'avant des navires romains attaquants, les soulevait hors de la mer et les laissait retomber avec fracas !"], ["Les Grecs de l'Antiquité couraient-ils vraiment le marathon de 42 km ?", "Pas comme course antique ! Le marathon de 42,195 km a été inventé pour les Jeux olympiques modernes de 1896, inspiré par la légende du messager Phidippidès courant de Marathon à Athènes en 490 av. J.-C."], ["Comment les acteurs grecs changeaient-ils de personnage dans d'immenses théâtres en pierre ?", "Ils portaient de grands masques peints avec de larges bouches qui aidaient à projeter leur voix, et changeaient de masque en coulisses pour que seulement trois acteurs puissent jouer tous les rôles d'une pièce !"]], "deep_dive": [["La machine à vapeur antique de Héron", "Vers l'an 60 de notre ère, l'ingénieur grec Héron d'Alexandrie a inventé l'« éolipile » — une sphère tournante propulsée par la vapeur — 1 700 ans avant la Révolution industrielle !"], ["Le crible d'Ératosthène", "Ératosthène a aussi inventé un algorithme rapide pour trouver les nombres premiers en rayant les multiples de 2, 3, 5, 7... — les programmeurs l'enseignent encore aujourd'hui !"], ["Comment Archimède a piégé Pi avec des polygones", "Sans aucune calculatrice, Archimède a coincé un cercle entre un polygone à 96 côtés à l'intérieur et un polygone à 96 côtés à l'extérieur — prouvant que pi se situe entre 3 + 10/71 et 3 + 1/7 (environ de 3,1408 à 3,1429) !"], ["Pourquoi les nombres irrationnels ont-ils choqué la Grèce antique ?", "Les pythagoriciens croyaient que chaque longueur dans la nature pouvait s'écrire comme un joli rapport de nombres entiers. Prouver que la diagonale d'un carré de 1×1 (√2) ne peut JAMAIS égaler aucune fraction a brisé leur règle d'or et lancé la démonstration mathématique par l'absurde !"]], "quiz": [["Comment Ératosthène a-t-il mesuré la taille de la Terre en 240 av. J.-C. ?", ["Avec des ombres et de la géométrie", "En faisant le tour du monde en bateau", "Avec un télescope"], 0], ["Qu'était le mécanisme d'Anticythère ?", ["Un ancien ordinateur en bronze à engrenages pour l'astronomie", "Un navire de guerre grec", "Un type de char"], 0], ["Que veut dire le mot grec « atomos » ?", ["Indivisible (impossible à couper)", "Super minuscule", "Lumineux"], 0], ["Sur quoi les Athéniens gravaient-ils un nom lorsqu'ils votaient pour bannir quelqu'un pendant 10 ans ?", ["Des tessons de poterie brisés appelés ostraca", "Des statues de marbre", "Des feuilles d'olivier"], 0], ["Comment Archimède a-t-il calculé une fourchette précise pour pi ?", ["En coinçant un cercle entre des polygones à 96 côtés", "En mesurant des roues de char", "En pesant de l'eau"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

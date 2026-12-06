@@ -65,4 +65,5 @@ Before shipping any new page or UI change, verify:
 - [ ] Icon-only buttons have `aria-label`; toggles use `aria-pressed` or `aria-expanded`; dynamic status text uses `aria-live="polite"`.
 - [ ] Interactive targets are comfortable to tap/click (at least ~36–44px tall on touch devices).
 - [ ] Never nest `<section class="card">` inside another `.card`.
+- [ ] All new or updated content is provided in **both English and Canadian French (`fr-CA`)** in `i18n_fr/`.
 - [ ] Works 100% offline over both `file://` and `http://` with zero external URLs and `try/catch` around `localStorage`.

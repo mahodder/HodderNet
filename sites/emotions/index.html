@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <span class="cat-chip" data-cat-id="people">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What does a hug release?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Oxytocin</button>
-          <button class="quiz-opt" type="button">Adrenaline</button>
-          <button class="quiz-opt" type="button">Melatonin</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Oxytocin</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Adrenaline</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Melatonin</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is it called to name your feelings?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Name it to tame it</button>
-          <button class="quiz-opt" type="button">Feel it to feel it</button>
-          <button class="quiz-opt" type="button">Say it to slay it</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Name it to tame it</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Feel it to feel it</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Say it to slay it</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why do we get butterflies when nervous?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Brain-gut connection</button>
-          <button class="quiz-opt" type="button">Eating too much</button>
-          <button class="quiz-opt" type="button">Being cold</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Brain-gut connection</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Eating too much</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Being cold</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is &#x27;emotional granularity&#x27;?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Using specific, accurate words to tell different feelings apart</button>
-          <button class="quiz-opt" type="button">Drawing pictures of grains of sand</button>
-          <button class="quiz-opt" type="button">Trying never to show any facial expressions</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Using specific, accurate words to tell different feelings apart</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Drawing pictures of grains of sand</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Trying never to show any facial expressions</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">According to psychologists, why do people sometimes cry &#x27;happy tears&#x27;?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Tears act as a pressure valve when positive feelings become huge</button>
-          <button class="quiz-opt" type="button">Because their eyes ran out of blink juice</button>
-          <button class="quiz-opt" type="button">Because happy music always hurts the ears</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Tears act as a pressure valve when positive feelings become huge</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Because their eyes ran out of blink juice</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Because happy music always hurts the ears</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../kindness/index.html">⬅️ 💝 Kindness Corner</a>
+    <a class="nav-pill" href="../kindness/index.html" data-nav-slug="kindness" data-nav-dir="prev" data-nav-emoji="💝">⬅️ 💝 Kindness Corner</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../recycling/index.html">♻️ Recycle &amp; Our Planet ➡️</a>
+    <a class="nav-pill" href="../recycling/index.html" data-nav-slug="recycling" data-nav-dir="next" data-nav-emoji="♻️">♻️ Recycle &amp; Our Planet ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Sentiments et émotions", "intro_title": "Toutes les émotions sont les bienvenues ici", "facts": ["😢 Pleurer libère des « larmes de stress » qui sont chimiquement différentes des larmes ordinaires : elles peuvent vraiment t'aider à te calmer!", "😄 Le rire est une colle sociale : les bébés commencent à rire vers 3 ou 4 mois, avant même de parler.", "😤 La colère est un signal, pas un défaut : elle t'indique que quelque chose d'important te tient à cœur.", "🤗 Faire un câlin libère de l'ocytocine, l'« hormone des câlins » qui te fait sentir en sécurité et entouré.", "😴 Le sommeil aide les émotions : une bonne nuit de sommeil rend les grandes émotions plus faciles à gérer le lendemain.", "🗣️ Mettre un mot sur tes émotions les rend plus petites : les scientifiques appellent ça « nommer pour apprivoiser ».", "🔭 Ressentir de l'émerveillement — comme regarder un ciel étoilé, une immense chute d'eau ou des dinosaures géants — rend les gens moins stressés et plus généreux envers les autres!", "🎨 Les gens qui ont une riche « granularité émotionnelle » ne disent pas seulement « je me sens mal » : ils trouvent des mots précis comme « déçu », « agité » ou « mis à l'écart », ce qui aide à régler le problème plus vite!", "🫀 Des scientifiques ont dessiné la carte des émotions dans le corps : la joie réchauffe de la tête aux pieds, la colère réchauffe la poitrine et les mains, et la tristesse pèse souvent lourd autour de la poitrine et de la gorge.", "🎶 Les accords mineurs en musique semblent souvent tristes ou mystérieux parce que leurs fréquences sonores frottent un peu plus ensemble et imitent le ton plus doux et descendant d'un soupir!", "⏳ Une vague pure d'hormones de stress émotionnel dans ton sang passe en fait en environ 90 secondes — après cela, ce sont seulement les pensées répétées qui gardent la tempête active."], "reveals": [["Pourquoi a-t-on des papillons dans le ventre quand on est nerveux?", "Ton cerveau et ton ventre sont reliés par une autoroute appelée le nerf vague : les émotions nerveuses voyagent tout droit jusqu'à ton estomac!"], ["Quelles sont les « cinq émotions de base »?", "Les scientifiques citent souvent la joie, la tristesse, la colère, la peur et la surprise — même si les émotions se mélangent de plein de façons!"], ["Peut-on attraper les bâillements et les émotions des autres?", "Un peu oui! Des neurones miroirs dans ton cerveau te font ressentir ce que tu vois : c'est pour ça que regarder quelqu'un bâiller donne envie de bâiller aussi."], ["Pourquoi pleure-t-on parfois des larmes de joie aux mariages, aux remises de diplômes ou à la fin d'un beau film?", "Les psychologues appellent ça une « expression dimorphe » : quand une émotion positive devient tellement immense, ton corps ouvre la soupape de sécurité avec des larmes pour t'aider à retrouver ton équilibre!"], ["Qu'est-ce que la « nostalgie » et pourquoi est-elle à la fois heureuse et un petit peu triste?", "La nostalgie est un doux manque rempli de tendresse pour de précieux souvenirs — comme s'ennuyer du camp d'été de l'an passé. Les études montrent qu'elle améliore l'humeur et rappelle qu'on fait partie d'un groupe!"]], "deep_dive": [["La granularité émotionnelle : pourquoi un plus grand vocabulaire des émotions aide", "La neuroscientifique Lisa Feldman Barrett a découvert que les personnes qui distinguent des émotions précises — en séparant « frustré » d'« anxieux » ou d'« épuisé » — rebondissent plus vite après un stress. Des mots précis donnent à ton cerveau une carte plus nette de ce dont tu as vraiment besoin tout de suite!"], ["Des cartes corporelles des émotions à travers les cultures", "Dans une étude de 2014 menée auprès de plus de 700 volontaires en Finlande, en Suède et à Taïwan, les participants ont colorié des silhouettes pour montrer où les émotions semblaient plus fortes ou plus faibles. Fait remarquable : partout dans les différentes cultures, ils ont tracé des cartes presque identiques — prouvant que nos corps partagent un langage émotionnel universel!"]], "quiz": [["Qu'est-ce qu'un câlin libère?", ["L'ocytocine", "L'adrénaline", "La mélatonine"], 0], ["Comment appelle-t-on le fait de mettre un mot sur ses émotions?", ["Nommer pour apprivoiser", "Sentir pour sentir", "Dire pour rire"], 0], ["Pourquoi a-t-on des papillons quand on est nerveux?", ["À cause du lien cerveau-ventre", "Parce qu'on a trop mangé", "Parce qu'on a froid"], 0], ["Qu'est-ce que la « granularité émotionnelle »?", ["Utiliser des mots précis et justes pour distinguer différentes émotions", "Dessiner des images de grains de sable", "Essayer de ne jamais montrer aucune expression du visage"], 0], ["Selon les psychologues, pourquoi les gens pleurent-ils parfois des « larmes de joie »?", ["Les larmes servent de soupape quand les émotions positives deviennent immenses", "Parce que leurs yeux manquent de liquide à cligner", "Parce que la musique joyeuse fait toujours mal aux oreilles"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

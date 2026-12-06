@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (cache-first for offline PWA support) */
-var CACHE_NAME = "hoddernet-offline-v5";
+var CACHE_NAME = "hoddernet-offline-v6";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,8 @@ var CORE_ASSETS = [
   "./assets/facts-data.js",
   "./assets/elements-data.js",
   "./assets/quiz-bank.js",
+  "./assets/i18n-fr.js",
+  "./assets/i18n.js",
   "./assets/robot-maze.js",
   "./assets/game-of-life.js",
   "./assets/chiptune-lab.js",

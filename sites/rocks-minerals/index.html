@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <span class="cat-chip" data-cat-id="science">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,49 +74,49 @@
         <div class="quiz-item">
           <p class="quiz-q">Which mineral sits at the very top (10) of the Mohs hardness scale?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Diamond</button>
-          <button class="quiz-opt" type="button">Quartz</button>
-          <button class="quiz-opt" type="button">Talc</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Diamond</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Quartz</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Talc</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which volcanic rock is so full of gas bubbles that it floats on water?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Pumice</button>
-          <button class="quiz-opt" type="button">Granite</button>
-          <button class="quiz-opt" type="button">Obsidian</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Pumice</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Granite</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Obsidian</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Rubies and sapphires are both varieties of which mineral?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Corundum</button>
-          <button class="quiz-opt" type="button">Quartz</button>
-          <button class="quiz-opt" type="button">Pyrite</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Corundum</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Quartz</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Pyrite</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What are rocks formed from cooled magma or lava called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Igneous rocks</button>
-          <button class="quiz-opt" type="button">Sedimentary rocks</button>
-          <button class="quiz-opt" type="button">Metamorphic rocks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Igneous rocks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Sedimentary rocks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Metamorphic rocks</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which natural volcanic glass forms when lava cools too quickly for crystals to grow?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Obsidian</button>
-          <button class="quiz-opt" type="button">Limestone</button>
-          <button class="quiz-opt" type="button">Halite</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Obsidian</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Limestone</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Halite</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">In which type of rock are fossils most commonly found?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Sedimentary rock</button>
-          <button class="quiz-opt" type="button">Igneous rock</button>
-          <button class="quiz-opt" type="button">Pure diamond</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sedimentary rock</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Igneous rock</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Pure diamond</button>
           </div>
         </div>
     </div>
@@ -125,12 +126,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../rockets-orbits/index.html">⬅️ 🚀 Rockets &amp; Orbital Mechanics</a>
+    <a class="nav-pill" href="../rockets-orbits/index.html" data-nav-slug="rockets-orbits" data-nav-dir="prev" data-nav-emoji="🚀">⬅️ 🚀 Rockets &amp; Orbital Mechanics</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../microbes-worlds/index.html">🦠 Microbes &amp; Invisible Worlds ➡️</a>
+    <a class="nav-pill" href="../microbes-worlds/index.html" data-nav-slug="microbes-worlds" data-nav-dir="next" data-nav-emoji="🦠">🦠 Microbes &amp; Invisible Worlds ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Roches, minéraux et pierres précieuses", "intro_title": "La vraie géologie et l’échelle de dureté de Mohs!", "facts": ["⛏️ Les géologues mesurent la résistance aux rayures des minéraux sur l’échelle de Mohs de 1 à 10 : le talc vaut 1 (tu peux le rayer avec un ongle!), le quartz vaut 7, l’émeraude vaut 8 et le diamant vaut 10!", "🔥 Les roches se recyclent sans cesse dans le cycle des roches : les roches ignées refroidissent à partir du magma (comme le basalte et le granite), les roches sédimentaires se pressent à partir de sable/boue (comme le grès), et les roches métamorphiques se transforment sous la chaleur et la pression (comme le marbre)!", "💎 Les rubis et les saphirs sont en fait EXACTEMENT le même minéral (le corindon, 9 sur l’échelle de Mohs) — de minuscules traces de chrome le rendent rouge rubis, tandis que le fer et le titane le rendent bleu saphir!", "🪨 La pierre ponce est une roche ignée volcanique tellement remplie de bulles de gaz piégées qu’elle FLOTTE vraiment sur l’eau!", "⚡ Les cristaux de quartz sont « piézoélectriques » — presse un cristal de quartz et il produit une minuscule étincelle d’électricité! C’est pourquoi de minuscules cristaux de quartz qui vibrent gardent les montres précises!", "💜 Les géodes d’améthyste se forment dans des bulles de gaz creuses piégées dans d’anciennes coulées de lave, où de l’eau riche en minéraux fait lentement pousser des cristaux de quartz violets pendant des millions d’années!", "🌋 L’obsidienne est un verre volcanique naturel! Elle se forme quand la lave refroidit si vite que les cristaux n’ont pas le temps de pousser, créant des arêtes plus tranchantes que l’acier chirurgical.", "🦴 Les fossiles se cachent presque toujours dans des roches sédimentaires comme le calcaire et le schiste — le magma brûlant ferait fondre les os et les coquilles dans la roche ignée!", "🧂 Le sel de table est en fait un minéral comestible appelé halite (NaCl) dont les atomes s’empilent pour pousser naturellement en minuscules cubes parfaits!", "🧲 La magnétite est un minéral de fer naturellement magnétique — les anciens marins en ont taillé des morceaux aimantés (appelés pierres d’aimant) pour créer les premières boussoles du monde!", "💎 Les diamants ne viennent pas de charbon écrasé! La plupart des diamants naturels ont cristallisé profondément dans le manteau terrestre (à 140–190 km sous terre) il y a des milliards d’années, avant même que le charbon existe, et ont jailli vers le haut dans des cheminées volcaniques de kimberlite.", "🌈 L’opale n’est pas un vrai cristal — elle est remplie de millions de minuscules sphères de silice rangées en grilles nettes qui courbent la lumière en éclairs aux couleurs d’arc-en-ciel!"], "reveals": [["Quelle est la différence entre une roche et un minéral?", "Un minéral est une seule recette cristalline pure (comme le quartz ou l’or), tandis qu’une roche (comme le granite) est un mélange robuste de plusieurs minéraux différents cuits ensemble!"], ["D’où la vraie émeraude tire-t-elle sa couleur verte?", "Les émeraudes sont des cristaux du minéral béryl teintés d’un vert vif par des traces d’atomes de chrome ou de vanadium."], ["Pourquoi l’or des fous (la pyrite) trompe-t-il les gens?", "La pyrite est du sulfure de fer (FeS₂) qui pousse en cubes brillants jaune laiton — on la distingue du vrai or parce que la pyrite laisse une trace noir verdâtre sur une tuile non vernissée, alors que le vrai or laisse une trace dorée!"], ["Pourquoi le calcaire pétille-t-il quand on y verse une goutte de vinaigre?", "Le calcaire est fait de calcite (carbonate de calcium), qui réagit avec les acides faibles pour libérer de minuscules bulles de dioxyde de carbone — les géologues emportent un petit flacon compte-gouttes d’acide sur le terrain pour le repérer!"], ["Quelle est la grotte géante aux cristaux au Mexique?", "La grotte des Cristaux de Naica abrite des poutres de cristaux de sélénite (gypse) atteignant 11 mètres de long! Ils ont poussé pendant des centaines de milliers d’années dans une eau souterraine chaude et riche en minéraux."], ["Comment les grottes et les stalactites se forment-elles dans la roche?", "L’eau de pluie légèrement acide dissout lentement le calcaire souterrain pendant des milliers d’années, puis goutte du plafond de la grotte en laissant de minuscules anneaux de calcite — faisant grandir des stalactites en forme de glaçons!"]], "deep_dive": [["Pourquoi l’échelle de Mohs n’est pas linéaire", "Le diamant (Mohs 10) n’est pas juste un petit peu plus dur que le corindon (Mohs 9) — sur une échelle de dureté absolue, le diamant est environ QUATRE FOIS plus dur que le corindon et plus de 1 500 fois plus dur que le talc!"], ["Pourquoi la forme des cristaux révèle les grilles atomiques", "Le quartz pousse en prismes à 6 côtés, la halite pousse en cubes et le grenat pousse souvent en dodécaèdres à 12 faces parce que les faces extérieures d’un cristal reflètent exactement le réseau géométrique 3D de ses atomes à l’intérieur!"], ["Des roches fluorescentes qui brillent sous la lumière UV", "Des minéraux comme la fluorite, la willémite et la calcite peuvent absorber la lumière ultraviolette invisible et la réémettre en vert néon, rose ou bleu électrique — quand des atomes « activateurs » en trace propulsent des électrons plus haut puis les laissent retomber!"]], "quiz": [["Quel minéral trône tout en haut (10) de l’échelle de dureté de Mohs?", ["Le diamant", "Le quartz", "Le talc"], 0], ["Quelle roche volcanique est tellement remplie de bulles de gaz qu’elle flotte sur l’eau?", ["La pierre ponce", "Le granite", "L’obsidienne"], 0], ["Les rubis et les saphirs sont tous deux des variétés de quel minéral?", ["Le corindon", "Le quartz", "La pyrite"], 0], ["Comment appelle-t-on les roches formées à partir de magma ou de lave refroidis?", ["Les roches ignées", "Les roches sédimentaires", "Les roches métamorphiques"], 0], ["Quel verre volcanique naturel se forme quand la lave refroidit trop vite pour que des cristaux poussent?", ["L’obsidienne", "Le calcaire", "La halite"], 0], ["Dans quel type de roche trouve-t-on le plus souvent des fossiles?", ["La roche sédimentaire", "La roche ignée", "Le diamant pur"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

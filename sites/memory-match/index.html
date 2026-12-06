@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <span class="cat-chip" data-cat-id="math">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -77,13 +78,16 @@
     <div class="quiz-score" id="memscore">Moves: 0 · Pairs: 0 / 6</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../math-games/index.html">⬅️ 🧮 Math Games Playground</a>
+    <a class="nav-pill" href="../math-games/index.html" data-nav-slug="math-games" data-nav-dir="prev" data-nav-emoji="🧮">⬅️ 🧮 Math Games Playground</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../shapes-patterns/index.html">🔷 Shapes &amp; Patterns ➡️</a>
+    <a class="nav-pill" href="../shapes-patterns/index.html" data-nav-slug="shapes-patterns" data-nav-dir="next" data-nav-emoji="🔷">🔷 Shapes &amp; Patterns ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Jeu de mémoire", "intro_title": "Entraîne ton cerveau avec les paires", "facts": ["🧠 Ton cerveau est un peu comme un muscle — les casse-têtes et les jeux le rendent plus fort, tout comme le sport renforce tes muscles!", "🃏 Les jeux de mémoire font travailler ce qu'on appelle la « mémoire de travail » — garder des informations en tête pendant que tu les utilises.", "⏱️ Les joueurs deviennent souvent plus rapides avec la pratique — ton cerveau construit des repères dont il se souvient vite.", "🎴 Les jeux d'association de cartes étaient très populaires en Angleterre à l'époque victorienne avec des cartes imprimées appelées « pairs ».", "🔍 S'entraîner à repérer des indices aide beaucoup! Les champions professionnels de mémoire n'ont pas de superpouvoirs — ils utilisent une technique appelée le « palais de la mémoire ».", "🎯 Le jeu est plus difficile quand les cartes identiques sont loin l'une de l'autre et plus facile quand elles sont proches — l'espacement change le défi!", "🔢 La plupart des humains ne peuvent retenir qu'environ 4 à 7 éléments séparés à la fois dans leur mémoire de travail — voilà pourquoi les numéros de téléphone et les codes postaux sont découpés en petits groupes!", "🧩 Regrouper 12 chiffres comme 1-9-6-9-2-0-2-6-1-0-6-6 en blocs qui ont du sens comme 1969, 2026 et 1066 s'appelle le « regroupement » (chunking), et ça multiplie tout de suite ce dont tu te souviens.", "😴 Ton cerveau ne finit pas de classer les nouveaux souvenirs pendant que tu es réveillé — durant le sommeil profond, ton hippocampe rejoue les schémas de la journée pour les graver à long terme!", "🍋 Les odeurs déclenchent des souvenirs précis plus vite que les images ou les sons, parce que les signaux de l'odorat voyagent presque directement vers les centres des émotions et de la mémoire du cerveau.", "🃏 Les champions de mémoire peuvent mémoriser un paquet mélangé de 52 cartes en moins de 15 secondes en transformant chaque carte en un personnage de dessin animé vivant qui fait une action loufoque!"], "reveals": [["Comment fonctionne le truc du palais de la mémoire?", "Tu imagines un endroit que tu connais par cœur et tu « déposes » mentalement chaque élément à retenir à un endroit précis. Ensuite, tu fais une petite promenade dans ta tête!"], ["Pourquoi est-il plus facile de retenir des choses dans une histoire?", "Parce que ton cerveau adore les liens! Une histoire farfelue relie les informations entre elles, donc en tirer une fait venir toutes les autres."], ["Qu'est-ce que l'« effet d'espacement » pour apprendre?", "Pratiquer 10 minutes par jour pendant 5 jours bat de loin réviser 50 minutes d'un coup la veille! Chaque fois que ton cerveau fait l'effort de retrouver un souvenir qui s'efface, le chemin neuronal devient plus solide."], ["Comment les athlètes de la mémoire transforment-ils des nombres en images?", "Grâce à des systèmes comme PAO (Personne–Action–Objet)! Chaque nombre à deux chiffres représente une image frappante — transformant une suite ennuyeuse comme 14-88 en un mini film bizarre facile à retenir."], ["Pourquoi se souvient-on mieux du premier et du dernier élément d'une liste?", "Les psychologues appellent ça l'« effet de position sérielle » : les premiers éléments ont eu plus de répétitions vers la mémoire à long terme, tandis que les derniers sont encore tout frais dans la mémoire de travail!"]], "deep_dive": [["La courbe de l'oubli d'Ebbinghaus", "Dans les années 1880, le psychologue Hermann Ebbinghaus s'est testé sur des milliers de syllabes inventées et a découvert que la mémoire chute rapidement juste après l'apprentissage — à moins de réviser pile quand le souvenir commence à pâlir, ce qui aplatit la courbe à chaque fois!"], ["Mémoire de travail contre mémoire à long terme", "Imagine la mémoire de travail comme un minuscule établi dans ton cerveau (qui ne tient qu'une poignée d'objets pendant quelques secondes), tandis que la mémoire à long terme est une immense bibliothèque où le sommeil, les auto-tests et les histoires rangent le savoir pour des années."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 <script>
 (function(){
   var grid=document.getElementById("memgrid"),score=document.getElementById("memscore");

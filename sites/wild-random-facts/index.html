@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -72,49 +73,49 @@
         <div class="quiz-item">
           <p class="quiz-q">Which is older: Oxford University or the Aztec Empire?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Oxford University</button>
-          <button class="quiz-opt" type="button">The Aztec Empire</button>
-          <button class="quiz-opt" type="button">They started the same year</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Oxford University</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Aztec Empire</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They started the same year</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Roughly how much does an average puffy cumulus cloud weigh?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 500,000 kg (100 elephants)</button>
-          <button class="quiz-opt" type="button">About 5 kilograms</button>
-          <button class="quiz-opt" type="button">Zero — air has no weight</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 500,000 kg (100 elephants)</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 5 kilograms</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Zero — air has no weight</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which food has been found still edible in 3,000-year-old Egyptian tombs?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Honey</button>
-          <button class="quiz-opt" type="button">Cheese</button>
-          <button class="quiz-opt" type="button">Bread</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Honey</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Cheese</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Bread</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Are there more trees on Earth or stars in our Milky Way galaxy?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>More trees on Earth (~3 trillion)</button>
-          <button class="quiz-opt" type="button">More stars in the Milky Way</button>
-          <button class="quiz-opt" type="button">About the same</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>More trees on Earth (~3 trillion)</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">More stars in the Milky Way</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About the same</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How many hearts does an octopus have?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Three hearts</button>
-          <button class="quiz-opt" type="button">One heart</button>
-          <button class="quiz-opt" type="button">Eight hearts</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Three hearts</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">One heart</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Eight hearts</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">In a room of randomly chosen people, how many do you need for a &gt;50% chance that two share a birthday?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Just 23 people</button>
-          <button class="quiz-opt" type="button">183 people</button>
-          <button class="quiz-opt" type="button">366 people</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Just 23 people</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">183 people</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">366 people</button>
           </div>
         </div>
     </div>
@@ -124,12 +125,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../time-calendars/index.html">⬅️ 🕰️ Time &amp; Calendars</a>
+    <a class="nav-pill" href="../time-calendars/index.html" data-nav-slug="time-calendars" data-nav-dir="prev" data-nav-emoji="🕰️">⬅️ 🕰️ Time &amp; Calendars</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../chiptune-synth/index.html">🎹 8-Bit Chiptune Sequencer ➡️</a>
+    <a class="nav-pill" href="../chiptune-synth/index.html" data-nav-slug="chiptune-synth" data-nav-dir="next" data-nav-emoji="🎹">🎹 8-Bit Chiptune Sequencer ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Faits fous et étonnants", "intro_title": "Attends... c'est VRAIMENT vrai ça ?! (Oui !)", "facts": ["🎓 L'Université d'Oxford enseignait déjà à des étudiants en 1096 — plus de 300 ans AVANT même le début de l'Empire aztèque (1428) !", "🍌 Les bananes sont légèrement radioactives parce qu'elles contiennent du potassium-40 naturel — rassure-toi, il faudrait en manger des millions d'un seul coup pour ressentir le moindre effet !", "🍯 Le vrai miel ne se gâte pratiquement jamais ! Des archéologues ont trouvé des pots de miel vieux de 3 000 ans dans d'anciens tombeaux égyptiens qui étaient encore comestibles.", "🦈 Les requins sont plus vieux que les arbres ET plus vieux que les anneaux de Saturne ! Les requins sont apparus il y a ~450 millions d'années, les arbres il y a ~385 millions, et les anneaux de Saturne ont peut-être moins de 200 millions d'années.", "☁️ Un cumulus bouffi moyen a l'air de ne rien peser, et pourtant il pèse environ 500 000 kilogrammes — à peu près le poids de 100 éléphants qui flottent au-dessus de ta tête !", "🐙 Les wombats sont les seuls animaux au monde à faire des crottes en forme de CUBE — ce qui les empêche de rouler en bas des roches quand ils marquent leur territoire !", "🐙 Une pieuvre a TROIS cœurs, NEUF cerveaux (un cerveau central plus un mini-cerveau qui contrôle chaque bras !) et du sang BLEU vif à base de cuivre plutôt que du sang rouge à base de fer !", "🍓 Les fraises ne sont pas techniquement des baies en botanique — alors que les bananes, les melons d'eau et les citrouilles le SONT ! Les botanistes définissent une vraie baie comme un fruit charnu issu d'un seul ovaire de fleur avec ses graines à l'intérieur.", "🪐 Une seule journée sur Vénus (un tour complet sur elle-même) dure 243 jours terrestres, ce qui est PLUS LONG que toute l'année de 225 jours de Vénus autour du Soleil — et Vénus tourne à l'envers par rapport à presque toutes les autres planètes !", "❄️ Chaque flocon de neige commence autour d'un minuscule grain de poussière ou de pollen dans un nuage glacial, et pousse six branches parce que les molécules d'eau s'assemblent en motifs cristallins hexagonaux à 120° !", "🦐 La crevette-mante paon frappe avec ses pattes en massue à plus de 80 km/h — assez vite pour créer des bulles de cavitation sous l'eau qui implosent avec un éclair de lumière et des températures brièvement plus chaudes que la surface du Soleil !"], "reveals": [["Peux-tu plier une feuille de papier en deux 42 fois ?", "Physiquement impossible à la main — et si tu le pouvais par magie, son épaisseur doublerait 42 fois et atteindrait JUSQU'À LA LUNE (plus de 400 000 km) !"], ["Y a-t-il plus d'arbres sur Terre ou d'étoiles dans la Voie lactée ?", "PLUS D'ARBRES ! La Terre compte environ 3 TRILLIONS (3 000 milliards) d'arbres, alors que notre galaxie, la Voie lactée, compte environ 100 à 400 milliards d'étoiles !"], ["Pourquoi Nintendo existait-elle avant que les ampoules électriques ne soient courantes ?", "Nintendo a été fondée au Japon en 1889 — à l'origine pour fabriquer à la main des cartes à jouer appelées Hanafuda !"], ["Pourquoi le ciel est-il bleu à midi, mais rouge feu et orange au coucher du soleil ?", "La lumière du Soleil contient toutes les couleurs de l'arc-en-ciel, et les molécules d'air dispersent les courtes longueurs d'onde bleues dans toutes les directions (la diffusion de Rayleigh). Au coucher du soleil, la lumière traverse beaucoup plus d'air, ce qui disperse le bleu au loin et laisse passer les rouges et les oranges !"], ["Comment une minuscule puce peut-elle sauter plus de 100 fois sa propre longueur ?", "Au lieu de compter seulement sur la vitesse de ses muscles, la puce tend une protéine élastique comme du caoutchouc appelée résiline dans ses pattes, telle une catapulte, et libère toute cette énergie emmagasinée en moins d'une milliseconde !"]], "deep_dive": [["La croissance exponentielle (les maths du pliage de papier)", "Le papier mesure environ 0,1 mm d'épaisseur. Après 1 pli : 0,2 mm. Après 10 plis : 10 cm. Après 20 plis : 105 mètres. Après 42 plis : 0,1 mm × 2⁴² = 439 804 km — plus loin que la Lune !"], ["Tu en veux encore plus ?", "Ouvre l'outil « 🎲 Machine à faits » sur la page d'accueil de HodderNet pour découvrir des centaines d'autres faits aléatoires en rafale !"], ["Le paradoxe des anniversaires : pourquoi 23 personnes battent 365 jours", "Combien de personnes faut-il dans une pièce pour avoir plus de 50 % de chances que deux partagent le même anniversaire ? Pas 183 — juste 23 ! Parce qu'on compare CHAQUE paire de personnes (23 × 22 ÷ 2 = 253 paires !), et pas seulement les correspondances avec une seule personne."], ["L'eau surfondue : liquide sous le point de congélation", "De l'eau ultra-pure et immobile dans une bouteille lisse peut rester liquide sous 0 °C (jusqu'à environ -40 °C en laboratoire !) s'il n'y a aucun grain de poussière ni rayure pour démarrer un cristal de glace — donne une tape sur la bouteille et tout se fige en slush d'un seul coup !"]], "quiz": [["Qu'est-ce qui est plus ancien : l'Université d'Oxford ou l'Empire aztèque ?", ["L'Université d'Oxford", "L'Empire aztèque", "Ils ont commencé la même année"], 0], ["Environ combien pèse un cumulus bouffi moyen ?", ["Environ 500 000 kg (100 éléphants)", "Environ 5 kilogrammes", "Zéro — l'air n'a pas de poids"], 0], ["Quel aliment a été retrouvé encore comestible dans des tombeaux égyptiens vieux de 3 000 ans ?", ["Le miel", "Le fromage", "Le pain"], 0], ["Y a-t-il plus d'arbres sur Terre ou d'étoiles dans notre galaxie, la Voie lactée ?", ["Plus d'arbres sur Terre (~3 000 milliards)", "Plus d'étoiles dans la Voie lactée", "À peu près le même nombre"], 0], ["Combien de cœurs une pieuvre a-t-elle ?", ["Trois cœurs", "Un cœur", "Huit cœurs"], 0], ["Dans une pièce remplie de personnes choisies au hasard, combien en faut-il pour avoir plus de 50 % de chances que deux partagent le même anniversaire ?", ["Seulement 23 personnes", "183 personnes", "366 personnes"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

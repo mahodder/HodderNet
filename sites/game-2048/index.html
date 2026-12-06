@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <span class="cat-chip" data-cat-id="math">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -78,13 +79,16 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../logic-minesweeper/index.html">⬅️ 💣 Logic Minesweeper</a>
+    <a class="nav-pill" href="../logic-minesweeper/index.html" data-nav-slug="logic-minesweeper" data-nav-dir="prev" data-nav-emoji="💣">⬅️ 💣 Logic Minesweeper</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../tower-of-hanoi/index.html">🗼 Tower of Hanoi ➡️</a>
+    <a class="nav-pill" href="../tower-of-hanoi/index.html" data-nav-slug="tower-of-hanoi" data-nav-dir="next" data-nav-emoji="🗼">🗼 Tower of Hanoi ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "2048 Puissances de 2", "intro_title": "Fusionne les puissances binaires de 2 jusqu'à 2048!", "facts": ["⚡ Chaque tuile dans 2048 est une puissance pure de 2 : 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64 (une pile dans Minecraft!), 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1024, 2¹¹=2048!", "🧠 La stratégie gagnante des pros à 2048 est le « serpent dans le coin » : garde ta plus grosse tuile bloquée dans UN coin et aligne les tuiles plus petites en ordre décroissant juste à côté!", "💻 Le développeur italien de 19 ans Gabriele Cirulli a programmé le jeu original 2048 en une seule fin de semaine en 2014 — et des millions de personnes y ont joué en quelques jours!", "📈 Comme chaque fusion double la valeur, atteindre 2048 demande d'assembler au moins 1 024 tuiles de base « 2 » dans un immense arbre binaire!", "🎮 Chaque fois que tu glisses les tuiles dans 2048, une toute nouvelle tuile apparaît sur une case vide au hasard : 90 % du temps c'est un « 2 », et 10 % du temps c'est un « 4 »!", "🔒 Une règle d'or de 2048 est de choisir 3 directions que tu utilises presque tout le temps (par exemple Bas, Gauche, Droite) et de ne presque JAMAIS appuyer sur la 4e direction — pour que ta tuile d'ancrage ne quitte jamais son coin!", "🧮 Remarque bien la règle de fusion : chaque paire de tuiles égales ne fusionne qu'UNE SEULE fois par coup! Glisser [2, 2, 4] vers la gauche donne [4, 4, _] en une étape, pas [8, _, _]!", "🏆 Atteindre la tuile 2048 n'est même pas la fin de la partie : si tu continues à fusionner sans bloquer la grille, tu peux viser 4096, 8192 et même plus loin!", "📊 En ne comptant que des apparitions de « 2 », bâtir une tuile 2048 demande 2 048 points de tuiles — pourtant ton score dépasse 20 000 parce que chaque fusion intermédiaire ajoute la valeur de la nouvelle tuile à ton pointage!", "🧬 Le jeu de puzzle à succès Threes! d'Asher Vollmer a inspiré les mécaniques de glissement de 2048, que Gabriele Cirulli a épurées en pures puissances de 2 qui doublent!"], "reveals": [["Quelle est la plus grande tuile mathématiquement possible sur une grille 4×4?", "131 072 (2¹⁷)! Cela remplirait les 16 cases avec 2, 4, 8, 16... tout du long jusqu'à fusionner deux 65 536 en 131 072!"], ["Pourquoi le nombre 1 024 est-il si important en informatique?", "1 024 = 2¹⁰ vaut 1 kibioctet (environ 1 kilooctet) — les ordinateurs adorent les puissances de 2 parce que les adresses mémoire se comptent en binaire!"], ["Pourquoi avoir un « 2 » coincé dans ton coin d'ancrage est-il si dangereux?", "Parce que tes tuiles géantes (comme 512 et 256) restent coincées à une rangée de distance pendant que de petites tuiles s'empilent entre elles — les experts appellent ça « l'inversion de coin », et c'est la cause #1 de fin des bonnes parties!"], ["Qu'est-ce que la « monotonie » sur un plateau de 2048?", "Garder les nombres en croissance ou décroissance régulière le long de chaque rangée et colonne comme un bel escalier — au lieu de coincer un tout petit « 2 » entre un « 128 » et un « 64 »!"], ["À quelle vitesse les puissances de 2 grandissent-elles après 2048?", "À 2¹¹ = 2 048 on est autour de deux mille; à 2¹⁶ = 65 536 on dépasse soixante-cinq mille; et 2²⁰ = 1 048 576 franchit UN MILLION en seulement neuf doublements de plus!"]], "deep_dive": [["La croissance exponentielle en binaire", "Passer de 2 à 64 prend 6 doublements. Passer de 64 à 2048 ne prend que 5 doublements DE PLUS — et pourtant 2048 est 32 FOIS plus grand que 64!"], ["L'IA Expectimax : comment les ordinateurs battent 2048", "Les meilleures IA de 2048 utilisent la recherche « Expectimax » : ton coup cherche à MAXimiser le score du plateau (en favorisant les cases vides et des serpents de coin bien ordonnés), tandis que le générateur aléatoire 90 % de « 2 » / 10 % de « 4 » agit comme un nœud de hasard dont l'IA calcule la moyenne pondérée!"], ["Entropie de l'information et cases vides", "Chaque case vide sur la grille 4×4 est un espace précieux pour respirer : avoir ne serait-ce que 6 cases vides te donne une énorme liberté pour fusionner prudemment, alors que descendre à 1 ou 2 cases vides réduit tes choix de façon exponentielle!"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 <script>
 (function(){
   var g=[],score=0,best=0,starred=false;

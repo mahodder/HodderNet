@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -72,41 +73,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What helped sailors find their position?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The astrolabe</button>
-          <button class="quiz-opt" type="button">A GPS</button>
-          <button class="quiz-opt" type="button">A map of the sea floor</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The astrolabe</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A GPS</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A map of the sea floor</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What disease did citrus fruit protect against?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Scurvy</button>
-          <button class="quiz-opt" type="button">Colds</button>
-          <button class="quiz-opt" type="button">Sea sickness</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Scurvy</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Colds</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Sea sickness</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Who led the first voyage around the world?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Magellan&#x27;s expedition</button>
-          <button class="quiz-opt" type="button">Cook</button>
-          <button class="quiz-opt" type="button">The Vikings</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Magellan&#x27;s expedition</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Cook</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The Vikings</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why are ship speeds still measured in &#x27;knots&#x27;?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Sailors counted knots on a trailing rope to measure speed</button>
-          <button class="quiz-opt" type="button">Ropes held the compass steady</button>
-          <button class="quiz-opt" type="button">After Captain Knot</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sailors counted knots on a trailing rope to measure speed</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Ropes held the compass steady</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">After Captain Knot</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Who travelled roughly 117,000 km across Africa, Europe, and Asia in the 1300s?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Ibn Battuta</button>
-          <button class="quiz-opt" type="button">Roald Amundsen</button>
-          <button class="quiz-opt" type="button">Jacques Piccard</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Ibn Battuta</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Roald Amundsen</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Jacques Piccard</button>
           </div>
         </div>
     </div>
@@ -116,12 +117,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../inventors/index.html">⬅️ 💡 Famous Inventors</a>
+    <a class="nav-pill" href="../inventors/index.html" data-nav-slug="inventors" data-nav-dir="prev" data-nav-emoji="💡">⬅️ 💡 Famous Inventors</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../ancient-greece/index.html">🏺 Ancient Greece &amp; Thinkers ➡️</a>
+    <a class="nav-pill" href="../ancient-greece/index.html" data-nav-slug="ancient-greece" data-nav-dir="next" data-nav-emoji="🏺">🏺 Ancient Greece &amp; Thinkers ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Grands explorateurs", "intro_title": "Les marins qui ont traversé des mers inconnues", "facts": ["🚢 Les navigateurs polynésiens ont parcouru des milliers de kilomètres en pirogues doubles en bois, guidés par les étoiles, les vagues et les oiseaux — sans aucune carte!", "🧭 Un astrolabe aidait les marins à mesurer l'angle du Soleil et des étoiles pour déterminer leur position.", "🗺️ Les explorateurs engageaient souvent les meilleurs cartographes — une bonne carte valait une fortune et restait parfois secrète pendant des décennies.", "🍋 Les marins emportaient de la choucroute et des agrumes pour combattre le scorbut — une maladie causée par le manque de vitamine C lors des longs voyages.", "⚓ L'expédition de Magellan a été la première à faire le tour complet du monde en bateau, même si Magellan lui-même n'a pas survécu jusqu'à la fin du voyage.", "🏔️ Quand les explorateurs revenaient avec des récits de terres inconnues, les rois et les reines finançaient souvent aussitôt l'expédition suivante.", "🐪 Le savant marocain Ibn Battuta est parti de Tanger en 1325 à 21 ans et a parcouru environ 117 000 kilomètres en 29 ans à travers l'Afrique, l'Europe et l'Asie — trois fois plus loin que Marco Polo!", "🌊 En 1960, Jacques Piccard et Don Walsh sont descendus à près de 11 kilomètres de profondeur jusqu'au point le plus profond des océans — la fosse Challenger — à bord de l'épais bathyscaphe en acier Trieste!", "🏔️ En 1953, Tenzing Norgay et Edmund Hillary sont devenus les premiers alpinistes confirmés à atteindre le sommet du mont Everest (8 849 mètres), en respirant de l'oxygène en bouteille dans des vents glacials.", "❄️ L'expédition de Roald Amundsen a été la première à atteindre le pôle Sud en décembre 1911, en s'appuyant sur des chiens de traîneau du Groenland et sur des vêtements adaptés au grand froid inspirés des communautés inuites de l'Arctique.", "🎈 En 1999, Bertrand Piccard et Brian Jones ont réussi le premier tour du monde en ballon sans escale — en chevauchant les vents du courant-jet en haute altitude à bord du Breitling Orbiter 3!"], "reveals": [["Qu'était un journal de bord?", "Un registre quotidien tenu par les officiers du navire : la météo, les distances parcourues et tout ce qui semblait inhabituel — comme des « monstres marins » (qui étaient souvent de simples calmars géants!)."], ["Pourquoi les navires emportaient-ils tant de viande salée?", "Les aliments frais pourrissaient vite, alors les marins vivaient de bœuf salé, de biscuits très durs appelés biscuits de mer, et de boissons fermentées qui se gardaient mieux que l'eau en tonneau!"], ["Comment les marins savaient-ils où était le nord ou le sud?", "Dans l'hémisphère Nord, l'étoile Polaire reste presque immobile la nuit tandis que tout le ciel semble tourner autour d'elle — c'était une boussole naturelle."], ["Pourquoi mesure-t-on encore la vitesse des bateaux en « nœuds »?", "Les marins jetaient à l'arrière du navire une planchette de bois attachée à une corde munie de nœuds et comptaient combien de nœuds filaient entre leurs mains en 28 secondes!"], ["Qui était l'amiral Zheng He?", "Un explorateur chinois du début des années 1400 qui a mené d'immenses flottes au trésor à travers l'océan Indien jusqu'en Inde, en Arabie et en Afrique de l'Est, des décennies avant les voyages de Colomb."], ["Pourquoi Magellan a-t-il nommé l'océan Pacifique « Pacifique »?", "Il l'a appelé « Mar Pacífico » — ce qui veut dire « mer paisible » — parce qu'après avoir survécu à de violentes tempêtes à la pointe de l'Amérique du Sud, ses navires ont débouché sur des eaux étonnamment calmes!"]], "deep_dive": [["Le prix de la longitude et les horloges marines", "Mesurer sa position nord-sud (la latitude) avec les étoiles était assez simple, mais mesurer sa position est-ouest (la longitude) en pleine mer semblait impossible jusqu'à ce que l'horloger autodidacte John Harrison construise le chronomètre de marine H4 en 1759!"], ["Navigation à l'estime contre navigation astronomique", "Avant les satellites GPS, les navigateurs combinaient deux techniques : la « navigation à l'estime » (estimer sa position selon le cap à la boussole, le temps et la vitesse en nœuds) et la « navigation astronomique » (mesurer l'angle entre l'horizon et le Soleil ou l'étoile Polaire avec un sextant)."], ["Pourquoi les ours polaires ne rencontrent jamais les manchots dans la nature", "Les ours polaires ne vivent que dans le Nord arctique — en fait, « Arctique » vient du grec « arktos » (ours, pour la constellation de la Grande Ourse), tandis que « Antarctique » veut littéralement dire « à l'opposé de l'ours », là où vivent les manchots!"]], "quiz": [["Qu'est-ce qui aidait les marins à repérer leur position grâce aux astres?", ["L'astrolabe", "Un GPS", "Une carte du fond marin"], 0], ["Contre quelle maladie les agrumes protégeaient-ils les marins?", ["Le scorbut", "Le rhume", "Le mal de mer"], 0], ["Qui a mené la première expédition autour du monde?", ["L'expédition de Magellan", "Cook", "Les Vikings"], 0], ["Pourquoi la vitesse des navires se mesure-t-elle encore en « nœuds »?", ["Les marins comptaient les nœuds sur une corde traînée dans l'eau pour mesurer la vitesse", "Des cordes tenaient la boussole immobile", "En l'honneur du capitaine Nœud"], 0], ["Qui a parcouru environ 117 000 km à travers l'Afrique, l'Europe et l'Asie dans les années 1300?", ["Ibn Battuta", "Roald Amundsen", "Jacques Piccard"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

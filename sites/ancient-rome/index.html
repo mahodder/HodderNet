@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,41 +74,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How many people could the Colosseum hold?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 50,000</button>
-          <button class="quiz-opt" type="button">About 10</button>
-          <button class="quiz-opt" type="button">About 5 million</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 50,000</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 10</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About 5 million</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What number is XIV?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>14</button>
-          <button class="quiz-opt" type="button">41</button>
-          <button class="quiz-opt" type="button">24</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>14</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">41</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">24</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Where did Romans eat takeaway food?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>At thermopolia stalls</button>
-          <button class="quiz-opt" type="button">At home</button>
-          <button class="quiz-opt" type="button">In the Colosseum</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>At thermopolia stalls</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">At home</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">In the Colosseum</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What was the Roman underfloor heating system called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A hypocaust</button>
-          <button class="quiz-opt" type="button">A thermopolium</button>
-          <button class="quiz-opt" type="button">A stylus</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A hypocaust</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A thermopolium</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A stylus</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What did Roman schoolchildren scratch their lessons onto?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Clay pots</button>
-          <button class="quiz-opt" type="button">Papyrus scrolls only</button>
-          <button class="quiz-opt" type="button" data-correct>Wax-coated wooden tablets</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Clay pots</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Papyrus scrolls only</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Wax-coated wooden tablets</button>
           </div>
         </div>
     </div>
@@ -117,12 +118,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../ancient-egypt/index.html">⬅️ 🐫 Ancient Egypt</a>
+    <a class="nav-pill" href="../ancient-egypt/index.html" data-nav-slug="ancient-egypt" data-nav-dir="prev" data-nav-emoji="🐫">⬅️ 🐫 Ancient Egypt</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../knights-castles/index.html">🏰 Knights &amp; Castles ➡️</a>
+    <a class="nav-pill" href="../knights-castles/index.html" data-nav-slug="knights-castles" data-nav-dir="next" data-nav-emoji="🏰">🏰 Knights &amp; Castles ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "La Rome antique", "intro_title": "Gladiateurs, empereurs et cité de marbre", "facts": ["🏟️ Le Colisée pouvait accueillir environ 50 000 spectateurs — et les combats avaient lieu le matin pour que les gens puissent rentrer chez eux à l'heure du dîner!", "🛣️ Les Romains ont construit des routes qui ont tenu pendant des siècles — plusieurs routes modernes en Europe suivent encore les anciens tracés romains.", "🍕 Les Romains avaient même de la restauration rapide! Ils achetaient des plats chauds à des comptoirs de rue appelés « thermopolia » — un peu comme des casse-croûtes antiques.", "🏗️ Le béton romain est si solide que des morceaux de ports romains sont encore durs après 2 000 ans sous l'eau.", "⚔️ Les gladiateurs n'étaient pas toujours forcés de combattre — certains étaient esclaves ou prisonniers, mais d'autres CHOISISSAIENT de se battre parce qu'ils devenaient de grandes vedettes!", "🧄 Les soldats romains recevaient parfois une ration de sel ou une somme pour en acheter — c'est même de ce mot latin, « salarium », que vient notre mot « salaire »!", "🌋 En l'an 79 de notre ère, le mont Vésuve a enseveli la ville romaine de Pompéi sous des mètres de cendres volcaniques, figeant boulangeries, graffitis de rue et mosaïques comme une capsule temporelle vieille de 2 000 ans.", "🔥 Les riches maisons et les bains romains avaient un chauffage central sous le plancher appelé hypocauste : l'air chaud d'un foyer circulait sous des dalles surélevées et dans des briques creuses le long des murs!", "📆 Jules César a réformé le calendrier romain en 45 avant notre ère pour qu'il compte 365 jours plus un jour bissextile tous les quatre ans — et le mois de juillet porte encore son nom!", "🧼 Les villes romaines construisaient des toilettes publiques en pierre rincées par de l'eau courante dessous, et les blanchisseurs récupéraient même de l'urine recyclée pour son ammoniaque afin de nettoyer les vêtements de laine!", "📚 Les Romains ont contribué à populariser le codex — des pages de parchemin empilées et reliées le long d'un dos — qui a remplacé les rouleaux encombrants et est devenu l'ancêtre direct de nos livres modernes!"], "reveals": [["Pourquoi l'Empire romain s'est-il effondré?", "Il est devenu trop immense à gouverner, de nombreux empereurs se disputaient le pouvoir et des invasions arrivaient de partout. Il s'est affaibli peu à peu sur des centaines d'années."], ["Où les Romains allaient-ils se laver?", "Aux thermes! Les bains publics étaient le cœur de la vie sociale — un peu comme un gymnase, un cinéma et un salon réunis dans un seul édifice."], ["Les Romains utilisaient-ils des chiffres qu'on reconnaît?", "On reconnaît leurs symboles — mais ils n'avaient pas de zéro! Ils s'en sortaient très bien avec I, V, X et L : XIV vaut 14 en chiffres romains."], ["Sur quoi les enfants romains écrivaient-ils à l'école?", "Des tablettes de bois recouvertes de cire d'abeille molle! Les élèves gravaient les lettres avec un stylet pointu, puis lissaient la cire avec l'autre bout plat pour réutiliser la tablette."], ["Pourquoi le mois d'août s'appelle-t-il « August » en anglais comme juillet pour Jules César?", "Juillet a été nommé en l'honneur de Jules César, et l'empereur Auguste a nommé le mois suivant d'après lui-même — en lui donnant aussi 31 jours pour que son mois d'été paraisse tout aussi grandiose!"], ["Comment les Romains fabriquaient-ils le tissu pourpre royal?", "À partir de dizaines de milliers de coquillages marins Murex écrasés! La teinture sentait terriblement mauvais à produire, donc les ateliers restaient loin hors de la ville, et seuls les sénateurs et les empereurs pouvaient se la payer."]], "deep_dive": [["Le béton romain qui se répare tout seul", "Les scientifiques ont récemment découvert pourquoi le béton romain dure 2 000 ans : les Romains mélangeaient de la chaux vive chaude avec de la cendre volcanique, laissant de minuscules éclats blancs de chaux qui se dissolvent dans l'eau de pluie et colmatent automatiquement les fissures!"], ["Des aqueducs propulsés par la gravité", "Les aqueducs romains transportaient de l'eau fraîche jusqu'à 90 km vers les villes avec ZÉRO pompe électrique — simplement grâce à une pente descendante ultra précise de quelques centimètres par cent mètres."], ["Pourquoi l'Empire romain s'est divisé en deux", "En 285 de notre ère, l'empire s'étendait de l'Écosse à la Mésopotamie — trop vaste pour qu'un seul souverain le défende assez vite. L'empereur Dioclétien le divisa en Empire d'Occident et Empire d'Orient; l'Occident tomba en 476, tandis que l'Orient (Empire byzantin) dura jusqu'en 1453!"], ["L'abaque de poche romain et les « calculi »", "Sans chiffre zéro, les ingénieurs romains faisaient des calculs rapides sur de petits abaques en bronze à rainures en faisant glisser de minuscules cailloux appelés « calculi » — c'est de là que viennent nos mots « calculer » et « calcul »!"]], "quiz": [["Combien de personnes le Colisée pouvait-il accueillir?", ["Environ 50 000", "Environ 10", "Environ 5 millions"], 0], ["Quel nombre représente XIV?", ["14", "41", "24"], 0], ["Où les Romains achetaient-ils des plats à emporter?", ["Aux comptoirs des thermopolia", "À la maison", "Dans le Colisée"], 0], ["Comment s'appelait le système de chauffage romain sous le plancher?", ["Un hypocauste", "Un thermopolium", "Un stylet"], 0], ["Sur quoi les écoliers romains gravaient-ils leurs leçons?", ["Des pots d'argile", "Des rouleaux de papyrus uniquement", "Des tablettes de bois recouvertes de cire"], 2]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

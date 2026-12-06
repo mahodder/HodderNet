@@ -30,19 +30,24 @@
     });
   });
 
+  function isFr() { return window.HODDERNET_LANG === "fr"; }
+  function frUi() { return (window.HODDERNET_FR && window.HODDERNET_FR.ui) || {}; }
+
   /* ---------- Global SFX Toggle ---------- */
   var sfxOn = true;
   try { if (localStorage.getItem(SFX_KEY) === "off") sfxOn = false; } catch (e) { /* ignore */ }
   document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
     function renderSfx() {
       btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
-      btn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      if (isFr()) btn.textContent = sfxOn ? (frUi().sfx_on || "🔊 Sons : OUI") : (frUi().sfx_off || "🔇 Sons : NON");
+      else btn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
     }
     btn.addEventListener("click", function () {
       sfxOn = !sfxOn;
       try { localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) { /* ignore */ }
       renderSfx();
     });
+    document.addEventListener("hoddernet:langchange", renderSfx);
     renderSfx();
   });
 
@@ -205,29 +210,37 @@
       var factsSeen = 0;
       try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
 
-      var rank = "🌱 Curious Explorer";
-      if (stars >= 15 || visited >= 35) rank = "🚀 HodderNet Legend";
-      else if (stars >= 8 || visited >= 20) rank = "🧠 Polymath";
-      else if (stars >= 4 || visited >= 10) rank = "🔬 Junior Scientist";
-      else if (stars >= 1 || visited >= 3) rank = "🧭 Trailblazer";
+      var fr = isFr();
+      var ui = frUi();
+      var rMap = (fr && ui.ranks) || {};
+      var rank = rMap.explorer || "🌱 Curious Explorer";
+      if (stars >= 15 || visited >= 35) rank = rMap.legend || "🚀 HodderNet Legend";
+      else if (stars >= 8 || visited >= 20) rank = rMap.polymath || "🧠 Polymath";
+      else if (stars >= 4 || visited >= 10) rank = rMap.scientist || "🔬 Junior Scientist";
+      else if (stars >= 1 || visited >= 3) rank = rMap.trailblazer || "🧭 Trailblazer";
 
       var huntSolved = {};
       try { huntSolved = JSON.parse(localStorage.getItem(HUNT_KEY)) || {}; } catch (e) { huntSolved = {}; }
       var huntDone = Object.keys(huntSolved).filter(function (k) { return huntSolved[k]; }).length >= 10;
 
+      var tLabels = (fr && Array.isArray(ui.trophies)) ? ui.trophies : [
+        "🧪 Chemist", "🔐 Codebreaker", "🧱 Builder", "🌌 Space Ace",
+        "🤖 Maze Coder", "🦠 Life Architect", "🎹 Chiptune DJ", "🌉 Bridge Engineer",
+        "💛 Brain Explorer", "🌍 World Navigator", "🎲 Fact Hunter", "👑 Master Detective"
+      ];
       var trophies = [
-        { label: "🧪 Chemist", ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1 },
-        { label: "🔐 Codebreaker", ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
-        { label: "🧱 Builder", ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
-        { label: "🌌 Space Ace", ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
-        { label: "🤖 Maze Coder", ok: data.stars.indexOf("robot-maze") !== -1 || data.visited.indexOf("robot-maze") !== -1 },
-        { label: "🦠 Life Architect", ok: data.stars.indexOf("game-of-life") !== -1 || data.visited.indexOf("game-of-life") !== -1 },
-        { label: "🎹 Chiptune DJ", ok: data.stars.indexOf("chiptune-synth") !== -1 || data.visited.indexOf("chiptune-synth") !== -1 },
-        { label: "🌉 Bridge Engineer", ok: data.stars.indexOf("bridge-builder") !== -1 || data.visited.indexOf("bridge-builder") !== -1 },
-        { label: "💛 Brain Explorer", ok: data.visited.indexOf("amazing-brains") !== -1 || data.visited.indexOf("sensory-superpowers") !== -1 || data.visited.indexOf("friendship-decoder") !== -1 },
-        { label: "🌍 World Navigator", ok: data.visited.indexOf("world-explorer") !== -1 || data.stars.indexOf("world-flags") !== -1 },
-        { label: "🎲 Fact Hunter", ok: factsSeen >= 10 },
-        { label: "👑 Master Detective", ok: huntDone }
+        { label: tLabels[0], ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1 },
+        { label: tLabels[1], ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
+        { label: tLabels[2], ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
+        { label: tLabels[3], ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
+        { label: tLabels[4], ok: data.stars.indexOf("robot-maze") !== -1 || data.visited.indexOf("robot-maze") !== -1 },
+        { label: tLabels[5], ok: data.stars.indexOf("game-of-life") !== -1 || data.visited.indexOf("game-of-life") !== -1 },
+        { label: tLabels[6], ok: data.stars.indexOf("chiptune-synth") !== -1 || data.visited.indexOf("chiptune-synth") !== -1 },
+        { label: tLabels[7], ok: data.stars.indexOf("bridge-builder") !== -1 || data.visited.indexOf("bridge-builder") !== -1 },
+        { label: tLabels[8], ok: data.visited.indexOf("amazing-brains") !== -1 || data.visited.indexOf("sensory-superpowers") !== -1 || data.visited.indexOf("friendship-decoder") !== -1 },
+        { label: tLabels[9], ok: data.visited.indexOf("world-explorer") !== -1 || data.stars.indexOf("world-flags") !== -1 },
+        { label: tLabels[10], ok: factsSeen >= 10 },
+        { label: tLabels[11], ok: huntDone }
       ];
 
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
@@ -238,8 +251,8 @@
       }).join("");
 
       banner.innerHTML =
-        '<button type="button" class="status-pill" id="open-trophies-btn" title="' + rank + ' — View Trophy Wall &amp; Progress">' +
-          '🏆 Trophies ' + unlockedCount + '/' + trophies.length + ' · ⭐ ' + stars + ' · ' + visited + '/' + total +
+        '<button type="button" class="status-pill" id="open-trophies-btn" title="' + rank + '">' +
+          (fr ? '🏆 Trophées ' : '🏆 Trophies ') + unlockedCount + '/' + trophies.length + ' · ⭐ ' + stars + ' · ' + visited + '/' + total +
         '</button>';
       var openTrophiesBtn = document.getElementById("open-trophies-btn");
       if (openTrophiesBtn) {
@@ -313,9 +326,11 @@
       resetBtn.addEventListener("click", function () {
         if (!window.confirm("Reset your explored badges and stars?")) return;
         try { localStorage.removeItem(PROGRESS_KEY); } catch (e) { /* ignore */ }
-        renderProgress();
+        document.addEventListener("hoddernet:langchange", renderProgress);
+    renderProgress();
       });
     }
+    document.addEventListener("hoddernet:langchange", renderProgress);
     renderProgress();
 
     /* ---------- 1-Click Recently Visited Quick-Resume ---------- */
@@ -368,10 +383,12 @@
     var open = false;
 
     function renderQuests() {
+      var fr = isFr();
+      var frPool = (fr && Array.isArray(frUi().daily_quests)) ? frUi().daily_quests : null;
       var doneCount = Object.keys(done).filter(function (k) { return done[k]; }).length;
       card.innerHTML =
         '<button type="button" class="status-pill status-quest" id="quest-toggle-btn" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-          '🎯 Quests: ' + doneCount + '/3 ' + (open ? '▴' : '▾') +
+          (fr ? '🎯 Quêtes : ' : '🎯 Quests: ') + doneCount + '/3 ' + (open ? '▴' : '▾') +
         '</button>';
       var toggleBtn = document.getElementById("quest-toggle-btn");
       if (toggleBtn) {
@@ -385,10 +402,11 @@
       drawer.innerHTML = '<div class="quest-list" id="quest-list"></div>';
       var list = document.getElementById("quest-list");
       picks.forEach(function (label, idx) {
+        var displayLabel = frPool ? (frPool[(seed + idx * 3) % frPool.length] || label) : label;
         var b = document.createElement("button");
         b.type = "button";
         b.className = "quest-item" + (done[idx] ? " done" : "");
-        b.textContent = (done[idx] ? "✅ " : "⬜ ") + label;
+        b.textContent = (done[idx] ? "✅ " : "⬜ ") + displayLabel;
         b.addEventListener("click", function () {
           done[idx] = !done[idx];
           try { localStorage.setItem(storageKey, JSON.stringify(done)); } catch (e) { /* ignore */ }
@@ -397,6 +415,7 @@
         list.appendChild(b);
       });
     }
+    document.addEventListener("hoddernet:langchange", renderQuests);
     renderQuests();
   })();
 
@@ -587,10 +606,25 @@
       });
     }
 
+    function locEl(el) {
+      if (isFr() && window.HODDERNET_FR && window.HODDERNET_FR.elements && window.HODDERNET_FR.elements[el[0]]) {
+        var f = window.HODDERNET_FR.elements[el[0]];
+        return { name: f[0], cat: f[1], state: f[2], fact: f[3] };
+      }
+      return { name: el[2], cat: el[4], state: el[5], fact: el[6] };
+    }
+
     function showDetail(el) {
-      detail.innerHTML =
-        "<strong>#" + el[0] + " " + el[2] + " (" + el[1] + ")</strong> · Atomic mass: " + el[3] +
-        " · State: " + el[5] + "<br>" + el[6];
+      var le = locEl(el);
+      if (isFr()) {
+        detail.innerHTML =
+          "<strong>#" + el[0] + " " + le.name + " (" + el[1] + ")</strong> · Masse atomique : " + el[3] +
+          " · État : " + le.state + "<br>" + le.fact;
+      } else {
+        detail.innerHTML =
+          "<strong>#" + el[0] + " " + le.name + " (" + el[1] + ")</strong> · Atomic mass: " + el[3] +
+          " · State: " + le.state + "<br>" + le.fact;
+      }
     }
 
     function render(filterText) {
@@ -599,7 +633,8 @@
       grid.classList.toggle("true-table", useTable);
       grid.innerHTML = "";
       elements.forEach(function (el) {
-        var hay = ("#" + el[0] + " " + el[1] + " " + el[2] + " " + el[4] + " " + el[5] + " " + el[6]).toLowerCase();
+        var le = locEl(el);
+        var hay = ("#" + el[0] + " " + el[1] + " " + el[2] + " " + le.name + " " + el[4] + " " + le.cat + " " + le.state + " " + le.fact).toLowerCase();
         if (q && hay.indexOf(q) === -1) return;
         var b = document.createElement("button");
         b.type = "button";
@@ -612,14 +647,15 @@
         b.innerHTML =
           '<span class="el-num">' + el[0] + '</span>' +
           '<span class="el-sym">' + el[1] + '</span>' +
-          '<span class="el-name">' + el[2] + '</span>';
+          '<span class="el-name">' + le.name + '</span>';
         b.addEventListener("click", function () {
           if (quizTarget) {
+            var qle = locEl(quizTarget);
             if (el[0] === quizTarget[0]) {
-              detail.innerHTML = "🎉 <strong>YES! It's " + el[2] + " (" + el[1] + ", #" + el[0] + ")!</strong> " + el[6];
+              detail.innerHTML = (isFr() ? "🎉 <strong>OUI ! C'est " : "🎉 <strong>YES! It's ") + le.name + " (" + el[1] + ", #" + el[0] + ") !</strong> " + le.fact;
               quizTarget = null;
             } else {
-              detail.innerHTML = "😅 That's " + el[2] + " (" + el[1] + "). Keep looking! <strong>Clue:</strong> " + quizTarget[6];
+              detail.innerHTML = (isFr() ? "😅 Ça, c'est " : "😅 That's ") + le.name + " (" + el[1] + "). " + (isFr() ? "Continue de chercher ! <strong>Indice :</strong> " : "Keep looking! <strong>Clue:</strong> ") + qle.fact;
             }
             return;
           }
@@ -630,6 +666,7 @@
         grid.appendChild(b);
       });
     }
+    document.addEventListener("hoddernet:langchange", function () { render(search.value); });
 
     if (layoutBtn) {
       layoutBtn.addEventListener("click", function () {

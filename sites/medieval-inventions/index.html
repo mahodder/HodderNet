@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -71,41 +72,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What were Chinese alchemists looking for when they accidentally invented gunpowder?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A potion of immortality</button>
-          <button class="quiz-opt" type="button">A way to make gold</button>
-          <button class="quiz-opt" type="button">A stronger glue</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A potion of immortality</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A way to make gold</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A stronger glue</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What powered a medieval trebuchet?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A heavy falling counterweight and gravity</button>
-          <button class="quiz-opt" type="button">Giant rubber bands</button>
-          <button class="quiz-opt" type="button">Steam pressure</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A heavy falling counterweight and gravity</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Giant rubber bands</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Steam pressure</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Around what year did Gutenberg&#x27;s printing press spark a book revolution?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>1440</button>
-          <button class="quiz-opt" type="button">1940</button>
-          <button class="quiz-opt" type="button">500 BCE</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>1440</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">1940</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">500 BCE</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How did flying buttresses transform medieval Gothic cathedrals?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>They braced the walls from outside so builders could add tall stained-glass windows</button>
-          <button class="quiz-opt" type="button">They helped knights climb castle towers</button>
-          <button class="quiz-opt" type="button">They pumped rainwater into underground cisterns</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>They braced the walls from outside so builders could add tall stained-glass windows</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">They helped knights climb castle towers</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They pumped rainwater into underground cisterns</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What mathematical word comes from the title of a book written by Baghdad scholar Al-Khwarizmi?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Algebra (and &#x27;algorithm&#x27; comes from his name!)</button>
-          <button class="quiz-opt" type="button">Geometry</button>
-          <button class="quiz-opt" type="button">Fraction</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Algebra (and &#x27;algorithm&#x27; comes from his name!)</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Geometry</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Fraction</button>
           </div>
         </div>
     </div>
@@ -115,12 +116,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../world-war-codebreakers/index.html">⬅️ 🔐 Secret Codes &amp; History</a>
+    <a class="nav-pill" href="../world-war-codebreakers/index.html" data-nav-slug="world-war-codebreakers" data-nav-dir="prev" data-nav-emoji="🔐">⬅️ 🔐 Secret Codes &amp; History</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../timeline-detective/index.html">⏳ History Timeline Detective ➡️</a>
+    <a class="nav-pill" href="../timeline-detective/index.html" data-nav-slug="timeline-detective" data-nav-dir="next" data-nav-emoji="⏳">⏳ History Timeline Detective ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les inventions folles de l’histoire", "intro_title": "Des machines géniales qui ont transformé le monde!", "facts": ["🖨️ L’imprimerie à caractères mobiles de Johannes Gutenberg (vers 1440) a permis d’imprimer des livres des milliers de fois plus vite — déclenchant une explosion mondiale des sciences et du savoir!", "🧭 La boussole magnétique a d’abord été inventée en Chine sous la dynastie Han, il y a plus de 2 000 ans, à l’aide de magnétite naturelle — au départ pour l’alignement avant que les marins l’utilisent en mer!", "🎆 La poudre à canon a été inventée par des alchimistes chinois vers le IXe siècle alors qu’ils cherchaient une potion d’immortalité — à la place, ils ont accidentellement inventé les feux d’artifice!", "🏰 Un trébuchet médiéval n’était pas un lance-pierre géant — il utilisait un énorme contrepoids qui tombait et une fronde à levier pour catapulter des rochers à plus de 300 mètres grâce à la pure physique de la gravité!", "👓 Les lunettes ont été inventées dans le nord de l’Italie vers 1286 — avant cela, les savants dont la vue devenait floue en vieillissant n’arrivaient plus facilement à lire la toute petite écriture manuscrite!", "🌬️ Les moulins à vent sont apparus pour la première fois en Perse (l’Iran actuel) il y a plus de 1 000 ans pour moudre le grain et pomper l’eau — la toute première énergie éolienne propre!", "🏛️ Les bâtisseurs gothiques du Moyen Âge ont inventé les arcs-boutants — des arches de pierre appuyées à l’extérieur des murs comme un squelette externe en pierre — permettant aux cathédrales de monter plus haut avec d’immenses vitraux plutôt que des murs épais et sombres!", "🐴 Le collier d’épaule rembourré pour cheval, arrivé en Europe depuis l’Asie vers le Xe siècle, a déplacé le poids de traction sur les épaules du cheval au lieu d’écraser sa trachée — permettant aux fermiers de labourer les sols lourds beaucoup plus vite!", "🌊 Bien avant les machines à vapeur, des ingénieurs médiévaux ont construit des moulins à marée côtiers qui piégeaient l’eau de mer à marée haute derrière des vannes et utilisaient la marée descendante pour faire tourner d’énormes meules deux fois par jour!", "🕰️ L’échappement mécanique — mis au point dans les tours d’horloge européennes vers la fin des années 1200 — utilisait un levier basculant pour empêcher les poids qui descendent de tourner hors de contrôle, créant le battement régulier « tic-tac » des horloges!", "📜 Vers l’an 105 de notre ère, en Chine sous la dynastie Han, le fonctionnaire de la cour Cai Lun a perfectionné la fabrication du papier avec de l’écorce de mûrier, du chanvre et de vieux chiffons — une technologie légère qui s’est répandue le long de la route de la soie des siècles avant les presses européennes!"], "reveals": [["Pourquoi l’imprimerie de Gutenberg a-t-elle été si importante?", "Avant 1440, chaque livre devait être copié à la main par des scribes — ce qui prenait des mois pour un seul exemplaire. Moins de 50 ans après l’invention de la presse, plus de 20 millions de livres avaient été imprimés à travers l’Europe!"], ["Comment les anciens marins savaient-ils où était le Nord avec une pierre d’aimant?", "La Terre elle-même agit comme un immense aimant droit! Une aiguille aimantée qui flotte s’aligne automatiquement avec les lignes du champ magnétique terrestre."], ["Pourquoi un trébuchet est-il plus puissant qu’une simple catapulte à bascule?", "Son long bras de lancement combiné à une fronde articulée crée un « effet de fouet » qui double la vitesse de lancement du projectile juste au moment où il est relâché!"], ["Comment les bâtisseurs du Moyen Âge soulevaient-ils des blocs de pierre de plusieurs tonnes à 40 mètres de haut sans grues à essence?", "Avec des grues à cage d’écureuil actionnées par des humains! Les travailleurs marchaient littéralement à l’intérieur d’immenses roues en bois reliées à des cordes et des poulies, échangeant une plus longue distance de marche contre une énorme force de levage."], ["Pourquoi la charrue lourde à roues du Moyen Âge (carruca) a-t-elle révolutionné l’agriculture européenne?", "Sa lame en fer tranchait profondément la terre argileuse épaisse et humide du nord de l’Europe et la retournait en sillons surélevés — transformant des terres difficiles en champs productifs qui ont aidé les villes à grandir!"]], "deep_dive": [["Réactions en chaîne d’inventions", "Remarque comment les inventions se débloquent les unes les autres : les lunettes ont permis aux savants plus âgés de lire plus longtemps → les presses d’imprimerie ont diffusé les livres à bas prix → les scientifiques ont partagé leurs expériences entre pays → la révolution scientifique a commencé!"], ["La Maison de la Sagesse à Bagdad (VIIIe–XIIIe siècle)", "Pendant l’âge d’or islamique, la Maison de la Sagesse à Bagdad a réuni des savants de toute l’Eurasie. Le mathématicien Al-Khwarizmi a écrit des livres fondateurs sur l’algèbre (de « al-jabr ») et a aidé à répandre les chiffres indo-arabes (0–9) — les chiffres qu’on utilise aujourd’hui!"], ["Marteaux-pilons hydrauliques et hauts fourneaux", "En fixant des bosses appelées cames sur les essieux tournants de roues à eau, les forgerons médiévaux ont automatisé d’immenses soufflets en cuir et de gigantesques marteaux — atteignant des températures plus élevées et forgeant des outils plus solides beaucoup plus vite qu’au marteau à main."]], "quiz": [["Que cherchaient les alchimistes chinois lorsqu’ils ont accidentellement inventé la poudre à canon?", ["Une potion d’immortalité", "Un moyen de fabriquer de l’or", "Une colle plus forte"], 0], ["Qu’est-ce qui propulsait un trébuchet médiéval?", ["Un lourd contrepoids qui tombe et la gravité", "D’immenses élastiques", "La pression de la vapeur"], 0], ["Vers quelle année l’imprimerie de Gutenberg a-t-elle déclenché une révolution du livre?", ["1440", "1940", "500 av. J.-C."], 0], ["Comment les arcs-boutants ont-ils transformé les cathédrales gothiques du Moyen Âge?", ["Ils soutenaient les murs de l’extérieur pour que les bâtisseurs puissent ajouter de grands vitraux", "Ils aidaient les chevaliers à escalader les tours de château", "Ils pompaient l’eau de pluie vers des citernes souterraines"], 0], ["Quel mot de mathématiques vient du titre d’un livre écrit par le savant Al-Khwarizmi à Bagdad?", ["Algèbre (et « algorithme » vient de son nom!)", "Géométrie", "Fraction"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How fast can the fastest train go?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>603 km/h</button>
-          <button class="quiz-opt" type="button">300 km/h</button>
-          <button class="quiz-opt" type="button">1,000 km/h</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>603 km/h</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">300 km/h</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">1,000 km/h</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is the most efficient machine ever invented?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The bicycle</button>
-          <button class="quiz-opt" type="button">The car</button>
-          <button class="quiz-opt" type="button">The plane</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The bicycle</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The car</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The plane</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why don&#x27;t trains have steering wheels?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The rails guide every turn</button>
-          <button class="quiz-opt" type="button">The driver steers with a button</button>
-          <button class="quiz-opt" type="button">They don&#x27;t need to</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The rails guide every turn</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The driver steers with a button</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They don&#x27;t need to</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is &#x27;regenerative braking&#x27; in electric trains and cars?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Turning the vehicle&#x27;s motion back into electricity as it slows down</button>
-          <button class="quiz-opt" type="button">Adding extra rubber tyres to the roof</button>
-          <button class="quiz-opt" type="button">Using parachutes instead of brake pads</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Turning the vehicle&#x27;s motion back into electricity as it slows down</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Adding extra rubber tyres to the roof</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Using parachutes instead of brake pads</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why did ancient Polynesian voyagers succeed across the Pacific without magnetic compasses?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>They navigated by stars, ocean swells, and seabirds</button>
-          <button class="quiz-opt" type="button">They followed underwater railway tracks</button>
-          <button class="quiz-opt" type="button">They used GPS satellites</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>They navigated by stars, ocean swells, and seabirds</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">They followed underwater railway tracks</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They used GPS satellites</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../sea-monsters/index.html">⬅️ 🦕 Prehistoric Sea Monsters</a>
+    <a class="nav-pill" href="../sea-monsters/index.html" data-nav-slug="sea-monsters" data-nav-dir="prev" data-nav-emoji="🦕">⬅️ 🦕 Prehistoric Sea Monsters</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../australia/index.html">🦘 Australia &amp; the Outback ➡️</a>
+    <a class="nav-pill" href="../australia/index.html" data-nav-slug="australia" data-nav-dir="next" data-nav-emoji="🦘">🦘 Australia &amp; the Outback ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les machines de transport", "intro_title": "Des trains à vapeur aux trains ultra-rapides : comment on se déplace!", "facts": ["🚄 Le train le plus rapide du monde a atteint 603 km/h : il flotte sur un coussin magnétique grâce à la lévitation magnétique!", "🚗 La première « voiture sans chevaux » était plus lente qu'un cheval, mais elle avait un vrai avantage : pas de pauses caca!", "✈️ Un avion est fait d'environ 3 millions de pièces, et chacune a dû être conçue pour fonctionner parfaitement avec les autres.", "🚀 La fusée lunaire Saturn V brûlait environ 20 tonnes de carburant chaque SECONDE au décollage!", "🚢 Le plus grand navire jamais construit mesurait près de 400 mètres de long : plus grand que 4 terrains de football mis bout à bout!", "🚲 La bicyclette est la machine la plus efficace que les humains aient jamais inventée : tu peux parcourir 100 km avec les calories d'une seule barre collation!", "🛞 Les toutes premières roues ne servaient pas du tout aux chariots : des archéologues ont trouvé des tours de potier vieux de 5 500 ans en Mésopotamie, et les gens ont ajouté des essieux pour les charrettes quelques siècles plus tard!", "🚇 Le métro de Londres (« the Tube ») a ouvert en 1863 comme premier chemin de fer souterrain pour passagers au monde — et ses premiers trains crachaient carrément de la vapeur sous terre!", "🛶 Les anciens navigateurs polynésiens traversaient des milliers de kilomètres de l'océan Pacifique dans des pirogues à double coque en se guidant uniquement avec les étoiles, la houle et le vol des oiseaux — sans aucune boussole!", "🔋 Les trains électriques modernes utilisent le « freinage régénératif » : quand le train ralentit, ses moteurs tournent à l'envers comme des génératrices et renvoient de l'électricité dans les fils!", "🚁 Contrairement aux avions qui ont besoin de longues pistes, les hélicoptères créent de la portance en faisant tourner des pales en forme d'ailes : ça leur permet de faire du surplace ou d'atterrir sur de minuscules sommets de montagne."], "reveals": [["Pourquoi les trains n'ont-ils pas de volant?", "Parce que les trains ne tournent pas avec un volant : leurs roues suivent les rails! Les rails guident chaque virage, donc le conducteur contrôle surtout la vitesse. C'est pour ça qu'un train ne peut pas dévier pour éviter un obstacle!"], ["Comment les avions restent-ils dans les airs?", "Les ailes ont une forme spéciale pour que l'air passe plus vite par-dessus que par-dessous, ce qui crée de la portance. C'est le même truc que quand tu sors ta main par la fenêtre d'une auto et que tu la sens poussée vers le haut!"], ["Quand la première auto à essence a-t-elle été construite?", "Karl Benz a construit la première voiture pratique à essence en 1886 : elle n'avait que 3 roues et roulait à une vitesse maximale d'environ 16 km/h!"], ["Pourquoi les roues de train sont-elles légèrement en forme de cône au lieu d'être des cylindres plats?", "Cette forme effilée très astucieuse permet à la roue extérieure de rouler sur une partie plus large du cône dans un virage, si bien que les deux roues rigides tournent naturellement dans les courbes sans grincer!"], ["Comment d'immenses navires cargo faits d'acier lourd font-ils pour flotter sur l'eau?", "Même si l'acier solide coule, la coque creuse du navire emprisonne énormément d'air, ce qui rend sa densité moyenne plus légère que l'eau : le bateau déplace un poids d'eau égal à son propre poids!"]], "deep_dive": [["La physique des roues coniques de train", "Les roues gauche et droite d'un train sont fixées sur un même essieu rigide et doivent donc tourner exactement à la même vitesse — un vrai casse-tête dans un virage où le rail extérieur est plus long! Les ingénieurs ont réglé le problème avec des roues coniques : quand l'essieu se décale un peu vers l'extérieur en tournant, la roue extérieure roule sur un plus grand diamètre et parcourt plus de distance à chaque tour."], ["Le freinage régénératif : retransformer le mouvement en énergie", "Un frein d'auto ordinaire gaspille l'énergie du mouvement en chaleur dans les plaquettes de frein. Les trains et les véhicules électriques transforment leurs moteurs en génératrices pendant le freinage : les roues qui tournent font passer des aimants devant des bobines de cuivre, créant une résistance qui ralentit le véhicule tout en rechargeant la batterie ou le réseau électrique!"]], "quiz": [["À quelle vitesse le train le plus rapide peut-il aller?", ["603 km/h", "300 km/h", "1 000 km/h"], 0], ["Quelle est la machine la plus efficace jamais inventée?", ["La bicyclette", "La voiture", "L'avion"], 0], ["Pourquoi les trains n'ont-ils pas de volant?", ["Les rails guident chaque virage", "Le conducteur tourne avec un bouton", "Ils n'en ont pas besoin"], 0], ["Qu'est-ce que le « freinage régénératif » dans les trains et les voitures électriques?", ["Transformer le mouvement du véhicule en électricité lorsqu'il ralentit", "Ajouter des pneus en caoutchouc supplémentaires sur le toit", "Utiliser des parachutes au lieu de plaquettes de frein"], 0], ["Comment les anciens navigateurs polynésiens ont-ils réussi à traverser le Pacifique sans boussole magnétique?", ["Ils naviguaient grâce aux étoiles, aux vagues de l'océan et aux oiseaux marins", "Ils suivaient des rails de chemin de fer sous-marins", "Ils utilisaient des satellites GPS"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What kind of animal was a mosasaur?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A giant sea lizard</button>
-          <button class="quiz-opt" type="button">A whale</button>
-          <button class="quiz-opt" type="button">A shark</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A giant sea lizard</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A whale</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A shark</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How big were megalodon&#x27;s teeth?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About the size of your hand</button>
-          <button class="quiz-opt" type="button">Tiny</button>
-          <button class="quiz-opt" type="button">Bigger than a car</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About the size of your hand</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Tiny</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Bigger than a car</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What do plesiosaur fossils remind people of?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The Loch Ness Monster</button>
-          <button class="quiz-opt" type="button">Dragons</button>
-          <button class="quiz-opt" type="button">Cats</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Loch Ness Monster</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Dragons</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Cats</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why do scientists mostly find Megalodon teeth instead of full skeletons?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Its skeleton was made of soft cartilage that rarely fossilises</button>
-          <button class="quiz-opt" type="button">Megalodon had no bones anywhere in its jaw</button>
-          <button class="quiz-opt" type="button">Other sharks dissolved its bones</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Its skeleton was made of soft cartilage that rarely fossilises</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Megalodon had no bones anywhere in its jaw</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Other sharks dissolved its bones</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Were plesiosaurs and mosasaurs true dinosaurs?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Yes, they were swimming dinosaurs</button>
-          <button class="quiz-opt" type="button" data-correct>No, they were marine reptiles from separate groups</button>
-          <button class="quiz-opt" type="button">They were giant prehistoric amphibians</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Yes, they were swimming dinosaurs</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>No, they were marine reptiles from separate groups</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">They were giant prehistoric amphibians</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../endangered/index.html">⬅️ 🐼 Endangered Animals</a>
+    <a class="nav-pill" href="../endangered/index.html" data-nav-slug="endangered" data-nav-dir="prev" data-nav-emoji="🐼">⬅️ 🐼 Endangered Animals</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../transport/index.html">🚂 Transport Machines ➡️</a>
+    <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="next" data-nav-emoji="🚂">🚂 Transport Machines ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les monstres marins préhistoriques", "intro_title": "Des créatures des anciennes profondeurs", "facts": ["🦕 Les mosasaures étaient des lézards marins géants — certains devenaient plus longs qu'un autobus scolaire, plus de 15 mètres !", "🐚 Les ammonites étaient des animaux à coquille en spirale apparentés aux calmars modernes, nageant dans les mers pendant 300 millions d'années.", "🦈 Le mégalodon était un requin géant avec des dents aussi grandes que ta main.", "🌊 Les plésiosaures avaient de longs cous et quatre nageoires — comme le monstre du Loch Ness en vrai !", "💎 Les fossiles de ces reptiles marins se trouvent aujourd'hui sur les flancs de montagnes, laissés par d'anciennes mers peu profondes.", "🫧 Les mosasaures respiraient de l'air comme les dauphins et devaient remonter à la surface pour respirer.", "🐬 Les ichtyosaures étaient des reptiles marins préhistoriques qui ressemblaient beaucoup aux dauphins, donnaient naissance à des bébés vivants sous l'eau et avaient d'immenses yeux pour chasser dans les profondeurs sombres !", "🐚 Le Cameroceras était un cousin préhistorique du calmar qui vivait il y a plus de 450 millions d'années dans une coquille droite en forme de cône aussi longue qu'un petit autobus !", "🦈 Le Dunkleosteus était un poisson préhistorique cuirassé muni de lames osseuses broyeuses à la place des dents qui pouvaient claquer en une fraction de seconde !", "🦖 Le Spinosaurus avait une voile géante sur le dos et des os denses et lourds comme ceux d'un manchot pour l'aider à plonger et chasser des poissons géants dans les rivières anciennes !", "🦂 Des scorpions de mer géants (euryptérides) nageaient dans les océans avant même l'existence des dinosaures, et les plus grands dépassaient la taille d'un humain adulte !"], "reveals": [["Le monstre du Loch Ness a-t-il existé ?", "Probablement un phoque ! Mais la célèbre photo de 1933 montrait quelque chose de long avec une bosse — les gens en débattent encore."], ["Que mangeaient les mosasaures ?", "Presque de tout ! Les fossiles montrent qu'ils croquaient des poissons, des reptiles plus petits et même d'autres mosasaures."], ["Qu'est-il arrivé aux monstres marins ?", "Il y a environ 66 millions d'années, la même catastrophe d'astéroïde qui a mis fin aux dinosaures a aussi fait disparaître les grands reptiles marins."], ["Les mosasaures et les plésiosaures étaient-ils vraiment des dinosaures ?", "Non ! Les dinosaures étaient des reptiles terrestres avec des pattes droites sous le corps. Les mosasaures, plésiosaures et ichtyosaures étaient des groupes distincts de reptiles marins qui ont développé des nageoires pour régner sur les océans !"], ["Comment les plésiosaures nageaient-ils avec quatre nageoires ?", "Contrairement aux tortues marines qui avancent surtout avec leurs deux nageoires avant, les plésiosaures battaient leurs quatre nageoires en forme d'ailes dans un « vol » sous-marin rythmé !"]], "deep_dive": [["L'évolution convergente (pourquoi les ichtyosaures ressemblaient aux dauphins)", "Les ichtyosaures étaient des reptiles, les dauphins sont des mammifères et les requins sont des poissons — pourtant, tous trois ont développé un corps fuselé en torpille, une nageoire dorsale et une queue en croissant ! Quand des animaux sans lien de parenté affrontent le même défi physique (avancer vite dans l'eau dense), l'évolution arrive souvent au même design d'ingénierie."], ["Comment les scientifiques estiment la taille du mégalodon à partir de ses dents", "Le squelette d'un requin est fait de cartilage mou, qui ne se fossilise presque jamais, donc on retrouve surtout les dents d'émail dur et de rares vertèbres du mégalodon. En comparant la taille et la forme des dents à celles des grands requins blancs modernes, les scientifiques estiment que le mégalodon mesurait environ 15 à 20 mètres de long !"]], "quiz": [["Quel genre d'animal était un mosasaure ?", ["Un lézard marin géant", "Une baleine", "Un requin"], 0], ["Quelle taille avaient les dents du mégalodon ?", ["À peu près la taille de ta main", "Minuscules", "Plus grandes qu'une auto"], 0], ["À quoi les fossiles de plésiosaure font-ils penser aux gens ?", ["Au monstre du Loch Ness", "À des dragons", "À des chats"], 0], ["Pourquoi trouve-t-on surtout des dents de mégalodon au lieu de squelettes complets ?", ["Son squelette était fait de cartilage mou qui se fossilise rarement", "Le mégalodon n'avait aucun os dans sa mâchoire", "D'autres requins dissolvaient ses os"], 0], ["Les plésiosaures et les mosasaures étaient-ils de vrais dinosaures ?", ["Oui, c'étaient des dinosaures nageurs", "Non, c'étaient des reptiles marins de groupes distincts", "C'étaient des amphibiens géants préhistoriques"], 1]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

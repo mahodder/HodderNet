@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,41 +74,41 @@
         <div class="quiz-item">
           <p class="quiz-q">How many stone blocks are in the Great Pyramid?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>About 2.3 million</button>
-          <button class="quiz-opt" type="button">About 100</button>
-          <button class="quiz-opt" type="button">About one thousand</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 2.3 million</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">About 100</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">About one thousand</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What river did civilisation grow beside?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The Nile</button>
-          <button class="quiz-opt" type="button">The Amazon</button>
-          <button class="quiz-opt" type="button">The Thames</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Nile</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Amazon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The Thames</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What were Egyptian picture symbols called?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Hieroglyphs</button>
-          <button class="quiz-opt" type="button">Runes</button>
-          <button class="quiz-opt" type="button">Braille</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Hieroglyphs</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Runes</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Braille</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What natural mineral salt did Egyptians use to dry out mummies?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Seaweed</button>
-          <button class="quiz-opt" type="button" data-correct>Natron</button>
-          <button class="quiz-opt" type="button">Chalk</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Seaweed</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Natron</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Chalk</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which ancient Egyptian board game used throw-sticks instead of dice?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Senet</button>
-          <button class="quiz-opt" type="button">Chess</button>
-          <button class="quiz-opt" type="button">Checkers</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Senet</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Chess</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Checkers</button>
           </div>
         </div>
     </div>
@@ -117,12 +118,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../rocket-launch-sim/index.html">⬅️ 🛰️ Rocket Orbit Simulator</a>
+    <a class="nav-pill" href="../rocket-launch-sim/index.html" data-nav-slug="rocket-launch-sim" data-nav-dir="prev" data-nav-emoji="🛰️">⬅️ 🛰️ Rocket Orbit Simulator</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../ancient-rome/index.html">🏛️ Ancient Rome ➡️</a>
+    <a class="nav-pill" href="../ancient-rome/index.html" data-nav-slug="ancient-rome" data-nav-dir="next" data-nav-emoji="🏛️">🏛️ Ancient Rome ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "L'Égypte ancienne", "intro_title": "Pharaons, pyramides et secrets du désert", "facts": ["🔺 La Grande Pyramide de Gizeh a été la plus haute construction sur Terre pendant près de 4 000 ans — et elle a été bâtie avec environ 2,3 millions de blocs de pierre!", "📜 Les Égyptiens écrivaient avec des hiéroglyphes — des symboles en images peints sur les murs ou tracés sur des feuilles de papyrus.", "🐈 Les chats étaient adorés en Égypte! Couper les moustaches d'un chat était même interdit par la loi tellement cela rendait la famille triste.", "👑 Le roi Toutânkhamon est devenu pharaon vers l'âge de 9 ans seulement — et son masque d'or est célèbre partout dans le monde.", "🌊 Le fleuve Nil débordait chaque année en laissant une riche terre noire fertile — c'est pourquoi les Égyptiens ont bâti leur civilisation tout le long de ses rives.", "🦷 Les Égyptiens utilisaient parfois des dents en or et en pierre pour leurs momies — et ils figuraient parmi les premiers à fabriquer des pâtes semblables au dentifrice!", "🔨 La Grande Pyramide n'a pas été bâtie par des esclaves : des archéologues ont découvert des villages d'ouvriers où des bâtisseurs qualifiés mangeaient du bœuf de qualité, recevaient des soins médicaux et peignaient fièrement le nom de leur équipe sur les blocs!", "🎲 Les anciens Égyptiens aimaient tellement les jeux de société qu'ils les enterraient dans les tombeaux! L'un de leurs préférés, le senet, a plus de 5 000 ans et utilisait des bâtonnets plats à lancer au lieu de dés modernes.", "👑 La reine Hatchepsout a régné sur l'Égypte comme pharaon à part entière pendant plus de 20 ans et portait même la fausse barbe cérémonielle sur ses statues pour que tout le monde reconnaisse son autorité royale!", "📐 Les scribes résolvaient des problèmes d'algèbre et de géométrie sur le papyrus mathématique de Rhind il y a près de 3 600 ans — calculant même l'aire des triangles et le volume de silos à grains ronds!", "⏰ Les Égyptiens divisaient le jour en 12 heures grâce à des cadrans solaires à ombre, et la nuit en 12 heures à l'aide d'horloges à eau en pierre appelées clepsydres qui gouttaient régulièrement dans le noir."], "reveals": [["Pourquoi enveloppait-on les momies dans des bandelettes?", "Les Égyptiens croyaient que la vie après la mort était réelle, alors ils préservaient soigneusement les corps avec des centaines de mètres de bandelettes de lin et des amulettes glissées entre les couches."], ["Quelle hauteur faisait la Grande Pyramide lors de sa construction?", "Environ 148 mètres — aussi haute qu'un édifice de 45 étages! Elle a perdu sa pointe au fil des siècles à cause du vent et du sable."], ["Qu'utilisaient les Égyptiens en guise de papier?", "Du papyrus! Un roseau qui poussait le long du Nil, pressé et séché en feuilles — notre mot « papier » vient d'ailleurs de là."], ["Comment les médecins égyptiens soignaient-ils les coupures et les infections?", "Avec du miel et du pain moisi! Sans connaître les bactéries ni la pénicilline, ils avaient découvert par hasard de vrais antiseptiques naturels qui aidaient à stopper les infections."], ["Pourquoi les pharaons portaient-ils une fausse barbe?", "Même les femmes pharaons comme Hatchepsout attachaient une barbe tressée en métal ou en bois parce que c'était un symbole sacré qui reliait le souverain aux dieux."], ["Comment les Égyptiens multipliaient-ils les nombres sans tables de multiplication?", "Par de savants doublements! Pour calculer 13 × 24, un scribe doublait 24 à répétition (1×, 2×, 4×, 8×) et additionnait les rangées dont les multiplicateurs donnaient 13 (1 + 4 + 8)."]], "deep_dive": [["Cléopâtre et le renversement du temps", "L'Égypte ancienne a duré SI longtemps que la reine Cléopâtre (qui vivait vers 50 avant notre ère) a vécu plus près dans le temps de l'invention du iPhone et des premiers pas sur la Lune que de la construction de la Grande Pyramide (vers 2560 avant notre ère)!"], ["La clé de la pierre de Rosette", "Pendant plus de 1 400 ans, personne ne savait lire les hiéroglyphes — jusqu'à ce que des soldats trouvent la pierre de Rosette en 1799 avec le même message gravé en trois écritures, permettant à Jean-François Champollion de percer le mystère en 1822."], ["Fractions unitaires égyptiennes et l'Œil d'Horus", "Les scribes égyptiens n'écrivaient presque que des fractions avec un 1 au numérateur (comme 1/2, 1/4 et 1/8), écrivant 3/4 comme 1/2 + 1/4! Une légende plus tardive associa les parties du symbole de l'Œil d'Horus à 1/2, 1/4, 1/8, 1/16, 1/32 et 1/64 — dont le total donne 63/64."], ["Comment la momification utilisait la chimie", "Les embaumeurs n'utilisaient pas de simple sel de table : ils recouvraient les corps de natron pendant environ 40 jours au cours d'un rituel de 70 jours. Le natron est un mélange naturel de bicarbonate et de carbonate de sodium issu de lacs asséchés qui aspirait l'humidité et bloquait les bactéries."]], "quiz": [["Combien de blocs de pierre composent la Grande Pyramide?", ["Environ 2,3 millions", "Environ 100", "Environ mille"], 0], ["Au bord de quel fleuve la civilisation égyptienne s'est-elle développée?", ["Le Nil", "L'Amazone", "La Tamise"], 0], ["Comment s'appelaient les symboles en images des Égyptiens?", ["Des hiéroglyphes", "Des runes", "Du braille"], 0], ["Quel sel minéral naturel les Égyptiens utilisaient-ils pour assécher les momies?", ["Des algues", "Du natron", "De la craie"], 1], ["Quel jeu de société de l'Égypte ancienne utilisait des bâtonnets à lancer au lieu de dés?", ["Le senet", "Les échecs", "Les dames"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

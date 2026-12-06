@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -71,41 +72,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What is the biggest animal in the world?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Elephant</button>
-          <button class="quiz-opt" type="button" data-correct>Blue whale</button>
-          <button class="quiz-opt" type="button">Giraffe</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Elephant</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Blue whale</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Giraffe</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How many hearts does an octopus have?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">One</button>
-          <button class="quiz-opt" type="button">Two</button>
-          <button class="quiz-opt" type="button" data-correct>Three</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">One</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Two</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Three</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What do we call a group of fish?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>A school</button>
-          <button class="quiz-opt" type="button">A herd</button>
-          <button class="quiz-opt" type="button">A flock</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A school</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">A herd</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">A flock</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What gives an octopus&#x27;s blood its blue colour?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Copper-based hemocyanin</button>
-          <button class="quiz-opt" type="button">Swallowed blue algae</button>
-          <button class="quiz-opt" type="button">Extra oxygen bubbles</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Copper-based hemocyanin</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Swallowed blue algae</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Extra oxygen bubbles</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What do pufferfish fill their stomachs with to puff up underwater?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Air bubbles</button>
-          <button class="quiz-opt" type="button">Sand</button>
-          <button class="quiz-opt" type="button" data-correct>Water</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0">Air bubbles</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Sand</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Water</button>
           </div>
         </div>
     </div>
@@ -115,12 +116,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../farm-animals/index.html">⬅️ 🚜 Farm Animals</a>
+    <a class="nav-pill" href="../farm-animals/index.html" data-nav-slug="farm-animals" data-nav-dir="prev" data-nav-emoji="🚜">⬅️ 🚜 Farm Animals</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../dinosaurs/index.html">🦖 Dinosaurs ➡️</a>
+    <a class="nav-pill" href="../dinosaurs/index.html" data-nav-slug="dinosaurs" data-nav-dir="next" data-nav-emoji="🦖">🦖 Dinosaurs ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les créatures de l'océan", "intro_title": "De merveilleux amis des profondeurs", "facts": ["🐋 Le rorqual bleu (baleine bleue) est le plus gros animal ayant JAMAIS existé — son cœur à lui seul a la taille d'une petite auto !", "🐬 Les dauphins dorment avec une moitié de leur cerveau à la fois, pour ne jamais arrêter complètement de respirer.", "🐙 Une pieuvre a trois cœurs et du sang bleu !", "🐢 Les tortues marines peuvent vivre plus de 100 ans et se souviennent de l'endroit où elles sont nées.", "🦈 Les requins existaient avant les arbres ! Ils nagent dans les océans depuis environ 450 millions d'années.", "🪼 Un groupe de poissons s'appelle un « banc » — ils nagent ensemble pour se protéger.", "🦞 Les homards continuent de grandir toute leur vie et goûtent leur nourriture grâce à de minuscules poils sensoriels sur leurs pattes !", "🦭 Les loutres de mer se tiennent parfois les pattes en dormant sur le dos pour que les courants marins ne les séparent pas !", "🐡 Les poissons-globes ne se gonflent pas d'air sous l'eau — ils avalent d'énormes gorgées d'eau dans leur estomac extensible pour devenir une boule pleine de piquants !", "🦑 Les calmars géants ont des yeux grands comme des assiettes — parmi les plus grands yeux du règne animal — pour capter les faibles lueurs dans les grands fonds !", "🪸 Les récifs coralliens ressemblent à des roches colorées, mais chaque récif est en fait bâti par des milliers de minuscules animaux vivants appelés polypes coralliens !"], "reveals": [["Que mangent les baleines ?", "Les baleines à fanons mangent de minuscules animaux appelés krill — elles avalent d'immenses gorgées d'eau et filtrent leur nourriture grâce à des lames dans leur bouche."], ["Pourquoi les poissons ne deviennent-ils pas trempés ?", "Les poissons sont recouverts d'écailles glissantes qui gardent l'eau hors de leur peau et les aident à nager tout en douceur."], ["Quelle est la profondeur de l'océan ?", "L'endroit le plus profond, la fosse des Mariannes, est plus profond que le mont Everest n'est haut. Un sous-marin pourrait reposer au fond et le sommet de l'Everest serait encore très loin au-dessus !"], ["Comment les poissons des abysses produisent-ils leur propre lumière ?", "Grâce à une réaction chimique appelée bioluminescence ! Des molécules spéciales dans leur corps se mélangent à l'oxygène pour produire une lueur bleu-vert, ce qui les aide à attirer des proies ou à envoyer des signaux à leurs amis dans le noir total."], ["Comment la crevette-mante peut-elle frapper si fort ?", "Ses pattes en forme de massue emmagasinent de l'énergie comme un ressort tendu et jaillissent plus vite qu'une balle de fusil — créant de minuscules bulles d'onde de choc qui implosent avec un éclair de lumière et de chaleur !"]], "deep_dive": [["Les cheminées hydrothermales et la chimiosynthèse", "À des kilomètres sous la lumière du soleil, des vers tubicoles géants et des crabes yétis prospèrent autour de cheminées volcaniques à 400 °C au fond de la mer grâce à des bactéries qui transforment le sulfure d'hydrogène en nourriture — prouvant que la vie n'a même pas besoin du soleil !"], ["Pourquoi le sang de la pieuvre est bleu (l'hémocyanine)", "Le sang humain est rouge parce que notre protéine qui transporte l'oxygène, l'hémoglobine, utilise du fer. Les pieuvres, les calmars et les limules utilisent plutôt une protéine à base de cuivre appelée hémocyanine — qui devient bleu vif lorsqu'elle transporte de l'oxygène et fonctionne particulièrement bien dans les eaux profondes glaciales et pauvres en oxygène !"], ["L'écholocation chez les dauphins et les baleines", "Comme la lumière du soleil disparaît vite sous l'eau alors que le son voyage quatre fois plus vite dans l'eau que dans l'air, les baleines à dents envoient des clics rapides et écoutent les échos qui rebondissent — construisant une image sonore en 3D très précise des poissons cachés même sous le sable !"]], "quiz": [["Quel est le plus gros animal du monde ?", ["L'éléphant", "Le rorqual bleu", "La girafe"], 1], ["Combien de cœurs une pieuvre a-t-elle ?", ["Un", "Deux", "Trois"], 2], ["Comment appelle-t-on un groupe de poissons ?", ["Un banc", "Un troupeau", "Une nuée"], 0], ["Qu'est-ce qui donne au sang de la pieuvre sa couleur bleue ?", ["L'hémocyanine à base de cuivre", "Des algues bleues avalées", "Des bulles d'oxygène en trop"], 0], ["Avec quoi les poissons-globes remplissent-ils leur estomac pour se gonfler sous l'eau ?", ["Des bulles d'air", "Du sable", "De l'eau"], 2]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

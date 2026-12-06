@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <span class="cat-chip" data-cat-id="people">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -78,13 +79,16 @@
     <div class="quiz-score" id="feel-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../chiptune-synth/index.html">⬅️ 🎹 8-Bit Chiptune Sequencer</a>
+    <a class="nav-pill" href="../chiptune-synth/index.html" data-nav-slug="chiptune-synth" data-nav-dir="prev" data-nav-emoji="🎹">⬅️ 🎹 8-Bit Chiptune Sequencer</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../empathy/index.html">🤝 Empathy &amp; Understanding ➡️</a>
+    <a class="nav-pill" href="../empathy/index.html" data-nav-slug="empathy" data-nav-dir="next" data-nav-emoji="🤝">🤝 Empathy &amp; Understanding ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les grandes émotions", "intro_title": "Des outils pour quand les émotions semblent ÉNORMES", "facts": ["🌬️ La « respiration carrée » — inspirer pendant 4 secondes, retenir 4 secondes, expirer 4 secondes, retenir 4 secondes — dit à ton corps qu'il est en sécurité pour se calmer!", "🌊 Les grandes émotions sont comme des vagues de l'océan : elles montent haut, atteignent un sommet, puis redescendent toujours.", "🦁 Être brave ne veut pas dire ne jamais avoir peur : ça veut dire faire quelque chose de gentil ou d'important même quand ton ventre fait des nœuds!", "🎨 Dessiner, danser ou serrer un coussin sont de super façons de laisser sortir une grande énergie en toute sécurité.", "🫂 Parler à un adulte ou à un ami de confiance coupe un souci en deux : tu n'as jamais à porter une grosse émotion tout seul.", "🌱 Être fier d'avoir fait de ton mieux (même quand tu fais une erreur!) aide ton cerveau à devenir plus fort.", "🧠 Ton cerveau possède une minuscule sonnette d'alarme en forme d'amande appelée l'amygdale : quand tu as peur ou que tu te sens dépassé, elle sonne vite pour te protéger avant même que ton cerveau qui réfléchit ait compris!", "🌡️ Les psychologues appellent le juste milieu entre « trop ennuyé » et « trop dépassé » ta « fenêtre de tolérance » : c'est la zone calme où ton cerveau apprend et joue le mieux.", "🎧 Écouter une musique douce et régulière à environ 60 battements par minute peut doucement encourager ton cœur et ta respiration à ralentir eux aussi.", "✍️ Écrire ou dessiner ce qui t'inquiète pendant juste quelques minutes libère de l'espace dans ta mémoire de travail, ce qui aide à mieux te concentrer sur l'école ou les jeux.", "🐢 Tout comme les tortues rentrent dans leur carapace pour recharger leurs batteries, prendre une pause sensorielle dans un endroit calme et tamisé aide à apaiser un système nerveux surchargé."], "reveals": [["Que puis-je faire quand je me sens vraiment en colère?", "Essaie d'appuyer sur « pause »! Prends trois grandes respirations de dragon, va dans un coin tranquille ou compte à rebours à partir de 10 avant de parler."], ["Est-ce correct de se sentir gêné ou inquiet?", "Tout à fait! Presque tout le monde se sent timide dans de nouveaux endroits. Commencer par un tout petit pas — comme un signe de la main ou un sourire — devient plus facile chaque fois."], ["Pourquoi les erreurs sont-elles si frustrantes?", "Parce que ça te tient à cœur de bien faire! Chaque scientifique, athlète et artiste fait des centaines d'erreurs en apprenant quelque chose de nouveau."], ["Pourquoi ton cœur bat-il fort et ton visage devient-il chaud quand tu es gêné ou fâché?", "Le système d'alerte de ton corps libère une petite bouffée d'adrénaline qui envoie plus de sang à tes muscles et à ta peau pour te préparer à agir — même si le « danger » est juste un moment gênant!"], ["Peut-on ressentir deux émotions opposées exactement en même temps?", "Oui! Les psychologues appellent ça des « émotions mixtes » — comme se sentir à la fois super excité ET nerveux avant ta première journée dans un nouveau club ou avant de monter sur scène."]], "deep_dive": [["Le modèle de la main du cerveau", "Le neuroscientifique Dan Siegel explique les grandes émotions avec ta main : replie ton pouce dans ta paume (c'est ton amygdale émotionnelle) et referme tes doigts par-dessus (c'est ton cortex préfrontal, le sage résolveur de problèmes). Quand tu es très fâché ou bouleversé, tu « ouvres ton couvercle » : tes doigts se relèvent d'un coup, et te calmer aide à les refermer doucement!"], ["Pourquoi l'eau froide calme un cœur qui bat vite", "T'asperger les joues et le front d'eau fraîche déclenche le réflexe d'immersion des mammifères! Des capteurs dans ton visage envoient un signal le long du nerf vague qui ralentit naturellement les battements du cœur et sort ton système nerveux du mode panique."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 <script>
 (function(){
   var zones={

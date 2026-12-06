@@ -13,6 +13,7 @@ import build
 import content_data
 import elements_data
 import facts_data
+import i18n_fr
 import whats_new_data
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,6 +157,8 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "chiptune-lab.js"),
             os.path.join(ROOT, "assets", "bridge-builder.js"),
             os.path.join(ROOT, "assets", "lego-gears.js"),
+            os.path.join(ROOT, "assets", "i18n.js"),
+            os.path.join(ROOT, "assets", "i18n-fr.js"),
         ]
         for path in files_to_check:
             with open(path, encoding="utf-8") as fh:
@@ -214,6 +217,20 @@ class TestHodderNet(unittest.TestCase):
             portal = fh.read()
         self.assertIn('id="whats-new-card"', portal)
         self.assertIn(build.esc(whats_new_data.WHATS_NEW[0]["title"]), portal)
+
+    def test_bilingual_fr_ca_coverage(self):
+        """Every site and all 118 elements must have complete Canadian French (fr-CA) translations."""
+        for site in content_data.SITES:
+            slug = site["slug"]
+            self.assertIn(slug, i18n_fr.SITES_FR, f"Missing fr-CA translation for site '{slug}'")
+            fr = i18n_fr.SITES_FR[slug]
+            self.assertTrue(fr.get("title"), f"{slug}: missing fr-CA title")
+            self.assertEqual(len(fr.get("facts", [])), len(site["facts"]), f"{slug}: fr-CA facts count mismatch")
+            self.assertEqual(len(fr.get("reveals", [])), len(site["reveals"]), f"{slug}: fr-CA reveals count mismatch")
+            self.assertEqual(len(fr.get("deep_dive", [])), len(site.get("deep_dive", [])), f"{slug}: fr-CA deep_dive count mismatch")
+            self.assertEqual(len(fr.get("quiz", [])), len(site.get("quiz", [])), f"{slug}: fr-CA quiz count mismatch")
+        self.assertEqual(len(i18n_fr.ELEMENTS_FR), 118, "All 118 elements must have fr-CA translations")
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "i18n-fr.js")))
 
     def test_fact_machine_data_integrity(self):
         self.assertGreaterEqual(len(facts_data.FACTS), 1126)

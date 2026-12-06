@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <span class="cat-chip" data-cat-id="science">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -80,13 +81,16 @@
     <div class="fact" id="orr-info" style="text-align:center"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../bridge-builder/index.html">⬅️ 🌉 Bridge Builder Physics Lab</a>
+    <a class="nav-pill" href="../bridge-builder/index.html" data-nav-slug="bridge-builder" data-nav-dir="prev" data-nav-emoji="🌉">⬅️ 🌉 Bridge Builder Physics Lab</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../weather/index.html">⛈️ Weather &amp; Storms ➡️</a>
+    <a class="nav-pill" href="../weather/index.html" data-nav-slug="weather" data-nav-dir="next" data-nav-emoji="⛈️">⛈️ Weather &amp; Storms ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Le Système solaire", "intro_title": "Notre voisinage dans l'espace", "facts": ["☀️ Le Soleil est si grand que 1,3 million de Terres pourraient entrer à l'intérieur !", "🪐 Jupiter est la plus grande planète — c'est une boule géante de gaz avec une tempête appelée la Grande Tache rouge qui fait rage depuis des centaines d'années.", "🌙 Une journée sur Vénus dure plus longtemps qu'une année sur Vénus — elle tourne très lentement et à l'envers !", "🚀 Les astronautes sur la Lune devaient rebondir en marchant parce que la gravité là-bas est beaucoup plus faible que sur Terre.", "❄️ Il existe une planète naine glacée appelée Pluton — et une autre planète naine appelée Éris qui est encore plus loin.", "🌟 La lumière du Soleil met 8 minutes pour atteindre la Terre — mais elle voyage à 300 000 kilomètres par seconde !", "🪐 Saturne est surtout faite de gaz légers d'hydrogène et d'hélium — sa densité moyenne est plus faible que celle de l'eau, ce qui veut dire que dans un océan assez géant, Saturne flotterait !", "☄️ La comète de Halley passe près de la Terre environ tous les 76 ans — les observateurs du ciel notent sa queue brillante depuis plus de deux mille ans !", "🌑 Mercure n'a presque pas d'atmosphère pour retenir la chaleur, donc son côté ensoleillé peut rôtir à 430 °C pendant que son côté plongé dans la nuit descend à -180 °C !", "🌋 Io, une des lunes de Jupiter, est le monde le plus volcaniquement actif du Système solaire — comprimé et réchauffé par l'immense gravité de Jupiter !", "🧊 Europe, une autre lune de Jupiter, cache un océan d'eau liquide salée sous sa croûte de glace fissurée, contenant plus de deux fois plus d'eau que tous les océans de la Terre !"], "reveals": [["Pourquoi Mars est-elle rouge ?", "Mars est recouverte de poussière rouillée — la rouille de fer donne à toute la planète sa couleur rougeâtre."], ["Qu'est-ce que la Voie lactée ?", "Notre galaxie ! Elle contient des centaines de milliards d'étoiles, et notre Soleil n'est que l'une d'entre elles."], ["Pèserais-tu moins lourd sur d'autres planètes ?", "Oui ! Sur Jupiter tu pèserais 2,5 fois plus lourd, mais sur la Lune seulement un sixième de ton poids sur Terre."], ["Pourquoi le Soleil continue-t-il de briller sans s'éteindre vite ?", "Le Soleil ne brûle pas comme du bois ! Tout au fond de son noyau, une gravité écrasante fusionne des atomes d'hydrogène en hélium lors d'une réaction appelée fusion nucléaire, libérant une énergie colossale pendant des milliards d'années."], ["De quoi sont vraiment faits les anneaux de Saturne ?", "Pas de cerceaux solides ! Ce sont des milliards de morceaux de glace d'eau et de poussière rocheuse — allant de minuscules grains de sable à des rochers grands comme des maisons — qui tournent tous ensemble autour de Saturne."]], "deep_dive": [["Pluie de diamants sur les géantes de glace", "Tout au fond d'Uranus et de Neptune, la pression est si extrême que les scientifiques pensent que les atomes de carbone sont écrasés en véritables diamants qui tombent en pluie vers le noyau !"], ["Pourquoi l'espace est complètement silencieux", "Le son a besoin d'air ou de matière pour voyager sous forme d'ondes de vibration. Comme l'espace est presque un vide total, même une étoile qui explose ne ferait aucun bruit si tu flottais juste à côté."], ["Le réchauffement par effet de marée sur les lunes de Jupiter", "Sur Terre, la gravité de la Lune tire nos océans pour créer les marées. Autour de Jupiter, une gravité gigantesque tire sur la roche solide d'Io et d'Europe, les déformant et les pétrissant le long d'orbites légèrement ovales — produisant assez de chaleur par friction pour alimenter les volcans d'Io et garder un océan liquide sous la glace d'Europe !"], ["Vitesse orbitale (pourquoi les satellites ne tombent pas)", "Les satellites en orbite SONT en train de tomber vers la Terre à cause de la gravité ! Le truc, c'est qu'ils avancent sur le côté si vite — environ 28 000 km/h pour la Station spatiale internationale — qu'à mesure qu'ils tombent, la surface courbe de la Terre s'abaisse sous eux exactement au même rythme."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 <script>
 (function(){
   var planets=[

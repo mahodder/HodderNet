@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -71,41 +72,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What animal can&#x27;t walk backwards?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The kangaroo</button>
-          <button class="quiz-opt" type="button">The koala</button>
-          <button class="quiz-opt" type="button">The emu</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The kangaroo</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The koala</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The emu</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How many hours a day does a koala sleep?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>20 hours</button>
-          <button class="quiz-opt" type="button">12 hours</button>
-          <button class="quiz-opt" type="button">8 hours</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>20 hours</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">12 hours</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">8 hours</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is Australia&#x27;s national animal?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The kangaroo</button>
-          <button class="quiz-opt" type="button">The koala</button>
-          <button class="quiz-opt" type="button">The emu</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The kangaroo</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The koala</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The emu</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How does a platypus find prey underwater with its eyes, ears, and nostrils closed?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>It senses tiny electrical signals with its bill</button>
-          <button class="quiz-opt" type="button">It shines a glowing light from its tail</button>
-          <button class="quiz-opt" type="button">It uses echolocation clicks like a bat</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>It senses tiny electrical signals with its bill</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">It shines a glowing light from its tail</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">It uses echolocation clicks like a bat</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why was Canberra chosen to be Australia&#x27;s capital city?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>As a compromise between Sydney and Melbourne</button>
-          <button class="quiz-opt" type="button">Because it has the tallest mountain in the world</button>
-          <button class="quiz-opt" type="button">Because it was the very first town built in Australia</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>As a compromise between Sydney and Melbourne</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Because it has the tallest mountain in the world</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Because it was the very first town built in Australia</button>
           </div>
         </div>
     </div>
@@ -115,12 +116,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../transport/index.html">⬅️ 🚂 Transport Machines</a>
+    <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="prev" data-nav-emoji="🚂">⬅️ 🚂 Transport Machines</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../art/index.html">🎨 Art for Kids ➡️</a>
+    <a class="nav-pill" href="../art/index.html" data-nav-slug="art" data-nav-dir="next" data-nav-emoji="🎨">🎨 Art for Kids ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "L'Australie et l'Outback", "intro_title": "Le pays d'en bas est plein de surprises", "facts": ["🦘 Les kangourous ne savent pas marcher à reculons : ils ne peuvent que bondir vers l'avant, ce qui en faisait autrefois un symbole de chance et de progrès!", "🐨 Un koala dort 20 heures par jour — et ses empreintes digitales ressemblent tellement aux nôtres que même des experts peuvent s'y tromper!", "🐜 L'Outback est si sec et sculpté par le vent que certains rochers ressemblent à des champignons : on les appelle des « cheminées de fée » (hoodoos) et ils tiennent en équilibre depuis des milliers d'années.", "🌏 L'Australie est à la fois un pays ET un continent : c'est le seul endroit au monde qui est les deux en même temps.", "🐦 L'oiseau sur la pièce de 10 cents australienne est un oiseau-lyre superbe : un oiseau incroyable qui peut imiter le chant d'autres oiseaux, le bruit d'un appareil photo et même une alarme d'auto!", "🐧 Les manchots pygmées sont les plus petits manchots du monde : gros comme un canard en plastique, ils reviennent sur la plage au crépuscule.", "🦫 L'ornithorynque est l'une des cinq seules espèces de mammifères qui pondent des œufs (les monotrèmes) — et il chasse sous l'eau les yeux fermés grâce à des détecteurs électriques dans son bec de canard!", "🏖️ K'gari (l'île Fraser), au large du Queensland, est la plus grande île de sable du monde : plus de 120 kilomètres de long, avec de grandes forêts tropicales qui poussent directement dans les dunes!", "🪸 S'étirant sur plus de 2 300 kilomètres le long de la côte du Queensland, la Grande Barrière de corail est le plus grand système de récifs coralliens sur Terre et on peut même la voir depuis l'espace!", "🪃 Les boomerangs traditionnels qui reviennent ont des bras courbés comme des ailes d'avion : en tournant, ils créent une portance inégale et une précession gyroscopique qui les font revenir gracieusement vers celui qui les lance!", "🇦🇺 Canberra a été choisie comme capitale de l'Australie en 1908 comme compromis pacifique parce que Sydney et Melbourne voulaient toutes les deux cet honneur!"], "reveals": [["Pourquoi les kangourous sont-ils de si bons sauteurs?", "Leurs grandes pattes arrière fonctionnent comme des ressorts : elles emmagasinent de l'énergie à chaque bond, si bien que plus ils vont vite, moins ils dépensent d'énergie. Un kangourou peut bondir à 55 km/h sans se fatiguer!"], ["À quoi ressemble l'Outback?", "L'Outback est le cœur isolé de l'Australie : de la terre rouge, des horizons tout plats et de minuscules villages. Il couvre 70 % du continent et compte plus de kangourous que d'habitants!"], ["Comment les peuples aborigènes et insulaires du détroit de Torres appellent-ils l'Australie?", "Il existe plus de 250 groupes linguistiques des Premières Nations à travers l'Australie, chacun ayant son propre nom pour sa terre (« Country »)! Leurs histoires et leurs cultures sont les plus anciennes cultures continues sur Terre : plus de 60 000 ans."], ["Pourquoi les wombats font-ils des cacas en forme de cube?!", "Les scientifiques ont découvert que les intestins du wombat ont des parties extensibles et d'autres rigides qui pressent la nourriture en petits cubes bien nets — et les wombats les empilent sur des roches et des bûches pour marquer leur territoire sans qu'ils roulent!"], ["Qu'est-ce que la « barrière à dingos » et pourquoi est-elle si longue?", "Construite dans les années 1880 et s'étendant sur environ 5 600 kilomètres dans le sud de l'Australie, c'est l'une des plus longues clôtures au monde : elle a été bâtie à l'origine pour protéger les troupeaux de moutons contre les dingos sauvages."]], "deep_dive": [["L'Australie bouge de 7 cm chaque année!", "Parce que la plaque tectonique indo-australienne est la plaque continentale la plus rapide sur Terre, l'Australie dérive vers le nord-nord-est d'environ 7 centimètres par an — ce qui a obligé l'Australie à ajuster ses coordonnées GPS de 1,5 mètre en 2016!"], ["Comment un boomerang qui revient vole en cercle", "Chaque bras d'un boomerang a la forme d'une mini aile d'avion! En tournant vers l'avant, le bras du haut fend l'air plus vite que celui du bas, créant plus de portance d'un côté. Comme un objet qui tourne résiste à basculer tout droit — un effet physique appelé précession gyroscopique — cette portance inégale fait doucement tourner le boomerang en une belle boucle horizontale."], ["L'évolution sur une île : pourquoi l'Australie a-t-elle autant de marsupiaux?", "Il y a des dizaines de millions d'années, l'Australie s'est détachée du supercontinent Gondwana et a dérivé toute seule. Pendant que les mammifères placentaires dominaient la plupart des autres continents, les marsupiaux d'Australie (dont les minuscules bébés finissent de grandir dans une poche) ont évolué pour remplir presque tous les rôles, du koala dans les arbres au kangourou sauteur!"]], "quiz": [["Quel animal ne sait pas marcher à reculons?", ["Le kangourou", "Le koala", "L'émeu"], 0], ["Combien d'heures par jour un koala dort-il?", ["20 heures", "12 heures", "8 heures"], 0], ["Quel est l'animal emblème national de l'Australie?", ["Le kangourou", "Le koala", "L'émeu"], 0], ["Comment un ornithorynque trouve-t-il ses proies sous l'eau avec les yeux, les oreilles et les narines fermés?", ["Il capte de minuscules signaux électriques avec son bec", "Il allume une lumière brillante sur sa queue", "Il utilise des clics d'écholocalisation comme une chauve-souris"], 0], ["Pourquoi Canberra a-t-elle été choisie comme capitale de l'Australie?", ["Comme compromis entre Sydney et Melbourne", "Parce qu'elle possède la plus haute montagne du monde", "Parce que c'était la toute première ville bâtie en Australie"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

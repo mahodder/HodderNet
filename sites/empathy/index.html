@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <span class="cat-chip" data-cat-id="people">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What does empathy mean?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Imagining how someone else feels</button>
-          <button class="quiz-opt" type="button">Always agreeing with everyone</button>
-          <button class="quiz-opt" type="button">Ignoring people&#x27;s feelings</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Imagining how someone else feels</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Always agreeing with everyone</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Ignoring people&#x27;s feelings</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which hobby is proven to boost empathy?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Reading stories</button>
-          <button class="quiz-opt" type="button">Staring at a wall</button>
-          <button class="quiz-opt" type="button">Forgetting names</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Reading stories</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Staring at a wall</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Forgetting names</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is a great way to show active listening?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Letting someone finish and asking a kind question</button>
-          <button class="quiz-opt" type="button">Interrupting with your own story</button>
-          <button class="quiz-opt" type="button">Walking away</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Letting someone finish and asking a kind question</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Interrupting with your own story</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Walking away</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why does the white part (sclera) of human eyes help with empathy and teamwork?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>It makes it easy to see where someone is looking</button>
-          <button class="quiz-opt" type="button">It helps us see in total darkness</button>
-          <button class="quiz-opt" type="button">It blocks bright sunlight</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>It makes it easy to see where someone is looking</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">It helps us see in total darkness</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">It blocks bright sunlight</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What is &#x27;cognitive empathy&#x27;?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Understanding what someone else is thinking or experiencing</button>
-          <button class="quiz-opt" type="button">Forgetting your own name</button>
-          <button class="quiz-opt" type="button">Copying someone&#x27;s homework</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Understanding what someone else is thinking or experiencing</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Forgetting your own name</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Copying someone&#x27;s homework</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../feelings/index.html">⬅️ 💗 Big Feelings</a>
+    <a class="nav-pill" href="../feelings/index.html" data-nav-slug="feelings" data-nav-dir="prev" data-nav-emoji="💗">⬅️ 💗 Big Feelings</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../teamwork/index.html">🤝 Teamwork &amp; Cooperation ➡️</a>
+    <a class="nav-pill" href="../teamwork/index.html" data-nav-slug="teamwork" data-nav-dir="next" data-nav-emoji="🤝">🤝 Teamwork &amp; Cooperation ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Empathie et compréhension", "intro_title": "Se mettre dans les souliers de quelqu'un d'autre", "facts": ["👟 L'empathie veut dire imaginer ce que ça fait de marcher dans les souliers d'une autre personne, et voir le monde de son point de vue!", "👀 Les gens montrent leurs émotions autrement qu'avec des mots : des sourcils levés, des bras croisés ou une voix toute douce peuvent tous être des indices.", "📖 Lire des histoires augmente vraiment l'empathie : ça permet à ton cerveau de s'exercer à voir la vie à travers les yeux de différents personnages!", "👂 L'écoute active veut dire regarder la personne qui parle, la laisser finir et lui poser une question gentille sur ce qu'elle vient de partager.", "🐕 Les chiens sont aussi des experts de l'empathie : des études montrent qu'ils viennent souvent consoler les personnes qui pleurent.", "🌈 Deux personnes peuvent vivre exactement le même événement et ressentir des choses complètement différentes — et les deux émotions ont du sens!", "🎭 Les psychologues séparent l'empathie en deux superpouvoirs : l'« empathie cognitive » (deviner ce que quelqu'un pense) et l'« empathie affective » (ressentir un écho de ses émotions).", "🐘 Les éléphants font preuve d'une empathie incroyable : quand un éléphant du troupeau est stressé, les autres s'approchent, le touchent doucement avec leur trompe et font de petits grondements rassurants.", "👁️ Les humains sont les seuls primates avec une sclère blanche bien visible autour de l'iris, ce qui permet de repérer super facilement où quelqu'un regarde et ce qui l'intéresse!", "🐭 Même les rats de laboratoire s'entraident : dans des expériences célèbres, des rats ont appris à ouvrir la porte d'un compagnon coincé et ont même partagé des brisures de chocolat avec lui!", "🌍 Chaque culture enseigne différentes façons d'exprimer ses émotions : s'incliner, soutenir le regard ou rire fort peuvent vouloir dire des choses différentes selon les endroits dans le monde."], "reveals": [["Quelle est la différence entre la sympathie et l'empathie?", "La sympathie, c'est avoir de la peine pour quelqu'un de loin; l'empathie, c'est s'asseoir à côté de lui et essayer de vraiment comprendre ce qu'il ressent."], ["Comment savoir si un ami se sent mis de côté?", "Cherche des indices comme quelqu'un qui reste debout à l'écart ou qui regarde par terre. L'inviter à se joindre à ton jeu peut illuminer toute sa journée!"], ["Pourquoi lire des livres aide-t-il à développer l'empathie?", "Quand tu lis une histoire, ton cerveau s'allume comme si tu vivais toi-même l'aventure du personnage : c'est comme un entraînement pour mieux comprendre les autres."], ["Comment pratiquer l'empathie quand tu n'es pas d'accord avec quelqu'un?", "Essaie le truc de la « version la plus juste » : avant de répondre, répète son idée de la façon la plus claire et gentille possible jusqu'à ce qu'elle dise : « Oui, c'est exactement ça que je veux dire! »"], ["Pourquoi les bébés nouveau-nés pleurent-ils quand ils entendent un autre bébé pleurer?", "Les scientifiques appellent ça la « contagion émotionnelle » : les humains naissent programmés pour capter la détresse des autres, ce qui est la toute première graine de l'empathie!"]], "deep_dive": [["L'empathie cognitive contre l'empathie affective dans le cerveau", "Les imageries cérébrales montrent que comprendre le point de vue de quelqu'un (« empathie cognitive ») utilise des réseaux près du cortex préfrontal et des lobes temporaux, tandis que partager sa peine (« empathie affective ») allume des zones émotionnelles comme l'insula antérieure. Les deux circuits travaillent ensemble quand tu consoles un ami!"], ["L'hypothèse de l'œil coopératif", "Contrairement aux chimpanzés ou aux gorilles, dont les yeux ont une sclère foncée qui cache où ils regardent, les humains ont développé un grand blanc autour de l'iris. Les scientifiques pensent que ça a évolué pour que les membres d'un groupe puissent suivre silencieusement le regard des autres pendant la chasse, le partage et la communication!"]], "quiz": [["Que veut dire l'empathie?", ["Imaginer ce que quelqu'un d'autre ressent", "Toujours être d'accord avec tout le monde", "Ignorer les émotions des gens"], 0], ["Quel passe-temps est reconnu pour stimuler l'empathie?", ["Lire des histoires", "Fixer un mur", "Oublier les prénoms"], 0], ["Quelle est une excellente façon de montrer une écoute active?", ["Laisser quelqu'un finir et poser une question gentille", "Couper la parole avec sa propre histoire", "Partir en marchant"], 0], ["Pourquoi le blanc (la sclère) de l'œil humain aide-t-il à l'empathie et au travail d'équipe?", ["Ça rend facile de voir où quelqu'un regarde", "Ça aide à voir dans le noir complet", "Ça bloque la lumière trop vive du soleil"], 0], ["Qu'est-ce que l'« empathie cognitive »?", ["Comprendre ce qu'une autre personne pense ou vit", "Oublier son propre prénom", "Copier les devoirs de quelqu'un"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

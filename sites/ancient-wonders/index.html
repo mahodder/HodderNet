@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">🏛️ History &amp; World</span>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -73,41 +74,41 @@
         <div class="quiz-item">
           <p class="quiz-q">Which of the Seven Wonders of the Ancient World is still standing today?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The Great Pyramid of Giza</button>
-          <button class="quiz-opt" type="button">The Colossus of Rhodes</button>
-          <button class="quiz-opt" type="button">The Hanging Gardens</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Great Pyramid of Giza</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Colossus of Rhodes</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">The Hanging Gardens</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">How did the Inca hold Machu Picchu&#x27;s giant stone walls together?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Precision interlocking stones with zero mortar</button>
-          <button class="quiz-opt" type="button">Steel bolts</button>
-          <button class="quiz-opt" type="button">Tree sap glue</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Precision interlocking stones with zero mortar</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Steel bolts</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Tree sap glue</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What desert city in Jordan was carved straight into rose-pink cliffs?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Petra</button>
-          <button class="quiz-opt" type="button">Pompeii</button>
-          <button class="quiz-opt" type="button">Babylon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Petra</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Pompeii</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Babylon</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which ancient Roman monument still holds the record for the world&#x27;s largest unreinforced concrete dome?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The Pantheon</button>
-          <button class="quiz-opt" type="button">The Lighthouse of Alexandria</button>
-          <button class="quiz-opt" type="button">Stonehenge</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Pantheon</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Lighthouse of Alexandria</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Stonehenge</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What sticky food ingredient did Ming Dynasty builders mix into mortar on parts of the Great Wall of China?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Sticky rice</button>
-          <button class="quiz-opt" type="button">Honey</button>
-          <button class="quiz-opt" type="button">Olive oil</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sticky rice</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Honey</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Olive oil</button>
           </div>
         </div>
     </div>
@@ -117,12 +118,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../timeline-detective/index.html">⬅️ ⏳ History Timeline Detective</a>
+    <a class="nav-pill" href="../timeline-detective/index.html" data-nav-slug="timeline-detective" data-nav-dir="prev" data-nav-emoji="⏳">⬅️ ⏳ History Timeline Detective</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../world-explorer/index.html">🌍 Interactive World Map ➡️</a>
+    <a class="nav-pill" href="../world-explorer/index.html" data-nav-slug="world-explorer" data-nav-dir="next" data-nav-emoji="🌍">🌍 Interactive World Map ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Merveilles antiques et mégastructures", "intro_title": "Des mégastructures incroyables bâties sans machines modernes!", "facts": ["🏔️ Machu Picchu au Pérou a été construit par les Incas haut dans les montagnes des Andes avec une maçonnerie en pierre sèche de taille (« pierre d’appareil ») — des pierres sculptées avec tant de précision que même une feuille de papier ne passe pas entre elles, avec ZÉRO mortier!", "🪨 Pétra en Jordanie est une ville du désert vieille de 2 000 ans creusée directement dans des falaises de grès rose — équipée de tuyaux en argile cachés et de barrages qui captaient les rares crues éclair du désert!", "🛕 Angkor Vat au Cambodge (bâti vers 1150 de notre ère) est le plus grand monument religieux sur Terre, couvrant 162 hectares — entouré d’immenses douves creusées à la main et de réservoirs!", "☀️ Stonehenge en Angleterre (vers 2500 av. J.-C.) s’aligne avec le lever du soleil au solstice d’été et son coucher au solstice d’hiver — certaines de ses pierres de sarsen de 25 tonnes ont été traînées sur plus de 25 km!", "🗼 Le phare d’Alexandrie dans l’Égypte antique mesurait plus de 100 mètres de haut et utilisait un gigantesque miroir en bronze poli le jour (et un feu rugissant la nuit) pour guider les navires à 50 km de distance!", "🌉 Le pont du Gard en France est un pont-aqueduc romain à 3 étages construit il y a près de 2 000 ans sans mortier — et il tient ENCORE solidement debout aujourd’hui!", "🗼 La Grande Pyramide de Gizeh était à l’origine recouverte de pierres de parement en calcaire blanc de Tourah polies si lisses qu’elle brillait comme un miroir géant sous le soleil du désert — et elle est restée la plus haute structure construite par l’humain pendant plus de 3 800 ans!", "🧱 La Grande Muraille de Chine n’est pas un seul mur, mais un immense réseau de murs, de tours de guet et de postes de signaux s’étendant sur plus de 21 000 km — sous la dynastie Ming, les bâtisseurs ont même mélangé du bouillon de riz gluant au mortier pour le rendre encore plus solide!", "🏛️ Le Parthénon à Athènes paraît parfaitement droit, pourtant presque aucune de ses lignes n’est droite! Les architectes grecs ont légèrement courbé le plancher vers le haut et incliné les colonnes vers l’intérieur pour que le bâtiment n’ait pas l’air affaissé à l’œil humain.", "🏺 Près de Xi’an en Chine, plus de 8 000 soldats de l’armée de terre cuite grandeur nature ont été enterrés vers 210 av. J.-C. pour garder l’empereur Qin Shi Huang — et les archéologues ont découvert que chaque soldat a des traits de visage, des oreilles et des coiffures uniques!", "🏛️ Le Panthéon de Rome possède le plus grand dôme en béton massif non armé du monde (bâti vers 125 de notre ère), avec un puits de lumière ouvert de 9 mètres (« oculus ») au sommet — les bâtisseurs ont allégé le béton près du toit en y mélangeant de la pierre ponce volcanique aérée!", "🗿 Sur Rapa Nui (l’île de Pâques), des sculpteurs polynésiens ont taillé près de 1 000 statues géantes en pierre volcanique appelées moaï — mesurant en moyenne 4 mètres de haut et pesant environ 14 tonnes chacune, certaines coiffées de chapeaux rouges en scories appelés « pukao »!"], "reveals": [["Laquelle des Sept Merveilles du monde antique est encore debout?", "Une SEULE : la Grande Pyramide de Gizeh en Égypte — qui est aussi la plus ancienne des sept (construite vers 2560 av. J.-C.)!"], ["Pourquoi les murs de pierre incas ne se sont-ils pas effondrés pendant les tremblements de terre?", "Parce qu’ils utilisaient des pierres trapézoïdales emboîtées sans mortier — pendant un séisme, les pierres dansent légèrement puis retombent exactement à leur place!"], ["Comment les anciens bâtisseurs soulevaient-ils des blocs de plusieurs tonnes sans grues?", "Une physique astucieuse! Des traîneaux en bois sur du sable mouillé (qui réduit le frottement de moitié!), des rampes de terre, des leviers en bois, des contrepoids et beaucoup de travail d’équipe!"], ["Comment le Colisée romain gardait-il les spectateurs au frais au soleil?", "Des marins de la marine romaine manœuvraient un immense auvent rétractable en toile appelé le « velarium » à l’aide de cordes et de poulies tout autour du rebord supérieur pour faire de l’ombre à la foule!"], ["Pourquoi les anciens Mésopotamiens construisaient-ils des ziggourats en gradins?", "Les ziggourats étaient de hautes plateformes en briques de boue à étages surmontées d’un temple — façonnées comme des montagnes artificielles destinées à rapprocher les prêtres du ciel au-dessus des plaines fluviales plates!"], ["Comment les bâtisseurs taillaient-ils les obélisques géants d’Égypte dans du granite massif?", "Sans outils de fer durant l’Ancien et le Moyen Empire, les ouvriers creusaient des tranchées autour du granite en martelant avec des boules super dures de roche dolérite, puis coinçaient et soulevaient par levier l’unique bloc libéré!"]], "deep_dive": [["La physique du sable mouillé à Gizeh", "Des physiciens ont prouvé en 2014 qu’ajouter la bonne quantité d’eau au sable du désert le rend deux fois plus rigide et coupe le frottement de glissement de MOITIÉ — ce qui correspond à une peinture d’une tombe égyptienne antique montrant un ouvrier versant de l’eau devant le traîneau d’une statue géante!"], ["Raffinements optiques dans l’architecture grecque", "Pour déjouer les illusions d’optique (appelées « entasis »), les colonnes en marbre du Parthénon bombent subtilement au milieu et penchent légèrement vers l’intérieur, tandis que sa base forme un dôme vers le haut d’environ 6 à 11 cm — ainsi, de loin, le temple a l’air net et parfaitement de niveau!"], ["Le secret autoguérisseur du béton romain", "Le béton moderne fissure et s’effrite dans l’eau de mer, pourtant les quais des ports romains bâtis avec de la cendre volcanique pouzzolane et des éclats de chaux vive ont survécu à 2 000 ans de vagues — des scientifiques ont récemment découvert que ces poches de chaux recristallisent pour sceller les nouvelles fissures!"]], "quiz": [["Laquelle des Sept Merveilles du monde antique est encore debout aujourd’hui?", ["La Grande Pyramide de Gizeh", "Le Colosse de Rhodes", "Les Jardins suspendus"], 0], ["Comment les Incas faisaient-ils tenir ensemble les murs de pierre géants de Machu Picchu?", ["Des pierres emboîtées avec précision sans aucun mortier", "Des boulons d’acier", "De la colle à base de sève d’arbre"], 0], ["Quelle ville du désert en Jordanie a été sculptée directement dans des falaises rose-rouge?", ["Pétra", "Pompéi", "Babylone"], 0], ["Quel monument de la Rome antique détient encore le record du plus grand dôme en béton non armé au monde?", ["Le Panthéon", "Le phare d’Alexandrie", "Stonehenge"], 0], ["Quel ingrédient alimentaire collant les bâtisseurs de la dynastie Ming ont-ils mélangé au mortier sur des sections de la Grande Muraille de Chine?", ["Du riz gluant", "Du miel", "De l’huile d’olive"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

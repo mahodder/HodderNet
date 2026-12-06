@@ -10,10 +10,11 @@
 <header class="site-header">
   <div class="site-header-top">
     <a class="back-home" href="../../index.html">🏠 Home</a>
-    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <span class="cat-chip" data-cat-id="people">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -70,41 +71,41 @@
         <div class="quiz-item">
           <p class="quiz-q">What festival lights up millions of lanterns?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Lantern Festival</button>
-          <button class="quiz-opt" type="button">Christmas</button>
-          <button class="quiz-opt" type="button">Easter</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Lantern Festival</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Christmas</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Easter</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">What does &#x27;Diwali&#x27; mean?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Festival of lights</button>
-          <button class="quiz-opt" type="button">Winter feast</button>
-          <button class="quiz-opt" type="button">Spring picnic</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Festival of lights</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Winter feast</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Spring picnic</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Where do people have barbecue at Christmas?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Australia</button>
-          <button class="quiz-opt" type="button">Norway</button>
-          <button class="quiz-opt" type="button">Russia</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Australia</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Norway</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Russia</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Which New Year festival begins on the exact day of the March spring equinox?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Nowruz</button>
-          <button class="quiz-opt" type="button">Thanksgiving</button>
-          <button class="quiz-opt" type="button">Hanami</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Nowruz</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">Thanksgiving</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">Hanami</button>
           </div>
         </div>
         <div class="quiz-item">
           <p class="quiz-q">Why do lunar holidays shift to different dates on a standard wall calendar each year?</p>
           <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Twelve lunar moon cycles are about 11 days shorter than one solar year</button>
-          <button class="quiz-opt" type="button">The Moon stops orbiting Earth in February</button>
-          <button class="quiz-opt" type="button">People pick a random weekend every autumn</button>
+          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Twelve lunar moon cycles are about 11 days shorter than one solar year</button>
+          <button class="quiz-opt" type="button" data-opt-idx="1">The Moon stops orbiting Earth in February</button>
+          <button class="quiz-opt" type="button" data-opt-idx="2">People pick a random weekend every autumn</button>
           </div>
         </div>
     </div>
@@ -114,12 +115,15 @@
     </div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../recycling/index.html">⬅️ ♻️ Recycle &amp; Our Planet</a>
+    <a class="nav-pill" href="../recycling/index.html" data-nav-slug="recycling" data-nav-dir="prev" data-nav-emoji="♻️">⬅️ ♻️ Recycle &amp; Our Planet</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../amazing-brains/index.html">🧠 Amazing Brains &amp; Neurodiversity ➡️</a>
+    <a class="nav-pill" href="../amazing-brains/index.html" data-nav-slug="amazing-brains" data-nav-dir="next" data-nav-emoji="🧠">🧠 Amazing Brains &amp; Neurodiversity ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Fêtes autour du monde", "intro_title": "Des célébrations aux quatre coins de la planète", "facts": ["🏮 La Fête des lanternes en Chine clôt le Nouvel An chinois : des millions de lanternes en papier illuminent le ciel nocturne.", "🦃 En Amérique, l'Action de grâce (Thanksgiving) est un moment pour dire merci et partager un bon repas avec les gens qu'on aime.", "🎉 Diwali est la « fête des lumières » : les familles allument des lampes à huile et partagent des douceurs avec leurs voisins.", "🎄 Noël en Australie arrive en ÉTÉ : les familles font souvent un barbecue la veille de Noël!", "🥚 Pâques en Europe a des traditions étonnantes : en France, selon la tradition, les cloches volent jusqu'à Rome et reviennent en laissant des œufs en chocolat!", "🌸 Hanami est la fête japonaise des cerisiers en fleurs : amis et familles pique-niquent sous les arbres roses.", "🌱 Norouz — célébré par plus de 300 millions de personnes en Iran, en Asie centrale et ailleurs — marque le Nouvel An au moment exact de l'équinoxe du printemps en mars!", "🕯️ Pendant Hanoucca, les familles allument une chandelle supplémentaire chaque soir sur un chandelier à huit branches (plus une neuvième chandelle d'aide appelée shamash) et font tourner des toupies à quatre faces (dreidels)!", "🌼 Au Mexique, le Día de los Muertos (Jour des Morts) est une fête joyeuse les 1er et 2 novembre où les familles décorent des autels colorés appelés ofrendas avec des pétales de soucis et les plats préférés pour honorer leurs proches!", "🌕 La fête de la Mi-Automne en Asie de l'Est célèbre la plus brillante pleine lune des récoltes avec des lanternes lumineuses et de doux gâteaux de lune partagés en famille et entre amis.", "🪁 Chaque 14 janvier, le ciel au-dessus du Gujarat en Inde se remplit de milliers de cerfs-volants colorés pour Uttarayan — célébrant le retour du soleil vers le nord et les journées plus longues et plus chaudes à venir!"], "reveals": [["Pourquoi célèbre-t-on parfois les mêmes fêtes de façons différentes?", "Parce que chaque pays ajoute ses propres traditions : les fêtes sont comme des recettes que les familles se transmettent et modifient au fil du temps."], ["Quelle est la fête la plus célébrée au monde?", "Noël est célébré par plus de 2 milliards de personnes — mais il existe des centaines d'autres fêtes magnifiques, du Ramadan à Diwali jusqu'à Norouz."], ["Que font différentes cultures pour accueillir la nouvelle année?", "Au Japon on sonne une cloche 108 fois, en Espagne on mange 12 raisins à minuit, et au Danemark on lance des assiettes contre la porte d'entrée de ses amis!"], ["Pourquoi certaines fêtes comme le Ramadan, Pâques et le Nouvel An lunaire changent-elles de date chaque année?", "Alors que notre calendrier grégorien de tous les jours suit le Soleil, plusieurs fêtes culturelles suivent les cycles de 29,5 jours de la Lune (calendrier lunaire) ou combinent Soleil et Lune (luni-solaire) : leurs dates se déplacent donc sur nos calendriers muraux!"], ["Qu'est-ce que le solstice d'hiver, et pourquoi tant de fêtes anciennes sont-elles nées autour de décembre?", "Le solstice de décembre est la journée la plus courte et la nuit la plus longue de l'année dans l'hémisphère Nord. Les peuples anciens organisaient de grands festins chaleureux avec des conifères et des chandelles pour fêter le moment où la lumière du jour recommence à grandir!"]], "deep_dive": [["Calendriers solaires, lunaires et luni-solaires", "La Terre met environ 365,24 jours pour faire le tour du Soleil, tandis que 12 mois lunaires durent seulement environ 354 jours — un écart de 11 jours! Les calendriers purement lunaires comme le calendrier musulman (Hégire) avancent donc de 11 jours chaque année solaire, tandis que les calendriers luni-solaires (hébreu et chinois) ajoutent un « mois bissextile » complet tous les quelques années pour garder les fêtes alignées sur les saisons."], ["Pourquoi la lumière est un symbole universel des fêtes", "Des lampes d'argile de Diwali et de la ménorah de Hanoucca jusqu'aux couronnes de chandelles de la Sainte-Lucie en Suède et à la Fête des lanternes en Chine, des cultures sur chaque continent partagent des traditions de lumière. Les anthropologues remarquent que se rassembler autour des flammes et des lanternes pendant les longues nuits d'hiver ou sous la pleine lune crée de la chaleur, de la sécurité et un sentiment de communauté."]], "quiz": [["Quelle fête illumine le ciel de millions de lanternes?", ["La Fête des lanternes", "Noël", "Pâques"], 0], ["Que signifie « Diwali »?", ["La fête des lumières", "Le festin d'hiver", "Le pique-nique du printemps"], 0], ["Où fait-on souvent un barbecue à Noël?", ["En Australie", "En Norvège", "En Russie"], 0], ["Quelle fête du Nouvel An commence exactement le jour de l'équinoxe du printemps en mars?", ["Norouz", "L'Action de grâce", "Hanami"], 0], ["Pourquoi les fêtes lunaires tombent-elles à des dates différentes chaque année sur un calendrier ordinaire?", ["Douze cycles lunaires durent environ 11 jours de moins qu'une année solaire", "La Lune arrête de tourner autour de la Terre en février", "Les gens choisissent une fin de semaine au hasard chaque automne"], 0]]};</script>
 <script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

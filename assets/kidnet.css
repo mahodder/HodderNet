@@ -459,7 +459,17 @@ body[data-theme="space"] .game-pill.active { color: #0f172a; }
 }
 
 /* ---------- Portal ---------- */
-.portal-hero { text-align: center; padding: 28px 16px 14px; }
+.portal-hero { position: relative; text-align: center; padding: 28px 16px 14px; }
+.portal-corner-bar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
 .portal-hero h1 {
   font-size: 3.15rem;
   color: #fff;
@@ -1579,7 +1589,8 @@ footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(-
 }
 
 @media (max-width: 820px) {
-  .portal-hero { padding: 20px 12px 10px; }
+  .portal-hero { padding: 16px 12px 10px; }
+  .portal-corner-bar { position: static; justify-content: center; margin-bottom: 10px; }
   .portal-hero h1 { font-size: 2.55rem; }
   .tilegrid { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
   .modal-panel { padding: 16px; }

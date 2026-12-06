@@ -92,6 +92,10 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="portal-hero">
+  <div class="portal-corner-bar" role="region" aria-label="Language and Calm Corner">
+    <button class="theme-btn" type="button" data-lang-toggle aria-pressed="false" title="Switch between English and Canadian French">🌐 EN / FR</button>
+    <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
+  </div>
   <h1>🌈 HodderNet</h1>
   <div id="profile-greeting" class="profile-greeting"></div>
   <div class="hero-top-bar">
@@ -100,8 +104,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
-    <button class="theme-btn" type="button" data-lang-toggle aria-pressed="false" title="Switch between English and Canadian French">🌐 EN / FR</button>
-    <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
 </header>

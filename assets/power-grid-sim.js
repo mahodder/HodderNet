@@ -56,10 +56,10 @@
     }
   ];
 
-  var voltage = 230000;
+  var voltage = 12000;
   var hour = 12.0;          // 0..24
   var running24h = false;
-  var batteryPct = 60.0;    // 0..100%
+  var batteryPct = 35.0;    // 0..100%
   var eventIdx = 0;
   var pulseT = 0;
   var hoursSurvived = 0;
@@ -68,6 +68,7 @@
   var co2Samples = 0;
   var selectedStation = -1;
   var starred = false;
+  var finalResultMsg = "";
 
   function envAtHour(h) {
     // Sun peaks at 13:00, 0 before 6:00 or after 20:00
@@ -144,7 +145,9 @@
     }
 
     if (statusEl) {
-      if (st.vInfo.hot) {
+      if (finalResultMsg && !running24h) {
+        statusEl.textContent = finalResultMsg;
+      } else if (st.vInfo.hot) {
         statusEl.textContent = fr
           ? "🔥 Fils en surchauffe à 120 V ! 72 % de l'électricité part en chaleur — monte à 230 kV !"
           : "🔥 Wires overheating at 120 V! 72% of power is wasted as heat — switch Step-Up to 230 kV!";
@@ -181,33 +184,32 @@
       co2Samples++;
 
       // Battery charges on surplus, drains on deficit
-      if (st.battFlow > 0) batteryPct = Math.max(0, batteryPct - st.battFlow * 0.0045);
-      else if (st.battFlow < 0) batteryPct = Math.min(100, batteryPct - st.battFlow * 0.004);
+      if (st.battFlow > 0) batteryPct = Math.max(0, batteryPct - st.battFlow * 0.0065);
+      else if (st.battFlow < 0) batteryPct = Math.min(100, batteryPct - st.battFlow * 0.0045);
 
-      // Random weather shift midway through day
-      if (Math.random() < 0.0025) {
-        eventIdx = Math.floor(Math.random() * EVENTS.length);
-      }
+      // Scheduled realistic grid events during the 24h challenge!
+      if (hoursSurvived > 6.5 && hoursSurvived < 9.5) eventIdx = 1;       // Afternoon Cloud Bank
+      else if (hoursSurvived > 11.5 && hoursSurvived < 14.5) eventIdx = 3; // Evening Rush Heatwave
+      else if (hoursSurvived > 16.5 && hoursSurvived < 19.5) eventIdx = 2; // Night Wind Gust
+      else eventIdx = 0;
 
       if (hoursSurvived >= 24) {
         running24h = false;
         if (playBtn) playBtn.textContent = isFr() ? "▶️ Lancer 24h" : "▶️ Run 24h Day";
         var avgCo2 = Math.round(co2Sum / Math.max(1, co2Samples));
-        if (!hadBlackout && avgCo2 <= 30) {
+        if (!hadBlackout && avgCo2 <= 25) {
           if (!starred && window.HodderNet) {
             starred = true;
             window.HodderNet.markStar("energy-power-grid");
             window.HodderNet.celebrate();
           }
-          if (statusEl) {
-            statusEl.textContent = isFr()
-              ? ("🏆 24 HEURES RÉUSSIES sans panne ! CO₂ moyen : " + avgCo2 + "% ⭐ Étoile gagnée !")
-              : ("🏆 24-HOUR CYCLE MASTERED with zero blackouts! Avg CO₂: " + avgCo2 + "% ⭐ Star earned!");
-          }
-        } else if (statusEl) {
-          statusEl.textContent = isFr()
-            ? ("⏰ 24h terminées ! " + (hadBlackout ? "Il y a eu une panne — " : "") + "CO₂ moyen : " + avgCo2 + "%. Réessaie !")
-            : ("⏰ 24h finished! " + (hadBlackout ? "Had a blackout — " : "") + "Avg CO₂: " + avgCo2 + "%. Try again for a ⭐!");
+          finalResultMsg = isFr()
+            ? ("🏆 24 HEURES RÉUSSIES sans panne ! CO₂ moyen : " + avgCo2 + "% ⭐ Étoile gagnée !")
+            : ("🏆 24-HOUR CYCLE MASTERED with zero blackouts! Avg CO₂: " + avgCo2 + "% ⭐ Star earned!");
+        } else {
+          finalResultMsg = isFr()
+            ? ("⏰ 24h terminées ! " + (hadBlackout ? "Il y a eu une panne — " : "") + "CO₂ moyen : " + avgCo2 + "% (objectif : ≤ 25 %). Réessaie !")
+            : ("⏰ 24h finished! " + (hadBlackout ? "Had a blackout — " : "") + "Avg CO₂: " + avgCo2 + "% (goal: ≤ 25%). Try again!");
         }
       }
     }
@@ -358,12 +360,14 @@
     playBtn.addEventListener("click", function () {
       running24h = !running24h;
       if (running24h) {
+        finalResultMsg = "";
         hour = 6.0;
         hoursSurvived = 0;
         hadBlackout = false;
         co2Sum = 0;
         co2Samples = 0;
-        batteryPct = 55;
+        batteryPct = 35;
+        eventIdx = 0;
         playBtn.textContent = isFr() ? "⏸️ Pause 24h" : "⏸️ Pause 24h";
       } else {
         playBtn.textContent = isFr() ? "▶️ Lancer 24h" : "▶️ Run 24h Day";

@@ -4870,8 +4870,8 @@ SITES.append(dict(
     <div class="game-controls">
       <span style="font-weight:bold;font-size:0.88rem">⚡ Line Voltage:</span>
       <button class="game-pill" type="button" data-grid-volt="120">🔥 120 V (Hot!)</button>
-      <button class="game-pill" type="button" data-grid-volt="12000">⚡ 12 kV</button>
-      <button class="game-pill active" type="button" data-grid-volt="230000">🗼 230 kV (Best)</button>
+      <button class="game-pill active" type="button" data-grid-volt="12000">⚡ 12 kV</button>
+      <button class="game-pill" type="button" data-grid-volt="230000">🗼 230 kV (Best)</button>
     </div>
     <div style="text-align:center;margin:8px 0">
       <canvas id="grid-canvas" width="600" height="255" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
@@ -4879,10 +4879,10 @@ SITES.append(dict(
     <div id="grid-inspect" class="fact" style="text-align:center;margin-bottom:8px;font-size:0.9rem">🔍 Tap Plants, Step-Up Transformer, 230 kV Towers, Substation, or City Homes above to see how each step works!</div>
     <div id="grid-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
     <div class="mastery-grid" style="max-width:520px;margin:0 auto 10px">
-      <label class="mastery-row"><span>☀️ Solar</span><input id="gr-solar" type="range" min="0" max="100" value="70"><span id="gr-solar-v">70 MW</span></label>
-      <label class="mastery-row"><span>💨 Wind</span><input id="gr-wind" type="range" min="0" max="100" value="55"><span id="gr-wind-v">35 MW</span></label>
-      <label class="mastery-row"><span>💧 Hydro / ⚛️</span><input id="gr-hydro" type="range" min="0" max="100" value="65"><span id="gr-hydro-v">65 MW</span></label>
-      <label class="mastery-row"><span>🔥 Fossil Fuel</span><input id="gr-fossil" type="range" min="0" max="120" value="15"><span id="gr-fossil-v">15 MW</span></label>
+      <label class="mastery-row"><span>☀️ Solar</span><input id="gr-solar" type="range" min="0" max="100" value="20"><span id="gr-solar-v">20 MW</span></label>
+      <label class="mastery-row"><span>💨 Wind</span><input id="gr-wind" type="range" min="0" max="100" value="15"><span id="gr-wind-v">10 MW</span></label>
+      <label class="mastery-row"><span>💧 Hydro / ⚛️</span><input id="gr-hydro" type="range" min="0" max="100" value="30"><span id="gr-hydro-v">30 MW</span></label>
+      <label class="mastery-row"><span>🔥 Fossil Fuel</span><input id="gr-fossil" type="range" min="0" max="120" value="75"><span id="gr-fossil-v">75 MW</span></label>
     </div>
     <div class="quiz-score" id="grid-status" style="text-align:center" aria-live="polite"></div>
     <script src="../../assets/power-grid-sim.js"></script>

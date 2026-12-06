@@ -1153,11 +1153,65 @@ SITES.append(dict(
         ("Is it okay to feel shy or worried?", "Totally! Almost everyone feels shy in new places. Starting with one tiny step — like a wave or a smile — gets easier every time."),
         ("Why do mistakes feel so frustrating?", "Because you care about doing well! Every scientist, athlete and artist makes hundreds of mistakes on the way to learning something new."),
     ],
-    quiz=[
-        ("What are big feelings a bit like?", ["Ocean waves that rise and calm down", "Rocks that never move", "Bricks"], 0),
-        ("What does being brave really mean?", ["Trying even when you feel a bit scared", "Never feeling scared at all", "Always shouting loudly"], 0),
-        ("Which breathing trick helps calm your body?", ["Box breathing (count to 4)", "Holding your breath as long as possible", "Breathing super fast"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌡️ Feelings Thermometer &amp; Reset Toolkit</h2>
+    <p style="margin-bottom:10px">Tap the zone that matches how your brain &amp; body feel right now — get instant science-backed reset ideas (check off any tool you try to earn a ⭐ star!).</p>
+    <div class="game-controls" id="feel-zones">
+      <button class="game-pill active" type="button" data-fz="green">🟢 Calm &amp; Ready</button>
+      <button class="game-pill" type="button" data-fz="yellow">🟡 Wiggly / Worried / Overloaded</button>
+      <button class="game-pill" type="button" data-fz="red">🔴 Frustrated / Meltdown Zone</button>
+      <button class="game-pill" type="button" data-fz="blue">🔵 Low-Battery / Tired / Sad</button>
+    </div>
+    <div id="feel-desc" class="fact" style="text-align:center;font-weight:bold"></div>
+    <div id="feel-tools" class="factgrid" style="margin-top:10px"></div>
+    <div class="quiz-score" id="feel-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+  </section>''',
+        js='''(function(){
+  var zones={
+    green:{desc:"🟢 Green Zone — Brain feels steady, curious, and ready to build, learn, or play!",
+      tools:["🚀 Tackle a tricky coding or chemistry puzzle while your focus is high!","💛 Notice one kind thing you can say or share with someone today.","📓 Jot down a cool idea in your Discovery Notebook!","💧 Grab a quick sip of water so your battery stays topped up!"]},
+    yellow:{desc:"🟡 Yellow Zone — Energy is speeding up, worries are buzzing, or the room is getting too loud (sensory cup at 75%!).",
+      tools:["🎧 Put on quiet headphones or step into a calmer room for 3 minutes.","💪 Do 10 wall push-ups or squeeze a pillow (proprioceptive heavy work calms nerves!).","🌬️ Try 2 rounds of Box Breathing (in 4 · hold 4 · out 4 · hold 4).","⏱️ Break whatever feels huge into ONE tiny 2-minute Side Quest!"]},
+    red:{desc:"🔴 Red Zone — Big wave! Your brain's alarm bell is ringing loud. Safety first — talking can wait until the wave drops!",
+      tools:["🧊 Splash cool water on your face or hold a cold glass of water (triggers instant dive reflex!).","🛑 Say or signal: 'I need 5 quiet minutes alone, then I'll talk.'","💨 Blow out 3 giant 'dragon breaths' slowly through your mouth.","🧱 Let your hands stay busy with a fidget, drawing, or sorting LEGO bricks in silence."]},
+    blue:{desc:"🔵 Blue Zone — Brain battery is running low (tired, sad, bored, or post-masking crash). Be extra gentle with yourself!",
+      tools:["🍎 Check your body dashboard: have you had water or a crunchy snack lately?","🛋️ Cozy recharge: dim the lights (try 🌌 Space Dark mode!) and rest for 10 minutes.","🫂 Sit next to a parent, pet, or favourite stuffed friend — no pressure to talk.","🎵 Listen to calm instrumental music or explore 5 random facts in the Fact Machine."]}
+  };
+  var z="green",tried={};
+  var dEl=document.getElementById("feel-desc"),tEl=document.getElementById("feel-tools"),sEl=document.getElementById("feel-status");
+
+  function render(){
+    var cur=zones[z];
+    dEl.textContent=cur.desc;
+    tEl.innerHTML="";
+    cur.tools.forEach(function(txt,i){
+      var key=z+"-"+i;
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="quiz-opt"+(tried[key]?" correct":"");
+      b.style.borderRadius="14px";b.style.textAlign="left";b.style.padding="10px 14px";
+      b.textContent=(tried[key]?"✅ Tried: ":"✨ Try: ")+txt;
+      b.addEventListener("click",function(){
+        tried[key]=!tried[key];
+        var cnt=Object.keys(tried).filter(function(k){return tried[k];}).length;
+        if(cnt>=2&&window.HodderNet){window.HodderNet.markStar("feelings");}
+        sEl.textContent=cnt?"🌟 Reset tools explored: "+cnt+" — you're building a pro emotional toolkit!":"Tap any reset tool above to mark it tried!";
+        render();
+      });
+      tEl.appendChild(b);
+    });
+  }
+  document.getElementById("feel-zones").addEventListener("click",function(e){
+    var b=e.target.closest("[data-fz]");if(!b)return;
+    z=b.dataset.fz;
+    document.querySelectorAll("#feel-zones .game-pill").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    render();
+  });
+  render();
+})();'''
+    ),
 ))
 
 SITES.append(dict(
@@ -4119,3 +4173,434 @@ try:
             _site["quiz"] = list(_site.get("quiz", [])) + list(_extra.get("quiz", []))
 except ImportError:
     pass
+
+
+# ==================== PEOPLE & FEELINGS EXPANSION (UNIVERSAL + NEURODIVERSITY-AFFIRMING) ====================
+
+SITES.append(dict(
+    slug="amazing-brains", emoji="🧠", title="Amazing Brains & Neurodiversity",
+    category="people", tags="brains neurodiversity autism adhd audhd giftedness hyperfocus thinking strengths executive function",
+    intro_emoji="🧠", intro_title="Every brain has its own awesome operating system!",
+    facts=[
+        "🌈 'Neurodiversity' is the scientific idea that human brains naturally come in many different wiring styles — just like biodiversity makes a rainforest strong, different brains make humanity creative!",
+        "💻 Some brains run like Windows, some like macOS, and some like Linux — ADHD, autistic, AuDHD, and gifted brains aren't 'broken' computers, they just run a different operating system with unique superpowers!",
+        "⚡ 'Hyperfocus' is a real brain superpower where an interest-driven brain locks onto a fascinating topic (like LEGO, coding, chemistry, or Minecraft) with laser-beam intensity!",
+        "🔍 Autistic and AuDHD brains often excel at deep pattern recognition, noticing tiny details others miss, honest logical thinking, and building encyclopaedic knowledge about favourite topics!",
+        "🎢 Having BOTH autistic and ADHD traits (often called AuDHD) can feel like having two captains in one spaceship: one loves predictable routines and deep dives, while the other craves novelty, movement, and new quests!",
+        "🧬 Scientists have found that gifted brains often develop unevenly ('asynchronous development') — meaning a 9-year-old might think about black holes like a teenager while still needing normal 9-year-old breaks when frustrated!",
+        "🏗️ World-famous animal scientist Temple Grandin credits her autistic 'thinking in pictures' brain for helping her design kinder, smarter farms that nobody else could imagine!",
+        "🔋 Masking (working extra hard to hide your natural fidgets or pretend noisy rooms don't bother you) drains your brain battery fast — having safe places to be 100% yourself recharges it!",
+        "🎯 An 'interest-based nervous system' fires up with curiosity, challenge, novelty, and urgency — which is why turning a boring chore into a timed game or curiosity puzzle works way better than just trying harder!",
+        "🤝 The smartest teams in science, engineering, and NASA include many different kinds of thinkers working side by side!",
+    ],
+    reveals=[
+        ("Why can I focus on LEGO or Minecraft for 2 hours, yet struggle to start a 5-minute worksheet?", "Because ADHD/AuDHD brains have an interest-based nervous system! When something sparks curiosity or immediate feedback, your brain releases dopamine smoothly; when a task feels boring or unclear, your brain's 'ignition switch' needs a tiny boost like a timer, music, or breaking step 1 super small!"),
+        ("What does 'asynchronous development' mean?", "It means different skills grow at different speeds — like having a 15-year-old's science brain, a 9-year-old's energy, and totally normal kid feelings all at the same time. That's super common for bright kids!"),
+        ("Why do fidgets or moving actually HELP some brains listen better?", "Gentle movement (like squeezing a stress ball, doodling, or rocking on a wobble stool) gives your brain just enough background stimulation so the thinking part can stay locked in!"),
+        ("What is 'stimming'?", "Repetitive soothing movements or sounds — like tapping fingers, humming, spinning a pen, or pacing — that help regulate your nervous system when you're super excited, thinking hard, or feeling overloaded!"),
+        ("How can you explain your brain to a friend or teacher?", "Simple and proud! For example: 'My brain notices details super fast, and headphones help me think when the room gets loud.'"),
+    ],
+    deep_dive=[
+        ("Dopamine & The Prefrontal Cortex", "Dopamine isn't just a 'happiness' chemical — it's the brain's motivation and signal-to-noise messenger! In ADHD brains, dopamine clears out of synapses faster, which is why clear goals, novelty, movement, and bite-sized checkpoints act like rocket fuel for focus."),
+        ("Monotropism (The Attention Tunnel)", "Psychologist Dinah Murray described autistic attention as 'monotropic' — like a bright spotlight beam that pours huge energy into ONE deep interest at a time (amazing for mastery!), which is also why sudden interruptions feel jarring and need a 2-minute heads-up!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧠 Build Your Brain Owner's Manual</h2>
+    <p style="margin-bottom:10px">Tap your favourite <strong>Brain Superpowers</strong> and <strong>Battery Rechargers</strong> to create your own custom Brain Owner's Manual (saved offline on this device)!</p>
+    <h3 style="color:var(--blue-dark);margin:8px 0 6px">⚡ My Brain Superpowers:</h3>
+    <div class="game-controls" id="brain-powers">
+      <button class="game-pill" type="button" data-bp="🔍 Pattern Spotter">🔍 Pattern Spotter</button>
+      <button class="game-pill" type="button" data-bp="⚡ Deep Hyperfocus">⚡ Deep Hyperfocus</button>
+      <button class="game-pill" type="button" data-bp="🧱 Master Builder">🧱 Master Builder</button>
+      <button class="game-pill" type="button" data-bp="📚 Fact Encyclopaedia">📚 Fact Encyclopaedia</button>
+      <button class="game-pill" type="button" data-bp="🎨 Big Imagination">🎨 Big Imagination</button>
+      <button class="game-pill" type="button" data-bp="💛 Deep Justice &amp; Fairness">💛 Fairness &amp; Justice</button>
+      <button class="game-pill" type="button" data-bp="🧩 Problem Solver">🧩 Problem Solver</button>
+    </div>
+    <h3 style="color:var(--pink-dark);margin:10px 0 6px">🔋 What Recharges My Brain Battery:</h3>
+    <div class="game-controls" id="brain-recharge">
+      <button class="game-pill" type="button" data-br="🎧 Quiet Headphones">🎧 Quiet Headphones</button>
+      <button class="game-pill" type="button" data-br="🏃 Movement / Jump Break">🏃 Movement Break</button>
+      <button class="game-pill" type="button" data-br="⏱️ Visual Timer">⏱️ Visual Timer</button>
+      <button class="game-pill" type="button" data-br="🧱 10-Min Build Time">🧱 10-Min Build Time</button>
+      <button class="game-pill" type="button" data-br="💧 Cold Water &amp; Snack">💧 Water &amp; Snack</button>
+      <button class="game-pill" type="button" data-br="⏰ 2-Min Heads-Up Before Switching">⏰ 2-Min Transition Warning</button>
+      <button class="game-pill" type="button" data-br="🌌 Dim / Calm Lighting">🌌 Calm Lighting</button>
+    </div>
+    <div id="brain-manual" class="fact" style="margin-top:10px;text-align:center"></div>
+  </section>''',
+        js='''(function(){
+  var KEY="hoddernet-brain-manual";
+  var state={powers:["🔍 Pattern Spotter","🧱 Master Builder"],recharge:["🎧 Quiet Headphones","⏱️ Visual Timer"]};
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&Array.isArray(s.powers)&&Array.isArray(s.recharge))state=s;
+  }catch(e){}
+  var out=document.getElementById("brain-manual");
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function render(){
+    document.querySelectorAll("[data-bp]").forEach(function(b){b.classList.toggle("active",state.powers.indexOf(b.dataset.bp)!==-1);});
+    document.querySelectorAll("[data-br]").forEach(function(b){b.classList.toggle("active",state.recharge.indexOf(b.dataset.br)!==-1);});
+    out.innerHTML=
+      "<strong>📘 MY BRAIN OWNER'S MANUAL</strong><br>"+
+      "⚡ <strong>Superpowers:</strong> "+(state.powers.length?state.powers.join(" · "):"Tap any above!")+"<br>"+
+      "🔋 <strong>Best Rechargers:</strong> "+(state.recharge.length?state.recharge.join(" · "):"Tap any above!");
+    if(state.powers.length>=3&&state.recharge.length>=2&&window.HodderNet){
+      window.HodderNet.markStar("amazing-brains");
+    }
+  }
+  document.getElementById("brain-powers").addEventListener("click",function(e){
+    var b=e.target.closest("[data-bp]");if(!b)return;
+    var i=state.powers.indexOf(b.dataset.bp);
+    if(i===-1)state.powers.push(b.dataset.bp);else state.powers.splice(i,1);
+    save();render();
+  });
+  document.getElementById("brain-recharge").addEventListener("click",function(e){
+    var b=e.target.closest("[data-br]");if(!b)return;
+    var i=state.recharge.indexOf(b.dataset.br);
+    if(i===-1)state.recharge.push(b.dataset.br);else state.recharge.splice(i,1);
+    save();render();
+  });
+  render();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="sensory-superpowers", emoji="🎧", title="Sensory World & Calm Lab",
+    category="people", tags="sensory calm breathing box breathing grounding overload headphones proprioception interoception audhd",
+    intro_emoji="🎧", intro_title="Your 8 senses & science-backed calm tools!",
+    facts=[
+        "🌟 Humans actually have EIGHT senses, not just five! Alongside Sight, Sound, Smell, Taste, and Touch, you have Proprioception, Vestibular, and Interoception!",
+        "💪 Proprioception is your 'muscle & joint GPS' — it tells you where your arms and legs are without looking, and 'heavy work' (like wall push-ups or carrying books) calms your nervous system!",
+        "🌀 Your Vestibular sense lives inside your inner ear and tracks balance and spinning — some brains LOVE swinging and spinning, while others prefer keeping feet firmly on the floor!",
+        "🌡️ Interoception is your 'internal dashboard' that notices hunger, thirst, needing the bathroom, or a racing heart — when you're deep in hyperfocus, it's super easy to miss these signals, so check-in breaks help!",
+        "🥤 Imagine every brain has a 'Sensory Cup': bright fluorescent lights, buzzing fans, loud cafeterias, and scratchy shirt tags all pour water in. If the cup overflows, that's sensory overload — NOT bad behaviour!",
+        "🎧 Noise-cancelling headphones, sunglasses, soft tagless clothes, and quiet corners aren't 'cheating' — they're smart engineering tools that keep your sensory cup from overflowing!",
+        "🌬️ Exhaling slightly slower than you inhale triggers the vagus nerve, which physically slows your heart rate in under 60 seconds — astronauts and athletes use this exact trick!",
+        "🧊 Splashing cool water on your face or sipping ice-cold water activates the 'mammalian dive reflex', giving an overheated nervous system an instant gentle reset!",
+        "🌿 Looking at nature, soft greens, or dark-mode screens reduces visual glare on tired eyes — that's why HodderNet has Space Dark and Calm Focus themes!",
+        "🛡️ Everyone has sensory quirks (even grown-ups who hate nails on a chalkboard or loud chewing!) — knowing yours is pure self-awareness!",
+    ],
+    reveals=[
+        ("What is the difference between a 'sensory seeker' and a 'sensory avoider'?", "You can even be BOTH! A brain might AVOID loud echoing rooms and scratchy seams, while SEEKING crunchy snacks, bouncy movement, or awesome music!"),
+        ("Why does box breathing (4-4-4-4) actually calm your body?", "When stressed, your brain thinks there's a saber-toothed tiger nearby and speeds up your breathing. Deliberately slowing your breath sends a direct biological message back to your brain: 'False alarm — we are safe!'"),
+        ("What is the 5-4-3-2-1 Grounding trick?", "When thoughts are spinning fast, naming 5 things you see, 4 you can touch, 3 you hear, 2 you smell, and 1 thing you like pulls your brain right back into the calm present moment!"),
+        ("Why do bright supermarkets or loud assemblies feel exhausting?", "Because your brain is filtering hundreds of overlapping sounds, lights, and smells at once without an automatic 'mute' button — wearing headphones or taking a 2-minute hallway reset saves huge energy!"),
+        ("How can you notice when your sensory cup is getting 80% full?", "Look for early clues: shoulders getting tight, sounds feeling sharper than usual, feeling grumpy over tiny things, or wanting to cover your ears. That's the perfect time for a quick reset!"),
+    ],
+    deep_dive=[
+        ("The Vagus Nerve & Parasympathetic Brake", "Your nervous system has a gas pedal (sympathetic: fight-or-flight) and a brake pedal (parasympathetic: rest-and-digest). Slow deep breathing and humming vibrate the vagus nerve, gently pressing the biological brake pedal!"),
+        ("Sensory Gating in the Thalamus", "A deep brain hub called the thalamus acts like a mailroom sorting incoming sensory signals. In neurodivergent brains, the mailroom often lets MORE raw detail through — which fuels incredible observation AND means quiet breaks are essential maintenance!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌬️ Guided Box Breathing &amp; 5-4-3-2-1 Calm Lab</h2>
+    <p style="margin-bottom:10px">Watch the glowing circle expand and shrink to pace your breath — or check off the <strong>5-4-3-2-1 Sensory Grounding</strong> steps below!</p>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="br-canvas" width="280" height="220" style="max-width:100%;border:3px solid var(--blue);border-radius:18px;background:var(--surface-alt)"></canvas>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="br-toggle">▶️ Start Box Breathing</button>
+    </div>
+    <hr class="soft-hr">
+    <h3 style="color:var(--blue-dark);text-align:center;margin-bottom:8px">🌿 5-4-3-2-1 Grounding Check-In (Tap as you notice each one!)</h3>
+    <div class="game-controls" id="ground-list">
+      <button class="game-pill" type="button" data-g="5">👀 5 things I can SEE</button>
+      <button class="game-pill" type="button" data-g="4">✋ 4 things I can TOUCH</button>
+      <button class="game-pill" type="button" data-g="3">👂 3 things I can HEAR</button>
+      <button class="game-pill" type="button" data-g="2">👃 2 things I can SMELL</button>
+      <button class="game-pill" type="button" data-g="1">💛 1 thing I LIKE about today</button>
+    </div>
+    <div class="quiz-score" id="br-status" style="text-align:center" aria-live="polite">Ready whenever you need a calm reset!</div>
+  </section>''',
+        js='''(function(){
+  var cv=document.getElementById("br-canvas"),ctx=cv.getContext("2d");
+  var btn=document.getElementById("br-toggle"),st=document.getElementById("br-status");
+  var running=false,startMs=0,cycles=0;
+  var phases=[
+    {name:"Breathe IN...",col:"#38bdf8",from:42,to:86},
+    {name:"HOLD gently...",col:"#a78bfa",from:86,to:86},
+    {name:"Breathe OUT...",col:"#34d399",from:86,to:42},
+    {name:"HOLD empty...",col:"#fbbf24",from:42,to:42}
+  ];
+
+  function drawCircle(r,col,label,sec){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var cx=cv.width/2,cy=cv.height/2;
+    ctx.fillStyle=col;ctx.globalAlpha=0.28;
+    ctx.beginPath();ctx.arc(cx,cy,r+12,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=0.92;
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle="#0f172a";ctx.font="bold 16px Trebuchet MS, sans-serif";ctx.textAlign="center";
+    ctx.fillText(label,cx,cy-4);
+    if(sec)ctx.fillText(sec,cx,cy+18);
+  }
+
+  function loop(){
+    if(!running)return;
+    var elapsed=(Date.now()-startMs)/1000;
+    var totalPhase=Math.floor(elapsed/4);
+    var pIdx=totalPhase%4;
+    var frac=(elapsed%4)/4;
+    var p=phases[pIdx];
+    var r=p.from+(p.to-p.from)*frac;
+    var secLeft=Math.ceil(4-(elapsed%4));
+    drawCircle(r,p.col,p.name,String(secLeft));
+    var newCycles=Math.floor(elapsed/16);
+    if(newCycles>cycles){
+      cycles=newCycles;
+      if(cycles>=1&&window.HodderNet)window.HodderNet.markStar("sensory-superpowers");
+      st.textContent="🌿 Calm cycles completed: "+cycles+" — feel your shoulders drop!";
+    }
+    requestAnimationFrame(loop);
+  }
+
+  btn.addEventListener("click",function(){
+    running=!running;
+    if(running){startMs=Date.now();btn.textContent="⏸️ Pause Breathing";loop();}
+    else{btn.textContent="▶️ Start Box Breathing";drawCircle(56,"#74c0fc","Paused","Tap Start");}
+  });
+
+  var grounded={};
+  document.getElementById("ground-list").addEventListener("click",function(e){
+    var b=e.target.closest("[data-g]");if(!b)return;
+    var k=b.dataset.g;grounded[k]=!grounded[k];
+    b.classList.toggle("active",grounded[k]);
+    var cnt=Object.keys(grounded).filter(function(x){return grounded[x];}).length;
+    if(cnt===5){
+      st.textContent="🌟 All 5 Grounding Steps Complete! Your brain is anchored & steady!";
+      if(window.HodderNet){window.HodderNet.markStar("sensory-superpowers");window.HodderNet.celebrate();}
+    }else{
+      st.textContent="🌿 Grounding steps checked: "+cnt+" / 5";
+    }
+  });
+  drawCircle(56,"#74c0fc","Box Breathing","4 · 4 · 4 · 4");
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="friendship-decoder", emoji="💬", title="Friendship & Social Decoder",
+    category="people", tags="friendship social skills conversation boundaries turn taking info dumping compromise audhd",
+    intro_emoji="💬", intro_title="Clear, honest cheat-codes for awesome friendships!",
+    facts=[
+        "🏓 Great conversations work like a game of Ping-Pong: you share a thought, then bounce the ball back with a question (like 'What's YOUR favourite game?') so both people get turns!",
+        "🚀 Want to share a super-awesome fact dump about Minecraft, history, or chemistry? Try a quick 'Info-Dump Check-In': 'Hey, want to hear 3 wild facts about black holes?' — people LOVE it when they're invited in!",
+        "🛡️ Setting a boundary is actually a KINDNESS! Saying 'I'm having fun, I just need a 5-minute quiet break' protects the friendship way better than staying until you explode!",
+        "🔧 Even the best friends in the world disagree sometimes — what makes a friendship strong isn't 'never arguing', it's knowing how to REPAIR ('Sorry I snapped, I was frustrated — want to restart?')!",
+        "🎯 Shared-interest friendships (LEGO clubs, coding groups, chess, science, Minecraft) are some of the easiest and happiest friendships because you already speak the same language!",
+        "👀 Body-language clues aren't magic: if someone is looking at the door, giving 1-word answers, or stepping back, they might be ready to switch topics or take a break — you can always just ASK politely!",
+        "⚖️ 'Fair' doesn't always mean 'identical' — sometimes fair means everyone gets what they need to play happily (like taking turns picking the game rules)!",
+        "🎲 Winning graciously ('Good game!') AND losing without quitting ('Whoa, nice move — rematch?') makes you the #1 person everyone wants to play with!",
+        "💬 Direct, kind honesty beats guessing games: 'I didn't understand if you were joking — can you tell me?' is a totally awesome, brave question to ask!",
+        "🌟 You don't need 30 friends to be happy — having 1, 2, or 3 genuine friends who like the real you is pure gold!",
+    ],
+    reveals=[
+        ("What if a friend suddenly changes the rules of a game and it feels super unfair?", "Pause and breathe first! Then say calmly: 'Hey, I thought we agreed on Rule A — can we finish this round with Rule A and try your rule next round?'"),
+        ("How do you join a group game already happening at recess?", "Watch for 20 seconds to see the rules, walk up during a natural pause, and ask clearly: 'That looks fun — can I join the next round?'"),
+        ("What if someone accidentally knocks over my LEGO build or messes up my Minecraft base?", "It's 100% okay to feel a huge wave of anger! Try: 'Whoa, I worked super hard on that and I'm really upset right now — I need 2 minutes to cool off, then maybe you can help me rebuild.'"),
+        ("Why do some kids say one thing when they mean another (sarcasm)?", "Sarcasm uses an exaggerated tone to mean the opposite (like saying 'Great weather!' in a downpour). If you're ever unsure, it's totally fine to ask: 'Wait, are you joking or serious?'"),
+        ("What is 'parallel play'?", "Hanging out happily next to a friend while each building your own LEGO set or drawing your own picture — low-pressure, cozy, and a totally real way to be great friends!"),
+    ],
+    deep_dive=[
+        ("The Double Empathy Problem", "Researcher Dr. Damian Milton showed that communication hiccups between autistic and non-autistic people go BOTH ways — neither side is 'broken', they just have slightly different communication dialects, so clear, direct kindness helps everyone!"),
+        ("Rejection Sensitive Dysphoria (RSD)", "Many ADHD/AuDHD brains feel criticism or being left out like a sudden physical sting — way sharper than the other person intended. Pausing to ask 'Wait — did they actually mean to be mean, or were they just busy?' can cut that sting in half!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>💬 Social Adventure Simulator (6 Real-Life Scenarios!)</h2>
+    <p style="margin-bottom:10px">Pick the response you think works best in each everyday scenario — see how it plays out and earn a ⭐ star after 4 scenarios!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="soc-title" style="color:var(--pink-dark);margin:0"></h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="soc-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="soc-next">Next ➡️</button>
+      </div>
+    </div>
+    <div id="soc-prompt" class="fact" style="font-weight:bold;font-size:1.05rem"></div>
+    <div id="soc-opts" class="factgrid" style="margin-top:10px"></div>
+    <div class="quiz-score" id="soc-feedback" style="margin-top:10px" aria-live="polite"></div>
+  </section>''',
+        js='''(function(){
+  var scenes=[
+    {title:"Scenario 1/6 · Info-Dump Excitement",
+     prompt:"You just learned 10 mind-blowing facts about black holes and your friend sits down at lunch. You're bursting to tell them!",
+     opts:[
+       {t:"Ask: 'Hey, want to hear 2 wild black hole facts, and then tell me what you've been playing?'",ok:true,fb:"🌟 Ping-Pong Pro! Checking in first invites them in AND gives them a turn too!"},
+       {t:"Talk non-stop for 10 minutes without checking if they want a turn.",ok:false,fb:"💬 Totally understandable when excited — try sharing 2 top facts first, then bounce the ball back!"},
+       {t:"Say nothing at all because you worry nobody cares.",ok:false,fb:"💛 Your curiosity is awesome! Sharing 1 or 2 cool facts with a quick check-in is a great middle ground!"}
+     ]},
+    {title:"Scenario 2/6 · LEGO Crash!",
+     prompt:"Your sibling or friend trips and accidentally smashes the LEGO spaceship you spent an hour building.",
+     opts:[
+       {t:"Take 3 dragon breaths and say: 'I'm really upset! I need 2 minutes alone, then can you help me find the pieces?'",ok:true,fb:"🏆 Legend move! You expressed your real feeling honestly AND stayed safe so you can rebuild!"},
+       {t:"Yell and throw the rest of the bricks across the room.",ok:false,fb:"🌋 Big feelings are totally real, and throwing pieces makes rebuilding even harder — a 2-minute pause saves the build!"},
+       {t:"Pretend you don't care at all even though you're furious inside.",ok:false,fb:"💗 You're allowed to say you're upset! Honest, calm words let others know to help."}
+     ]},
+    {title:"Scenario 3/6 · Loud Room Overload",
+     prompt:"You're at a birthday party and the music + shouting is filling your sensory cup to 95%.",
+     opts:[
+       {t:"Tell a grown-up or friend: 'I'm having fun, I just need a 5-minute quiet breather in the hall!'",ok:true,fb:"🎧 Brilliant self-advocacy! Taking a short reset lets you come back and enjoy the rest of the party!"},
+       {t:"Force yourself to stay in the loudest spot until you melt down.",ok:false,fb:"🥤 Your sensory cup matters! Stepping out early at 80% is way smarter than waiting for 100%!"},
+       {t:"Run out the door without telling anyone where you went.",ok:false,fb:"🛡️ Letting one person know ('5-min quiet break!') keeps you safe and understood."}
+     ]},
+    {title:"Scenario 4/6 · Rule Change Mid-Game",
+     prompt:"Halfway through a board game, your friend invents a brand-new rule that helps them win.",
+     opts:[
+       {t:"Say calmly: 'Let's finish this round with the original rules, and next game we can try your custom rule!'",ok:true,fb:"⚖️ Master negotiator! Fair, clear, and keeps the game fun for both of you!"},
+       {t:"Flip the board and storm off.",ok:false,fb:"😤 Unfair rules feel awful — using a calm compromise keeps you in control!"},
+       {t:"Never play games with them ever again.",ok:false,fb:"🔧 One quick rule talk usually fixes it way faster than losing a friend!"}
+     ]},
+    {title:"Scenario 5/6 · Joining In",
+     prompt:"Two kids are building a cool castle in Minecraft or LEGO and you'd love to join.",
+     opts:[
+       {t:"Watch for a moment, compliment something ('Cool tower!'), and ask: 'Can I help build the moat or wall?'",ok:true,fb:"🧱 Smooth! Noticing what they're doing and offering a helpful role makes saying 'yes' super easy!"},
+       {t:"Grab pieces from their build without asking.",ok:false,fb:"😬 Asking first shows respect for their plan and opens the door to teamwork!"},
+       {t:"Stand silently behind them for 10 minutes hoping they read your mind.",ok:false,fb:"💬 Most kids don't notice silent hints — a friendly compliment + question works wonders!"}
+     ]},
+    {title:"Scenario 6/6 · Tricky Joke?",
+     prompt:"A classmate makes a sarcastic joke and you aren't 100% sure if they're being playful or teasing.",
+     opts:[
+       {t:"Ask casually: 'Wait — were you joking or being serious? Just checking!'",ok:true,fb:"🧠 Direct & confident! Asking straight-up clears up misunderstandings in 2 seconds!"},
+       {t:"Assume they hate you and feel terrible all afternoon.",ok:false,fb:"💛 Watch out for that RSD brain trick! Checking in almost always shows it was just a goofy joke."},
+       {t:"Snap back with a mean insult right away.",ok:false,fb:"⏸️ Pausing to clarify first stops accidental arguments before they start!"}
+     ]}
+  ];
+  var idx=0,done={};
+  var tEl=document.getElementById("soc-title"),pEl=document.getElementById("soc-prompt");
+  var oEl=document.getElementById("soc-opts"),fbEl=document.getElementById("soc-feedback");
+
+  function render(){
+    var s=scenes[idx];
+    tEl.textContent=s.title+(done[idx]?" ✅":"");
+    pEl.textContent=s.prompt;
+    fbEl.textContent="Pick an option above to see how it plays out! ("+Object.keys(done).length+" / "+scenes.length+" completed)";
+    oEl.innerHTML="";
+    var list=s.opts.slice().sort(function(){return Math.random()-0.5;});
+    list.forEach(function(opt){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="quiz-opt";
+      b.style.borderRadius="16px";b.style.textAlign="left";b.style.padding="12px 16px";
+      b.textContent=opt.t;
+      b.addEventListener("click",function(){
+        oEl.querySelectorAll(".quiz-opt").forEach(function(x){x.classList.remove("correct","wrong");});
+        b.classList.add(opt.ok?"correct":"wrong");
+        if(opt.ok)done[idx]=true;
+        var cnt=Object.keys(done).length,extra="";
+        if(cnt>=4&&window.HodderNet){window.HodderNet.markStar("friendship-decoder");extra=" 🌟 Star earned!";}
+        fbEl.textContent=opt.fb+extra;
+        tEl.textContent=s.title+(done[idx]?" ✅":"");
+      });
+      oEl.appendChild(b);
+    });
+  }
+  document.getElementById("soc-prev").addEventListener("click",function(){idx=(idx-1+scenes.length)%scenes.length;render();});
+  document.getElementById("soc-next").addEventListener("click",function(){idx=(idx+1)%scenes.length;render();});
+  render();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="focus-executive-skills", emoji="🧭", title="Brain Mission Control",
+    category="people", tags="executive function focus time blindness planning side quests adhd audhd organization procrastination",
+    intro_emoji="🧭", intro_title="Hack your brain's Mission Control like a pro!",
+    facts=[
+        "🚀 'Executive Function' is the Mission Control centre right behind your forehead (the prefrontal cortex) — it handles starting tasks, switching gears, planning steps, and tracking time!",
+        "🧱 Ever stare at a big task (like 'Clean your room') and feel totally frozen? Psychologists call that 'task paralysis' — your brain sees 47 tiny tasks mashed into one giant scary boss!",
+        "🎮 The #1 hack for task paralysis is turning the Giant Boss into 4 tiny 'Side Quests' — e.g., Quest 1: Pick up ONLY red LEGOs; Quest 2: Put clothes in hamper!",
+        "⏰ 'Time Blindness' is a real brain quirk where time only feels like TWO zones: 'RIGHT NOW' and 'NOT NOW'. Visual countdown timers (like HodderNet's Focus Timer!) make invisible time visible!",
+        "👥 'Body Doubling' — simply having a parent, friend, or even a cozy pet hanging out quietly in the same room while you work — mysteriously boosts focus for ADHD & AuDHD brains!",
+        "⚡ The '2-Minute Ignition Rule': tell your brain 'I only have to do this for 2 minutes, then I can stop!' Starting is 90% of the battle — once the rocket lifts off, momentum takes over!",
+        "📝 Your working memory is like a tiny whiteboard that only holds ~4 things at once. Writing steps down (or using HodderNet's Discovery Notebook!) frees up RAM for creative thinking!",
+        "🔄 Switching away from a super-fun activity (like Minecraft) is genuinely harder for monotropic brains — setting a 5-minute and 2-minute 'landing warning' makes transitions way smoother!",
+        "🎵 Instrumental video-game soundtracks (like Minecraft's C418 music!) are scientifically designed to keep players focused without distracting lyrics!",
+        "🌱 Executive function isn't fixed — it keeps growing all the way into your mid-20s, and every smart tool (checklists, timers, routines) is like power armour for your brain!",
+    ],
+    reveals=[
+        ("Why do video games feel so easy to focus on compared to chores?", "Video games give you 3 things Mission Control loves: a crystal-clear tiny next step, a visible progress bar, and instant feedback! You can steal all 3 for real-life tasks!"),
+        ("What is a 'Transition Bridge'?", "A tiny 30-second routine between activities — like saving your Minecraft world, taking 3 deep breaths, and sipping water — so your brain smoothly shifts gears instead of crashing!"),
+        ("What should I do when I forget what I walked into a room to get?", "Don't stress — that's the real 'Doorway Effect'! Your brain resets its working memory at doorways. Walking back to where you started often pops the memory right back!"),
+        ("Why do checklists feel so satisfying?", "Every time you check off a tiny box, your brain gets a real micro-burst of dopamine — turning momentum into a snowball!"),
+        ("What if I make a mistake and want to quit immediately?", "That's perfectionism sneaking in! Remind yourself: 'Version 1 is allowed to be messy — even Minecraft started as a 6-day Cave Game prototype!'"),
+    ],
+    deep_dive=[
+        ("The Wall of Awful", "ADHD educator Brendan Mahan coined 'The Wall of Awful' — every time a task feels frustrating, our brain stacks an emotional brick in front of it. Climbing over it doesn't require being harsh on yourself; it works best with playfulness, a tiny first step, or a helper!"),
+        ("Cognitive Load Theory", "Working memory has strict biological limits. Offloading steps onto an external checklist or visual timer reduces 'extraneous cognitive load', leaving your full 100% brainpower free for deep problem-solving!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🗺️ Side-Quest Task Breaker (Turn Giant Tasks Into Tiny Wins!)</h2>
+    <p style="margin-bottom:10px">Pick a preset mission or type your own big task, then check off each tiny Side Quest for XP! Complete all 4 quests to earn a ⭐ star!</p>
+    <div class="game-controls" id="sq-presets">
+      <button class="game-pill active" type="button" data-sq="room">🧹 Clean Room</button>
+      <button class="game-pill" type="button" data-sq="hw">📚 Homework</button>
+      <button class="game-pill" type="button" data-sq="morning">☀️ Morning Launch</button>
+      <button class="game-pill" type="button" data-sq="custom">✏️ Custom Quest</button>
+    </div>
+    <form id="sq-custom-form" class="mission-input-row" hidden>
+      <input id="sq-in" type="text" maxlength="45" placeholder="Add a tiny 2-min step..." style="text-transform:none;width:260px">
+      <button class="mini-btn" type="submit">➕ Add Step</button>
+    </form>
+    <div id="sq-list" class="factgrid" style="margin-top:8px"></div>
+    <div class="progress-track" style="height:14px;margin:12px 0"><div id="sq-bar" class="progress-fill" style="width:0%"></div></div>
+    <div class="quiz-score" id="sq-score" style="text-align:center" aria-live="polite">XP: 0 / 100</div>
+  </section>''',
+        js='''(function(){
+  var presets={
+    room:["🧸 Scoop clothes & laundry into the hamper (2 min)","🧱 Put LEGO / toys into their bin (3 min)","🗑️ Toss any trash or wrappers (1 min)","✨ Clear one flat surface (desk or bed) (2 min)"],
+    hw:["💧 Grab water, pencil & put on focus music (1 min)","👀 Read just Question #1 — ignore the rest! (2 min)","⚡ Sprint for 5 minutes with a timer (5 min)","🎉 Check your work & pack it in your bag (1 min)"],
+    morning:["💧 Drink a glass of water & get dressed","🦷 Brush teeth (2-minute timer!)","🎒 Pack backpack & lunchbox","🚀 High-five — ready for liftoff!"],
+    custom:["⚡ Tiny Step 1 (just 2 minutes to beat startup friction!)"]
+  };
+  var mode="room",items=presets.room.slice(),done={};
+  var listEl=document.getElementById("sq-list"),bar=document.getElementById("sq-bar"),scEl=document.getElementById("sq-score");
+  var cForm=document.getElementById("sq-custom-form"),cIn=document.getElementById("sq-in");
+
+  function render(){
+    listEl.innerHTML="";
+    var cnt=0;
+    items.forEach(function(txt,i){
+      var isDone=!!done[i];if(isDone)cnt++;
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="quiz-opt"+(isDone?" correct":"");
+      b.style.borderRadius="14px";b.style.textAlign="left";b.style.padding="10px 14px";
+      b.textContent=(isDone?"✅ ":"⬜ ")+txt+" (+25 XP)";
+      b.addEventListener("click",function(){
+        done[i]=!done[i];render();
+      });
+      listEl.appendChild(b);
+    });
+    var pct=items.length?Math.round((cnt/items.length)*100):0;
+    bar.style.width=pct+"%";
+    if(items.length&&cnt===items.length){
+      scEl.textContent="🏆 BOSS DEFEATED! "+cnt*25+" XP earned! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("focus-executive-skills");window.HodderNet.celebrate();}
+    }else{
+      scEl.textContent="XP: "+(cnt*25)+" / "+(items.length*25)+" ("+pct+"% complete)";
+    }
+  }
+
+  document.getElementById("sq-presets").addEventListener("click",function(e){
+    var b=e.target.closest("[data-sq]");if(!b)return;
+    mode=b.dataset.sq;
+    document.querySelectorAll("#sq-presets .game-pill").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    items=presets[mode].slice();done={};
+    cForm.hidden=(mode!=="custom");
+    render();
+  });
+  cForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=cIn.value.trim();if(!v)return;
+    items.push(v);cIn.value="";render();
+  });
+  render();
+})();'''
+    ),
+))

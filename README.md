@@ -2,7 +2,7 @@
 
 **Your friendly, 100% offline corner of the internet for curious kids.**
 
-HodderNet is a zero-dependency static web portal & installable offline PWA featuring **71 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **26 interactive mini-games, simulators & labs**, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Custom Explorer Profile & Printable Certificate**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **13 built-in tools & sandboxes**.
+HodderNet is a zero-dependency static web portal & installable offline PWA featuring **75 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **31 interactive mini-games, simulators & labs**, neurodiversity-affirming People & Feelings tools, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Custom Explorer Profile & Printable Certificate**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **13 built-in tools & sandboxes**.
 
 No internet connection, no tracking, no ads, no external CDNs, and no build toolchains beyond Python 3's standard library.
 

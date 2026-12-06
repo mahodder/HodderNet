@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="people-feelings-audhd-expansion",
+        date="2026-12-06",
+        emoji="🧠",
+        title="Big People & Feelings Upgrade (4 New Interactive Labs!)",
+        summary="Added Amazing Brains & Neurodiversity (Brain Owner's Manual), Sensory & Box-Breathing Calm Lab, Friendship Decoder, Brain Mission Control (Side-Quest Breaker), and Feelings Thermometer!",
+        link="sites/amazing-brains/index.html",
+        link_label="Explore Amazing Brains →",
+    ),
+    dict(
         id="whats-new-feed",
         date="2026-12-06",
         emoji="🆕",

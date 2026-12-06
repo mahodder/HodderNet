@@ -59,53 +59,17 @@
     <details class="reveal deep-reveal"><summary>🧠 Why Cold Water Calms a Racing Heart</summary><p>Splashing cool water on your cheeks and forehead triggers the mammalian dive reflex! Sensors in your face send a signal along the vagus nerve that naturally slows your heartbeat and shifts your nervous system out of panic mode.</p></details>
   </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What are big feelings a bit like?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Ocean waves that rise and calm down</button>
-          <button class="quiz-opt" type="button">Rocks that never move</button>
-          <button class="quiz-opt" type="button">Bricks</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What does being brave really mean?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Trying even when you feel a bit scared</button>
-          <button class="quiz-opt" type="button">Never feeling scared at all</button>
-          <button class="quiz-opt" type="button">Always shouting loudly</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which breathing trick helps calm your body?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Box breathing (count to 4)</button>
-          <button class="quiz-opt" type="button">Holding your breath as long as possible</button>
-          <button class="quiz-opt" type="button">Breathing super fast</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which almond-shaped part of the brain acts like an emotional alarm bell?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The amygdala</button>
-          <button class="quiz-opt" type="button">The cerebellum</button>
-          <button class="quiz-opt" type="button">The eardrum</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What does splashing cool water on your face trigger to slow a racing heart?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>The mammalian dive reflex</button>
-          <button class="quiz-opt" type="button">Box breathing</button>
-          <button class="quiz-opt" type="button">A growth spurt</button>
-          </div>
-        </div>
+    <h2>🌡️ Feelings Thermometer &amp; Reset Toolkit</h2>
+    <p style="margin-bottom:10px">Tap the zone that matches how your brain &amp; body feel right now — get instant science-backed reset ideas (check off any tool you try to earn a ⭐ star!).</p>
+    <div class="game-controls" id="feel-zones">
+      <button class="game-pill active" type="button" data-fz="green">🟢 Calm &amp; Ready</button>
+      <button class="game-pill" type="button" data-fz="yellow">🟡 Wiggly / Worried / Overloaded</button>
+      <button class="game-pill" type="button" data-fz="red">🔴 Frustrated / Meltdown Zone</button>
+      <button class="game-pill" type="button" data-fz="blue">🔵 Low-Battery / Tired / Sad</button>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div id="feel-desc" class="fact" style="text-align:center;font-weight:bold"></div>
+    <div id="feel-tools" class="factgrid" style="margin-top:10px"></div>
+    <div class="quiz-score" id="feel-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../wild-random-facts/index.html">⬅️ 🤯 Wild &amp; Weird Facts</a>
@@ -115,5 +79,51 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var zones={
+    green:{desc:"🟢 Green Zone — Brain feels steady, curious, and ready to build, learn, or play!",
+      tools:["🚀 Tackle a tricky coding or chemistry puzzle while your focus is high!","💛 Notice one kind thing you can say or share with someone today.","📓 Jot down a cool idea in your Discovery Notebook!","💧 Grab a quick sip of water so your battery stays topped up!"]},
+    yellow:{desc:"🟡 Yellow Zone — Energy is speeding up, worries are buzzing, or the room is getting too loud (sensory cup at 75%!).",
+      tools:["🎧 Put on quiet headphones or step into a calmer room for 3 minutes.","💪 Do 10 wall push-ups or squeeze a pillow (proprioceptive heavy work calms nerves!).","🌬️ Try 2 rounds of Box Breathing (in 4 · hold 4 · out 4 · hold 4).","⏱️ Break whatever feels huge into ONE tiny 2-minute Side Quest!"]},
+    red:{desc:"🔴 Red Zone — Big wave! Your brain's alarm bell is ringing loud. Safety first — talking can wait until the wave drops!",
+      tools:["🧊 Splash cool water on your face or hold a cold glass of water (triggers instant dive reflex!).","🛑 Say or signal: 'I need 5 quiet minutes alone, then I'll talk.'","💨 Blow out 3 giant 'dragon breaths' slowly through your mouth.","🧱 Let your hands stay busy with a fidget, drawing, or sorting LEGO bricks in silence."]},
+    blue:{desc:"🔵 Blue Zone — Brain battery is running low (tired, sad, bored, or post-masking crash). Be extra gentle with yourself!",
+      tools:["🍎 Check your body dashboard: have you had water or a crunchy snack lately?","🛋️ Cozy recharge: dim the lights (try 🌌 Space Dark mode!) and rest for 10 minutes.","🫂 Sit next to a parent, pet, or favourite stuffed friend — no pressure to talk.","🎵 Listen to calm instrumental music or explore 5 random facts in the Fact Machine."]}
+  };
+  var z="green",tried={};
+  var dEl=document.getElementById("feel-desc"),tEl=document.getElementById("feel-tools"),sEl=document.getElementById("feel-status");
+
+  function render(){
+    var cur=zones[z];
+    dEl.textContent=cur.desc;
+    tEl.innerHTML="";
+    cur.tools.forEach(function(txt,i){
+      var key=z+"-"+i;
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="quiz-opt"+(tried[key]?" correct":"");
+      b.style.borderRadius="14px";b.style.textAlign="left";b.style.padding="10px 14px";
+      b.textContent=(tried[key]?"✅ Tried: ":"✨ Try: ")+txt;
+      b.addEventListener("click",function(){
+        tried[key]=!tried[key];
+        var cnt=Object.keys(tried).filter(function(k){return tried[k];}).length;
+        if(cnt>=2&&window.HodderNet){window.HodderNet.markStar("feelings");}
+        sEl.textContent=cnt?"🌟 Reset tools explored: "+cnt+" — you're building a pro emotional toolkit!":"Tap any reset tool above to mark it tried!";
+        render();
+      });
+      tEl.appendChild(b);
+    });
+  }
+  document.getElementById("feel-zones").addEventListener("click",function(e){
+    var b=e.target.closest("[data-fz]");if(!b)return;
+    z=b.dataset.fz;
+    document.querySelectorAll("#feel-zones .game-pill").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    render();
+  });
+  render();
+})();
+</script>
 </body>
 </html>

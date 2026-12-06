@@ -153,17 +153,42 @@
   <a class="tile" href="sites/holidays/index.html" data-slug="holidays" data-cat="people" data-tags="holidays festivals around world celebrations christmas diwali"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🎊</span><span class="name">Holidays Around the World</span></a>
 </div>
 
-<!-- Periodic Table Modal -->
+<!-- Periodic Table + Atom Builder Modal -->
 <div class="modal" id="modal-periodic" role="dialog" aria-modal="true" aria-labelledby="periodic-title">
   <div class="modal-panel modal-panel-xl">
     <button class="modal-close" type="button" aria-label="Close">✖</button>
-    <h2 id="periodic-title">⚛️ Mini Periodic Table Explorer</h2>
-    <div class="periodic-controls">
-      <input id="periodic-search" type="search" placeholder="🔎 Filter elements (e.g. gold, gas, Fe, #6)..." aria-label="Filter elements">
-      <button class="mini-btn" type="button" id="periodic-quiz-btn">🎯 Mystery Element Quiz</button>
+    <h2 id="periodic-title">⚛️ Periodic Table (118 Elements) &amp; Atom Builder</h2>
+    <div class="game-controls" id="periodic-tabs">
+      <button class="game-pill active" type="button" data-ptab="table">⚛️ All 118 Elements</button>
+      <button class="game-pill" type="button" data-ptab="atom">🔬 Atom Builder</button>
     </div>
-    <div id="periodic-detail" class="periodic-detail">Click any element below to inspect its atomic number, family, and wild chemistry fact!</div>
-    <div id="periodic-grid" class="periodic-grid"></div>
+    <div id="ptab-table">
+      <div class="periodic-controls">
+        <input id="periodic-search" type="search" placeholder="🔎 Search all 118 elements (e.g. gold, noble, Fe, #79, laser)..." aria-label="Filter elements">
+        <button class="mini-btn" type="button" id="periodic-quiz-btn">🎯 Mystery Element Quiz</button>
+      </div>
+      <div id="periodic-detail" class="periodic-detail">Click any of the 118 elements below to inspect its atomic number, mass, state, and chemistry fact!</div>
+      <div id="periodic-grid" class="periodic-grid"></div>
+    </div>
+    <div id="ptab-atom" hidden>
+      <p class="modal-sub">Add protons, neutrons, and electrons to build real atoms from Hydrogen (#1) to Argon (#18)!</p>
+      <div style="text-align:center;margin:8px 0"><canvas id="atom-canvas" width="320" height="240" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:var(--surface-alt)"></canvas></div>
+      <div id="atom-readout" class="periodic-detail" style="text-align:center"></div>
+      <div class="game-controls">
+        <button class="game-pill" type="button" data-atom="p+">🔴 +Proton</button>
+        <button class="game-pill" type="button" data-atom="p-">🔴 −Proton</button>
+        <button class="game-pill" type="button" data-atom="n+">⚪ +Neutron</button>
+        <button class="game-pill" type="button" data-atom="n-">⚪ −Neutron</button>
+        <button class="game-pill" type="button" data-atom="e+">🔵 +Electron</button>
+        <button class="game-pill" type="button" data-atom="e-">🔵 −Electron</button>
+      </div>
+      <div class="game-controls">
+        <button class="mini-btn" type="button" data-preset="6,6,6">✏️ Carbon-12</button>
+        <button class="mini-btn" type="button" data-preset="8,8,8">💧 Oxygen-16</button>
+        <button class="mini-btn" type="button" data-preset="10,10,10">✨ Neon-20</button>
+        <button class="mini-btn" type="button" data-preset="11,12,11">🧂 Sodium-23</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -344,6 +369,7 @@
 
 <script src="assets/sites-index.js"></script>
 <script src="assets/facts-data.js"></script>
+<script src="assets/elements-data.js"></script>
 <script src="assets/quiz-bank.js"></script>
 <script src="assets/portal.js"></script>
 </body>

@@ -338,60 +338,31 @@
     m.querySelector(".modal-close").addEventListener("click", function () { m.classList.remove("open"); });
   });
 
-  /* ---------- TOOL 1: Mini Periodic Table Explorer ---------- */
+  /* ---------- TOOL 1: Full 118-Element Periodic Table + Interactive Atom Builder ---------- */
   (function () {
     var grid = document.getElementById("periodic-grid");
     var detail = document.getElementById("periodic-detail");
     var search = document.getElementById("periodic-search");
     var quizBtn = document.getElementById("periodic-quiz-btn");
+    var tabs = document.getElementById("periodic-tabs");
+    var tabTable = document.getElementById("ptab-table");
+    var tabAtom = document.getElementById("ptab-atom");
     if (!grid) return;
 
-    var elements = [
-      [1, "H", "Hydrogen", "1.008", "nonmetal", "Gas", "Makes up ~75% of all normal matter in the universe and powers stars!"],
-      [2, "He", "Helium", "4.003", "noble", "Gas", "Discovered in sunlight BEFORE on Earth! Liquid helium becomes a wall-climbing superfluid."],
-      [3, "Li", "Lithium", "6.94", "alkali", "Solid", "The lightest metal of all — it floats on water and powers rechargeable batteries!"],
-      [4, "Be", "Beryllium", "9.012", "alkaline", "Solid", "Used in the golden mirrors of the James Webb Space Telescope because it stays stiff in deep cold."],
-      [5, "B", "Boron", "10.81", "nonmetal", "Solid", "Makes heat-resistant Pyrex lab glass and turns fireworks bright emerald green!"],
-      [6, "C", "Carbon", "12.01", "nonmetal", "Solid", "The backbone of all life — forms both soft pencil graphite AND ultra-hard diamonds!"],
-      [7, "N", "Nitrogen", "14.01", "nonmetal", "Gas", "Makes up 78% of the air you're breathing right now!"],
-      [8, "O", "Oxygen", "16.00", "nonmetal", "Gas", "Makes up 21% of air — and liquid oxygen is pale blue and magnetic!"],
-      [9, "F", "Fluorine", "19.00", "halogen", "Gas", "The most chemically reactive element on the entire Periodic Table."],
-      [10, "Ne", "Neon", "20.18", "noble", "Gas", "Glows bright reddish-orange when zapped with electricity inside glass signs!"],
-      [11, "Na", "Sodium", "22.99", "alkali", "Solid", "Soft metal that fizzes and bursts into flames in water — yet combines with chlorine to make table salt!"],
-      [12, "Mg", "Magnesium", "24.31", "alkaline", "Solid", "Burns with a blindingly bright white light and sits right at the centre of every green chlorophyll molecule!"],
-      [13, "Al", "Aluminium", "26.98", "metal", "Solid", "Most abundant metal in Earth's crust — once rarer and pricier than gold until 1886!"],
-      [14, "Si", "Silicon", "28.09", "nonmetal", "Solid", "Forms beach sand (quartz) AND the microchips inside every computer and phone!"],
-      [15, "P", "Phosphorus", "30.97", "nonmetal", "Solid", "Means 'light-bearer' — glows in the dark and sits on the striker strip of matchboxes."],
-      [16, "S", "Sulfur", "32.06", "nonmetal", "Solid", "Bright yellow crystals found around volcanoes — gives rotten eggs their stinky smell!"],
-      [17, "Cl", "Chlorine", "35.45", "halogen", "Gas", "Yellow-green gas used in tiny amounts to keep swimming pools clean and paired with Na in salt."],
-      [18, "Ar", "Argon", "39.95", "noble", "Gas", "Makes up almost 1% of Earth's air — its name means 'lazy' because it refuses to react!"],
-      [19, "K", "Potassium", "39.10", "alkali", "Solid", "Found in bananas (symbol K from Latin 'kalium') — pure potassium sparks purple flames on water!"],
-      [20, "Ca", "Calcium", "40.08", "alkaline", "Solid", "Builds strong bones, teeth, seashells, and giant limestone caves!"],
-      [22, "Ti", "Titanium", "47.87", "metal", "Solid", "As strong as steel at almost half the weight — used in rockets and spacecraft!"],
-      [24, "Cr", "Chromium", "52.00", "metal", "Solid", "Gives rubies their deep red colour and emeralds their vivid green!"],
-      [26, "Fe", "Iron", "55.85", "metal", "Solid", "Forms Earth's core, makes your blood red, and rusts to make Mars look red!"],
-      [27, "Co", "Cobalt", "58.93", "metal", "Solid", "Named after 'kobolds' (mischievous German goblins) — makes deep royal-blue glass!"],
-      [28, "Ni", "Nickel", "58.69", "metal", "Solid", "Magnetic silvery metal packed inside metallic meteorites from space!"],
-      [29, "Cu", "Copper", "63.55", "metal", "Solid", "One of the only coloured metals — turns green over time (like the Statue of Liberty!)."],
-      [30, "Zn", "Zinc", "65.38", "metal", "Solid", "Coats steel to stop rust and is mixed with copper to make shiny golden brass."],
-      [31, "Ga", "Gallium", "69.72", "metal", "Solid", "Melts at 29.8°C — a solid spoon made of gallium melts right in your hand!"],
-      [35, "Br", "Bromine", "79.90", "halogen", "Liquid", "One of only TWO elements that is liquid at room temperature!"],
-      [36, "Kr", "Krypton", "83.80", "noble", "Gas", "Real noble gas (not green crystal!) used in super-bright camera flashes."],
-      [47, "Ag", "Silver", "107.9", "metal", "Solid", "The best conductor of electricity and heat of ANY element (symbol Ag from 'argentum')."],
-      [50, "Sn", "Tin", "118.7", "metal", "Solid", "Mixed with copper 5,000 years ago to start the Bronze Age!"],
-      [53, "I", "Iodine", "126.9", "halogen", "Solid", "Dark shiny crystals that sublimate directly into gorgeous purple vapour!"],
-      [54, "Xe", "Xenon", "131.3", "noble", "Gas", "Used as propellant in real NASA ion thrusters that push deep-space probes!"],
-      [55, "Cs", "Caesium", "132.9", "alkali", "Solid", "So accurate at vibrating that atomic clocks use it to define the exact length of 1 second!"],
-      [74, "W", "Tungsten", "183.8", "metal", "Solid", "Highest melting point of any pure metal (3,422°C) — real-world cousin of Minecraft Netherite!"],
-      [78, "Pt", "Platinum", "195.1", "metal", "Solid", "Rarer than gold and super dense — almost never tarnishes."],
-      [79, "Au", "Gold", "197.0", "metal", "Solid", "Forged in colliding neutron stars! One gram can be hammered into a 1-square-metre sheet."],
-      [80, "Hg", "Mercury", "200.6", "metal", "Liquid", "The only metal that is liquid at room temperature — once called 'quicksilver'."],
-      [82, "Pb", "Lead", "207.2", "metal", "Solid", "Super dense metal (symbol Pb from Latin 'plumbum' — where 'plumber' comes from!)."],
-      [83, "Bi", "Bismuth", "209.0", "metal", "Solid", "Grows incredible rainbow staircase 'hopper crystals' when melted and cooled slowly!"],
-      [92, "U", "Uranium", "238.0", "metal", "Solid", "Named after planet Uranus — its heavy atoms split in nuclear fission to release huge energy."]
-    ];
-
+    var elements = Array.isArray(window.HODDERNET_ELEMENTS) ? window.HODDERNET_ELEMENTS : [];
     var quizTarget = null;
+
+    if (tabs) {
+      tabs.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ptab]");
+        if (!b) return;
+        tabs.querySelectorAll("[data-ptab]").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        var isTable = b.dataset.ptab === "table";
+        tabTable.hidden = !isTable;
+        tabAtom.hidden = isTable;
+      });
+    }
 
     function showDetail(el) {
       detail.innerHTML =
@@ -438,6 +409,83 @@
       detail.innerHTML = "🎯 <strong>MYSTERY ELEMENT:</strong> Click the element that matches this clue:<br><em>\"" + quizTarget[6] + "\"</em>";
     });
     render("");
+
+    /* Atom Builder (Protons 1..18, Neutrons 0..22, Electrons 0..18) */
+    var acv = document.getElementById("atom-canvas");
+    var aread = document.getElementById("atom-readout");
+    if (acv && aread) {
+      var actx = acv.getContext("2d");
+      var p = 6, n = 6, eCnt = 6, orbit = 0;
+
+      function updateAtomReadout() {
+        var el = elements[p - 1] || [p, "?", "Unknown", "", "", "", ""];
+        var charge = p - eCnt;
+        var chargeTxt = charge === 0 ? "⚖️ Neutral Atom" : (charge > 0 ? "➕ Positive Ion (+" + charge + ")" : "➖ Negative Ion (" + charge + ")");
+        var s1 = Math.min(2, eCnt);
+        var s2 = Math.min(8, Math.max(0, eCnt - 2));
+        var s3 = Math.max(0, eCnt - 10);
+        aread.innerHTML =
+          "<strong>#" + p + " " + el[2] + " (" + el[1] + ")</strong> · Mass Number: <strong>" + (p + n) + "</strong> · " + chargeTxt +
+          "<br>Protons: " + p + " · Neutrons: " + n + " · Electrons: " + eCnt + " (Shells: " + s1 + (s2 ? " · " + s2 : "") + (s3 ? " · " + s3 : "") + ")";
+      }
+
+      function drawAtom() {
+        actx.clearRect(0, 0, acv.width, acv.height);
+        var cx = acv.width / 2, cy = acv.height / 2;
+        var shells = [
+          { r: 48, count: Math.min(2, eCnt) },
+          { r: 78, count: Math.min(8, Math.max(0, eCnt - 2)) },
+          { r: 106, count: Math.max(0, eCnt - 10) }
+        ];
+        shells.forEach(function (sh, si) {
+          if (!sh.count) return;
+          actx.strokeStyle = "rgba(116,192,252,0.55)";
+          actx.lineWidth = 2;
+          actx.beginPath(); actx.arc(cx, cy, sh.r, 0, Math.PI * 2); actx.stroke();
+          for (var i = 0; i < sh.count; i++) {
+            var ang = orbit * (1 - si * 0.25) + (Math.PI * 2 * i) / sh.count;
+            actx.fillStyle = "#339af0";
+            actx.beginPath();
+            actx.arc(cx + Math.cos(ang) * sh.r, cy + Math.sin(ang) * sh.r, 6, 0, Math.PI * 2);
+            actx.fill();
+          }
+        });
+        /* Nucleus cluster */
+        var totalNuc = p + n;
+        for (var k = 0; k < totalNuc; k++) {
+          var a2 = k * 2.39996;
+          var rad = Math.min(24, Math.sqrt(k) * 4.5);
+          actx.fillStyle = k < p ? "#e03131" : "#adb5bd";
+          actx.beginPath();
+          actx.arc(cx + Math.cos(a2) * rad, cy + Math.sin(a2) * rad, 5, 0, Math.PI * 2);
+          actx.fill();
+        }
+        orbit += 0.02;
+        requestAnimationFrame(drawAtom);
+      }
+
+      document.querySelectorAll("[data-atom]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var op = btn.dataset.atom;
+          if (op === "p+" && p < 18) p++;
+          else if (op === "p-" && p > 1) p--;
+          else if (op === "n+" && n < 22) n++;
+          else if (op === "n-" && n > 0) n--;
+          else if (op === "e+" && eCnt < 18) eCnt++;
+          else if (op === "e-" && eCnt > 0) eCnt--;
+          updateAtomReadout();
+        });
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var parts = btn.dataset.preset.split(",").map(Number);
+          p = parts[0]; n = parts[1]; eCnt = parts[2];
+          updateAtomReadout();
+        });
+      });
+      updateAtomReadout();
+      drawAtom();
+    }
   })();
 
   /* ---------- TOOL 2: Brick & Block Builder (Minecraft + LEGO grid) ---------- */

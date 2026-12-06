@@ -67,7 +67,7 @@ UI_FR = {
     "display_sub": "Personnalise l'apparence, les sons et le confort de HodderNet — sauvegardé automatiquement sur cet appareil.",
     "display_lbl_theme": "🎨 Thème de couleurs",
     "display_lbl_sound": "🔊 Sons et lecture",
-    "display_lbl_backup": "💾 Sauvegarde et transfert d'appareil (sans base de données !)",
+    "display_lbl_backup": "💾 Sauvegarde et transfert d'appareil",
     "theme_pastel": "🌈 Pastel",
     "theme_space": "🌌 Espace sombre",
     "theme_calm": "🌿 Calme doux",

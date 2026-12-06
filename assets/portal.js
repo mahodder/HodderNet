@@ -228,26 +228,55 @@
         "🤖 Maze Coder", "🦠 Life Architect", "🎹 Chiptune DJ", "🌉 Bridge Engineer",
         "💛 Brain Explorer", "🌍 World Navigator", "🎲 Fact Hunter", "👑 Master Detective"
       ];
+      var tHintsEn = [
+        "Earn a ⭐ in Chemistry Lab or explore Extreme Elements!",
+        "Earn a ⭐ in Secret Codes & History (Codebreaker Academy)!",
+        "Explore LEGO & Engineering or Minecraft & Real Science!",
+        "Earn a ⭐ in The Solar System or explore Black Holes & Quantum!",
+        "Explore or earn a ⭐ in Robot Maze Coding Lab!",
+        "Explore or earn a ⭐ in Conway's Game of Life!",
+        "Explore or earn a ⭐ in 8-Bit Chiptune Sequencer!",
+        "Explore or earn a ⭐ in Bridge Builder Physics Lab!",
+        "Explore Amazing Brains, Sensory Lab, or Friendship Decoder!",
+        "Explore Interactive World Map or earn a ⭐ in World Flags!",
+        "Discover at least 10 facts in the Wild Fact Machine!",
+        "Solve all 10 clues in the Great Scavenger Hunt!"
+      ];
+      var tHintsFr = [
+        "Gagne une ⭐ au Labo de chimie ou explore Éléments extrêmes !",
+        "Gagne une ⭐ dans Codes secrets et histoire !",
+        "Explore LEGO et ingénierie ou Minecraft et vraie science !",
+        "Gagne une ⭐ dans Le système solaire ou explore Trous noirs et quantique !",
+        "Explore ou gagne une ⭐ dans le Labyrinthe robot codeur !",
+        "Explore ou gagne une ⭐ dans le Jeu de la vie de Conway !",
+        "Explore ou gagne une ⭐ dans le Séquenceur 8 bits !",
+        "Explore ou gagne une ⭐ dans le Labo de physique des ponts !",
+        "Explore Cerveaux extraordinaires, Labo sensoriel ou Décodeur d'amitié !",
+        "Explore la Carte du monde interactive ou gagne une ⭐ aux Drapeaux !",
+        "Découvre au moins 10 faits dans la Machine à faits !",
+        "Résous les 10 indices de la Grande chasse au trésor !"
+      ];
       var trophies = [
-        { label: tLabels[0], ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1 },
-        { label: tLabels[1], ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
-        { label: tLabels[2], ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
-        { label: tLabels[3], ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
-        { label: tLabels[4], ok: data.stars.indexOf("robot-maze") !== -1 || data.visited.indexOf("robot-maze") !== -1 },
-        { label: tLabels[5], ok: data.stars.indexOf("game-of-life") !== -1 || data.visited.indexOf("game-of-life") !== -1 },
-        { label: tLabels[6], ok: data.stars.indexOf("chiptune-synth") !== -1 || data.visited.indexOf("chiptune-synth") !== -1 },
-        { label: tLabels[7], ok: data.stars.indexOf("bridge-builder") !== -1 || data.visited.indexOf("bridge-builder") !== -1 },
-        { label: tLabels[8], ok: data.visited.indexOf("amazing-brains") !== -1 || data.visited.indexOf("sensory-superpowers") !== -1 || data.visited.indexOf("friendship-decoder") !== -1 },
-        { label: tLabels[9], ok: data.visited.indexOf("world-explorer") !== -1 || data.stars.indexOf("world-flags") !== -1 },
-        { label: tLabels[10], ok: factsSeen >= 10 },
-        { label: tLabels[11], ok: huntDone }
+        { label: tLabels[0], ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1, hint: fr ? tHintsFr[0] : tHintsEn[0] },
+        { label: tLabels[1], ok: data.stars.indexOf("world-war-codebreakers") !== -1, hint: fr ? tHintsFr[1] : tHintsEn[1] },
+        { label: tLabels[2], ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1, hint: fr ? tHintsFr[2] : tHintsEn[2] },
+        { label: tLabels[3], ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1, hint: fr ? tHintsFr[3] : tHintsEn[3] },
+        { label: tLabels[4], ok: data.stars.indexOf("robot-maze") !== -1 || data.visited.indexOf("robot-maze") !== -1, hint: fr ? tHintsFr[4] : tHintsEn[4] },
+        { label: tLabels[5], ok: data.stars.indexOf("game-of-life") !== -1 || data.visited.indexOf("game-of-life") !== -1, hint: fr ? tHintsFr[5] : tHintsEn[5] },
+        { label: tLabels[6], ok: data.stars.indexOf("chiptune-synth") !== -1 || data.visited.indexOf("chiptune-synth") !== -1, hint: fr ? tHintsFr[6] : tHintsEn[6] },
+        { label: tLabels[7], ok: data.stars.indexOf("bridge-builder") !== -1 || data.visited.indexOf("bridge-builder") !== -1, hint: fr ? tHintsFr[7] : tHintsEn[7] },
+        { label: tLabels[8], ok: data.visited.indexOf("amazing-brains") !== -1 || data.visited.indexOf("sensory-superpowers") !== -1 || data.visited.indexOf("friendship-decoder") !== -1, hint: fr ? tHintsFr[8] : tHintsEn[8] },
+        { label: tLabels[9], ok: data.visited.indexOf("world-explorer") !== -1 || data.stars.indexOf("world-flags") !== -1, hint: fr ? tHintsFr[9] : tHintsEn[9] },
+        { label: tLabels[10], ok: factsSeen >= 10, hint: fr ? tHintsFr[10] : tHintsEn[10] },
+        { label: tLabels[11], ok: huntDone, hint: fr ? tHintsFr[11] : tHintsEn[11] }
       ];
 
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
       var unlockedCount = trophies.filter(function (tr) { return tr.ok; }).length;
       window.HODDERNET_TROPHIES_UNLOCKED = unlockedCount;
-      var shelf = trophies.map(function (tr) {
-        return '<span class="trophy-pill' + (tr.ok ? '' : ' locked') + '">' + tr.label + '</span>';
+      var shelf = trophies.map(function (tr, idx) {
+        return '<button type="button" class="trophy-pill' + (tr.ok ? '' : ' locked') + '" data-trophy-idx="' + idx + '" title="' + tr.hint + '" style="cursor:pointer">' +
+          (tr.ok ? '✅ ' : '🔒 ') + tr.label + '</button>';
       }).join("");
 
       banner.innerHTML =
@@ -270,11 +299,23 @@
       if (trophySlot) {
         trophySlot.innerHTML =
           '<div class="progress-top">' +
-            '<span>' + rank + ' · Explored ' + visited + ' / ' + total + ' · ⭐ ' + stars + ' stars</span>' +
-            '<span>🏆 ' + unlockedCount + ' / ' + trophies.length + ' Trophies</span>' +
+            '<span>' + rank + ' · ' + (fr ? 'Explorés ' : 'Explored ') + visited + ' / ' + total + ' · ⭐ ' + stars + (fr ? ' étoiles' : ' stars') + '</span>' +
+            '<span>🏆 ' + unlockedCount + ' / ' + trophies.length + (fr ? ' Trophées' : ' Trophies') + '</span>' +
           '</div>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-          '<div class="trophy-shelf">' + shelf + '</div>';
+          '<div class="trophy-shelf">' + shelf + '</div>' +
+          '<div id="trophy-clue-box" style="margin-top:8px;font-size:0.84rem;color:var(--ink);text-align:center;font-weight:normal">' +
+            (fr ? '💡 Touche n\'importe quel trophée ci-dessus pour voir comment le débloquer !' : '💡 Tap any trophy above to see how to unlock it!') +
+          '</div>';
+        trophySlot.querySelectorAll("[data-trophy-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var t = trophies[Number(btn.dataset.trophyIdx)];
+            var box = document.getElementById("trophy-clue-box");
+            if (box && t) {
+              box.innerHTML = (t.ok ? "✅ <strong>" : "🔒 <strong>") + t.label + ":</strong> " + t.hint;
+            }
+          });
+        });
       }
     }
 
@@ -1641,135 +1682,6 @@
     }
   })();
 
-  /* ---------- TOOL 9: Explorer Profile & Printable Certificate ---------- */
-  (function () {
-    var PROF_KEY = "hoddernet-profile";
-    var form = document.getElementById("profile-form");
-    var picker = document.getElementById("avatar-picker");
-    var greet = document.getElementById("profile-greeting");
-    var preview = document.getElementById("prof-cert-preview");
-    var printBtn = document.getElementById("prof-cert-btn");
-    if (!form || !picker) return;
-
-    var avatars = [
-      { icon: "🧑‍🚀", req: 0 },
-      { icon: "🧪", req: 0 },
-      { icon: "🧱", req: 0 },
-      { icon: "⛏️", req: 0 },
-      { icon: "🤖", req: 0 },
-      { icon: "🦖", req: 0 },
-      { icon: "🧙‍♂️", req: 0 },
-      { icon: "🦊", req: 0 },
-      { icon: "⚡", req: 3 },
-      { icon: "🛸", req: 6 },
-      { icon: "🐉", req: 9 },
-      { icon: "👑", req: 12 }
-    ];
-    var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
-    try {
-      var saved = JSON.parse(localStorage.getItem(PROF_KEY));
-      if (saved && typeof saved === "object") {
-        prof.avatar = saved.avatar || prof.avatar;
-        prof.name = saved.name || "";
-        prof.title = saved.title || prof.title;
-      }
-    } catch (e) { /* ignore */ }
-
-    var nameIn = document.getElementById("prof-name");
-    var titleIn = document.getElementById("prof-title");
-    nameIn.value = prof.name;
-    titleIn.value = prof.title;
-
-    function getStats() {
-      var data = { visited: [], stars: [] };
-      try {
-        var parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-        if (parsed) { data.visited = parsed.visited || []; data.stars = parsed.stars || []; }
-      } catch (e) { /* ignore */ }
-      var factsSeen = 0;
-      try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
-      var rank = "🌱 Curious Explorer";
-      if (data.stars.length >= 15 || data.visited.length >= 35) rank = "🚀 HodderNet Legend";
-      else if (data.stars.length >= 8 || data.visited.length >= 20) rank = "🧠 Polymath";
-      else if (data.stars.length >= 4 || data.visited.length >= 10) rank = "🔬 Junior Scientist";
-      else if (data.stars.length >= 1 || data.visited.length >= 3) rank = "🧭 Trailblazer";
-      return { visited: data.visited.length, stars: data.stars.length, facts: factsSeen, rank: rank, total: tiles.length };
-    }
-
-    function renderProfile() {
-      if (greet) {
-        greet.textContent = prof.name
-          ? prof.avatar + " Welcome back, " + prof.name + " — " + (prof.title || "Explorer") + "!"
-          : "";
-      }
-      var st = getStats();
-      var displayName = (prof.name || "Curious Explorer").replace(/</g, "&lt;");
-      var displayTitle = (prof.title || "Chief Science Explorer").replace(/</g, "&lt;");
-      preview.innerHTML =
-        '<div style="font-size:2.4rem">' + prof.avatar + ' 🏆</div>' +
-        '<div style="font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Official HodderNet Certificate of Discovery</div>' +
-        '<div style="font-size:1.55rem;font-weight:bold;color:var(--pink-dark);margin:4px 0">' + displayName + '</div>' +
-        '<div style="font-weight:bold;color:var(--blue-dark)">' + displayTitle + ' · ' + st.rank + '</div>' +
-        '<div style="margin-top:8px">🧭 Explored <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> stars earned · 🎲 <strong>' + st.facts + '</strong> wild facts discovered</div>' +
-        '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
-    }
-
-    var unlockedTrophies = Number(window.HODDERNET_TROPHIES_UNLOCKED || 0);
-    avatars.forEach(function (avObj) {
-      var av = avObj.icon;
-      var locked = unlockedTrophies < avObj.req;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "game-pill" + (av === prof.avatar ? " active" : "");
-      b.style.fontSize = "1.25rem";
-      b.disabled = locked;
-      if (locked) {
-        b.style.opacity = "0.45";
-        b.style.cursor = "not-allowed";
-        b.textContent = "🔒" + av;
-        b.title = "Unlock at " + avObj.req + " trophies! (Currently " + unlockedTrophies + "/12)";
-      } else {
-        b.textContent = av;
-        b.title = avObj.req > 0 ? "Unlocked bonus avatar!" : "Choose avatar";
-        b.addEventListener("click", function () {
-          prof.avatar = av;
-          picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
-          b.classList.add("active");
-          renderProfile();
-        });
-      }
-      picker.appendChild(b);
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      prof.name = nameIn.value.trim();
-      prof.title = titleIn.value.trim() || "Chief Science Explorer";
-      try { localStorage.setItem(PROF_KEY, JSON.stringify(prof)); } catch (err) { /* ignore */ }
-      renderProfile();
-    });
-
-    if (printBtn) {
-      printBtn.addEventListener("click", function () {
-        prof.name = nameIn.value.trim();
-        prof.title = titleIn.value.trim() || "Chief Science Explorer";
-        renderProfile();
-        var w = window.open("", "_blank", "width=760,height=560");
-        if (!w) { window.print(); return; }
-        w.document.write(
-          '<!DOCTYPE html><html><head><meta charset="utf-8"><title>HodderNet Explorer Certificate</title>' +
-          '<style>body{font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;align-items:center;justify-content:center;min-height:92vh;background:#fff;margin:0;padding:24px;}' +
-          '.cert{border:10px double #f59f00;border-radius:24px;padding:36px 42px;text-align:center;max-width:640px;background:#fffdf2;line-height:1.7;}</style>' +
-          '</head><body><div class="cert">' + preview.innerHTML + '</div></body></html>'
-        );
-        w.document.close();
-        w.focus();
-        setTimeout(function () { w.print(); }, 250);
-      });
-    }
-    renderProfile();
-  })();
-
   document.addEventListener("keydown", function (e) {
       if (!modal.classList.contains("open")) return;
       if (e.key >= "0" && e.key <= "9") { handleKey(e.key); e.preventDefault(); }
@@ -2067,32 +1979,46 @@
         '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
     }
 
-    var unlockedTrophies = Number(window.HODDERNET_TROPHIES_UNLOCKED || 0);
-    avatars.forEach(function (avObj) {
-      var av = avObj.icon;
-      var locked = unlockedTrophies < avObj.req;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "game-pill" + (av === prof.avatar ? " active" : "");
-      b.style.fontSize = "1.25rem";
-      b.disabled = locked;
-      if (locked) {
-        b.style.opacity = "0.45";
-        b.style.cursor = "not-allowed";
-        b.textContent = "🔒" + av;
-        b.title = "Unlock at " + avObj.req + " trophies! (Currently " + unlockedTrophies + "/12)";
-      } else {
-        b.textContent = av;
-        b.title = avObj.req > 0 ? "Unlocked bonus avatar!" : "Choose avatar";
-        b.addEventListener("click", function () {
-          prof.avatar = av;
-          picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
-          b.classList.add("active");
-          renderProfile();
-        });
-      }
-      picker.appendChild(b);
-    });
+    function renderAvatars() {
+      picker.innerHTML = "";
+      var unlockedTrophies = Number(window.HODDERNET_TROPHIES_UNLOCKED || 0);
+      var fr = isFr();
+      avatars.forEach(function (avObj) {
+        var av = avObj.icon;
+        var locked = unlockedTrophies < avObj.req;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "game-pill" + (av === prof.avatar ? " active" : "");
+        b.style.fontSize = locked ? "0.95rem" : "1.25rem";
+        if (locked) {
+          b.style.opacity = "0.65";
+          b.textContent = "🔒" + av + " " + avObj.req + "🏆";
+          b.title = fr
+            ? ("Débloque à " + avObj.req + " trophées ! (" + unlockedTrophies + "/12 actuellement)")
+            : ("Unlock at " + avObj.req + " trophies! (Currently " + unlockedTrophies + "/12)");
+          b.addEventListener("click", function () {
+            var box = document.getElementById("trophy-clue-box");
+            if (box) {
+              box.innerHTML = fr
+                ? ("🔒 <strong>Avatar bonus " + av + " :</strong> Gagne <strong>" + avObj.req + " trophées</strong> pour le débloquer ! (Tu en as " + unlockedTrophies + "/12)")
+                : ("🔒 <strong>Bonus Avatar " + av + ":</strong> Earn <strong>" + avObj.req + " trophies</strong> to unlock! (You have " + unlockedTrophies + "/12)");
+            }
+          });
+        } else {
+          b.textContent = av;
+          b.title = avObj.req > 0 ? (fr ? "Avatar bonus débloqué !" : "Unlocked bonus avatar!") : (fr ? "Choisir cet avatar" : "Choose avatar");
+          b.addEventListener("click", function () {
+            prof.avatar = av;
+            picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            renderProfile();
+          });
+        }
+        picker.appendChild(b);
+      });
+    }
+    document.addEventListener("hoddernet:langchange", renderAvatars);
+    renderAvatars();
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();

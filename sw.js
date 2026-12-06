@@ -1,5 +1,5 @@
-/* HodderNet Offline Service Worker (cache-first for offline PWA support) */
-var CACHE_NAME = "hoddernet-offline-v19";
+/* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
+var CACHE_NAME = "hoddernet-offline-v20";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -42,19 +42,20 @@ self.addEventListener("activate", function (event) {
   self.clients.claim();
 });
 
+/* Network-First: always serve fresh updates when online (no hard-refresh needed!),
+   and seamlessly fall back to the offline cache whenever there is no internet. */
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(event.request).then(function (resp) {
-        if (resp && resp.status === 200 && resp.type === "basic") {
-          var clone = resp.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
-        }
-        return resp;
-      }).catch(function () {
-        return caches.match("./index.html");
+    fetch(event.request, { cache: "no-cache" }).then(function (resp) {
+      if (resp && resp.status === 200 && resp.type === "basic") {
+        var clone = resp.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
+      }
+      return resp;
+    }).catch(function () {
+      return caches.match(event.request).then(function (cached) {
+        return cached || caches.match("./index.html");
       });
     })
   );

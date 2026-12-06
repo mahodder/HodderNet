@@ -10,7 +10,9 @@
 
   /* ---------- Register Offline PWA Service Worker (HTTP/HTTPS only) ---------- */
   if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* ignore */ });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+      reg.update().catch(function () { /* ignore */ });
+    }).catch(function () { /* ignore */ });
   }
 
   /* ---------- Reading Comfort Mode ---------- */

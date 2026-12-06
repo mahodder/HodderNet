@@ -551,7 +551,8 @@ body[data-theme="calm"] .portal-hero h1 {
   transition: transform 0.08s ease;
 }
 .filterbtn:hover { transform: translateY(-1px); }
-.filterbtn.active { background: var(--pink); border-color: var(--pink-dark); color: #fff; }
+.filterbtn.active { background: var(--pink-dark); border-color: var(--pink-dark); color: #fff; }
+body[data-theme="space"] .filterbtn.active { background: var(--pink); border-color: var(--pink-dark); color: #fff; }
 
 .empty-state {
   max-width: 520px;

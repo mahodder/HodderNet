@@ -168,6 +168,8 @@ class TestHodderNet(unittest.TestCase):
             "tool-blocks",
             "tool-fact",
             "tool-trivia",
+            "tool-hunt",
+            "tool-notebook",
             "tool-morse",
             "tool-timer",
             "tool-calc",
@@ -193,6 +195,8 @@ class TestHodderNet(unittest.TestCase):
         self.assertEqual([e[0] for e in elements_data.ELEMENTS], list(range(1, 119)))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "elements-data.js")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "quiz-bank.js")))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "manifest.json")))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "sw.js")))
 
     def test_fact_machine_data_integrity(self):
         self.assertGreaterEqual(len(facts_data.FACTS), 1126)

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="synth-piano-v2",
+        date="2026-12-06",
+        emoji="🎹",
+        title="Synth Piano & Melody Challenge v2.0 (Slower Pace, 4 Voices & Guided Songs!)",
+        summary="Slowed down the Melody Challenge with Slow/Medium/Fast speeds, added 4 synth voices, a live sound-wave visualizer, 4 guided songs (Twinkle Twinkle, Ode to Joy & more), and a melody recorder!",
+        link="sites/music/index.html",
+        link_label="Play Synth Piano →",
+    ),
+    dict(
         id="magic-save-merge-multiprofile",
         date="2026-12-06",
         emoji="🔑",

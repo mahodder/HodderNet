@@ -1475,125 +1475,43 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🎹 Offline Synth Piano &amp; Melody Challenge</h2>
-    <p style="margin-bottom:10px">Tap the keys (or press keyboard keys <strong>A S D F G H J K</strong>) to jam — or hit <strong>🎵 Play Melody Game</strong> to copy the notes and earn a ⭐ star at Level 4!</p>
+    <h2>🎹 Offline Synth Piano &amp; Melody Challenge v2.0</h2>
+    <p style="margin-bottom:10px">Tap the keys (or keyboard <strong>A S D F G H J K</strong>) to jam, switch synth voices, learn a guided song, record your own melody, or play the <strong>🎵 Melody Game</strong> at Slow / Medium / Fast speed!</p>
+    <div class="game-controls">
+      <select id="piano-voice" class="mini-select" aria-label="Synth voice">
+        <option value="triangle" selected>🎹 Soft Piano</option>
+        <option value="square">🎮 8-Bit Chiptune</option>
+        <option value="sine">🔔 Crystal Bell</option>
+        <option value="sawtooth">🎸 Synth Lead</option>
+      </select>
+      <select id="piano-speed" class="mini-select" aria-label="Melody speed">
+        <option value="950" selected>🐢 Slow (Relaxed)</option>
+        <option value="740">🚶 Medium</option>
+        <option value="560">⚡ Fast</option>
+      </select>
+      <select id="piano-song" class="mini-select" aria-label="Learn a guided song">
+        <option value="">🎼 Learn a Song...</option>
+        <option value="twinkle">⭐ Twinkle Twinkle</option>
+        <option value="ode">🎉 Ode to Joy</option>
+        <option value="mary">🐑 Mary's Lamb</option>
+        <option value="space">🚀 Space Fanfare</option>
+      </select>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="piano-wave" width="440" height="68" style="max-width:100%;border:2px solid var(--purple);border-radius:12px;background:#0f172a"></canvas>
+    </div>
+    <div id="melody-dots" style="text-align:center;font-size:1.1rem;min-height:1.4em;margin-bottom:6px"></div>
     <div class="piano-keys" id="piano-keys"></div>
     <div class="game-controls" style="margin-top:12px">
       <button class="surprise-btn" type="button" id="melody-start">🎵 Play Melody Game</button>
       <button class="mini-btn" type="button" id="melody-replay" hidden>🔁 Replay Pattern</button>
+      <button class="mini-btn" type="button" id="piano-rec">🔴 Record</button>
+      <button class="mini-btn" type="button" id="piano-play-rec" hidden>▶️ Play Recording</button>
     </div>
-    <div class="quiz-score" id="piano-status" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
+    <div class="quiz-score" id="piano-status" style="text-align:center" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
+    <script src="../../assets/synth-piano.js"></script>
   </section>''',
-        js='''(function(){
-  var notes=[
-    {n:"C",k:"a",f:261.63},{n:"D",k:"s",f:293.66},{n:"E",k:"d",f:329.63},{n:"F",k:"f",f:349.23},
-    {n:"G",k:"g",f:392.00},{n:"A",k:"h",f:440.00},{n:"B",k:"j",f:493.88},{n:"C5",k:"k",f:523.25}
-  ];
-  var ctx=null;
-  function tone(freq){
-    try{
-      var Ctx=window.AudioContext||window.webkitAudioContext;
-      if(!Ctx)return;
-      if(!ctx)ctx=new Ctx();
-      if(ctx.state==="suspended")ctx.resume();
-      var osc=ctx.createOscillator(),g=ctx.createGain();
-      osc.type="triangle";
-      osc.frequency.value=freq;
-      g.gain.setValueAtTime(0.18,ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38);
-      osc.connect(g);g.connect(ctx.destination);
-      osc.start();osc.stop(ctx.currentTime+0.4);
-    }catch(e){}
-  }
-
-  var wrap=document.getElementById("piano-keys"),statusEl=document.getElementById("piano-status");
-  var startBtn=document.getElementById("melody-start"),replayBtn=document.getElementById("melody-replay");
-  var btns=[],pattern=[],inputPos=0,playingBack=false,inGame=false;
-
-  function flash(i){
-    var b=btns[i];
-    if(!b)return;
-    b.classList.add("active");
-    tone(notes[i].f);
-    setTimeout(function(){b.classList.remove("active");},240);
-  }
-
-  function playPattern(){
-    playingBack=true;
-    statusEl.textContent="👂 Listen closely... (Level "+pattern.length+")";
-    pattern.forEach(function(ni,step){
-      setTimeout(function(){
-        flash(ni);
-        if(step===pattern.length-1){
-          setTimeout(function(){
-            playingBack=false;
-            statusEl.textContent="🎹 Your turn! Repeat the "+pattern.length+" notes.";
-          },350);
-        }
-      },step*520+250);
-    });
-  }
-
-  function handleNote(i){
-    if(playingBack)return;
-    flash(i);
-    if(!inGame){
-      statusEl.textContent="🎵 Played "+notes[i].n+" ("+Math.round(notes[i].f)+" Hz)";
-      return;
-    }
-    if(i===pattern[inputPos]){
-      inputPos++;
-      if(inputPos===pattern.length){
-        var lvl=pattern.length;
-        var extra="";
-        if(lvl===4&&window.HodderNet){
-          window.HodderNet.markStar("music");
-          window.HodderNet.celebrate();
-          extra=" 🌟 Star earned!";
-        }
-        statusEl.textContent="🎉 Level "+lvl+" cleared!"+extra+" Next note incoming...";
-        pattern.push(Math.floor(Math.random()*notes.length));
-        inputPos=0;
-        setTimeout(playPattern,950);
-      }
-    }else{
-      inGame=false;
-      replayBtn.hidden=true;
-      statusEl.textContent="😅 Oops! You reached Level "+pattern.length+". Hit 🎵 Play Melody Game to try again!";
-    }
-  }
-
-  notes.forEach(function(note,i){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="piano-key";
-    b.innerHTML="<strong>"+note.n+"</strong><small>"+note.k.toUpperCase()+"</small>";
-    b.addEventListener("click",function(){handleNote(i);});
-    wrap.appendChild(b);
-    btns.push(b);
-  });
-
-  document.addEventListener("keydown",function(e){
-    if(e.repeat)return;
-    var k=e.key.toLowerCase();
-    for(var i=0;i<notes.length;i++){
-      if(notes[i].k===k){handleNote(i);break;}
-    }
-  });
-
-  startBtn.addEventListener("click",function(){
-    inGame=true;
-    pattern=[Math.floor(Math.random()*notes.length),Math.floor(Math.random()*notes.length)];
-    inputPos=0;
-    replayBtn.hidden=false;
-    playPattern();
-  });
-  replayBtn.addEventListener("click",function(){
-    if(!inGame||playingBack)return;
-    inputPos=0;
-    playPattern();
-  });
-})();'''
+        js=""
     ),
 ))
 

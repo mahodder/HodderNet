@@ -71,14 +71,41 @@
     <details class="reveal deep-reveal"><summary>🧠 The Physics of Standing Waves in Pipes</summary><p>Flutes, clarinets, and organ pipes make notes using trapped air columns! Shorter pipes trap shorter sound waves that vibrate faster (higher pitch), while longer pipes hold longer waves that vibrate slower (lower pitch). Opening finger holes effectively shortens the pipe on the fly!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🎹 Offline Synth Piano &amp; Melody Challenge</h2>
-    <p style="margin-bottom:10px">Tap the keys (or press keyboard keys <strong>A S D F G H J K</strong>) to jam — or hit <strong>🎵 Play Melody Game</strong> to copy the notes and earn a ⭐ star at Level 4!</p>
+    <h2>🎹 Offline Synth Piano &amp; Melody Challenge v2.0</h2>
+    <p style="margin-bottom:10px">Tap the keys (or keyboard <strong>A S D F G H J K</strong>) to jam, switch synth voices, learn a guided song, record your own melody, or play the <strong>🎵 Melody Game</strong> at Slow / Medium / Fast speed!</p>
+    <div class="game-controls">
+      <select id="piano-voice" class="mini-select" aria-label="Synth voice">
+        <option value="triangle" selected>🎹 Soft Piano</option>
+        <option value="square">🎮 8-Bit Chiptune</option>
+        <option value="sine">🔔 Crystal Bell</option>
+        <option value="sawtooth">🎸 Synth Lead</option>
+      </select>
+      <select id="piano-speed" class="mini-select" aria-label="Melody speed">
+        <option value="950" selected>🐢 Slow (Relaxed)</option>
+        <option value="740">🚶 Medium</option>
+        <option value="560">⚡ Fast</option>
+      </select>
+      <select id="piano-song" class="mini-select" aria-label="Learn a guided song">
+        <option value="">🎼 Learn a Song...</option>
+        <option value="twinkle">⭐ Twinkle Twinkle</option>
+        <option value="ode">🎉 Ode to Joy</option>
+        <option value="mary">🐑 Mary's Lamb</option>
+        <option value="space">🚀 Space Fanfare</option>
+      </select>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="piano-wave" width="440" height="68" style="max-width:100%;border:2px solid var(--purple);border-radius:12px;background:#0f172a"></canvas>
+    </div>
+    <div id="melody-dots" style="text-align:center;font-size:1.1rem;min-height:1.4em;margin-bottom:6px"></div>
     <div class="piano-keys" id="piano-keys"></div>
     <div class="game-controls" style="margin-top:12px">
       <button class="surprise-btn" type="button" id="melody-start">🎵 Play Melody Game</button>
       <button class="mini-btn" type="button" id="melody-replay" hidden>🔁 Replay Pattern</button>
+      <button class="mini-btn" type="button" id="piano-rec">🔴 Record</button>
+      <button class="mini-btn" type="button" id="piano-play-rec" hidden>▶️ Play Recording</button>
     </div>
-    <div class="quiz-score" id="piano-status" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
+    <div class="quiz-score" id="piano-status" style="text-align:center" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
+    <script src="../../assets/synth-piano.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../art/index.html" data-nav-slug="art" data-nav-dir="prev" data-nav-emoji="🎨">⬅️ 🎨 Art for Kids</a>
@@ -91,117 +118,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Les bases de la musique", "intro_title": "Chaque enfant est un musicien qui sommeille", "facts": ["🎸 La guitare électrique a été inventée en 1931 — avant ça, les guitaristes devaient jouer super fort pour se faire entendre par-dessus tout un orchestre!", "🥁 Jouer du tambour est la plus vieille tradition musicale : des archéologues ont trouvé des tambours vieux de 40 000 ans.", "🎹 Un piano a 88 touches — 52 touches blanches et 36 touches noires — couvrant plus de sept octaves de notes musicales!", "🎤 Chanter sous la douche sonne mieux parce que les murs durs font rebondir le son vers toi, rendant ta voix plus riche.", "🐝 On peut entraîner des abeilles à reconnaître la hauteur musicale : elles font une petite danse frétillante pour montrer quelle note elles préfèrent.", "🌙 La musique peut ralentir les battements de ton cœur et calmer tes nerfs : les médecins utilisent maintenant la « musicothérapie » pour les patients qui se remettent d'une maladie.", "🦴 Les plus anciens instruments de musique jamais trouvés sont des flûtes en os et en ivoire de mammouth vieilles de plus de 40 000 ans, découvertes dans des grottes du sud de l'Allemagne!", "🎻 Pourquoi les violons en bois ont-ils un son si riche? Leur caisse creuse et courbée agit comme un haut-parleur en bois, vibrant avec les cordes pour amplifier de petits murmures en son de salle de concert!", "👂 Le son voyage dans l'air à environ 343 mètres par seconde : c'est pourquoi dans un grand stade, tu vois le batteur frapper la grosse caisse une fraction de seconde AVANT d'entendre le boum!", "🎹 Presque toutes les berceuses, airs folkloriques et chants de stade dans le monde utilisent la « gamme pentatonique » à cinq notes : joue seulement les touches noires d'un piano et tu entendras comme c'est naturellement harmonieux!", "🎙️ Un ver d'oreille — une chanson qui reste prise en boucle dans ta tête — arrive quand ton cortex auditif continue de rejouer un refrain accrocheur et prévisible comme une cassette mentale en boucle!"], "reveals": [["Pourquoi certaines chansons donnent-elles envie de danser?", "Parce que ton cerveau est câblé pour ressentir le rythme : les recherches montrent que même les bébés rebondissent sur un tempo. Ton corps entend la musique avant ton cerveau!"], ["Quelle est la différence entre la musique et le bruit?", "La musique a des motifs : des battements réguliers, des mélodies répétées et une structure reconnaissable. Ton cerveau adore les motifs, c'est pourquoi la musique fait tellement de bien."], ["Les animaux peuvent-ils faire de la musique?", "Certains oui! Les oiseaux chantent des mélodies complexes, les baleines chantent sur des centaines de kilomètres d'océan, et les éléphants bourdonnent à des fréquences trop basses pour les oreilles humaines."], ["Pourquoi une trompette sonne-t-elle complètement différemment d'une flûte même quand les deux jouent exactement la même note?", "À cause du « timbre » (la couleur du son)! Chaque instrument joue une note principale plus une recette unique d'« harmoniques » plus aigus qui vibrent en même temps — donnant à chaque instrument sa propre empreinte sonore."], ["Comment une chanteuse peut-elle briser un verre juste avec sa voix?", "Chaque verre a une fréquence de résonance naturelle — tape doucement dessus pour l'entendre! Si une voix très forte chante exactement cette note sans trembler, les ondes sonores pompent de l'énergie dans le verre jusqu'à ce qu'il plie trop et se fissure."]], "deep_dive": [["Les maths des octaves musicales", "Les notes de musique sont des ondes sonores qui vibrent en hertz (Hz). Le la central vibre à 440 Hz. Double la fréquence à 880 Hz et tu entends exactement la même note UNE OCTAVE plus haut — Pythagore a découvert ces rapports musicaux sur des cordes vibrantes il y a plus de 2 500 ans!"], ["Timbre et harmoniques : pourquoi chaque instrument a sa voix unique", "Quand une corde de guitare vibre, elle ne se contente pas d'osciller en un seul grand arc (la fréquence fondamentale) : elle vibre aussi par moitiés, tiers et quarts en même temps! Ces « harmoniques » supplémentaires se mélangent avec différentes intensités, ce qui explique pourquoi une clarinette, un violon et une voix humaine jouant un do central sonnent si merveilleusement différents."], ["La physique des ondes stationnaires dans les tuyaux", "Les flûtes, les clarinettes et les tuyaux d'orgue fabriquent des notes grâce à des colonnes d'air emprisonnées! Les tuyaux plus courts piègent des ondes sonores plus courtes qui vibrent plus vite (son plus aigu), tandis que les tuyaux plus longs retiennent des ondes plus longues qui vibrent plus lentement (son plus grave). Ouvrir des trous avec les doigts raccourcit efficacement le tuyau en un clin d'œil!"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var notes=[
-    {n:"C",k:"a",f:261.63},{n:"D",k:"s",f:293.66},{n:"E",k:"d",f:329.63},{n:"F",k:"f",f:349.23},
-    {n:"G",k:"g",f:392.00},{n:"A",k:"h",f:440.00},{n:"B",k:"j",f:493.88},{n:"C5",k:"k",f:523.25}
-  ];
-  var ctx=null;
-  function tone(freq){
-    try{
-      var Ctx=window.AudioContext||window.webkitAudioContext;
-      if(!Ctx)return;
-      if(!ctx)ctx=new Ctx();
-      if(ctx.state==="suspended")ctx.resume();
-      var osc=ctx.createOscillator(),g=ctx.createGain();
-      osc.type="triangle";
-      osc.frequency.value=freq;
-      g.gain.setValueAtTime(0.18,ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38);
-      osc.connect(g);g.connect(ctx.destination);
-      osc.start();osc.stop(ctx.currentTime+0.4);
-    }catch(e){}
-  }
-
-  var wrap=document.getElementById("piano-keys"),statusEl=document.getElementById("piano-status");
-  var startBtn=document.getElementById("melody-start"),replayBtn=document.getElementById("melody-replay");
-  var btns=[],pattern=[],inputPos=0,playingBack=false,inGame=false;
-
-  function flash(i){
-    var b=btns[i];
-    if(!b)return;
-    b.classList.add("active");
-    tone(notes[i].f);
-    setTimeout(function(){b.classList.remove("active");},240);
-  }
-
-  function playPattern(){
-    playingBack=true;
-    statusEl.textContent="👂 Listen closely... (Level "+pattern.length+")";
-    pattern.forEach(function(ni,step){
-      setTimeout(function(){
-        flash(ni);
-        if(step===pattern.length-1){
-          setTimeout(function(){
-            playingBack=false;
-            statusEl.textContent="🎹 Your turn! Repeat the "+pattern.length+" notes.";
-          },350);
-        }
-      },step*520+250);
-    });
-  }
-
-  function handleNote(i){
-    if(playingBack)return;
-    flash(i);
-    if(!inGame){
-      statusEl.textContent="🎵 Played "+notes[i].n+" ("+Math.round(notes[i].f)+" Hz)";
-      return;
-    }
-    if(i===pattern[inputPos]){
-      inputPos++;
-      if(inputPos===pattern.length){
-        var lvl=pattern.length;
-        var extra="";
-        if(lvl===4&&window.HodderNet){
-          window.HodderNet.markStar("music");
-          window.HodderNet.celebrate();
-          extra=" 🌟 Star earned!";
-        }
-        statusEl.textContent="🎉 Level "+lvl+" cleared!"+extra+" Next note incoming...";
-        pattern.push(Math.floor(Math.random()*notes.length));
-        inputPos=0;
-        setTimeout(playPattern,950);
-      }
-    }else{
-      inGame=false;
-      replayBtn.hidden=true;
-      statusEl.textContent="😅 Oops! You reached Level "+pattern.length+". Hit 🎵 Play Melody Game to try again!";
-    }
-  }
-
-  notes.forEach(function(note,i){
-    var b=document.createElement("button");
-    b.type="button";
-    b.className="piano-key";
-    b.innerHTML="<strong>"+note.n+"</strong><small>"+note.k.toUpperCase()+"</small>";
-    b.addEventListener("click",function(){handleNote(i);});
-    wrap.appendChild(b);
-    btns.push(b);
-  });
-
-  document.addEventListener("keydown",function(e){
-    if(e.repeat)return;
-    var k=e.key.toLowerCase();
-    for(var i=0;i<notes.length;i++){
-      if(notes[i].k===k){handleNote(i);break;}
-    }
-  });
-
-  startBtn.addEventListener("click",function(){
-    inGame=true;
-    pattern=[Math.floor(Math.random()*notes.length),Math.floor(Math.random()*notes.length)];
-    inputPos=0;
-    replayBtn.hidden=false;
-    playPattern();
-  });
-  replayBtn.addEventListener("click",function(){
-    if(!inGame||playingBack)return;
-    inputPos=0;
-    playPattern();
-  });
-})();
-</script>
 </body>
 </html>

@@ -1503,6 +1503,15 @@ body[data-theme="space"] .filterbtn.active { background: var(--pink); border-col
 
 footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(--muted); font-size: 0.9rem; }
 
+/* ---------- Piano Guide Glow ---------- */
+.piano-key { border-bottom-width: 6px !important; }
+.piano-key.guide {
+  background: var(--yellow-soft) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.75);
+  transform: translateY(-3px);
+}
+
 /* ---------- Mini-Site Display Drawer & Category Mastery Bars ---------- */
 .site-display-drawer {
   display: flex;

@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "synth-piano-v2": {
+        "title": "Piano synthé et Défi mélodie v2.0 (Plus lent, 4 sons et chansons guidées !)",
+        "summary": "Défi mélodie ralenti avec vitesses Lent/Moyen/Rapide, 4 sons de synthé, visualiseur d'ondes en direct, 4 chansons guidées (Brille petite étoile, Hymne à la joie…) et enregistreur de mélodie !",
+        "link_label": "Jouer au piano synthé →",
+    },
     "magic-save-merge-multiprofile": {
         "title": "Liens magiques de sauvegarde, Fusion intelligente et Profils multiples !",
         "summary": "Transfère tes progrès entre ordinateur et iPad en 1 clic sans compte ni base de données, fusionne tes étoiles sans rien perdre et crée jusqu'à 4 profils locaux pour la famille !",

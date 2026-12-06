@@ -168,6 +168,7 @@ class TestHodderNet(unittest.TestCase):
             "tool-timer",
             "tool-calc",
             "tool-draw",
+            "tool-creator",
             "tool-msg",
         ):
             self.assertIn(f'id="{tool_id}"', portal, f"Missing portal tool button: {tool_id}")

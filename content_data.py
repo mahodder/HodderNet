@@ -1875,8 +1875,8 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🔐 Codebreaker Academy (15 Missions!)</h2>
-    <p style="margin-bottom:10px">Use the <strong>Caesar Wheel</strong> below to test shifts or encode your own messages — then crack all <strong>15 secret missions</strong> across 7 real historical ciphers!</p>
+    <h2>🔐 Codebreaker Academy (23 Missions · Level 1 &amp; Level 2!)</h2>
+    <p style="margin-bottom:10px">Use the <strong>Caesar Wheel</strong> below to test shifts or encode your own messages — then crack all <strong>23 secret missions</strong> across 10 real historical &amp; computer ciphers!</p>
     <div class="cipher-box">
       <input id="cipher-in" type="text" maxlength="60" value="HELLO HODDERNET" aria-label="Message to encode">
       <div class="game-controls" style="margin:10px 0">
@@ -1886,11 +1886,13 @@ SITES.append(dict(
       <div class="fact" id="cipher-out" style="font-family:monospace;font-size:1.2rem;letter-spacing:2px;text-align:center"></div>
     </div>
     <details class="reveal" style="margin-top:12px">
-      <summary>📖 Spy Decoder Cheat Sheet (A1Z26 · Atbash · Morse)</summary>
+      <summary>📖 Spy Decoder Cheat Sheet (A1Z26 · Atbash · Morse · Binary ASCII · Vigenère)</summary>
       <div class="cipher-ref">
         <strong>A1Z26:</strong> A=1 B=2 C=3 D=4 E=5 F=6 G=7 H=8 I=9 J=10 K=11 L=12 M=13 N=14 O=15 P=16 Q=17 R=18 S=19 T=20 U=21 V=22 W=23 X=24 Y=25 Z=26<br>
         <strong>Atbash Mirror:</strong> A↔Z B↔Y C↔X D↔W E↔V F↔U G↔T H↔S I↔R J↔Q K↔P L↔O M↔N<br>
-        <strong>Morse:</strong> A ·− | C −·−· | D −·· | E · | N −· | O −−− | S ··· | T −
+        <strong>Morse:</strong> A ·− | C −·−· | D −·· | E · | N −· | O −−− | S ··· | T −<br>
+        <strong>Binary ASCII Trick:</strong> Ignore the first 3 bits (<code>010</code>)! Convert the last 5 bits (16, 8, 4, 2, 1) to A1Z26: e.g. <code>01000001</code> → <code>00001</code> = 1 = <strong>A</strong>!<br>
+        <strong>Vigenère Keyword:</strong> Each keyword letter gives a different shift (A=0, B=1, C=2... Z=25). Subtract each keyword letter's shift to decode!
       </div>
     </details>
     <hr class="soft-hr">
@@ -1910,7 +1912,7 @@ SITES.append(dict(
       <button class="mini-btn" type="button" id="mission-choices-btn">👀 Choices</button>
     </form>
     <div class="quiz-opts" id="mission-opts" style="justify-content:center;margin-top:8px" hidden></div>
-    <div class="quiz-score" id="mission-score" aria-live="polite" style="margin-top:10px">Cracked: 0 / 15 (Crack 5 for a ⭐ star!)</div>
+    <div class="quiz-score" id="mission-score" aria-live="polite" style="margin-top:10px">Cracked: 0 / 23 (Crack 5 for a ⭐ star!)</div>
   </section>''',
         js='''(function(){
   function shiftText(str,n){
@@ -1949,7 +1951,15 @@ SITES.append(dict(
     {rank:"🟣 Master",type:"Morse Code",code:"−·−·  −−−  −··  ·",plain:"CODE",hint:"Check the Morse Cheat Sheet: −·−· = C, −−− = O, −·· = D, · = E!",choices:["CODE","DATA","NODE"]},
     {rank:"🟣 Master",type:"Morse Code",code:"−·  ·  −−−  −·",plain:"NEON",hint:"A glowing noble gas! −· = N, · = E, −−− = O, −· = N.",choices:["NEON","IRON","ZINC"]},
     {rank:"🏆 Genius",type:"2-Rail Fence Cipher",code:"EIM NGA",plain:"ENIGMA",hint:"The word was written in a zig-zag on 2 rows (E I M on top, N G A on bottom). Zip the two halves back together alternating: E-N-I-G-M-A!",choices:["ENIGMA","EUREKA","BINARY"]},
-    {rank:"🏆 Genius",type:"ROT13 (Shift 13)",code:"DHNAGHZ",plain:"QUANTUM",hint:"ROT13 shifts by 13 — because 13+13=26, pasting DHNAGHZ into the Caesar Wheel at +13 decodes it!",choices:["QUANTUM","GRAVITY","NEUTRON"]}
+    {rank:"🏆 Genius",type:"ROT13 (Shift 13)",code:"DHNAGHZ",plain:"QUANTUM",hint:"ROT13 shifts by 13 — because 13+13=26, pasting DHNAGHZ into the Caesar Wheel at +13 decodes it!",choices:["QUANTUM","GRAVITY","NEUTRON"]},
+    {rank:"🔥 Level 2 · Binary",type:"8-Bit Binary ASCII",code:"01001000 01001001",plain:"HI",hint:"Check the Binary ASCII trick in the Cheat Sheet! Last 5 bits: 01000=8 (H), 01001=9 (I)!",choices:["HI","GO","NO"]},
+    {rank:"🔥 Level 2 · Binary",type:"8-Bit Binary ASCII",code:"01000011 01001111 01000100 01000101",plain:"CODE",hint:"Last 5 bits of each byte: 00011=3 (C), 01111=15 (O), 00100=4 (D), 00101=5 (E)!",choices:["CODE","DATA","BYTE"]},
+    {rank:"🔥 Level 2 · Binary",type:"8-Bit Binary ASCII",code:"01000001 01010100 01001111 01001101",plain:"ATOM",hint:"Last 5 bits: 1 (A), 20 (T), 15 (O), 13 (M) — the building block of chemistry!",choices:["ATOM","IRON","GOLD"]},
+    {rank:"🔥 Level 2 · Vigenère",type:"Vigenère Cipher (Keyword: CAT)",code:"NEZQ",plain:"LEGO",hint:"Keyword CAT repeats as C-A-T-C (shifts 2, 0, 19, 2). Subtract them: N-2=L, E-0=E, Z-19=G, Q-2=O!",choices:["LEGO","MARS","ATOM"]},
+    {rank:"🔥 Level 2 · Vigenère",type:"Vigenère Cipher (Keyword: KEY)",code:"WEPC",plain:"MARS",hint:"Keyword KEY repeats as K-E-Y-K (shifts 10, 4, 24, 10). Subtract: W-10=M, E-4=A, P-24=R, C-10=S!",choices:["MARS","MOON","STAR"]},
+    {rank:"🔥 Level 2 · Vigenère",type:"Vigenère Cipher (Keyword: SUN)",code:"KNNJ",plain:"STAR",hint:"Keyword SUN repeats as S-U-N-S (shifts 18, 20, 13, 18). Subtract each shift from K-N-N-J!",choices:["STAR","NOVA","LAVA"]},
+    {rank:"🔥 Level 2 · Spy",type:"Hidden Acrostic Message",code:"Brave Robots Invent Clever Kinetic Structures",plain:"BRICKS",hint:"Read ONLY the very first letter of every word in the sentence!",choices:["BRICKS","ROBOTS","BLOCKS"]},
+    {rank:"🔥 Level 2 · Spy",type:"QWERTY Keyboard Shift (1 key RIGHT)",code:"YTRZ",plain:"TREX",hint:"Look at a real QWERTY keyboard! Each letter was typed 1 key to the RIGHT of the true letter (Y→T, T→R, R→E, Z→X)!",choices:["TREX","DINO","FROG"]}
   ];
 
   var idx=0,solved={};

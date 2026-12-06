@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="bridge-builder-v2",
+        date="2026-12-06",
+        emoji="🌉",
+        title="Bridge Builder Physics Lab v2.0 (Real Stress, Cables & 5 Levels!)",
+        summary="Upgraded the truck physics so flat roads snap! Build with Road, Wood, Steel & Tension Cables across 5 levels including Center Pier, Suspension Towers & Mega Convoy Boss!",
+        link="sites/bridge-builder/index.html",
+        link_label="Build a Bridge →",
+    ),
+    dict(
         id="bilingual-canadian-french",
         date="2026-12-06",
         emoji="🇨🇦",

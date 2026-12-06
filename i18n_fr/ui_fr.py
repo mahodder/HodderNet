@@ -157,6 +157,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "bridge-builder-v2": {
+        "title": "Labo de physique des ponts v2.0 (Vrai stress, câbles et 5 niveaux !)",
+        "summary": "Physique améliorée : une route plate sans support casse ! Construis avec Route, Bois, Acier et Câbles de tension sur 5 niveaux, dont Pilier central, Pont suspendu et Convoi géant !",
+        "link_label": "Construire un pont →",
+    },
     "bilingual-canadian-french": {
         "title": "Mode français canadien complet (fr-CA) !",
         "summary": "Touche 🌐 EN / FR n'importe quand pour explorer les 78 mini-sites, les 118 éléments du tableau périodique, les jeux-questionnaires, les quêtes et la lecture à voix haute en français canadien !",

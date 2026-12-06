@@ -4714,24 +4714,31 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌉 Interactive Bridge Builder Physics Lab</h2>
-    <p style="margin-bottom:10px">Tap two dots to connect them with a beam! Add <strong>🏗️ Steel Triangles</strong> to brace the road deck, then hit <strong>🚚 Test Truck!</strong> Cross safely to earn a ⭐ star!</p>
+    <h2>🌉 Interactive Bridge Builder Physics Lab v2.0</h2>
+    <p style="margin-bottom:10px">Tap two dots to connect beams! An unbraced flat road will snap — add <strong>🪵 Wood</strong>, <strong>🏗️ Steel Triangles</strong>, under-deck arches, or <strong>🔗 Tension Cables</strong>, then hit <strong>🚚 Test Truck!</strong></p>
     <div class="game-controls">
       <button class="game-pill active" type="button" data-br-lvl="0">1️⃣ Creek</button>
-      <button class="game-pill" type="button" data-br-lvl="1">2️⃣ Canyon</button>
-      <button class="game-pill" type="button" data-br-lvl="2">3️⃣ Mega Hauler</button>
+      <button class="game-pill" type="button" data-br-lvl="1">2️⃣ Gorge</button>
+      <button class="game-pill" type="button" data-br-lvl="2">3️⃣ Center Pier</button>
+      <button class="game-pill" type="button" data-br-lvl="3">4️⃣ Suspension</button>
+      <button class="game-pill" type="button" data-br-lvl="4">5️⃣ Convoy Boss</button>
     </div>
     <div class="game-controls">
-      <button class="game-pill active" type="button" data-br-mat="road">🪵 Road ($20)</button>
-      <button class="game-pill" type="button" data-br-mat="steel">🏗️ Steel ($35)</button>
+      <button class="game-pill" type="button" data-br-mat="road">🛣️ Road ($25)</button>
+      <button class="game-pill" type="button" data-br-mat="wood">🪵 Wood ($15)</button>
+      <button class="game-pill active" type="button" data-br-mat="steel">🏗️ Steel ($35)</button>
+      <button class="game-pill" type="button" data-br-mat="cable">🔗 Cable ($20)</button>
       <button class="game-pill" type="button" data-br-mat="erase">🗑️ Erase</button>
+    </div>
+    <div class="game-controls">
       <button class="surprise-btn" type="button" id="br-test">🚚 Test Truck!</button>
+      <button class="mini-btn" type="button" id="br-undo">↩️ Undo</button>
       <button class="mini-btn" type="button" id="br-hint">💡 Truss Hint</button>
       <button class="mini-btn" type="button" id="br-clear">🔄 Reset</button>
     </div>
     <div id="br-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
     <div style="text-align:center;margin:6px 0">
-      <canvas id="bridge-canvas" width="620" height="340" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer;touch-action:none"></canvas>
+      <canvas id="bridge-canvas" width="640" height="345" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer;touch-action:none"></canvas>
     </div>
     <div class="quiz-score" id="br-status" style="text-align:center" aria-live="polite"></div>
     <script src="../../assets/bridge-builder.js"></script>

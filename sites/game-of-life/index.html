@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway&#x27;s Game of Life — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="game-of-life">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🦠 Conway&#x27;s Game of Life</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🦠 Four tiny math rules that create living digital creatures!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🧬 Invented by British mathematician John Horton Conway in 1970, the Game of Life is a &#x27;zero-player game&#x27; — you set up the starting pixels, hit Play, and watch math bring them to life!</div>
+      <div class="fact">📏 The entire universe runs on just 4 simple rules: a live cell with 2 or 3 neighbours survives; fewer than 2 dies of loneliness; more than 3 dies of overcrowding; an empty square with EXACTLY 3 live neighbours comes alive!</div>
+      <div class="fact">✈️ One of the most famous discoveries is the &#x27;Glider&#x27; — a 5-pixel shape that crawls diagonally across the grid forever like a tiny digital insect!</div>
+      <div class="fact">🔫 In 1970, programmer Bill Gosper won a $50 prize from Conway by inventing the &#x27;Gosper Glider Gun&#x27; — a flickering pixel factory that fires an infinite stream of gliders forever!</div>
+      <div class="fact">💻 Mind-blowing fact: Conway&#x27;s Game of Life is &#x27;Turing Complete&#x27; — computer scientists have actually built working digital clocks, logic gates, and even a copy of the Game of Life running INSIDE the Game of Life!</div>
+      <div class="fact">🌋 Tiny starting shapes that explode into chaotic life for thousands of generations before settling down are called &#x27;Methuselahs&#x27; — the 5-pixel &#x27;R-pentomino&#x27; runs for 1,103 generations!</div>
+      <div class="fact">🔄 Some patterns called &#x27;Oscillators&#x27; (like the 48-cell Pulsar) pulse back and forth in hypnotic repeating rhythms forever!</div>
+      <div class="fact">🧊 &#x27;Still Lifes&#x27; (like a 2×2 Block or a Beehive) are pixel shapes where every cell has 2 or 3 neighbours, so they stay frozen peacefully forever!</div>
+      <div class="fact">🧠 Scientists call this &#x27;Emergence&#x27;: when super-simple local rules combine to create astonishingly complex, lifelike behaviour — just like ant colonies, bird flocks, and real brain neurons!</div>
+      <div class="fact">🎲 John Conway originally tested patterns by hand on a giant Go board using black and white stones before computers were fast enough to animate them!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why did Conway call it &#x27;Life&#x27;?</summary><p>Because the pixel rules mimic real ecosystems: isolated cells die out, overcrowded cells run out of resources, and balanced neighbourhoods grow and reproduce!</p></details>
+    <details class="reveal"><summary>What happens when two Gliders collide?</summary><p>Depending on the exact angle and timing, they can vanish completely, fuse into a solid 2×2 block, or even act like a real computer logic gate!</p></details>
+    <details class="reveal"><summary>What is a &#x27;Spaceship&#x27; in the Game of Life?</summary><p>Any finite pattern that shifts itself across the grid and returns to its exact same shape a few generations later — like the Glider or Lightweight Spaceship (LWSS)!</p></details>
+    <details class="reveal"><summary>Why does our grid wrap around the edges?</summary><p>Wrapping left-to-right and top-to-bottom turns the flat rectangle into a &#x27;torus&#x27; (a giant donut shape!) so gliders zoom cleanly off one side and reappear on the other!</p></details>
+    <details class="reveal"><summary>Can you invent your own pattern?</summary><p>YES! Click &#x27;🧹 Clear&#x27;, paint 6–10 random pixels in the middle, and hit ▶️ Play — you might discover a brand-new oscillator or miniature explosion!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Universal Computation from 4 Rules</summary><p>Because Glider streams can collide to build AND, OR, and NOT gates (just like Minecraft Redstone!), any algorithm a modern laptop can run could theoretically be computed by colliding gliders on a giant Conway grid!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 The Halting Problem in Life</summary><p>Mathematicians proved there is NO shortcut formula that can predict whether an arbitrary starting pattern will eventually die out or grow forever — you literally have to run the simulation to find out!</p></details>
+  </section>
+  <section class="card">
+    <h2>🦠 Interactive Conway's Game of Life</h2>
+    <p style="margin-bottom:10px">Click or drag on the grid to paint living cells — or load the famous <strong>🔫 Gosper Glider Gun</strong> and hit <strong>▶️ Play!</strong> Reach Generation 30 for a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="gol-play">▶️ Play</button>
+      <button class="mini-btn" type="button" id="gol-step">👣 Step</button>
+      <button class="mini-btn" type="button" id="gol-rand">🎲 Random Soup</button>
+      <button class="mini-btn" type="button" id="gol-clear">🧹 Clear</button>
+      <label style="font-weight:bold;font-size:0.9rem">⚡ Speed: <input id="gol-speed" type="range" min="40" max="270" value="180" style="width:95px"></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" type="button" data-gol="gun">🔫 Glider Gun</button>
+      <button class="game-pill" type="button" data-gol="glider">✈️ Glider</button>
+      <button class="game-pill" type="button" data-gol="spaceship">🚀 Spaceship</button>
+      <button class="game-pill" type="button" data-gol="pulsar">💥 Pulsar</button>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="gol-canvas" style="max-width:100%;border:3px solid var(--green);border-radius:14px;cursor:crosshair;touch-action:none"></canvas>
+    </div>
+    <div class="quiz-score" id="gol-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/game-of-life.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../robot-maze/index.html">⬅️ 🤖 Robot Maze Coding Lab</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

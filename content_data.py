@@ -4604,3 +4604,58 @@ SITES.append(dict(
 })();'''
     ),
 ))
+
+
+SITES.append(dict(
+    slug="game-of-life", emoji="🦠", title="Conway's Game of Life",
+    category="builders", tags="conway game of life cellular automata glider gun math coding simulation emergence patterns",
+    intro_emoji="🦠", intro_title="Four tiny math rules that create living digital creatures!",
+    facts=[
+        "🧬 Invented by British mathematician John Horton Conway in 1970, the Game of Life is a 'zero-player game' — you set up the starting pixels, hit Play, and watch math bring them to life!",
+        "📏 The entire universe runs on just 4 simple rules: a live cell with 2 or 3 neighbours survives; fewer than 2 dies of loneliness; more than 3 dies of overcrowding; an empty square with EXACTLY 3 live neighbours comes alive!",
+        "✈️ One of the most famous discoveries is the 'Glider' — a 5-pixel shape that crawls diagonally across the grid forever like a tiny digital insect!",
+        "🔫 In 1970, programmer Bill Gosper won a $50 prize from Conway by inventing the 'Gosper Glider Gun' — a flickering pixel factory that fires an infinite stream of gliders forever!",
+        "💻 Mind-blowing fact: Conway's Game of Life is 'Turing Complete' — computer scientists have actually built working digital clocks, logic gates, and even a copy of the Game of Life running INSIDE the Game of Life!",
+        "🌋 Tiny starting shapes that explode into chaotic life for thousands of generations before settling down are called 'Methuselahs' — the 5-pixel 'R-pentomino' runs for 1,103 generations!",
+        "🔄 Some patterns called 'Oscillators' (like the 48-cell Pulsar) pulse back and forth in hypnotic repeating rhythms forever!",
+        "🧊 'Still Lifes' (like a 2×2 Block or a Beehive) are pixel shapes where every cell has 2 or 3 neighbours, so they stay frozen peacefully forever!",
+        "🧠 Scientists call this 'Emergence': when super-simple local rules combine to create astonishingly complex, lifelike behaviour — just like ant colonies, bird flocks, and real brain neurons!",
+        "🎲 John Conway originally tested patterns by hand on a giant Go board using black and white stones before computers were fast enough to animate them!",
+    ],
+    reveals=[
+        ("Why did Conway call it 'Life'?", "Because the pixel rules mimic real ecosystems: isolated cells die out, overcrowded cells run out of resources, and balanced neighbourhoods grow and reproduce!"),
+        ("What happens when two Gliders collide?", "Depending on the exact angle and timing, they can vanish completely, fuse into a solid 2×2 block, or even act like a real computer logic gate!"),
+        ("What is a 'Spaceship' in the Game of Life?", "Any finite pattern that shifts itself across the grid and returns to its exact same shape a few generations later — like the Glider or Lightweight Spaceship (LWSS)!"),
+        ("Why does our grid wrap around the edges?", "Wrapping left-to-right and top-to-bottom turns the flat rectangle into a 'torus' (a giant donut shape!) so gliders zoom cleanly off one side and reappear on the other!"),
+        ("Can you invent your own pattern?", "YES! Click '🧹 Clear', paint 6–10 random pixels in the middle, and hit ▶️ Play — you might discover a brand-new oscillator or miniature explosion!"),
+    ],
+    deep_dive=[
+        ("Universal Computation from 4 Rules", "Because Glider streams can collide to build AND, OR, and NOT gates (just like Minecraft Redstone!), any algorithm a modern laptop can run could theoretically be computed by colliding gliders on a giant Conway grid!"),
+        ("The Halting Problem in Life", "Mathematicians proved there is NO shortcut formula that can predict whether an arbitrary starting pattern will eventually die out or grow forever — you literally have to run the simulation to find out!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦠 Interactive Conway's Game of Life</h2>
+    <p style="margin-bottom:10px">Click or drag on the grid to paint living cells — or load the famous <strong>🔫 Gosper Glider Gun</strong> and hit <strong>▶️ Play!</strong> Reach Generation 30 for a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="gol-play">▶️ Play</button>
+      <button class="mini-btn" type="button" id="gol-step">👣 Step</button>
+      <button class="mini-btn" type="button" id="gol-rand">🎲 Random Soup</button>
+      <button class="mini-btn" type="button" id="gol-clear">🧹 Clear</button>
+      <label style="font-weight:bold;font-size:0.9rem">⚡ Speed: <input id="gol-speed" type="range" min="40" max="270" value="180" style="width:95px"></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" type="button" data-gol="gun">🔫 Glider Gun</button>
+      <button class="game-pill" type="button" data-gol="glider">✈️ Glider</button>
+      <button class="game-pill" type="button" data-gol="spaceship">🚀 Spaceship</button>
+      <button class="game-pill" type="button" data-gol="pulsar">💥 Pulsar</button>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="gol-canvas" style="max-width:100%;border:3px solid var(--green);border-radius:14px;cursor:crosshair;touch-action:none"></canvas>
+    </div>
+    <div class="quiz-score" id="gol-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/game-of-life.js"></script>
+  </section>''',
+        js=""
+    ),
+))

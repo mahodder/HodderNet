@@ -103,7 +103,8 @@
 
     tiles.forEach(function (t) {
       var matchCat = cat === "all"
-        || (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat);
+        || (cat === "interactive" ? t.dataset.lab === "1"
+        : (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat));
       var tags = (t.dataset.tags || "").toLowerCase();
       var matchQ = !q || t.textContent.toLowerCase().indexOf(q) !== -1 || tags.indexOf(q) !== -1;
       var show = matchCat && matchQ;
@@ -380,8 +381,23 @@
     });
   })();
 
+  /* ---------- Collapsible Tool Bar ---------- */
+  (function () {
+    var toggle = document.getElementById("tool-more-toggle");
+    if (!toggle) return;
+    var extras = Array.prototype.slice.call(document.querySelectorAll(".tool-extra"));
+    var open = false;
+    toggle.addEventListener("click", function () {
+      open = !open;
+      extras.forEach(function (b) { b.hidden = !open; });
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "🔼 Fewer Tools" : "➕ More Tools (" + extras.length + ")";
+    });
+  })();
+
   /* ---------- Modals ---------- */
   [
+    ["tool-calm", "modal-calm"],
     ["tool-periodic", "modal-periodic"],
     ["tool-blocks", "modal-blocks"],
     ["tool-fact", "modal-fact"],
@@ -409,6 +425,62 @@
     m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("open"); });
     m.querySelector(".modal-close").addEventListener("click", function () { m.classList.remove("open"); });
   });
+
+  /* ---------- TOOL 0: One-Click Calm Corner (Instant Box Breathing + Reset) ---------- */
+  (function () {
+    var cv = document.getElementById("calm-canvas");
+    var btn = document.getElementById("calm-breathe-btn");
+    var tipEl = document.getElementById("calm-tip");
+    var modal = document.getElementById("modal-calm");
+    if (!cv || !btn) return;
+    var ctx = cv.getContext("2d");
+    var running = false, startMs = 0;
+    var phases = [
+      { name: "Breathe IN...", col: "#38bdf8", from: 34, to: 72 },
+      { name: "HOLD gently...", col: "#a78bfa", from: 72, to: 72 },
+      { name: "Breathe OUT...", col: "#34d399", from: 72, to: 34 },
+      { name: "HOLD empty...", col: "#fbbf24", from: 34, to: 34 }
+    ];
+    function drawC(r, col, lbl, sec) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      var cx = cv.width / 2, cy = cv.height / 2;
+      ctx.fillStyle = col; ctx.globalAlpha = 0.25;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 14px Trebuchet MS, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(lbl, cx, cy - 3);
+      if (sec) ctx.fillText(sec, cx, cy + 16);
+    }
+    function loop() {
+      if (!running || (modal && !modal.classList.contains("open"))) {
+        running = false;
+        btn.textContent = "▶️ Start 4·4·4·4 Breathing";
+        return;
+      }
+      var el = (Date.now() - startMs) / 1000;
+      var p = phases[Math.floor(el / 4) % 4];
+      var frac = (el % 4) / 4;
+      drawC(p.from + (p.to - p.from) * frac, p.col, p.name, String(Math.ceil(4 - (el % 4))));
+      requestAnimationFrame(loop);
+    }
+    btn.addEventListener("click", function () {
+      running = !running;
+      if (running) { startMs = Date.now(); btn.textContent = "⏸️ Pause"; loop(); }
+      else { btn.textContent = "▶️ Start 4·4·4·4 Breathing"; drawC(48, "#8ce99a", "Calm Corner", "Tap Start"); }
+    });
+    var picks = document.getElementById("calm-quick-picks");
+    if (picks && tipEl) {
+      picks.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cq]"); if (!b) return;
+        picks.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        tipEl.textContent = b.dataset.cq;
+      });
+    }
+    drawC(48, "#8ce99a", "Calm Corner", "4 · 4 · 4 · 4");
+  })();
 
   /* ---------- TOOL 1: Full 118-Element Periodic Table + Interactive Atom Builder ---------- */
   (function () {

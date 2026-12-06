@@ -93,6 +93,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     </div>
     <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" style="margin-left:8px">🔊 SFX: ON</button>
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" style="margin-left:6px" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+    <button class="theme-btn" type="button" id="tool-calm" style="margin-left:6px;background:var(--green-soft);border-color:var(--green-dark)" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <h1>🌈 HodderNet 🌈</h1>
   <div id="profile-greeting" class="profile-greeting"></div>
@@ -111,6 +112,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
   <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ Everything ({site_count})</button>
+  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Interactive Labs ({lab_count})</button>
   <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false">❤️ Favorites (0)</button>
 {filter_buttons}
 </div>
@@ -121,25 +123,52 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 </div>
 
 <h2 class="section-label">🛠️ Fun Tools &amp; Sandboxes</h2>
-<div class="toolgrid">
+<div class="toolgrid" id="toolgrid">
   <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
   <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
   <button class="toolbtn" type="button" id="tool-hunt">🗺️ Scavenger Hunt</button>
-  <button class="toolbtn" type="button" id="tool-notebook">📓 Notebook</button>
-  <button class="toolbtn" type="button" id="tool-morse">📡 Morse Code</button>
   <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
-  <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
-  <button class="toolbtn" type="button" id="tool-draw">🎨 Draw Pad</button>
-  <button class="toolbtn" type="button" id="tool-creator">📝 Site Creator</button>
-  <button class="toolbtn" type="button" id="tool-profile">👤 Profile &amp; Certificate</button>
-  <button class="toolbtn" type="button" id="tool-msg">💌 Message Box</button>
+  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (7)</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-notebook" hidden>📓 Notebook</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-morse" hidden>📡 Morse Code</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-calc" hidden>🧮 Calculator</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-creator" hidden>📝 Site Creator</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-profile" hidden>👤 Profile &amp; Certificate</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
 </div>
 
 {sections}
 
 {whats_new}
+
+<!-- One-Click Calm Corner Modal -->
+<div class="modal" id="modal-calm" role="dialog" aria-modal="true" aria-labelledby="calm-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="calm-title">🌬️ Calm Corner — Instant Reset</h2>
+    <p class="modal-sub">Take a breath at your own pace. Nothing is urgent right now.</p>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="calm-canvas" width="240" height="190" style="max-width:100%;border:3px solid var(--green);border-radius:18px;background:var(--surface-alt)"></canvas>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="calm-breathe-btn">▶️ Start 4·4·4·4 Breathing</button>
+    </div>
+    <div class="game-controls" id="calm-quick-picks" style="margin-top:6px">
+      <button class="game-pill" type="button" data-cq="🎧 Put on quiet headphones or step into a quieter spot for 3 minutes.">🎧 Too Loud</button>
+      <button class="game-pill" type="button" data-cq="💪 Do 10 wall push-ups or squeeze a cushion to release big energy!">💪 Wiggly / Frustrated</button>
+      <button class="game-pill" type="button" data-cq="🧊 Sip cold water or splash cool water on your face for an instant reset.">🧊 Overheated</button>
+      <button class="game-pill" type="button" data-cq="🌌 Switch to Space Dark or Calm Focus theme and rest for 5 minutes.">🔋 Low Battery</button>
+    </div>
+    <div class="fact" id="calm-tip" style="text-align:center">Tap how you're feeling above for a quick reset idea!</div>
+    <div class="game-controls" style="margin-top:10px">
+      <a class="mini-btn wn-link" href="sites/sensory-superpowers/index.html">🎧 Full Sensory Lab →</a>
+      <a class="mini-btn wn-link" href="sites/feelings/index.html">💗 Feelings Toolkit →</a>
+    </div>
+  </div>
+</div>
 
 <!-- Periodic Table + Atom Builder Modal -->
 <div class="modal" id="modal-periodic" role="dialog" aria-modal="true" aria-labelledby="periodic-title">
@@ -619,6 +648,7 @@ def build_portal(categories, sites, whats_new):
         tiles = "\n".join(
             f'  <a class="tile" href="sites/{esc(s["slug"])}/index.html" '
             f'data-slug="{esc(s["slug"])}" data-cat="{esc(s["category"])}" '
+            f'data-lab="{"1" if s.get("custom_game") else "0"}" '
             f'data-tags="{esc(s["tags"].lower())}">'
             f'<span class="tile-fav" aria-hidden="true"></span>'
             f'<span class="tile-badge" aria-hidden="true"></span>'
@@ -631,8 +661,10 @@ def build_portal(categories, sites, whats_new):
             f'<div class="tilegrid">\n{tiles}\n</div>'
         )
 
+    lab_count = sum(1 for s in sites if s.get("custom_game"))
     out = PORTAL_TEMPLATE.format(
         site_count=len(sites),
+        lab_count=lab_count,
         whats_new=build_whats_new_card(whats_new),
         filter_buttons=filter_buttons,
         sections="\n\n".join(sections),

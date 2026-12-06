@@ -2,7 +2,7 @@
 
 **Your friendly, 100% offline corner of the internet for curious kids.**
 
-HodderNet is a zero-dependency static web portal & installable offline PWA featuring **75 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **31 interactive mini-games, simulators & labs**, neurodiversity-affirming People & Feelings tools, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Custom Explorer Profile & Printable Certificate**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **13 built-in tools & sandboxes**.
+HodderNet is a zero-dependency static web portal & installable offline PWA featuring **76 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **32 interactive mini-games, simulators & labs** (including Conway's Game of Life), neurodiversity-affirming People & Feelings tools, a **🌬️ One-Click Calm Corner**, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Custom Explorer Profile & Printable Certificate**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and a **collapsible 13-tool bar**.
 
 No internet connection, no tracking, no ads, no external CDNs, and no build toolchains beyond Python 3's standard library.
 
@@ -19,7 +19,9 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
   - 🎨 Fun, Facts & Culture (9 sites, including Wild & Weird Facts & Playable Web Audio Synth Piano)
   - 💛 People & Feelings (8 sites)
 - **Sensory & Focus-Friendly Portal (`index.html`)**:
+  - **🌬️ One-Click Calm Corner**: Always-accessible button in the top bar with a live 4·4·4·4 Box Breathing canvas, 4 quick sensory reset picks, and direct links to Sensory Lab & Big Feelings
   - **Theme Switcher**: 🌈 Pastel, 🌌 Space Dark (low-glare), and 🌿 Calm Focus modes persisted across every page
+  - **🎮 Interactive Labs Filter & Collapsible Tool Bar**: Jump straight to interactive labs/simulators with one click, and keep the top tool bar tidy (Top 6 tools + `➕ More Tools`)
   - **🆕 What's New Board**: Live release highlights right on the portal with unread `NEW!` badge and quick-jump buttons to new sites & tools
   - **Explorer Ranks, Trophies & Daily 3-Mission Quests**: Earn ranks (`Curious Explorer` → `HodderNet Legend`), unlock 7 category trophies, and check off 3 date-seeded daily quests
   - **🗣️ Read-Aloud & 🔊 Global SFX Toggle**: Optional browser `speechSynthesis` narration on fact cards and gentle Web Audio chimes

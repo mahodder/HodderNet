@@ -152,6 +152,7 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "elements-data.js"),
             os.path.join(ROOT, "assets", "quiz-bank.js"),
             os.path.join(ROOT, "assets", "robot-maze.js"),
+            os.path.join(ROOT, "assets", "game-of-life.js"),
         ]
         for path in files_to_check:
             with open(path, encoding="utf-8") as fh:
@@ -166,6 +167,8 @@ class TestHodderNet(unittest.TestCase):
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
             portal = fh.read()
         for tool_id in (
+            "tool-calm",
+            "tool-more-toggle",
             "tool-periodic",
             "tool-blocks",
             "tool-fact",

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="calm-corner-gol-toolbar",
+        date="2026-12-06",
+        emoji="🦠",
+        title="Conway's Game of Life, One-Click Calm Corner & Tidy Tool Bar!",
+        summary="Watch 4 math rules launch infinite Gliders in Conway's Game of Life, open Calm Corner in 1 click, filter by Interactive Labs, and enjoy a cleaner collapsible tool bar!",
+        link="sites/game-of-life/index.html",
+        link_label="Play Game of Life →",
+    ),
+    dict(
         id="people-feelings-audhd-expansion",
         date="2026-12-06",
         emoji="🧠",

@@ -186,7 +186,6 @@ class TestHodderNet(unittest.TestCase):
             "tool-timer",
             "tool-calc",
             "tool-draw",
-            "tool-creator",
             "tool-profile",
             "tool-msg",
         ):

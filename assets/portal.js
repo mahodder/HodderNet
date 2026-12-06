@@ -534,7 +534,6 @@
     ["tool-calc", "modal-calc"],
     ["tool-msg", "modal-msg"],
     ["tool-draw", "modal-draw"],
-    ["tool-creator", "modal-creator"],
     ["tool-profile", "modal-profile"]
   ].forEach(function (pair) {
     var trigger = document.getElementById(pair[0]);
@@ -1614,74 +1613,6 @@
       grid.appendChild(b);
     });
 
-    /* ---------- TOOL 8: Build Your Own Mini-Site Creator ---------- */
-  (function () {
-    var form = document.getElementById("creator-form");
-    var preview = document.getElementById("cr-preview");
-    var codeEl = document.getElementById("cr-code");
-    var copyBtn = document.getElementById("cr-copy");
-    if (!form) return;
-
-    function slugify(s) {
-      return (s || "my-site").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-site";
-    }
-    function pyStr(s) {
-      return JSON.stringify(String(s || ""));
-    }
-
-    function generate() {
-      var emoji = (document.getElementById("cr-emoji").value || "🌟").trim();
-      var title = (document.getElementById("cr-title").value || "My Topic").trim();
-      var cat = document.getElementById("cr-cat").value;
-      var factsRaw = document.getElementById("cr-facts").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-      var q = (document.getElementById("cr-q").value || "Fun quiz question?").trim();
-      var a1 = (document.getElementById("cr-a1").value || "Right answer").trim();
-      var a2 = (document.getElementById("cr-a2").value || "Wrong answer 1").trim();
-      var a3 = (document.getElementById("cr-a3").value || "Wrong answer 2").trim();
-      var slug = slugify(title);
-
-      preview.style.display = "block";
-      preview.innerHTML =
-        "<strong>" + emoji + " " + title.replace(/</g, "&lt;") + "</strong> (slug: <code>" + slug + "</code>)<br>" +
-        factsRaw.map(function (f) { return "• " + f.replace(/</g, "&lt;"); }).join("<br>") +
-        "<br><em>Quiz: " + q.replace(/</g, "&lt;") + " (Answer: " + a1.replace(/</g, "&lt;") + ")</em>";
-
-      var snippet =
-        "SITES.append(dict(\n" +
-        "    slug=" + pyStr(slug) + ", emoji=" + pyStr(emoji) + ", title=" + pyStr(title) + ",\n" +
-        "    category=" + pyStr(cat) + ", tags=" + pyStr(title.toLowerCase()) + ",\n" +
-        "    intro_title=" + pyStr("Welcome to " + title + "!") + ",\n" +
-        "    facts=[\n" +
-        factsRaw.map(function (f) { return "        " + pyStr(f) + ","; }).join("\n") + "\n" +
-        "    ],\n" +
-        "    reveals=[\n" +
-        "        (\"Why is this topic awesome?\", \"Because you created it yourself!\"),\n" +
-        "    ],\n" +
-        "    quiz=[\n" +
-        "        (" + pyStr(q) + ", [" + pyStr(a1) + ", " + pyStr(a2) + ", " + pyStr(a3) + "], 0),\n" +
-        "    ],\n" +
-        "))";
-      codeEl.style.display = "block";
-      codeEl.textContent = snippet;
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      generate();
-    });
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        if (!codeEl.textContent) generate();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(codeEl.textContent).then(function () {
-            copyBtn.textContent = "✅ Copied!";
-            setTimeout(function () { copyBtn.textContent = "📋 Copy Python Code"; }, 1600);
-          });
-        }
-      });
-    }
-  })();
-
   document.addEventListener("keydown", function (e) {
       if (!modal.classList.contains("open")) return;
       if (e.key >= "0" && e.key <= "9") { handleKey(e.key); e.preventDefault(); }
@@ -1836,74 +1767,6 @@
     function end() { drawing = false; }
     canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
     canvas.addEventListener("touchstart", start, { passive: false }); canvas.addEventListener("touchmove", move, { passive: false }); canvas.addEventListener("touchend", end);
-  })();
-
-  /* ---------- TOOL 8: Build Your Own Mini-Site Creator ---------- */
-  (function () {
-    var form = document.getElementById("creator-form");
-    var preview = document.getElementById("cr-preview");
-    var codeEl = document.getElementById("cr-code");
-    var copyBtn = document.getElementById("cr-copy");
-    if (!form) return;
-
-    function slugify(s) {
-      return (s || "my-site").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-site";
-    }
-    function pyStr(s) {
-      return JSON.stringify(String(s || ""));
-    }
-
-    function generate() {
-      var emoji = (document.getElementById("cr-emoji").value || "🌟").trim();
-      var title = (document.getElementById("cr-title").value || "My Topic").trim();
-      var cat = document.getElementById("cr-cat").value;
-      var factsRaw = document.getElementById("cr-facts").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-      var q = (document.getElementById("cr-q").value || "Fun quiz question?").trim();
-      var a1 = (document.getElementById("cr-a1").value || "Right answer").trim();
-      var a2 = (document.getElementById("cr-a2").value || "Wrong answer 1").trim();
-      var a3 = (document.getElementById("cr-a3").value || "Wrong answer 2").trim();
-      var slug = slugify(title);
-
-      preview.style.display = "block";
-      preview.innerHTML =
-        "<strong>" + emoji + " " + title.replace(/</g, "&lt;") + "</strong> (slug: <code>" + slug + "</code>)<br>" +
-        factsRaw.map(function (f) { return "• " + f.replace(/</g, "&lt;"); }).join("<br>") +
-        "<br><em>Quiz: " + q.replace(/</g, "&lt;") + " (Answer: " + a1.replace(/</g, "&lt;") + ")</em>";
-
-      var snippet =
-        "SITES.append(dict(\n" +
-        "    slug=" + pyStr(slug) + ", emoji=" + pyStr(emoji) + ", title=" + pyStr(title) + ",\n" +
-        "    category=" + pyStr(cat) + ", tags=" + pyStr(title.toLowerCase()) + ",\n" +
-        "    intro_title=" + pyStr("Welcome to " + title + "!") + ",\n" +
-        "    facts=[\n" +
-        factsRaw.map(function (f) { return "        " + pyStr(f) + ","; }).join("\n") + "\n" +
-        "    ],\n" +
-        "    reveals=[\n" +
-        "        (\"Why is this topic awesome?\", \"Because you created it yourself!\"),\n" +
-        "    ],\n" +
-        "    quiz=[\n" +
-        "        (" + pyStr(q) + ", [" + pyStr(a1) + ", " + pyStr(a2) + ", " + pyStr(a3) + "], 0),\n" +
-        "    ],\n" +
-        "))";
-      codeEl.style.display = "block";
-      codeEl.textContent = snippet;
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      generate();
-    });
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        if (!codeEl.textContent) generate();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(codeEl.textContent).then(function () {
-            copyBtn.textContent = "✅ Copied!";
-            setTimeout(function () { copyBtn.textContent = "📋 Copy Python Code"; }, 1600);
-          });
-        }
-      });
-    }
   })();
 
   /* ---------- TOOL 9: Explorer Profile & Printable Certificate ---------- */

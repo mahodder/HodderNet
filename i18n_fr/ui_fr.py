@@ -40,7 +40,6 @@ UI_FR = {
     "tool-morse": "📡 Code Morse",
     "tool-calc": "🧮 Calculatrice",
     "tool-draw": "🎨 Table à dessin",
-    "tool-creator": "📝 Créateur de site",
     "tool-msg": "💌 Boîte à messages",
     # Search & empty state
     "search_placeholder": "🔎 Chercher parmi {count} endroits amusants... (essaie « minecraft », « atomes », « lego »)",
@@ -62,7 +61,6 @@ UI_FR = {
     "timer-title": "⏱️ Minuterie focus de quête",
     "calc-title": "🧮 Calculatrice",
     "msg-title": "💌 Boîte à messages HodderNet",
-    "creator-title": "📝 Crée ton propre mini-site HodderNet !",
     "profile-title": "👤 Profil d'explorateur, trophées et certificat",
     "draw-title": "🎨 Table à dessin",
     # Display modal controls

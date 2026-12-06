@@ -13,19 +13,19 @@
   function isFr() { return window.HODDERNET_LANG === "fr"; }
 
   var LEVELS = [
-    { nameEn: "Creek Crossing",    nameFr: "Traversée du ruisseau", spans: 3, budget: 260, mass: 1.0,  trucks: 1, pier: false, towers: false },
-    { nameEn: "River Gorge",       nameFr: "Gorge de la rivière",   spans: 4, budget: 390, mass: 1.45, trucks: 1, pier: false, towers: false },
-    { nameEn: "Center Pier",       nameFr: "Pilier central",        spans: 4, budget: 410, mass: 1.85, trucks: 1, pier: true,  towers: false },
-    { nameEn: "Suspension Canyon", nameFr: "Canyon suspendu",       spans: 5, budget: 500, mass: 2.05, trucks: 1, pier: false, towers: true  },
-    { nameEn: "Mega Convoy Boss",  nameFr: "Convoi géant (Boss)",   spans: 5, budget: 560, mass: 2.35, trucks: 2, pier: true,  towers: true  }
+    { nameEn: "Creek Crossing",    nameFr: "Traversée du ruisseau", spans: 3, budget: 270, mass: 1.0,  trucks: 1, pier: false, towers: false },
+    { nameEn: "River Gorge",       nameFr: "Gorge de la rivière",   spans: 4, budget: 520, mass: 1.45, trucks: 1, pier: false, towers: false },
+    { nameEn: "Center Pier",       nameFr: "Pilier central",        spans: 4, budget: 540, mass: 1.85, trucks: 1, pier: true,  towers: false },
+    { nameEn: "Suspension Canyon", nameFr: "Canyon suspendu",       spans: 5, budget: 720, mass: 2.05, trucks: 1, pier: false, towers: true  },
+    { nameEn: "Mega Convoy Boss",  nameFr: "Convoi géant (Boss)",   spans: 5, budget: 780, mass: 2.35, trucks: 2, pier: true,  towers: true  }
   ];
 
-  // Tuned so unbraced flat road ALWAYS sags & snaps, Wood works on light loads, Steel & Cables shine on heavy spans!
+  // Tuned & verified: unbraced flat road ALWAYS snaps on all 5 levels; triangulated trusses & cables hold!
   var MAT = {
-    road:  { cost: 25, maxTens: 0.036, maxComp: 0.038, mass: 1.0,  color: "#d97706", width: 8, cable: false },
-    wood:  { cost: 15, maxTens: 0.055, maxComp: 0.048, mass: 0.45, color: "#a16207", width: 5, cable: false },
-    steel: { cost: 35, maxTens: 0.115, maxComp: 0.105, mass: 0.75, color: "#475569", width: 5, cable: false },
-    cable: { cost: 20, maxTens: 0.130, maxComp: 9.999, mass: 0.18, color: "#0284c7", width: 3, cable: true  }
+    road:  { cost: 25, maxTens: 0.010, maxComp: 0.014, mass: 1.15, color: "#d97706", width: 8, cable: false },
+    wood:  { cost: 15, maxTens: 0.042, maxComp: 0.036, mass: 0.45, color: "#a16207", width: 5, cable: false },
+    steel: { cost: 35, maxTens: 0.115, maxComp: 0.105, mass: 0.70, color: "#475569", width: 5, cable: false },
+    cable: { cost: 20, maxTens: 0.135, maxComp: 9.999, mass: 0.18, color: "#0284c7", width: 3, cable: true  }
   };
 
   var lvlIdx = 0;
@@ -162,7 +162,13 @@
       addBeam(i + 1, topStart + i, matUse, true);
       if (i < lv.spans - 1) addBeam(topStart + i, topStart + i + 1, "steel", true);
     }
-    // Add tower cables if towers exist
+    // On 5-span heavy canyons, brace the ends down to the lower cliff anchors too!
+    if (lv.spans >= 5) {
+      var cLeft = nodes.findIndex(function (n) { return n.row === 3 && n.col === 0; });
+      var cRight = nodes.findIndex(function (n) { return n.row === 3 && n.col === 1; });
+      if (cLeft !== -1) addBeam(cLeft, 1, "steel", true);
+      if (cRight !== -1) addBeam(cRight, lv.spans - 1, "steel", true);
+    }
     if (lv.towers) {
       var tLeft = nodes.findIndex(function (n) { return n.row === 5 && n.col === 0; });
       var tRight = nodes.findIndex(function (n) { return n.row === 5 && n.col === 1; });
@@ -273,12 +279,12 @@
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       if (n.fixed) continue;
-      var vx = (n.x - n.ox) * 0.92;
-      var vy = (n.y - n.oy) * 0.92;
+      var vx = (n.x - n.ox) * 0.95;
+      var vy = (n.y - n.oy) * 0.95;
       n.ox = n.x;
       n.oy = n.y;
       n.x += vx;
-      n.y += vy + 0.28 * Math.min(1.6, nodeMass[i]);
+      n.y += vy + 0.42 * Math.min(1.6, nodeMass[i]);
     }
 
     // 2. Advance trucks along cliffs or actual unbroken road beams
@@ -316,15 +322,15 @@
           tr.angle = sup.angle;
           // Apply real downward truck weight onto the two endpoints of the supporting road beam!
           var na = nodes[sup.beam.a], nb = nodes[sup.beam.b];
-          var load = 3.25 * lv.mass;
+          var load = 5.4 * lv.mass;
           if (!na.fixed) na.y += load * (1 - sup.frac);
           if (!nb.fixed) nb.y += load * sup.frac;
         }
       }
     }
 
-    // 3. Stiff Truss Constraint Solver (18 iterations!)
-    for (var iter = 0; iter < 18; iter++) {
+    // 3. Stiff Truss Constraint Solver (28 iterations for crisp rigid triangles!)
+    for (var iter = 0; iter < 28; iter++) {
       for (var k = 0; k < beams.length; k++) {
         var b = beams[k];
         if (b.broken) continue;
@@ -344,16 +350,20 @@
         var strain = Math.abs(delta) / b.rest;
         var limit = delta > 0 ? matInfo.maxTens : matInfo.maxComp;
         var ratio = strain / limit;
-        if (iter === 17) {
+        // Road decks also suffer real bending moment when sagging downward without triangle support!
+        if (b.mat === "road") {
+          var sag = Math.max(nA.y - nA.by, nB.y - nB.by);
+          if (sag > 0) ratio = Math.max(ratio, sag / 24);
+        }
+        if (iter === 27) {
           b.stress = Math.min(1, ratio);
           b.isTension = delta > 0;
           if (b.stress > peakStress) peakStress = b.stress;
-        }
-
-        if (strain > limit) {
-          b.broken = true;
-          spawnSparks((nA.x + nB.x) / 2, (nA.y + nB.y) / 2);
-          continue;
+          if (ratio > 1.0) {
+            b.broken = true;
+            spawnSparks((nA.x + nB.x) / 2, (nA.y + nB.y) / 2);
+            continue;
+          }
         }
 
         var diff = delta / d;

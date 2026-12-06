@@ -6,7 +6,7 @@ These guidelines define the UX and visual design standards for all HodderNet pag
 
 ## 1. Who We Are Designing For
 
-HodderNet is built for curious kids (ages 5–12), with special care for **AuDHD + gifted learners** (like Aiden, age 9):
+HodderNet is built for curious kids (ages 5–12), with special care for **AuDHD + gifted learners**:
 - **High intellectual curiosity**: Wants real science, real math, real systems, and deep rabbit holes — never watered-down or babyish content.
 - **Sensory sensitivity**: Too many competing borders, emojis, bright pills, or stacked banners cause visual overwhelm.
 - **Executive-function support**: Too many choices upfront cause initiation paralysis; predictable structure and 1-click entry into flow make starting effortless.
@@ -52,7 +52,7 @@ HodderNet is built for curious kids (ages 5–12), with special care for **AuDHD
 ## 5. Gifted-Friendly Depth & Interactive Lab Rules
 
 1. **Layer depth naturally**: Structure mini-sites as **Fun Facts → Click-to-Reveal Q&As → 🚀 Genius Deep Dive → Quiz or Interactive Lab** so younger kids enjoy the surface while gifted readers can dive deep.
-2. **Hands-on first**: Whenever a topic lends itself to experimentation (circuits, chemistry, cellular automata, logic, physics), build an interactive sandbox with presets/stamps so Aiden can see something cool in 1 click, then tinker freely.
+2. **Hands-on first**: Whenever a topic lends itself to experimentation (circuits, chemistry, cellular automata, logic, physics), build an interactive sandbox with presets/stamps so kids can see something cool in 1 click, then tinker freely.
 3. **Award ⭐ stars for meaningful milestones**: Custom labs should call `window.HodderNet.markStar("slug")` when the user completes a challenge or explores deeply.
 
 ---

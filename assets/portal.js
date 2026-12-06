@@ -381,7 +381,26 @@
     if (!grid) return;
 
     var elements = Array.isArray(window.HODDERNET_ELEMENTS) ? window.HODDERNET_ELEMENTS : [];
+    var layoutBtn = document.getElementById("periodic-layout-btn");
+    var trueLayout = false;
     var quizTarget = null;
+
+    function iupacPos(z) {
+      if (z === 1) return [1, 1];
+      if (z === 2) return [1, 18];
+      if (z <= 4) return [2, z - 2];
+      if (z <= 10) return [2, z + 8];
+      if (z <= 12) return [3, z - 10];
+      if (z <= 18) return [3, z];
+      if (z <= 36) return [4, z - 18];
+      if (z <= 54) return [5, z - 36];
+      if (z <= 56) return [6, z - 54];
+      if (z <= 71) return [8, z - 53];
+      if (z <= 86) return [6, z - 68];
+      if (z <= 88) return [7, z - 86];
+      if (z <= 103) return [9, z - 85];
+      return [7, z - 100];
+    }
 
     if (tabs) {
       tabs.addEventListener("click", function (e) {
@@ -403,6 +422,8 @@
 
     function render(filterText) {
       var q = (filterText || "").toLowerCase().trim();
+      var useTable = trueLayout && !q;
+      grid.classList.toggle("true-table", useTable);
       grid.innerHTML = "";
       elements.forEach(function (el) {
         var hay = ("#" + el[0] + " " + el[1] + " " + el[2] + " " + el[4] + " " + el[5] + " " + el[6]).toLowerCase();
@@ -410,6 +431,11 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "el-tile fam-" + el[4];
+        if (useTable) {
+          var pos = iupacPos(el[0]);
+          b.style.gridRow = String(pos[0]);
+          b.style.gridColumn = String(pos[1]);
+        }
         b.innerHTML =
           '<span class="el-num">' + el[0] + '</span>' +
           '<span class="el-sym">' + el[1] + '</span>' +
@@ -429,6 +455,15 @@
           showDetail(el);
         });
         grid.appendChild(b);
+      });
+    }
+
+    if (layoutBtn) {
+      layoutBtn.addEventListener("click", function () {
+        trueLayout = !trueLayout;
+        layoutBtn.textContent = trueLayout ? "📋 Compact Grid" : "🗺️ 18-Col View";
+        if (trueLayout) search.value = "";
+        render(search.value);
       });
     }
 

@@ -709,6 +709,18 @@ body[data-theme="calm"] .portal-hero h1 {
   overflow: auto;
   padding: 2px;
 }
+.periodic-grid.true-table {
+  grid-template-columns: repeat(18, 52px);
+  gap: 4px;
+  max-height: 440px;
+}
+.periodic-grid.true-table .el-tile {
+  padding: 4px 2px;
+  border-width: 2px;
+  border-radius: 8px;
+}
+.periodic-grid.true-table .el-sym { font-size: 0.98rem; }
+.periodic-grid.true-table .el-name { font-size: 0.56rem; }
 .el-tile {
   font-family: inherit;
   border-radius: 12px;

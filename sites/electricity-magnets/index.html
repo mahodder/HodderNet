@@ -57,13 +57,15 @@
       <button class="game-pill active" type="button" data-ctool="W">〰️ Wire</button>
       <button class="game-pill" type="button" data-ctool="P">🔋 Battery</button>
       <button class="game-pill" type="button" data-ctool="S">🔘 Switch</button>
+      <button class="game-pill" type="button" data-ctool="N">🔄 NOT Inverter</button>
       <button class="game-pill" type="button" data-ctool="L">💡 Lamp</button>
       <button class="game-pill" type="button" data-ctool="">🧽 Erase</button>
     </div>
     <div id="cir-grid" class="cir-grid"></div>
     <div class="game-controls" style="margin-top:10px">
-      <button class="mini-btn" type="button" id="cir-demo1">💡 Load Switch Demo</button>
-      <button class="mini-btn" type="button" id="cir-demo2">⚡ Load Dual Lamp</button>
+      <button class="mini-btn" type="button" id="cir-demo1">💡 Switch Demo</button>
+      <button class="mini-btn" type="button" id="cir-demo2">⚡ Dual Lamp</button>
+      <button class="mini-btn" type="button" id="cir-demo3">🔄 NOT Alarm</button>
       <button class="mini-btn" type="button" id="cir-clear">🗑️ Clear Grid</button>
     </div>
     <div class="quiz-score" id="cir-status" aria-live="polite">Build a circuit connecting 🔋 Battery → 〰️ Wire → 💡 Lamp!</div>
@@ -83,28 +85,40 @@
   var wrap=document.getElementById("cir-grid"),st=document.getElementById("cir-status");
 
   function computePower(){
-    var pow=[];
-    for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
-    var q=[];
-    for(var r2=0;r2<R;r2++){
-      for(var c2=0;c2<C;c2++){
-        if(grid[r2][c2].t==="P"){pow[r2][c2]=true;q.push([r2,c2]);}
+    function propagate(sources){
+      var pow=[];
+      for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
+      var q=[];
+      sources.forEach(function(pt){pow[pt[0]][pt[1]]=true;q.push(pt);});
+      var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+      while(q.length){
+        var cur=q.shift();
+        dirs.forEach(function(d){
+          var nr=cur[0]+d[0],nc=cur[1]+d[1];
+          if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
+          var cell=grid[nr][nc];
+          if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
+            pow[nr][nc]=true;
+            if(cell.t!=="L")q.push([nr,nc]);
+          }
+        });
+      }
+      return pow;
+    }
+    var baseSources=[];
+    for(var r2=0;r2<R;r2++)for(var c2=0;c2<C;c2++)if(grid[r2][c2].t==="P")baseSources.push([r2,c2]);
+    var pow=propagate(baseSources);
+    /* Second pass: NOT inverters emit power if their LEFT neighbor is NOT powered! */
+    var invSources=baseSources.slice();
+    for(var r3=0;r3<R;r3++){
+      for(var c3=0;c3<C;c3++){
+        if(grid[r3][c3].t==="N"){
+          var leftPowered=(c3>0&&pow[r3][c3-1]);
+          if(!leftPowered)invSources.push([r3,c3]);
+        }
       }
     }
-    var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
-    while(q.length){
-      var cur=q.shift();
-      dirs.forEach(function(d){
-        var nr=cur[0]+d[0],nc=cur[1]+d[1];
-        if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
-        var cell=grid[nr][nc];
-        if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
-          pow[nr][nc]=true;
-          if(cell.t!=="L")q.push([nr,nc]);
-        }
-      });
-    }
-    return pow;
+    return propagate(invSources);
   }
 
   function render(){
@@ -120,6 +134,7 @@
           if(cell.t==="P")b.textContent="🔋";
           else if(cell.t==="W")b.textContent=isPow?"⚡":"〰️";
           else if(cell.t==="S")b.textContent=cell.on?"🟢":"🔴";
+          else if(cell.t==="N")b.textContent="🔄";
           else if(cell.t==="L"){b.textContent=isPow?"💡":"⚫";if(isPow)litLamps++;}
           b.title=cell.t==="S"?"Click to toggle switch (or use Erase)":"Click to place";
           b.addEventListener("click",function(){
@@ -160,6 +175,14 @@
     render();
   }
 
+  function demo3(){
+    clearAll();
+    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
+    grid[2][4]={t:"N",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
+    render();
+    st.textContent="🔄 NOT Inverter Alarm! Click the 🟢 Switch to turn it OFF — watch the 💡 Lamp turn ON!";
+  }
+
   document.getElementById("cir-tools").addEventListener("click",function(e){
     var btn=e.target.closest("[data-ctool]");
     if(!btn)return;
@@ -169,6 +192,7 @@
   });
   document.getElementById("cir-demo1").addEventListener("click",demo1);
   document.getElementById("cir-demo2").addEventListener("click",demo2);
+  document.getElementById("cir-demo3").addEventListener("click",demo3);
   document.getElementById("cir-clear").addEventListener("click",function(){clearAll();render();});
   demo1();
 })();

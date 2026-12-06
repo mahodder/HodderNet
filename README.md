@@ -2,7 +2,7 @@
 
 **Your friendly, 100% offline corner of the internet for curious kids.**
 
-HodderNet is a zero-dependency static web portal & installable offline PWA featuring **65 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **18 interactive mini-games & labs**, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **12 built-in tools & sandboxes**.
+HodderNet is a zero-dependency static web portal & installable offline PWA featuring **71 kid-friendly mini-sites** across 7 categories — complete with fun facts, click-to-reveal Q&As, **🚀 Genius Deep Dive** cards, randomized quizzes with confetti celebrations, **26 interactive mini-games, simulators & labs**, sensory-friendly themes, **Aa+ Reading Comfort mode**, **Custom Explorer Profile & Printable Certificate**, **Explorer Ranks & Trophies**, a **Daily 3-Mission Quest Card**, **Export/Import Save Files**, optional **Read-Aloud** & **SFX**, printable worksheet CSS, and **13 built-in tools & sandboxes**.
 
 No internet connection, no tracking, no ads, no external CDNs, and no build toolchains beyond Python 3's standard library.
 
@@ -23,7 +23,7 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
   - **Explorer Ranks, Trophies & Daily 3-Mission Quests**: Earn ranks (`Curious Explorer` → `HodderNet Legend`), unlock 6 category trophies, and check off 3 date-seeded daily quests
   - **🗣️ Read-Aloud & 🔊 Global SFX Toggle**: Optional browser `speechSynthesis` narration on fact cards and gentle Web Audio chimes
   - **❤️ Favorites**, instant search, category filters, and **🎲 Surprise Me!**
-- **12 Built-in Fun Tools & Sandboxes**:
+- **13 Built-in Fun Tools & Sandboxes**:
   - ⚛️ **Full 118-Element Periodic Table (Compact + True 18-Column View) & Bohr Atom Builder**
   - 🧱 **Brick & Block Builder** — 16×11 Minecraft & LEGO-style canvas with **Undo**, **Day/Night/Nether skies**, **Tree & House stamps**, **3 localStorage Save/Load slots**, & Save PNG
   - 🎲 **Wild Fact Machine** — **1,216** curated facts with live search, category filters, **❤️ Save Favorite Facts**, and non-repeating deck
@@ -33,6 +33,7 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
   - 📡 **Morse Code Telegraph** — instant text-to-Morse translator with live Web Audio beeps and blinking signal lamp
   - ⏱️ **Quest Focus Timer** — 5/10/15/25m presets, custom quest label, visual progress bar, and optional Web Audio chime
   - 📝 **Site Creator** — design your own HodderNet mini-site with live preview & ready-to-paste Python code
+  - 👤 **Explorer Profile & Printable Certificate** — customise avatar, nickname, and title, and print a frameable HodderNet Achievement Certificate
   - 🧮 **Calculator**, 🎨 **Draw Pad** (with Undo & Save PNG), and 💌 **Message Box**
 - **Interactive Site Pages**:
   - Fun facts grid + collapsible Q&A reveals with **👀 Reveal All / Hide All**

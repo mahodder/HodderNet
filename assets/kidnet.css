@@ -1183,6 +1183,29 @@ body[data-theme="space"] .filterbtn.active { background: var(--pink); border-col
 }
 .han-base { font-weight: bold; font-size: 0.9rem; }
 
+/* Profile Greeting & Certificate */
+.profile-greeting {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--yellow);
+  font-weight: bold;
+  font-size: 0.98rem;
+  color: var(--pink-dark);
+}
+.profile-greeting:empty { display: none; }
+.cert-card {
+  margin-top: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 5px double var(--yellow);
+  background: var(--yellow-soft);
+  text-align: center;
+  line-height: 1.6;
+}
+
 /* Focus Timer Tool */
 .timer-quest {
   width: 100%;

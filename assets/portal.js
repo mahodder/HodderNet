@@ -353,7 +353,8 @@
     ["tool-calc", "modal-calc"],
     ["tool-msg", "modal-msg"],
     ["tool-draw", "modal-draw"],
-    ["tool-creator", "modal-creator"]
+    ["tool-creator", "modal-creator"],
+    ["tool-profile", "modal-profile"]
   ].forEach(function (pair) {
     var trigger = document.getElementById(pair[0]);
     var modal = document.getElementById(pair[1]);
@@ -1426,6 +1427,110 @@
     }
   })();
 
+  /* ---------- TOOL 9: Explorer Profile & Printable Certificate ---------- */
+  (function () {
+    var PROF_KEY = "hoddernet-profile";
+    var form = document.getElementById("profile-form");
+    var picker = document.getElementById("avatar-picker");
+    var greet = document.getElementById("profile-greeting");
+    var preview = document.getElementById("prof-cert-preview");
+    var printBtn = document.getElementById("prof-cert-btn");
+    if (!form || !picker) return;
+
+    var avatars = ["🧑‍🚀", "🧪", "🧱", "⛏️", "🤖", "🦖", "🧙‍♂️", "🦊"];
+    var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
+    try {
+      var saved = JSON.parse(localStorage.getItem(PROF_KEY));
+      if (saved && typeof saved === "object") {
+        prof.avatar = saved.avatar || prof.avatar;
+        prof.name = saved.name || "";
+        prof.title = saved.title || prof.title;
+      }
+    } catch (e) { /* ignore */ }
+
+    var nameIn = document.getElementById("prof-name");
+    var titleIn = document.getElementById("prof-title");
+    nameIn.value = prof.name;
+    titleIn.value = prof.title;
+
+    function getStats() {
+      var data = { visited: [], stars: [] };
+      try {
+        var parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+        if (parsed) { data.visited = parsed.visited || []; data.stars = parsed.stars || []; }
+      } catch (e) { /* ignore */ }
+      var factsSeen = 0;
+      try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
+      var rank = "🌱 Curious Explorer";
+      if (data.stars.length >= 15 || data.visited.length >= 35) rank = "🚀 HodderNet Legend";
+      else if (data.stars.length >= 8 || data.visited.length >= 20) rank = "🧠 Polymath";
+      else if (data.stars.length >= 4 || data.visited.length >= 10) rank = "🔬 Junior Scientist";
+      else if (data.stars.length >= 1 || data.visited.length >= 3) rank = "🧭 Trailblazer";
+      return { visited: data.visited.length, stars: data.stars.length, facts: factsSeen, rank: rank, total: tiles.length };
+    }
+
+    function renderProfile() {
+      if (greet) {
+        greet.textContent = prof.name
+          ? prof.avatar + " Welcome back, " + prof.name + " — " + (prof.title || "Explorer") + "!"
+          : "";
+      }
+      var st = getStats();
+      var displayName = (prof.name || "Curious Explorer").replace(/</g, "&lt;");
+      var displayTitle = (prof.title || "Chief Science Explorer").replace(/</g, "&lt;");
+      preview.innerHTML =
+        '<div style="font-size:2.4rem">' + prof.avatar + ' 🏆</div>' +
+        '<div style="font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Official HodderNet Certificate of Discovery</div>' +
+        '<div style="font-size:1.55rem;font-weight:bold;color:var(--pink-dark);margin:4px 0">' + displayName + '</div>' +
+        '<div style="font-weight:bold;color:var(--blue-dark)">' + displayTitle + ' · ' + st.rank + '</div>' +
+        '<div style="margin-top:8px">🧭 Explored <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> stars earned · 🎲 <strong>' + st.facts + '</strong> wild facts discovered</div>' +
+        '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
+    }
+
+    avatars.forEach(function (av) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "game-pill" + (av === prof.avatar ? " active" : "");
+      b.style.fontSize = "1.3rem";
+      b.textContent = av;
+      b.addEventListener("click", function () {
+        prof.avatar = av;
+        picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        renderProfile();
+      });
+      picker.appendChild(b);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      prof.name = nameIn.value.trim();
+      prof.title = titleIn.value.trim() || "Chief Science Explorer";
+      try { localStorage.setItem(PROF_KEY, JSON.stringify(prof)); } catch (err) { /* ignore */ }
+      renderProfile();
+    });
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        prof.name = nameIn.value.trim();
+        prof.title = titleIn.value.trim() || "Chief Science Explorer";
+        renderProfile();
+        var w = window.open("", "_blank", "width=760,height=560");
+        if (!w) { window.print(); return; }
+        w.document.write(
+          '<!DOCTYPE html><html><head><meta charset="utf-8"><title>HodderNet Explorer Certificate</title>' +
+          '<style>body{font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;align-items:center;justify-content:center;min-height:92vh;background:#fff;margin:0;padding:24px;}' +
+          '.cert{border:10px double #f59f00;border-radius:24px;padding:36px 42px;text-align:center;max-width:640px;background:#fffdf2;line-height:1.7;}</style>' +
+          '</head><body><div class="cert">' + preview.innerHTML + '</div></body></html>'
+        );
+        w.document.close();
+        w.focus();
+        setTimeout(function () { w.print(); }, 250);
+      });
+    }
+    renderProfile();
+  })();
+
   document.addEventListener("keydown", function (e) {
       if (!modal.classList.contains("open")) return;
       if (e.key >= "0" && e.key <= "9") { handleKey(e.key); e.preventDefault(); }
@@ -1648,6 +1753,110 @@
         }
       });
     }
+  })();
+
+  /* ---------- TOOL 9: Explorer Profile & Printable Certificate ---------- */
+  (function () {
+    var PROF_KEY = "hoddernet-profile";
+    var form = document.getElementById("profile-form");
+    var picker = document.getElementById("avatar-picker");
+    var greet = document.getElementById("profile-greeting");
+    var preview = document.getElementById("prof-cert-preview");
+    var printBtn = document.getElementById("prof-cert-btn");
+    if (!form || !picker) return;
+
+    var avatars = ["🧑‍🚀", "🧪", "🧱", "⛏️", "🤖", "🦖", "🧙‍♂️", "🦊"];
+    var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
+    try {
+      var saved = JSON.parse(localStorage.getItem(PROF_KEY));
+      if (saved && typeof saved === "object") {
+        prof.avatar = saved.avatar || prof.avatar;
+        prof.name = saved.name || "";
+        prof.title = saved.title || prof.title;
+      }
+    } catch (e) { /* ignore */ }
+
+    var nameIn = document.getElementById("prof-name");
+    var titleIn = document.getElementById("prof-title");
+    nameIn.value = prof.name;
+    titleIn.value = prof.title;
+
+    function getStats() {
+      var data = { visited: [], stars: [] };
+      try {
+        var parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+        if (parsed) { data.visited = parsed.visited || []; data.stars = parsed.stars || []; }
+      } catch (e) { /* ignore */ }
+      var factsSeen = 0;
+      try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
+      var rank = "🌱 Curious Explorer";
+      if (data.stars.length >= 15 || data.visited.length >= 35) rank = "🚀 HodderNet Legend";
+      else if (data.stars.length >= 8 || data.visited.length >= 20) rank = "🧠 Polymath";
+      else if (data.stars.length >= 4 || data.visited.length >= 10) rank = "🔬 Junior Scientist";
+      else if (data.stars.length >= 1 || data.visited.length >= 3) rank = "🧭 Trailblazer";
+      return { visited: data.visited.length, stars: data.stars.length, facts: factsSeen, rank: rank, total: tiles.length };
+    }
+
+    function renderProfile() {
+      if (greet) {
+        greet.textContent = prof.name
+          ? prof.avatar + " Welcome back, " + prof.name + " — " + (prof.title || "Explorer") + "!"
+          : "";
+      }
+      var st = getStats();
+      var displayName = (prof.name || "Curious Explorer").replace(/</g, "&lt;");
+      var displayTitle = (prof.title || "Chief Science Explorer").replace(/</g, "&lt;");
+      preview.innerHTML =
+        '<div style="font-size:2.4rem">' + prof.avatar + ' 🏆</div>' +
+        '<div style="font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Official HodderNet Certificate of Discovery</div>' +
+        '<div style="font-size:1.55rem;font-weight:bold;color:var(--pink-dark);margin:4px 0">' + displayName + '</div>' +
+        '<div style="font-weight:bold;color:var(--blue-dark)">' + displayTitle + ' · ' + st.rank + '</div>' +
+        '<div style="margin-top:8px">🧭 Explored <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> stars earned · 🎲 <strong>' + st.facts + '</strong> wild facts discovered</div>' +
+        '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
+    }
+
+    avatars.forEach(function (av) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "game-pill" + (av === prof.avatar ? " active" : "");
+      b.style.fontSize = "1.3rem";
+      b.textContent = av;
+      b.addEventListener("click", function () {
+        prof.avatar = av;
+        picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        renderProfile();
+      });
+      picker.appendChild(b);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      prof.name = nameIn.value.trim();
+      prof.title = titleIn.value.trim() || "Chief Science Explorer";
+      try { localStorage.setItem(PROF_KEY, JSON.stringify(prof)); } catch (err) { /* ignore */ }
+      renderProfile();
+    });
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        prof.name = nameIn.value.trim();
+        prof.title = titleIn.value.trim() || "Chief Science Explorer";
+        renderProfile();
+        var w = window.open("", "_blank", "width=760,height=560");
+        if (!w) { window.print(); return; }
+        w.document.write(
+          '<!DOCTYPE html><html><head><meta charset="utf-8"><title>HodderNet Explorer Certificate</title>' +
+          '<style>body{font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;align-items:center;justify-content:center;min-height:92vh;background:#fff;margin:0;padding:24px;}' +
+          '.cert{border:10px double #f59f00;border-radius:24px;padding:36px 42px;text-align:center;max-width:640px;background:#fffdf2;line-height:1.7;}</style>' +
+          '</head><body><div class="cert">' + preview.innerHTML + '</div></body></html>'
+        );
+        w.document.close();
+        w.focus();
+        setTimeout(function () { w.print(); }, 250);
+      });
+    }
+    renderProfile();
   })();
 
   document.addEventListener("keydown", function (e) {

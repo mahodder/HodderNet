@@ -20,6 +20,7 @@
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" style="margin-left:6px" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
   </div>
   <h1>🌈 HodderNet 🌈</h1>
+  <div id="profile-greeting" class="profile-greeting"></div>
   <p class="tagline">Your friendly offline corner of the internet — 71 fun places to explore, learn and play! 🎉</p>
   <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
   <div class="daily-quest-card" id="daily-quest-card"></div>
@@ -63,6 +64,7 @@
   <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
   <button class="toolbtn" type="button" id="tool-draw">🎨 Draw Pad</button>
   <button class="toolbtn" type="button" id="tool-creator">📝 Site Creator</button>
+  <button class="toolbtn" type="button" id="tool-profile">👤 Profile &amp; Certificate</button>
   <button class="toolbtn" type="button" id="tool-msg">💌 Message Box</button>
 </div>
 
@@ -391,6 +393,27 @@
     </form>
     <div id="cr-preview" class="fact" style="display:none;margin-bottom:10px"></div>
     <pre id="cr-code" class="cipher-ref" style="display:none;white-space:pre-wrap;max-height:200px;overflow:auto"></pre>
+  </div>
+</div>
+
+<!-- Explorer Profile & Printable Certificate Modal -->
+<div class="modal" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="profile-title">👤 Explorer Profile &amp; Certificate</h2>
+    <p class="modal-sub">Customise your Explorer Avatar &amp; Title, and print your official HodderNet Achievement Certificate anytime!</p>
+    <form class="msgform" id="profile-form">
+      <div class="game-controls" id="avatar-picker"></div>
+      <div class="creator-row">
+        <input id="prof-name" type="text" maxlength="30" placeholder="Your explorer name (e.g. Alex)" aria-label="Explorer name" style="flex:1">
+        <input id="prof-title" type="text" maxlength="40" placeholder="Custom title (e.g. Chief Redstone Chemist)" aria-label="Custom explorer title" style="flex:1">
+      </div>
+      <div class="game-controls">
+        <button class="surprise-btn" type="submit">💾 Save Profile</button>
+        <button class="mini-btn" type="button" id="prof-cert-btn">🖨️ Print Explorer Certificate</button>
+      </div>
+    </form>
+    <div id="prof-cert-preview" class="cert-card"></div>
   </div>
 </div>
 

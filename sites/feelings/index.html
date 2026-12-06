@@ -6,10 +6,10 @@
 <title>Big Feelings — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="feelings">
+<body data-slug="feelings" data-emoji="💗" data-title="Big Feelings">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💗 Big Feelings</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Tools for when feelings feel HUGE</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🐢 Just like turtles tuck into their shells to reset, taking a sensory break in a quiet, dim space helps calm an overloaded nervous system.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>Why does your heart pound and your face get hot when you feel embarrassed or angry?</summary><p>Your body&#x27;s fight-or-flight system releases a quick burst of adrenaline, sending extra blood to your muscles and skin so you&#x27;re ready for action — even if the &#x27;danger&#x27; is just a tricky moment!</p></details>
     <details class="reveal"><summary>Can you feel two opposite feelings at the exact same time?</summary><p>Yes! Psychologists call this &#x27;mixed emotions&#x27; — like feeling both excited AND nervous before your first day at a new club or before going on stage.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Hand Model of the Brain</summary><p>Neuroscientist Dr. Dan Siegel explains big feelings using your hand: tuck your thumb inside your palm (that&#x27;s your emotional amygdala) and fold your fingers over it (that&#x27;s your prefrontal cortex, the wise problem-solver). When you get super upset, you &#x27;flip your lid&#x27; — your fingers fly open, and calming down helps fold them back over!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Cold Water Calms a Racing Heart</summary><p>Splashing cool water on your cheeks and forehead triggers the mammalian dive reflex! Sensors in your face send a signal along the vagus nerve that naturally slows your heartbeat and shifts your nervous system out of panic mode.</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🌡️ Feelings Thermometer &amp; Reset Toolkit</h2>
     <p style="margin-bottom:10px">Tap the zone that matches how your brain &amp; body feel right now — get instant science-backed reset ideas (check off any tool you try to earn a ⭐ star!).</p>
     <div class="game-controls" id="feel-zones">
@@ -72,7 +78,7 @@
     <div class="quiz-score" id="feel-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../wild-random-facts/index.html">⬅️ 🤯 Wild &amp; Weird Facts</a>
+    <a class="nav-pill" href="../chiptune-synth/index.html">⬅️ 🎹 8-Bit Chiptune Sequencer</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
     <a class="nav-pill" href="../empathy/index.html">🤝 Empathy &amp; Understanding ➡️</a>
   </nav>

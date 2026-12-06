@@ -6,10 +6,10 @@
 <title>The Human Body — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="human-body">
+<body data-slug="human-body" data-emoji="🫀" data-title="The Human Body">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🫀 The Human Body</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ The amazing machine that is YOU</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦠 Your gut hosts trillions of helpful microbes that break down tricky fibres and make vitamins your own cells can&#x27;t produce!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why does your stomach not digest itself?</summary><p>Your stomach uses strong hydrochloric acid to break down food, so its inner wall constantly coats itself in protective mucus — and replaces its lining cells every few days!</p></details>
     <details class="reveal"><summary>Why do your fingers get wrinkly after a long bath?</summary><p>It&#x27;s not just water soaking in! Your nervous system actively narrows blood vessels under wet skin to create ridges — giving your fingers better grip like rain tyres!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Your Brain&#x27;s Electrical Speed</summary><p>Your brain contains ~86 billion neurons connected by over 100 trillion synapses — firing electrical signals up to 400 km/h while running on only about 20 watts of power (less than a dim lightbulb)!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Memory Cells &amp; Vaccines Train Your Immune System</summary><p>White blood cells called B-cells and T-cells learn to recognise germs by their unique surface markers (antigens). After fighting an infection — or meeting a safe vaccine — &#x27;memory cells&#x27; stay on patrol for years, ready to produce antibodies quickly before you even feel sick next time!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Negative Feedback &amp; Homeostasis (Your Body&#x27;s Thermostat)</summary><p>Human cells work best near 37°C. A brain region called the hypothalamus constantly monitors blood temperature: if you get too hot, it widens skin blood vessels and triggers cooling sweat; if you get too cold, it triggers tiny muscle contractions (shivering) to generate heat!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

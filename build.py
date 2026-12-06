@@ -27,10 +27,10 @@ SITE_TEMPLATE = """<!DOCTYPE html>
 <title>{title} — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="{slug}">
+<body data-slug="{slug}" data-emoji="{emoji}" data-title="{title}">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">{cat_emoji} {cat_label}</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -44,7 +44,10 @@ SITE_TEMPLATE = """<!DOCTYPE html>
   <h1>{emoji} {title}</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+{jump_links}
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>{intro_emoji} {intro_title}</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -53,7 +56,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
 {facts}
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -92,6 +95,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
+    <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -542,7 +546,7 @@ def build_quiz_card(site):
         )
     quiz_title = esc(site.get("quiz_title", "🎮 Quiz time!"))
     return (
-        '  <section class="card">\n'
+        '  <section class="card" id="sec-lab">\n'
         f'    <h2>{quiz_title}</h2>\n'
         '    <div data-quiz>\n'
         f'{"\n".join(quiz_items)}\n'
@@ -564,7 +568,7 @@ def build_deep_dive_card(site):
         for title, body in items
     )
     return (
-        '  <section class="card card-deep">\n'
+        '  <section class="card card-deep" id="sec-deep">\n'
         '    <h2>🚀 Genius Deep Dive</h2>\n'
         f'{blocks}\n'
         '  </section>\n'
@@ -580,12 +584,26 @@ def build_site(site, prev_site, next_site, cat_map):
     deep_dive = build_deep_dive_card(site)
     if site.get("custom_game"):
         game = site["custom_game"]
-        activity = "  " + game["html"].strip()
+        raw_html = game["html"].strip()
+        if raw_html.startswith("<section ") and 'id="' not in raw_html.split(">", 1)[0]:
+            raw_html = raw_html.replace("<section ", '<section id="sec-lab" ', 1)
+        activity = "  " + raw_html
         js = game.get("js", "").strip()
         custom_script = f"\n<script>\n{js}\n</script>" if js else ""
     else:
         activity = build_quiz_card(site)
         custom_script = ""
+
+    jump_items = []
+    if site.get("custom_game"):
+        jump_items.append('    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>')
+    jump_items.append('    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>')
+    jump_items.append('    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>')
+    if deep_dive:
+        jump_items.append('    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>')
+    if not site.get("custom_game"):
+        jump_items.append('    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>')
+    jump_links = "\n".join(jump_items)
 
     cat = cat_map[site["category"]]
     out = SITE_TEMPLATE.format(
@@ -596,6 +614,7 @@ def build_site(site, prev_site, next_site, cat_map):
         cat_label=esc(cat["label"]),
         intro_emoji=site.get("intro_emoji", "✨"),
         intro_title=esc(site.get("intro_title", "Fun facts")),
+        jump_links=jump_links,
         facts=facts,
         reveals=reveals,
         deep_dive=deep_dive,

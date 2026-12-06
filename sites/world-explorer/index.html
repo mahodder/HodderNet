@@ -6,10 +6,10 @@
 <title>Interactive World Map — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="world-explorer">
+<body data-slug="world-explorer" data-emoji="🌍" data-title="Interactive World Map">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🌍 Interactive World Map</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🌍 Click all 7 continents to explore our planet!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">🧭 The Equator (0° latitude) slices across 13 countries and gets nearly equal 12-hour days and 12-hour nights all year long, while the Prime Meridian (0° longitude) runs through Greenwich in London!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,13 +60,13 @@
     <details class="reveal"><summary>Where do the Equator and Prime Meridian cross?</summary><p>Right in the Atlantic Ocean in the Gulf of Guinea off the coast of West Africa — a watery spot playfully nicknamed &#x27;Null Island&#x27; (0°N, 0°E) by mapmakers!</p></details>
     <details class="reveal"><summary>Why do mountain peaks near the Equator still wear snowcaps?</summary><p>Because air gets thinner and colder as you climb higher — dropping roughly 6.5°C for every 1,000 metres of elevation, so peaks like Mount Kilimanjaro (5,895 m) stay icy even near the Equator!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Why Flat World Maps Distort Size (Mercator Projection)</summary><p>Peeling a round globe onto a flat rectangle stretches areas near the North and South Poles — making Greenland look as big as Africa on many maps, even though Africa is actually 14 TIMES larger than Greenland!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Latitude, Longitude &amp; Great-Circle Flight Paths</summary><p>Why do airplanes flying from New York to Tokyo curve far north over Alaska instead of flying &#x27;straight across&#x27; on a flat map? Because on a curved 3D sphere, the shortest path between two cities is always a &#x27;great circle&#x27; arc — which looks curved when flattened onto paper!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Plate Tectonics: Continents on the Move</summary><p>Earth&#x27;s crust rides atop about a dozen major tectonic plates drifting at roughly 2 to 10 centimetres a year — about as fast as your fingernails grow! Over millions of years, colliding plates push up the Himalayas while spreading ocean ridges slowly widen the Atlantic.</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🌍 Clickable Offline World Continents Map</h2>
     <p style="margin-bottom:10px">Click any continent on the map below to inspect its geography, wildlife, and history! Explore all <strong>7 continents</strong> to earn a ⭐ star!</p>
     <div style="text-align:center">

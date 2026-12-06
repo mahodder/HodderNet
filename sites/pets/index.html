@@ -6,10 +6,10 @@
 <title>Pets &amp; How They Think — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="pets">
+<body data-slug="pets" data-emoji="🐶" data-title="Pets &amp; How They Think">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🐶 Pets &amp; How They Think</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Our fluffy housemate friends</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🐕 A dog&#x27;s ears are controlled by more than 18 muscles, letting them tilt, swivel, and funnel sounds from different directions independently!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>Why do cats have rough, sandpapery tongues?</summary><p>A cat&#x27;s tongue is covered in hundreds of tiny backward-facing hooks made of keratin — the same protein as your fingernails! Those hooks comb tangles out of fur and act like tiny scoops.</p></details>
     <details class="reveal"><summary>Why do guinea pigs make a whistling &#x27;wheek-wheek&#x27; sound?</summary><p>Wild guinea pigs rarely make that sound — domestic guinea pigs developed the loud &#x27;wheek&#x27; especially to communicate with humans, usually when they expect tasty veggies!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 How Dogs Co-Evolved With Humans (The Oxytocin Loop)</summary><p>Over thousands of years living beside people, dogs evolved an extra eyebrow muscle that wolves lack, making expressive &#x27;puppy-dog eyes&#x27;. When a dog and its owner gaze softly at each other, both brains release oxytocin — the same bonding hormone shared between parents and babies!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How a Cat&#x27;s Tapetum Lucidum Works</summary><p>Ever notice a cat&#x27;s eyes glowing green or gold in a dim room? Behind their retina sits a mirror-like layer called the tapetum lucidum that bounces unabsorbed light back across the light sensors a second time — giving cats roughly six times better night vision than humans!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

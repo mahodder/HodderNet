@@ -6,10 +6,10 @@
 <title>Memory Matching Game — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="memory-match">
+<body data-slug="memory-match" data-emoji="🃏" data-title="Memory Matching Game">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🃏 Memory Matching Game</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Train your brain with pairs</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🃏 Memory champions can memorise a shuffled 52-card deck in under 15 seconds by turning every single card into a vivid cartoon character doing a wild action!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>How do memory athletes turn numbers into pictures?</summary><p>Using systems like PAO (Person–Action–Object)! Every two-digit number stands for a vivid image — turning a boring string like 14-88 into a weird mini movie that sticks easily.</p></details>
     <details class="reveal"><summary>Why do we remember the first and last items on a list best?</summary><p>Psychologists call it the &#x27;serial position effect&#x27;: early items get extra rehearsal into long-term memory, while the last items are still sitting fresh in working memory!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Ebbinghaus&#x27;s Forgetting Curve</summary><p>In the 1880s, psychologist Hermann Ebbinghaus tested himself on thousands of nonsense syllables and discovered memory drops steeply right after learning — unless you review right as it begins to fade, which flattens the curve each time!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Working Memory vs Long-Term Memory</summary><p>Think of working memory as your brain&#x27;s tiny workbench (holding just a handful of items for seconds), while long-term memory is a vast library where sleep, self-testing, and story links store knowledge for years.</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🎮 Emoji Memory Match</h2>
     <p style="margin-bottom:12px">Flip two cards to find all 6 matching pairs in as few moves as you can!</p>
     <div class="game-controls" id="mem-controls">

@@ -6,10 +6,10 @@
 <title>Time &amp; Calendars — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="time-calendars">
+<body data-slug="time-calendars" data-emoji="🕰️" data-title="Time &amp; Calendars">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🕰️ Time &amp; Calendars</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ How humans learned to count the days</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🛰️ Because GPS satellites orbit high above Earth where gravity is weaker and fly at 14,000 km/h, their atomic clocks tick about 38 microseconds faster per day than ground clocks — engineers must correct them or GPS maps would drift by 11 km daily!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why isn&#x27;t the year 2100 a leap year even though 2100 divides evenly by 4?</summary><p>Earth&#x27;s orbit actually takes about 365.2422 days, not 365.25! Adding a leap day every 4 years slightly over-corrects, so the Gregorian rule skips leap years on century years (like 1900 and 2100) UNLESS they divide evenly by 400 (like 2000)!</p></details>
     <details class="reveal"><summary>What is a &#x27;leap second&#x27;?</summary><p>Because Earth&#x27;s spin wobbles slightly from ocean tides, earthquakes, and shifting ice, timekeepers occasionally insert 1 extra second into official atomic clocks at midnight (23:59:60!) so clock time stays lined up with the Sun.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Missing 10 Days of 1582</summary><p>When Europe switched from the Julian calendar to the more accurate Gregorian calendar in October 1582, Thursday October 4 was immediately followed by Friday October 15 — 10 calendar days vanished overnight to fix seasonal drift!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Antikythera Mechanism: An Ancient Calendar Computer</summary><p>Divers in 1901 found a 2,100-year-old corroded bronze box in a Greek shipwreck. Inside were more than 30 interlocking precision gears that calculated Sun and Moon positions, eclipses, and even the 4-year cycle of the ancient Olympic Games!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Pendulums Changed Timekeeping Forever</summary><p>In 1583, teenager Galileo Galilei noticed a swinging cathedral lamp took the same time per swing regardless of how wide it swung. Christiaan Huygens used this in 1656 to build the first pendulum clock, shrinking daily errors from 15 minutes down to about 15 seconds!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

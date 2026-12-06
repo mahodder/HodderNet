@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge Builder Physics Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="bridge-builder" data-emoji="🌉" data-title="Bridge Builder Physics Lab">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🌉 Bridge Builder Physics Lab</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🏗️ Why Triangles Are the Strongest Shape on Earth!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🔺 A triangle is the ONLY simple polygon that CANNOT change its shape without bending or breaking one of its sides — that&#x27;s why bridges, cranes, and the Eiffel Tower are packed with triangles!</div>
+      <div class="fact">🟦 A rectangle or square collapses sideways into a diamond when pushed from the corner — adding just ONE diagonal brace turns it into two rock-solid triangles!</div>
+      <div class="fact">↔️ Every beam in a bridge experiences either TENSION (being pulled/stretched apart) or COMPRESSION (being squeezed together)!</div>
+      <div class="fact">🌉 A Warren Truss uses a row of equilateral triangles that alternate up and down, spreading heavy truck weight evenly all the way to the solid cliffs on both ends!</div>
+      <div class="fact">🏛️ Ancient Roman stone arch bridges work almost purely in compression — the keystone at the very top locks all the stones tighter the heavier the load gets!</div>
+      <div class="fact">🕷️ Suspension bridges like the Golden Gate Bridge hang their road deck from giant steel cables that are stretched under colossal tension!</div>
+      <div class="fact">⚙️ Real structural engineers use a &#x27;Factor of Safety&#x27; — they build bridges strong enough to hold 3 to 5 times the heaviest traffic that will ever cross them!</div>
+      <div class="fact">💨 Wind can be even trickier than weight: engineers test bridge models in wind tunnels so gusts can&#x27;t make the deck bounce in rhythm (resonance)!</div>
+      <div class="fact">🧱 LEGO Technic builders use the exact same triangle bracing rules — a flat beam bends easily, while a triangulated truss stays rigid!</div>
+      <div class="fact">🪨 The two red anchor dots on the cliffs are called ABUTMENTS — they transfer the entire weight of the bridge and truck safely into solid bedrock!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why does a flat road with no supports snap in our simulator?</summary><p>Because downward weight in the middle pulls the middle joints down, creating huge sideways stretching force on the flat beams with nothing above to redirect that load to the cliffs!</p></details>
+    <details class="reveal"><summary>What does green, yellow, and red mean when the truck crosses?</summary><p>It&#x27;s a live stress map! Green means low stress, yellow means the beam is working hard, and red means it&#x27;s right at its breaking point!</p></details>
+    <details class="reveal"><summary>Why is Steel more expensive than Wood/Road?</summary><p>Steel handles far more tension and compression before snapping, so smart engineers use Road only where the truck drives and Steel trusses where forces are highest!</p></details>
+    <details class="reveal"><summary>What is the world&#x27;s longest suspension bridge?</summary><p>The 1915 Çanakkale Bridge in Türkiye, whose main central span stretches an astonishing 2,023 meters (over 1.25 miles) between two towers!</p></details>
+    <details class="reveal"><summary>How do engineers know if a bridge will hold before building it?</summary><p>They run computer physics simulations — just like the Verlet truss solver running right here in your browser!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Tension vs. Compression in a Truss</summary><p>When a heavy truck rolls across the middle of a Warren Truss, the bottom road deck is pulled outward in TENSION while the top horizontal beam is squeezed inward in COMPRESSION. The diagonal braces alternate between tension and compression, channeling the downward weight smoothly into the rocky cliff abutments!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Why Triangles Are Statically Determinate</summary><p>By Euclid&#x27;s Side-Side-Side (SSS) theorem in geometry, once you fix the lengths of a triangle&#x27;s three sides, its three angles are mathematically locked forever. That geometric theorem is literally the reason real steel bridges, radio towers, and spacecraft frames don&#x27;t fold up under gravity!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🌉 Interactive Bridge Builder Physics Lab</h2>
+    <p style="margin-bottom:10px">Tap two dots to connect them with a beam! Add <strong>🏗️ Steel Triangles</strong> to brace the road deck, then hit <strong>🚚 Test Truck!</strong> Cross safely to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-br-lvl="0">1️⃣ Creek</button>
+      <button class="game-pill" type="button" data-br-lvl="1">2️⃣ Canyon</button>
+      <button class="game-pill" type="button" data-br-lvl="2">3️⃣ Mega Hauler</button>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-br-mat="road">🪵 Road ($20)</button>
+      <button class="game-pill" type="button" data-br-mat="steel">🏗️ Steel ($35)</button>
+      <button class="game-pill" type="button" data-br-mat="erase">🗑️ Erase</button>
+      <button class="surprise-btn" type="button" id="br-test">🚚 Test Truck!</button>
+      <button class="mini-btn" type="button" id="br-hint">💡 Truss Hint</button>
+      <button class="mini-btn" type="button" id="br-clear">🔄 Reset</button>
+    </div>
+    <div id="br-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="bridge-canvas" width="620" height="340" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer;touch-action:none"></canvas>
+    </div>
+    <div class="quiz-score" id="br-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/bridge-builder.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../game-of-life/index.html">⬅️ 🦠 Conway&#x27;s Game of Life</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

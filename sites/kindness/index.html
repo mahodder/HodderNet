@@ -6,10 +6,10 @@
 <title>Kindness Corner — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="kindness">
+<body data-slug="kindness" data-emoji="💝" data-title="Kindness Corner">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💝 Kindness Corner</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Small acts, big feelings</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">😊 Even a brief friendly chat with a stranger crossing paths can lower loneliness — in experiments, people who chatted with a barista felt noticeably happier than those who rushed silently.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>What is &#x27;upstream reciprocity&#x27; — or paying it forward?</summary><p>When someone does something kind for you, it lifts your mood and inspires you to do something kind for a third person — creating a chain reaction that can ripple across dozens of people!</p></details>
     <details class="reveal"><summary>Why do people sometimes hold back from giving a compliment?</summary><p>We often worry our compliment might sound awkward, even though research proves people feel genuinely brightened and never think it&#x27;s weird when it&#x27;s sincere!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The &#x27;Prosocial&#x27; Ripple Effect in Networks</summary><p>Social scientists James Fowler and Nicholas Christakis studied cooperation games and discovered that generosity can spread up to three degrees of separation! When one person acts kindly, the recipient passes it along, inspiring people the original helper has never even met.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Humans Evolved to Cooperate</summary><p>Early humans couldn&#x27;t outrun lions or take down mammoths alone. Anthropologists note that sharing food, caring for injured group members, and teaching skills helped whole communities survive harsh winters — making kindness one of humanity&#x27;s greatest survival tools.</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

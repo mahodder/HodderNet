@@ -6,10 +6,10 @@
 <title>Amazing Birds — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="birds">
+<body data-slug="birds" data-emoji="🦅" data-title="Amazing Birds">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🦅 Amazing Birds</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Feathers, flight and amazing tricks</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🐧 Gentoo penguins are the fastest underwater-swimming birds, zipping through icy ocean waves at up to 36 km/h!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why do birds bob their heads back and forth when walking?</summary><p>Most birds&#x27; eyes sit on the sides of their heads and can&#x27;t roll smoothly like ours. Bobbing holds their head steady in the air for a split second so their view stays crystal clear while their body catches up!</p></details>
     <details class="reveal"><summary>How do migrating birds navigate across oceans without a map?</summary><p>They combine a whole toolkit: the position of the Sun and stars, coastlines below, and special sensors in their beaks and eyes that detect Earth&#x27;s magnetic field!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Hollow Bones &amp; One-Way Lungs</summary><p>Flying birds have hollow bones reinforced with internal criss-cross struts (just like airplane wings!) AND a super-efficient one-way air-sac lung system that lets geese fly over Mount Everest!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Avian Magnetoreception &amp; Quantum Physics</summary><p>Scientists discovered that some songbirds may actually &#x27;see&#x27; Earth&#x27;s magnetic field! A light-sensitive protein in their eyes called cryptochrome forms entangled pairs of electrons whose chemical reactions shift depending on the angle of magnetic field lines.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Bernoulli&#x27;s Principle &amp; Wing Camber</summary><p>A bird&#x27;s wing isn&#x27;t flat — it is curved on top and flatter underneath (an airfoil). As air rushes over the curved top and the wing tilts slightly upward, lower pressure above and higher pressure below create the lift that keeps birds airborne!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

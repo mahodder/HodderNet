@@ -6,10 +6,10 @@
 <title>Sequence &amp; Pattern Cracker — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="number-sequences">
+<body data-slug="number-sequences" data-emoji="🧩" data-title="Sequence &amp; Pattern Cracker">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🧩 Sequence &amp; Pattern Cracker</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🧩 Spot the hidden rule behind every number pattern!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">✨ Perfect numbers equal the sum of all their smaller factors: 6 = 1 + 2 + 3, and 28 = 1 + 2 + 4 + 7 + 14! Every even perfect number ever discovered matches a prime-number formula proved by Euclid 2,300 years ago.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>Why is 1 NOT considered a prime number by mathematicians?</summary><p>Because of the Fundamental Theorem of Arithmetic! Every whole number above 1 breaks into ONE unique recipe of prime factors (like 12 = 2 × 2 × 3). If 1 were prime, 12 could be 1 × 2 × 2 × 3 or 1 × 1 × 2 × 2 × 3 — ruining uniqueness!</p></details>
     <details class="reveal"><summary>What is a &#x27;twin prime&#x27;?</summary><p>A pair of prime numbers separated by just 2, like (3, 5), (11, 13), (17, 19), and (29, 31). Mathematicians strongly believe there are infinitely many twin primes, yet proving it remains one of maths&#x27; most famous open problems!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Pascal&#x27;s Triangle Secrets</summary><p>Start with 1 at the top; each number below is the sum of the two numbers above it (1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1). Hidden inside it are powers of 2 (row sums), triangular numbers, AND Fibonacci numbers!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Golden Ratio (φ ≈ 1.618)</summary><p>Divide any big Fibonacci number by the one before it (like 89 ÷ 55 or 144 ÷ 89) and you zoom right in on φ = 1.6180339..., the Golden Ratio!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Benford&#x27;s Law: Why &#x27;1&#x27; Starts More Real-World Numbers Than &#x27;9&#x27;</summary><p>Check an almanac of river lengths, city populations, or street addresses and about 30% of numbers begin with the digit 1, while under 5% start with 9! Numbers growing by multiplication spend far longer passing through the 100s than the 900s.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Catalan Numbers (1, 1, 2, 5, 14, 42, 132...)</summary><p>This sneaky sequence pops up everywhere in computer science and geometry: it counts how many ways you can slice a polygon into triangles, how many valid ways to nest matching brackets like (()), and how many binary trees have n nodes!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🧩 Pattern Sequence Cracker (12 Levels!)</h2>
     <p style="margin-bottom:10px">Find the hidden math rule and type the next number in the sequence — solve 5 for a ⭐ star or crack all 12!</p>
     <div class="card-head" style="margin-bottom:8px">

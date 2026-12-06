@@ -105,6 +105,13 @@
       p.visited.push(slug);
       saveProgress(p);
     }
+    try {
+      localStorage.setItem("hoddernet-last-site", JSON.stringify({
+        slug: slug,
+        emoji: document.body.dataset.emoji || "✨",
+        title: document.body.dataset.title || slug
+      }));
+    } catch (e) { /* ignore */ }
   }
 
   function markStar(slug) {

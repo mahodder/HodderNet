@@ -6,10 +6,10 @@
 <title>Wild &amp; Weird Facts — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="wild-random-facts">
+<body data-slug="wild-random-facts" data-emoji="🤯" data-title="Wild &amp; Weird Facts">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🤯 Wild &amp; Weird Facts</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🤯 Wait... is that REALLY true?! (Yes!)</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦐 The peacock mantis shrimp punches its club-like claws at over 80 km/h — fast enough to create underwater cavitation bubbles that collapse with a flash of light and temperatures briefly hotter than the Sun&#x27;s surface!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>Why is the sky blue at noon, yet fiery red and orange at sunset?</summary><p>Sunlight holds every rainbow colour, and air molecules scatter short blue wavelengths sideways across the sky (Rayleigh scattering). At sunset, sunlight travels through far more air, scattering away the blue and leaving reds and oranges!</p></details>
     <details class="reveal"><summary>How can a tiny flea jump more than 100 times its own body length?</summary><p>Instead of relying only on muscle speed, fleas wind up a springy rubber-like protein called resilin inside their legs like a catapult and release all that stored elastic energy in under a millisecond!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Exponential Growth (The Paper Fold Math)</summary><p>Paper is about 0.1 mm thick. After 1 fold: 0.2 mm. After 10 folds: 10 cm. After 20 folds: 105 metres. After 42 folds: 0.1 mm × 2⁴² = 439,804 km — past the Moon!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Want Even More?</summary><p>Open the &#x27;🎲 Fact Machine&#x27; tool on the HodderNet Home page for 40+ more rapid-fire random facts!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Birthday Paradox: Why 23 People Beat 365 Days</summary><p>How many people need to be in a room for a better than 50% chance two share a birthday? Not 183 — just 23! Because you compare EVERY pair of people (23 × 22 ÷ 2 = 253 pairs!), not just matches with one person.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Supercooled Water: Liquid Below Freezing</summary><p>Ultra-pure, still water in a smooth bottle can stay liquid below 0°C (down to around -40°C in labs!) if there&#x27;s no dust speck or scratch for an ice crystal to start on — tap the bottle once and the whole thing flashes into slush!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">
@@ -120,7 +126,7 @@
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../time-calendars/index.html">⬅️ 🕰️ Time &amp; Calendars</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../feelings/index.html">💗 Big Feelings ➡️</a>
+    <a class="nav-pill" href="../chiptune-synth/index.html">🎹 8-Bit Chiptune Sequencer ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>

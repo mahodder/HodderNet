@@ -6,10 +6,10 @@
 <title>Farm Animals — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="farm-animals">
+<body data-slug="farm-animals" data-emoji="🚜" data-title="Farm Animals">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🚜 Farm Animals</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Meet the animals</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦃 Male turkeys have a fleshy flap over their beak called a snood that changes colour from pale to bright red depending on their mood!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>How can horses run so fast on what looks like one toe?</summary><p>Each horse hoof is actually a single giant toenail! Over millions of years, horses evolved to walk on the tip of one strong middle toe, which makes their legs light and springy.</p></details>
     <details class="reveal"><summary>Why do pigs roll in mud if they are actually clean animals?</summary><p>Pigs don&#x27;t have many sweat glands, so they can&#x27;t sweat to cool down! Rolling in cool mud lowers their body temperature and works like natural sunscreen.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Ruminant Digestion &amp; Symbiotic Microbes</summary><p>Grass is packed with tough cellulose that mammals can&#x27;t digest on their own. Inside a cow&#x27;s largest stomach chamber (the rumen), billions of helpful bacteria and microbes break cellulose down into nutrients — and the cow even brings up and chews its &#x27;cud&#x27; a second time to help them!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Binocular vs. Panoramic Vision</summary><p>Predators like cats have forward-facing eyes for sharp depth perception, while prey animals like goats, sheep, and horses have eyes on the sides of their heads. This gives them nearly 360-degree panoramic vision to spot danger approaching from almost any angle!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

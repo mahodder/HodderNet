@@ -6,10 +6,10 @@
 <title>Colors &amp; Light — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="colors-light">
+<body data-slug="colors-light" data-emoji="🌈" data-title="Colors &amp; Light">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🌈 Colors &amp; Light</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ The secret life of colour</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🔬 Light slows down and bends whenever it passes from air into water or glass — a trick called refraction that makes a drinking straw look bent in a glass!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why is the sky blue during the middle of the day?</summary><p>Sunlight carries every rainbow colour, and tiny gas molecules in our air scatter short blue light waves in all directions far more than longer red waves — filling the daytime sky with blue!</p></details>
     <details class="reveal"><summary>How do glow-in-the-dark stickers work without batteries?</summary><p>They contain special materials called phosphors! Phosphors soak up light energy when a lamp is on, store it in excited electrons, and slowly release it as a gentle glow in the dark.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Additive Light (RGB) vs. Subtractive Paint (RYB/CMY)</summary><p>Paint absorbs light, so mixing all paints turns muddy brown. Screens EMIT light (Red, Green, Blue) — mixing 100% Red + 100% Green + 100% Blue light creates pure blinding WHITE!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Wave-Particle Duality &amp; Photons</summary><p>Light behaves like both a rippling wave and tiny packets of energy called photons! Short violet waves carry more energy per photon than long red waves — which is why invisible ultraviolet (UV) photons pack enough punch to cause sunburns while radio waves pass harmlessly right through us.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Thin-Film Interference (Why Soap Bubbles Shimmer)</summary><p>A soap bubble has an outer wall and an inner wall only billionths of a metre apart. Light waves bouncing off both surfaces overlap — some colours cancel out while others boost each other, creating swirling rainbows as the bubble&#x27;s thickness changes!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🌈 RGB Light Mixer &amp; Target Matcher</h2>
     <p style="margin-bottom:10px">Slide Red, Green, and Blue light (0–255) like a computer screen — match <strong>3 Target Colours</strong> to earn a ⭐ star!</p>
     <div class="rgb-swatches">

@@ -6,10 +6,10 @@
 <title>Holidays Around the World — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="holidays">
+<body data-slug="holidays" data-emoji="🎊" data-title="Holidays Around the World">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🎊 Holidays Around the World</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Celebrations from every corner of the globe</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🪁 Every January 14, the sky over Gujarat in India fills with thousands of colourful kites for Uttarayan — celebrating the sun&#x27;s northward journey and longer, warmer days ahead!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>Why do some holidays like Ramadan, Easter, and Lunar New Year move to different dates each year?</summary><p>While our everyday Gregorian calendar follows the Sun, many cultural holidays follow the Moon&#x27;s 29.5-day cycles (a lunar calendar) or combine Sun and Moon cycles (lunisolar), so their dates shift on wall calendars!</p></details>
     <details class="reveal"><summary>What is the Winter Solstice, and why did so many ancient holidays form around December?</summary><p>The December solstice is the shortest day and longest night of the year in the Northern Hemisphere. Ancient peoples threw warm feasts with evergreens and candles to celebrate the turning point when daylight starts growing again!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Solar, Lunar, and Lunisolar Calendars</summary><p>Earth takes ~365.24 days to orbit the Sun, while 12 lunar months equal only ~354 days — an 11-day gap! Purely lunar calendars like the Islamic Hijri calendar drift earlier by 11 days each solar year, whereas lunisolar calendars (Hebrew and Chinese) add a whole extra &#x27;leap month&#x27; every few years to keep festivals aligned with the seasons.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Light Is a Universal Festival Symbol</summary><p>From Diwali&#x27;s clay diyas and Hanukkah&#x27;s menorah to Sweden&#x27;s St. Lucia candle crowns and China&#x27;s Lantern Festival, cultures on every continent share light traditions. Anthropologists note that gathering around flames and lanterns during dark winter nights or full moons creates warmth, safety, and shared community focus.</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

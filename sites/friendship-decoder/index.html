@@ -6,10 +6,10 @@
 <title>Friendship &amp; Social Decoder — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="friendship-decoder">
+<body data-slug="friendship-decoder" data-emoji="💬" data-title="Friendship &amp; Social Decoder">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💬 Friendship &amp; Social Decoder</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>💬 Clear, honest cheat-codes for awesome friendships!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -41,7 +47,7 @@
       <div class="fact">🌟 You don&#x27;t need 30 friends to be happy — having 1, 2, or 3 genuine friends who like the real you is pure gold!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -52,12 +58,12 @@
     <details class="reveal"><summary>Why do some kids say one thing when they mean another (sarcasm)?</summary><p>Sarcasm uses an exaggerated tone to mean the opposite (like saying &#x27;Great weather!&#x27; in a downpour). If you&#x27;re ever unsure, it&#x27;s totally fine to ask: &#x27;Wait, are you joking or serious?&#x27;</p></details>
     <details class="reveal"><summary>What is &#x27;parallel play&#x27;?</summary><p>Hanging out happily next to a friend while each building your own LEGO set or drawing your own picture — low-pressure, cozy, and a totally real way to be great friends!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Double Empathy Problem</summary><p>Researcher Dr. Damian Milton showed that communication hiccups between autistic and non-autistic people go BOTH ways — neither side is &#x27;broken&#x27;, they just have slightly different communication dialects, so clear, direct kindness helps everyone!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Rejection Sensitive Dysphoria (RSD)</summary><p>Many ADHD/AuDHD brains feel criticism or being left out like a sudden physical sting — way sharper than the other person intended. Pausing to ask &#x27;Wait — did they actually mean to be mean, or were they just busy?&#x27; can cut that sting in half!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>💬 Social Adventure Simulator (6 Real-Life Scenarios!)</h2>
     <p style="margin-bottom:10px">Pick the response you think works best in each everyday scenario — see how it plays out and earn a ⭐ star after 4 scenarios!</p>
     <div class="card-head" style="margin-bottom:8px">

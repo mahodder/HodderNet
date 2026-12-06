@@ -6,10 +6,10 @@
 <title>Ocean Creatures — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="ocean-creatures">
+<body data-slug="ocean-creatures" data-emoji="🐋" data-title="Ocean Creatures">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🐋 Ocean Creatures</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Deep and wonderful sea friends</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🪸 Coral reefs look like colourful rocks, but each reef is actually built by thousands of tiny living animals called coral polyps!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>How do deep-sea fish make their own light?</summary><p>Through a chemical reaction called bioluminescence! Special molecules inside their bodies mix with oxygen to glow blue-green, helping them lure prey or signal friends in the pitch-black abyss.</p></details>
     <details class="reveal"><summary>How can a mantis shrimp punch so hard?</summary><p>Its club-like arms store energy like a coiled spring and snap out faster than a bullet — creating tiny shockwave bubbles that collapse with a flash of light and heat!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Hydrothermal Vents &amp; Chemosynthesis</summary><p>Miles below sunlight, giant tube worms and yeti crabs thrive around 400°C volcanic sea-floor vents using bacteria that turn hydrogen sulfide into food — proving life doesn&#x27;t even need sunlight!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Octopus Blood Is Blue (Hemocyanin)</summary><p>Human blood is red because our oxygen-carrying protein, hemoglobin, uses iron. Octopuses, squid, and horseshoe crabs use a copper-based protein called hemocyanin instead — which turns bright blue when carrying oxygen and works especially well in freezing, low-oxygen deep water!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Echolocation in Dolphins &amp; Whales</summary><p>Because sunlight fades quickly underwater while sound travels four times faster in water than in air, toothed whales send out rapid clicks and listen to the echoes bouncing back — building a detailed 3D sound-picture of fish hidden even under sand!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

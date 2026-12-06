@@ -6,10 +6,10 @@
 <title>Crafting &amp; Materials Lab — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="minecraft-crafting">
+<body data-slug="minecraft-crafting" data-emoji="⚒️" data-title="Crafting &amp; Materials Lab">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⚒️ Crafting &amp; Materials Lab</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>⚒️ Real-world material science behind crafting!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🧲 Wrapping copper wire around an iron nail hooked to a battery crafts a real electromagnet — cut the current and the magnetism vanishes instantly, which is how scrapyard cranes drop heavy steel beams!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why does dunking red-hot steel into cold water (&#x27;quenching&#x27;) make tools harder?</summary><p>Heating steel lets iron and carbon atoms arrange into a tight grid, and rapid cooling freezes that strained crystal structure in place — making the blade much harder instead of soft and bendy!</p></details>
     <details class="reveal"><summary>How do real-world piston machines in diggers and car brakes multiply force?</summary><p>Through hydraulics! Liquids like oil cannot be compressed easily, so pushing a small piston a long distance forces liquid through a pipe to push a giant heavy piston with massive force!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Bronze Age → Iron Age Leap</summary><p>Early humans made bronze by melting copper (melts at 1,085°C) with tin. Iron melts much hotter (1,538°C), so humans had to invent better bellows and hotter furnaces before the Iron Age could begin around 1200 BCE!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Hardness vs. Toughness on the Mohs Scale</summary><p>Video games treat material strength as one number, but real engineers balance TWO properties: hardness (resisting scratches, where Diamond scores 10/10) and toughness (resisting shattering on impact). Tough steel alloys make far better hammers than brittle diamond!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Real Concrete Hardens Underwater</summary><p>Just like concrete powder solidifying on contact with water in Minecraft, real Portland cement doesn&#x27;t &#x27;dry out&#x27; — it undergoes a chemical reaction called hydration where water locks permanently inside microscopic mineral crystals!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>⚒️ 3×3 Crafting Table Puzzle Lab</h2>
     <p style="margin-bottom:10px">Pick an ingredient below, click squares on the 3×3 grid, and hit <strong>⚒️ Craft!</strong> Discover 5 recipes to earn a ⭐ star!</p>
     <div class="game-controls" id="craft-inv">

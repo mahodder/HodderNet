@@ -6,10 +6,10 @@
 <title>Silly Wordplay — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="wordplay">
+<body data-slug="wordplay" data-emoji="🗣️" data-title="Silly Wordplay">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🗣️ Silly Wordplay</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Words are playful — and puns are serious fun</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🔁 &#x27;Contranyms&#x27; are mischievous words that act as their own opposites depending on context — for example, &#x27;dust&#x27; can mean adding fine sugar to a cake OR wiping dust off a shelf!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>What is an &#x27;anagram&#x27;, and what&#x27;s a famous clever one?</summary><p>An anagram rearranges every single letter of one word or phrase into another — like turning &#x27;LISTEN&#x27; into &#x27;SILENT&#x27;, or &#x27;ASTRONOMER&#x27; into &#x27;MOON STARER&#x27;!</p></details>
     <details class="reveal"><summary>Why do tongue twisters like &#x27;She sells seashells&#x27; trip up your mouth so easily?</summary><p>Tongue twisters cram nearly identical mouth shapes (like &#x27;s&#x27; and &#x27;sh&#x27;) right next to each other, causing your brain&#x27;s speech planner to accidentally blend their timing signals!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Garden-Path Sentences: When Your Brain Misreads Halfway Through</summary><p>Linguists love &#x27;garden-path sentences&#x27; like &#x27;The old man the boat&#x27; or &#x27;The horse raced past the barn fell&#x27;. Your brain guesses the first grammar structure (&#x27;old man&#x27; = noun), then hits the end and has to slam on the brakes and re-read &#x27;man&#x27; as a verb meaning &#x27;to crew&#x27;!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Malapropisms &amp; Eggcorns: How Mistakes Invent New Phrases</summary><p>Mixing up similar-sounding words creates funny &#x27;malapropisms&#x27; (like saying &#x27;for all intensive purposes&#x27; instead of &#x27;for all intents and purposes&#x27;). When a misheard phrase actually makes quirky logical sense — like &#x27;acorn&#x27; becoming &#x27;eggcorn&#x27; — linguists call it an eggcorn!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

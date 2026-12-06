@@ -6,10 +6,10 @@
 <title>Jobs &amp; Helpers — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="jobs">
+<body data-slug="jobs" data-emoji="👩‍🚒" data-title="Jobs &amp; Helpers">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>👩‍🚒 Jobs &amp; Helpers</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ People who help — and what they do!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🏛️ Museum conservators are part artist, part chemist: they use microscopes and gentle swabs to clean and repair ancient paintings, pottery, and dinosaur fossils without harming them!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>What does an urban planner do?</summary><p>They design how whole neighbourhoods fit together — deciding where parks, bike lanes, schools, bus stops, and shops should go so cities stay safe, green, and easy to get around.</p></details>
     <details class="reveal"><summary>Why do many modern jobs require teamwork between completely different experts?</summary><p>Building something like a video game or a hospital needs coders, artists, writers, engineers, and doctors working side by side — each person brings a puzzle piece nobody else has!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Foley Art: The Secret Science of Movie Sounds</summary><p>Named after sound pioneer Jack Foley in the 1920s, Foley artists record live sound effects while watching silent movie scenes! Real microphones often miss soft rustles or make punches sound dull, so artists invent clever stand-ins — like squishing cornstarch in a bag for footsteps in fresh snow.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Weather Satellites See Storms Before They Arrive</summary><p>Geostationary weather satellites orbit 35,786 kilometres above Earth&#x27;s equator, matching Earth&#x27;s spin so they hover over the exact same region 24/7. Meteorologists combine their infrared heat maps with Doppler radar (which measures raindrop motion) to track hurricanes and thunderstorms in real time.</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

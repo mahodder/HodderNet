@@ -6,10 +6,10 @@
 <title>Rocks, Minerals &amp; Gems — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="rocks-minerals">
+<body data-slug="rocks-minerals" data-emoji="💎" data-title="Rocks, Minerals &amp; Gems">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💎 Rocks, Minerals &amp; Gems</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>💎 Real-world geology &amp; the Mohs hardness scale!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">🌈 Opal isn&#x27;t a true crystal — it&#x27;s packed with millions of microscopic silica spheres arranged in neat grids that bend light into flashing rainbow colours!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,13 +61,13 @@
     <details class="reveal"><summary>What is the giant cave of crystals in Mexico?</summary><p>Naica&#x27;s Cave of the Crystals holds selenite (gypsum) crystal beams up to 11 metres long! They grew over hundreds of thousands of years in hot, mineral-rich underground water.</p></details>
     <details class="reveal"><summary>How do caves and stalactites form in rock?</summary><p>Slightly acidic rainwater slowly dissolves underground limestone over thousands of years, then drips from the cave ceiling and leaves tiny rings of calcite behind — growing icicle-shaped stalactites!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Why Mohs Isn&#x27;t Linear</summary><p>Diamond (Mohs 10) isn&#x27;t just slightly harder than Corundum (Mohs 9) — on an absolute hardness scale, diamond is roughly FOUR TIMES harder than corundum and over 1,500 times harder than talc!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Crystal Shapes Reveal Atomic Grids</summary><p>Quartz grows 6-sided prisms, halite grows cubes, and garnet often grows 12-sided dodecahedrons because a crystal&#x27;s outer faces mirror the exact 3D geometric lattice of its atoms inside!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Fluorescent Rocks That Glow Under UV Light</summary><p>Minerals like fluorite, willemite, and calcite can absorb invisible ultraviolet light and re-emit it as neon green, pink, or electric blue — when trace &#x27;activator&#x27; atoms boost electrons up and let them drop back down!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

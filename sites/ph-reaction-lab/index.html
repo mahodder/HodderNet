@@ -6,10 +6,10 @@
 <title>Acid, Base &amp; pH Simulator — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="ph-reaction-lab">
+<body data-slug="ph-reaction-lab" data-emoji="🧫" data-title="Acid, Base &amp; pH Simulator">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🧫 Acid, Base &amp; pH Simulator</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🧫 Test real liquids on the 0–14 pH rainbow scale!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">🧪 Chemists dip thin strips of paper soaked in dye (like litmus paper) into mystery liquids: blue litmus turns red in acids, and red litmus turns blue in bases!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,13 +61,13 @@
     <details class="reveal"><summary>Why does baking soda calm down itchy bug bites or sour smells?</summary><p>Baking soda (sodium bicarbonate) is an &#x27;amphoteric&#x27; mild base — it gently neutralizes stinky acidic sweat molecules and mild acids without burning skin!</p></details>
     <details class="reveal"><summary>How do glow-in-the-dark universal indicator rainbows work?</summary><p>Universal indicator isn&#x27;t one dye — it&#x27;s a carefully blended cocktail of several pH dyes (like methyl red, bromothymol blue, and phenolphthalein) that each change colour at a different pH step from red to violet!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Ocean Acidification</summary><p>Earth&#x27;s oceans are naturally slightly basic (~pH 8.1). As seawater absorbs extra CO₂ from the atmosphere, it forms weak carbonic acid, slowly nudging ocean pH down — making it harder for corals and shellfish to build calcium carbonate shells!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why pH Stands for −log₁₀[H⁺]</summary><p>Chemists calculate pH as the negative base-10 logarithm of hydrogen ion concentration in moles per litre! If [H⁺] = 10⁻³ M, pH = 3; if [H⁺] = 10⁻⁷ M (pure water at 25°C), pH = 7 — which is why each step changes acidity tenfold!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Buffers Resist Sudden pH Swings</summary><p>A buffer pairs a weak acid with its matching conjugate base in the same beaker. Add extra H⁺ acid and the conjugate base soaks it up; add extra OH⁻ base and the weak acid neutralizes it — keeping pH remarkably steady!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🧫 Interactive pH &amp; Neutralization Beaker</h2>
     <p style="margin-bottom:10px">Add real liquids to your beaker to watch the pH strip change — mix an acid + base to neutralize it! Complete the 3 Lab Challenges for a ⭐ star!</p>
     <div class="game-controls" id="ph-drops">

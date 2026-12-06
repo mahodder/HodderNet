@@ -6,10 +6,10 @@
 <title>History Timeline Detective — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="timeline-detective">
+<body data-slug="timeline-detective" data-emoji="⏳" data-title="History Timeline Detective">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⏳ History Timeline Detective</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>⏳ History overlaps in ways that will blow your mind!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦕 When British scientist Richard Owen coined the word &#x27;Dinosauria&#x27; in 1842, early photography had already been invented and steam locomotives were already carrying passengers across Britain!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>How do geologists date dinosaur rocks when Carbon-14 only works back about 50,000 years?</summary><p>They use much slower radioactive clocks like Potassium-Argon or Uranium-Lead dating! Because Uranium-238 has a half-life of 4.47 billion years, scientists can date volcanic ash layers around dinosaur bones and even Moon rocks!</p></details>
     <details class="reveal"><summary>What is an &#x27;anachronism&#x27; when detectives check historical clues?</summary><p>Something placed in the wrong era — like a medieval movie knight wearing a digital wristwatch, or a cartoon showing cavemen dodging T. rex (when non-bird dinosaurs went extinct 66 million years before humans existed!).</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Dendrochronology (Tree-Ring Clocks)</summary><p>Trees grow one ring per year — wide in wet years, narrow in dry years. By matching overlapping ring patterns from living trees and ancient wooden beams, scientists built an unbroken year-by-year calendar going back over 12,000 years!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Ice Cores: Frozen Time Capsules in Antarctica</summary><p>Drilling 3 kilometres down into Antarctic ice pulls up cylinders of ancient snow layered year by year for up to 800,000 years! Tiny air bubbles sealed inside trap real samples of prehistoric Earth&#x27;s atmosphere — like smelling Ice Age air!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Doing the Math on Ancient Egypt&#x27;s Mind-Bending Span</summary><p>Great Pyramid finished: ~2560 BCE. Cleopatra born: 69 BCE (2,491 years later!). Apollo 11 Moon landing: 1969 CE (only 2,038 years after Cleopatra!). Ancient Egyptian civilization lasted so long that the pyramids were already ancient ruins to Cleopatra!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>⏳ Which Happened FIRST? History Duel</h2>
     <p style="margin-bottom:12px">Tap whichever event happened <strong>EARLIER in history</strong>! Get a 6-in-a-row streak to earn a ⭐ star!</p>
     <div class="duel-wrap" id="duel-wrap"></div>

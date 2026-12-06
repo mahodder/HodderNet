@@ -6,10 +6,10 @@
 <title>Chemical Equation Balancer — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="equation-balancer">
+<body data-slug="equation-balancer" data-emoji="⚖️" data-title="Chemical Equation Balancer">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⚖️ Chemical Equation Balancer</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>⚖️ Count every atom — matter can never vanish!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">💨 Why does an open campfire seem to lose mass as wood turns to light ash? The missing atoms didn&#x27;t vanish — they floated away into the sky as invisible CO₂ and H₂O gases!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,13 +61,13 @@
     <details class="reveal"><summary>Why do chemists write simplest whole-number ratios for balanced equations?</summary><p>Both &#x27;4 H₂ + 2 O₂ → 4 H₂O&#x27; and &#x27;2 H₂ + O₂ → 2 H₂O&#x27; balance atoms, so chemists divide all coefficients by their greatest common factor (here, 2) to keep the recipe as clean as possible!</p></details>
     <details class="reveal"><summary>How does cellular respiration in your body mirror photosynthesis?</summary><p>Your cells run the exact reverse recipe: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + usable energy — breathing in plant-made oxygen and breathing out CO₂ for plants to reuse!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Stoichiometry in Rocket Engines</summary><p>NASA rocket engineers use balanced chemical equations (2 H₂ + O₂ → 2 H₂O) to calculate the EXACT ratio of liquid hydrogen to liquid oxygen tanks so neither fuel runs out early during liftoff!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Balancing Equations with Linear Algebra!</summary><p>Every chemical equation is actually a system of linear equations! Write one equation per element (setting input atoms equal to output atoms), and you can solve even monstrous 8-molecule reactions systematically using matrix row reduction!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Endothermic vs. Exothermic Bond Accounting</summary><p>Total atoms stay identical, yet energy changes! Breaking old chemical bonds costs energy, while snapping atoms into tighter new bonds releases energy — if new bonds release more than breaking cost, the reaction warms up (exothermic)!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>⚖️ Visual Atom Equation Balancer (6 Levels!)</h2>
     <p style="margin-bottom:10px">Click <strong>+ / −</strong> to adjust the big numbers in front of each molecule until BOTH sides have the exact same atom counts! Balance 4 equations for a ⭐ star!</p>
     <div class="card-head" style="margin-bottom:8px">

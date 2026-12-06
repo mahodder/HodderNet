@@ -6,10 +6,10 @@
 <title>Ancient Greece &amp; Thinkers — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="ancient-greece">
+<body data-slug="ancient-greece" data-emoji="🏺" data-title="Ancient Greece &amp; Thinkers">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🏺 Ancient Greece &amp; Thinkers</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🏺 Ancient mathematicians, inventors, and big ideas!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🎭 Greek potters signed their clay vases and painted scenes of school lessons, music teachers, dolphins, and Olympic footraces right around the sides.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,14 +60,14 @@
     <details class="reveal"><summary>Did ancient Greeks actually run the 42 km marathon?</summary><p>Not as an ancient race! The 42.195 km marathon was invented for the 1896 modern Olympics, inspired by the legend of messenger Pheidippides running from Marathon to Athens in 490 BCE.</p></details>
     <details class="reveal"><summary>How did Greek actors switch characters in huge stone theatres?</summary><p>They wore big painted masks with wide mouths that helped project their voices, and swapped masks backstage so just three actors could play every character in a show!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Hero&#x27;s Ancient Steam Engine</summary><p>Around 60 CE, Greek engineer Hero of Alexandria invented the &#x27;aeolipile&#x27; — a spinning steam-powered sphere — 1,700 years before the Industrial Revolution!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Sieve of Eratosthenes</summary><p>Eratosthenes also invented a fast algorithm for finding prime numbers by crossing out multiples of 2, 3, 5, 7... — programmers still teach it today!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Archimedes Trapped Pi With Polygons</summary><p>With zero calculators, Archimedes squeezed a circle between a 96-sided polygon inside it and a 96-sided polygon outside it — proving pi lies between 3 + 10/71 and 3 + 1/7 (about 3.1408 to 3.1429)!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Irrational Numbers Shocked Ancient Greece</summary><p>Pythagoreans believed every length in nature could be written as a tidy ratio of whole numbers. Proving that the diagonal of a 1×1 square (√2) can NEVER equal any fraction broke their rulebook and launched mathematical proof by contradiction!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

@@ -6,10 +6,10 @@
 <title>Rockets &amp; Orbital Mechanics — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="rockets-orbits">
+<body data-slug="rockets-orbits" data-emoji="🚀" data-title="Rockets &amp; Orbital Mechanics">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🚀 Rockets &amp; Orbital Mechanics</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🚀 How rockets escape Earth and stay in orbit!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">⚖️ There are FIVE special gravitational balance points around the Sun-Earth system called Lagrange Points (L1–L5), where gravity and orbital motion balance out so space telescopes can stay in station with tiny fuel bursts!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why do most rockets launch from near the equator and curve toward the EAST?</summary><p>Earth spins eastward fastest at the equator — roughly 1,670 km/h! Launching eastward gives the rocket a huge free running start toward orbital speed.</p></details>
     <details class="reveal"><summary>What is a Hohmann transfer orbit?</summary><p>The most fuel-efficient highway between two orbits! Instead of steering straight toward Mars, a spacecraft fires one burn into an oval orbit whose near edge touches Earth and whose far edge meets Mars months later.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Tyranny of the Rocket Equation</summary><p>Russian teacher Konstantin Tsiolkovsky proved in 1903 why rockets are ~90% fuel by mass: to carry extra fuel, you need even MORE fuel just to lift that extra fuel — exponential math!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Oberth Effect: Why Rockets Fire Engines at Top Speed</summary><p>Surprisingly, a rocket engine adds way more kinetic energy when the spacecraft is already moving fast! Firing engines at the lowest, fastest point of an orbit (periapsis) squeezes maximum orbital boost out of every drop of fuel.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Specific Impulse (Isp): Miles Per Gallon for Rockets</summary><p>Rocket engineers measure engine efficiency using Specific Impulse (in seconds): solid rocket boosters score ~250s, liquid hydrogen-oxygen engines like Saturn V&#x27;s upper stages hit ~450s, and electric ion thrusters soar past 3,000 seconds!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🌌 Solar System Gravity &amp; Jump Lab</h2>
     <p style="margin-bottom:10px">Enter any weight and jump height on Earth to see how heavy you'd feel and how high you'd jump across the cosmos!</p>
     <div class="game-controls">

@@ -6,10 +6,10 @@
 <title>Weather &amp; Storms — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="weather">
+<body data-slug="weather" data-emoji="⛈️" data-title="Weather &amp; Storms">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⛈️ Weather &amp; Storms</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ What makes the sky grumpy?</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🏜️ Central Antarctica is technically the largest desert on Earth because bitterly cold air holds almost no moisture to make snow!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why do fluffy clouds look white, while storm clouds look dark grey?</summary><p>Tiny cloud droplets scatter all colours of sunlight equally, making thin clouds look bright white. Tall storm clouds are packed so thick with water and ice that much of the sunlight gets blocked before reaching the bottom!</p></details>
     <details class="reveal"><summary>How does static electricity in a cloud create lightning?</summary><p>Swirling ice crystals and hailstones inside a thundercloud collide and rub electrons loose. Once huge opposite electrical charges build up, a giant spark leaps through the air as a lightning bolt!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Why Hurricanes Spin Opposite Ways</summary><p>Earth&#x27;s rotation creates the Coriolis Effect, twisting hurricanes counter-clockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere — and preventing hurricanes from ever crossing the Equator!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Adiabatic Cooling (Why Mountaintops Are Cold Even Though Warm Air Rises)</summary><p>Warm air rises because it is less dense, so why is it freezing on high peaks? As rising air reaches lower atmospheric pressure higher up, it expands — and expanding gas spends energy and cools down! This cooling also forces water vapour to condense into clouds.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Dew Point vs. Relative Humidity</summary><p>Warm air can hold far more invisible water vapour than cold air. When humid air cools overnight down to its &#x27;dew point&#x27; temperature, it hits 100% capacity and extra vapour condenses into morning dew on grass — or frost if surfaces are below freezing!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

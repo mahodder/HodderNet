@@ -6,10 +6,10 @@
 <title>Brain Mission Control — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="focus-executive-skills">
+<body data-slug="focus-executive-skills" data-emoji="🧭" data-title="Brain Mission Control">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🧭 Brain Mission Control</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🧭 Hack your brain&#x27;s Mission Control like a pro!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -41,7 +47,7 @@
       <div class="fact">🌱 Executive function isn&#x27;t fixed — it keeps growing all the way into your mid-20s, and every smart tool (checklists, timers, routines) is like power armour for your brain!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -52,12 +58,12 @@
     <details class="reveal"><summary>Why do checklists feel so satisfying?</summary><p>Every time you check off a tiny box, your brain gets a real micro-burst of dopamine — turning momentum into a snowball!</p></details>
     <details class="reveal"><summary>What if I make a mistake and want to quit immediately?</summary><p>That&#x27;s perfectionism sneaking in! Remind yourself: &#x27;Version 1 is allowed to be messy — even Minecraft started as a 6-day Cave Game prototype!&#x27;</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Wall of Awful</summary><p>ADHD educator Brendan Mahan coined &#x27;The Wall of Awful&#x27; — every time a task feels frustrating, our brain stacks an emotional brick in front of it. Climbing over it doesn&#x27;t require being harsh on yourself; it works best with playfulness, a tiny first step, or a helper!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Cognitive Load Theory</summary><p>Working memory has strict biological limits. Offloading steps onto an external checklist or visual timer reduces &#x27;extraneous cognitive load&#x27;, leaving your full 100% brainpower free for deep problem-solving!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🗺️ Side-Quest Task Breaker (Turn Giant Tasks Into Tiny Wins!)</h2>
     <p style="margin-bottom:10px">Pick a preset mission or type your own big task, then check off each tiny Side Quest for XP! Complete all 4 quests to earn a ⭐ star!</p>
     <div class="game-controls" id="sq-presets">

@@ -6,10 +6,10 @@
 <title>Rocket Orbit Simulator — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="rocket-launch-sim">
+<body data-slug="rocket-launch-sim" data-emoji="🛰️" data-title="Rocket Orbit Simulator">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🛰️ Rocket Orbit Simulator</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🛰️ Fire a rocket into orbit using real gravity physics!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">🔥 Returning spacecraft hit Earth&#x27;s upper atmosphere at ~28,000 km/h, compressing air in front of their heat shields into glowing plasma over 1,600°C — which slows them down before parachutes open!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,13 +61,13 @@
     <details class="reveal"><summary>How do rockets steer in the vacuum of space with no air for fins?</summary><p>By swivelling their main engine nozzles (&#x27;gimballed thrust&#x27;) or firing tiny side puffs of cold nitrogen gas called Reaction Control System (RCS) thrusters!</p></details>
     <details class="reveal"><summary>Why do astronauts&#x27; spacewalks take place in an orbit that circles Earth every ~90 minutes?</summary><p>Because at 400 km altitude moving at 7.66 km/s, the Space Station completes 16 sunrises and 16 sunsets every single 24-hour Earth day!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Hohmann Transfer Orbits</summary><p>To fly from Earth to Mars using the least fuel, NASA fires a rocket into an elliptical transfer orbit that touches Earth&#x27;s orbit at one end and Mars&#x27;s orbit at the other — taking about 7 to 9 months!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Tsiolkovsky Rocket Equation (Why Fuel Is Heavy)</summary><p>Konstantin Tsiolkovsky proved in 1903 that rocket speed depends on exhaust velocity times the natural logarithm of (full mass ÷ empty mass). Because fuel itself has weight you must lift first, gaining a little extra speed demands exponentially more fuel!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Gravity Assists: Stealing Tiny Speed Boosts From Planets</summary><p>Spacecraft like Voyager 1 and 2 didn&#x27;t carry enough fuel to reach the outer Solar System alone — they whipped tightly past Jupiter and Saturn to slingshot forward, borrowing an imperceptible sliver of each giant planet&#x27;s orbital momentum!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🛰️ Mini Rocket Orbit Simulator</h2>
     <p style="margin-bottom:10px">Adjust <strong>Launch Angle</strong> and <strong>Thrust</strong>, then hit <strong>🔥 Launch!</strong> Complete 1 full orbit around Earth (without crashing!) to earn a ⭐ star!</p>
     <div style="text-align:center;margin:8px 0">

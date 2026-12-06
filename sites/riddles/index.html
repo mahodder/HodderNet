@@ -6,10 +6,10 @@
 <title>Riddles &amp; Puzzles — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="riddles">
+<body data-slug="riddles" data-emoji="🤔" data-title="Riddles &amp; Puzzles">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🤔 Riddles &amp; Puzzles</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Brain ticklers and giggle-makers</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">💡 Psychologists found that solving &#x27;aha!&#x27; riddles trains your brain to pause, ignore your first obvious guess, and spot hidden connections.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,12 +61,12 @@
     <details class="reveal"><summary>I have cities without houses, mountains without trees, and water without fish. What am I?</summary><p>A map! Everything is drawn on paper, with zero real buildings or waves.</p></details>
     <details class="reveal"><summary>What has a head and a tail, is brown or silver, and has no legs?</summary><p>A coin! You can flip heads or tails, yet it never walks anywhere on its own.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Why &#x27;Cognitive Fixation&#x27; Tricks Your Brain</summary><p>Riddles exploit &#x27;functional fixedness&#x27;: when you hear a word like &#x27;keys&#x27; or &#x27;head&#x27;, your brain jumps straight to the most common meaning. The secret to cracking tough riddles is listing every alternate meaning of each clue word!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Kenning Poetry: Viking Mini-Riddles</summary><p>Old Norse poets hid tiny riddles inside two-word nicknames called &#x27;kennings&#x27; — calling the ocean &#x27;whale-road&#x27;, a ship &#x27;wave-steed&#x27;, and the sun &#x27;sky-candle&#x27;. Every poem became a puzzle for listeners to decode!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

@@ -6,10 +6,10 @@
 <title>Strategy, Chess &amp; Game Theory — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="strategy-nim">
+<body data-slug="strategy-nim" data-emoji="♟️" data-title="Strategy, Chess &amp; Game Theory">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>♟️ Strategy, Chess &amp; Game Theory</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>♟️ Think three moves ahead like a grandmaster!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">📐 In a symmetric game like Nim or dots-on-a-circle, if the board has mirror symmetry, the second player can often use a &#x27;copycat&#x27; strategy — copying every move on the opposite side until they win!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -55,13 +61,13 @@
     <details class="reveal"><summary>Why do computers draw a &#x27;game tree&#x27; to plan moves?</summary><p>A game tree branches out from the current board to every legal move, then every opponent reply, and so on — letting an engine look ahead 10 or 20 moves using an algorithm called Minimax!</p></details>
     <details class="reveal"><summary>What is &#x27;Misère Nim&#x27; and how does the rule flip?</summary><p>In regular Nim, taking the LAST gem wins. In Misère Nim, whoever is forced to take the last gem LOSES — and you play almost the exact same nim-sum strategy until only piles of size 1 are left!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Solved Games vs. Unsolved Games</summary><p>Tic-Tac-Toe and Checkers are &#x27;solved&#x27; (a computer knows the exact optimal play from move 1). Chess and Go are so astronomically huge that even the fastest supercomputers still rely on clever search and neural networks!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Alpha-Beta Pruning: Skipping Useless Branches</summary><p>A chess engine can&#x27;t check every single path in a 10¹²⁰-move tree! Alpha-Beta pruning slices away entire branches the instant it proves a move is worse than a safe option already found — searching ten times deeper in the same time!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Sprague-Grundy Theorem</summary><p>Mathematicians Roland Sprague and Patrick Grundy proved something astonishing: EVERY impartial two-player game with no draws (from Nim to Chomp) is mathematically equivalent to a single Nim heap of some size — called its &#x27;Grundy value&#x27;!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>♟️ Nim Gem Strategy Duel</h2>
     <p style="margin-bottom:10px">Take <strong>1, 2, or 3 gems</strong> from any single pile on your turn. Whoever takes the <strong>VERY LAST GEM</strong> wins! Beat the AI to earn a ⭐ star!</p>
     <div id="nim-piles" class="nim-piles"></div>

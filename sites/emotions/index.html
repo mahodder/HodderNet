@@ -6,10 +6,10 @@
 <title>Feelings &amp; Emotions — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="emotions">
+<body data-slug="emotions" data-emoji="😊" data-title="Feelings &amp; Emotions">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">💛 People &amp; Feelings</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>😊 Feelings &amp; Emotions</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ All feelings are welcome here</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">⏳ A pure burst of an emotional stress chemical in your bloodstream actually washes through in about 90 seconds — after that, only replaying upset thoughts keeps the storm going.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>Why do we sometimes cry happy tears at weddings, graduations, or sweet movie endings?</summary><p>Psychologists call it a &#x27;dimorphous expression&#x27; — when a positive feeling gets so huge and overwhelming, your body releases the pressure valve with tears to help bring you back into balance!</p></details>
     <details class="reveal"><summary>What is &#x27;nostalgia&#x27; and why does it feel both happy and a tiny bit sad?</summary><p>Nostalgia is a warm, bittersweet longing for treasured memories — like missing last summer&#x27;s camp. Studies show it actually boosts your mood and reminds you that you belong!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Emotional Granularity: Why Bigger Feeling Vocabularies Help</summary><p>Neuroscientist Lisa Feldman Barrett found that people who distinguish between fine-grained emotions — telling &#x27;frustrated&#x27; apart from &#x27;anxious&#x27; or &#x27;exhausted&#x27; — bounce back from stress faster. Precise words give your brain a sharper map of what you actually need right now!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Bodily Maps of Emotion Across Cultures</summary><p>In a 2014 study of over 700 volunteers across Finland, Sweden, and Taiwan, people coloured silhouettes showing where emotions felt stronger or weaker. Remarkably, participants across different cultures drew almost identical heatmaps — proving our bodies share a universal emotional language!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

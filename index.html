@@ -17,14 +17,15 @@
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
+    <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
 </header>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
-  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All (76)</button>
-  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs (32)</button>
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All (78)</button>
+  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs (34)</button>
   <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
   <button class="filterbtn" type="button" data-cat="builders" aria-pressed="false">🧱 Build &amp; Code</button>
   <button class="filterbtn" type="button" data-cat="science" aria-pressed="false">🔬 Science</button>
@@ -53,7 +54,7 @@
 
 <div class="searchbar">
   <div class="search-wrap">
-    <input id="searchbox" type="search" placeholder="🔎 Search 76 fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
+    <input id="searchbox" type="search" placeholder="🔎 Search 78 fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
@@ -72,6 +73,7 @@
   <a class="tile" href="sites/minecraft-crafting/index.html" data-slug="minecraft-crafting" data-cat="builders" data-lab="1" data-tags="minecraft crafting grid recipes iron smelting glass compass metallurgy engineering"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⚒️</span><span class="name">Crafting &amp; Materials Lab</span></a>
   <a class="tile" href="sites/robot-maze/index.html" data-slug="robot-maze" data-cat="builders" data-lab="1" data-tags="coding robot maze algorithms loops programming logic minecraft lava diamond game"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤖</span><span class="name">Robot Maze Coding Lab</span></a>
   <a class="tile" href="sites/game-of-life/index.html" data-slug="game-of-life" data-cat="builders" data-lab="1" data-tags="conway game of life cellular automata glider gun math coding simulation emergence patterns"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🦠</span><span class="name">Conway&#x27;s Game of Life</span></a>
+  <a class="tile" href="sites/bridge-builder/index.html" data-slug="bridge-builder" data-cat="builders" data-lab="1" data-tags="bridge engineering truss triangles physics forces tension compression lego architecture building"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🌉</span><span class="name">Bridge Builder Physics Lab</span></a>
 </div>
 
 <h2 class="section-label" data-catlabel="science">🔬 Science, Space &amp; Chemistry</h2>
@@ -150,6 +152,7 @@
   <a class="tile" href="sites/how-things-made/index.html" data-slug="how-things-made" data-cat="fun" data-lab="0" data-tags="how things are made chocolate paper factories making"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🏭</span><span class="name">How Things Are Made</span></a>
   <a class="tile" href="sites/time-calendars/index.html" data-slug="time-calendars" data-cat="fun" data-lab="0" data-tags="time calendars days months history of clocks"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🕰️</span><span class="name">Time &amp; Calendars</span></a>
   <a class="tile" href="sites/wild-random-facts/index.html" data-slug="wild-random-facts" data-cat="fun" data-lab="0" data-tags="random facts trivia weird surprising mind blowing science history fun"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤯</span><span class="name">Wild &amp; Weird Facts</span></a>
+  <a class="tile" href="sites/chiptune-synth/index.html" data-slug="chiptune-synth" data-cat="fun" data-lab="1" data-tags="music chiptune 8bit retro synth sequencer beats melody sound waves video game audio"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🎹</span><span class="name">8-Bit Chiptune Sequencer</span></a>
 </div>
 
 <h2 class="section-label" data-catlabel="people">💛 People &amp; Feelings</h2>
@@ -168,15 +171,16 @@
   <a class="tile" href="sites/focus-executive-skills/index.html" data-slug="focus-executive-skills" data-cat="people" data-lab="1" data-tags="executive function focus time blindness planning side quests adhd audhd organization procrastination"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Brain Mission Control</span></a>
 </div>
 
-  <section class="whats-new-card" id="whats-new-card" data-latest-id="calm-portal-ux-cleanup" aria-label="What's New in HodderNet">
+  <section class="whats-new-card" id="whats-new-card" data-latest-id="chiptune-bridge-trophies-v2" aria-label="What's New in HodderNet">
     <div class="wn-head">
       <h3>🆕 What's New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>
-      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (9)</button>
+      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (10)</button>
     </div>
     <div class="wn-list">
+      <div class="wn-item"><div class="wn-body"><strong>🎹 8-Bit Chiptune Sequencer, Bridge Builder Lab, 12 Trophies &amp; Jump-to-Lab!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Compose retro game beats, build &amp; stress-test real truss bridges, unlock 4 bonus avatars across 12 trophies, resume your last site in 1 click, and jump straight to any Interactive Lab!</div></div><a class="mini-btn wn-link" href="sites/chiptune-synth/index.html">Play Chiptune Sequencer →</a></div>
       <div class="wn-item"><div class="wn-body"><strong>✨ Cleaner, Calmer Top Bar &amp; Faster Jump to Mini-Sites!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Tidied up the top of HodderNet with a 3-button bar (Display, Profile, Calm Corner), 1-line Rank &amp; Quests strip, single-row category filters, and a sleek quick-launch tool dock!</div></div></div>
       <div class="wn-item"><div class="wn-body"><strong>🦠 Conway&#x27;s Game of Life, One-Click Calm Corner &amp; Tidy Tool Bar!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Watch 4 math rules launch infinite Gliders in Conway&#x27;s Game of Life, open Calm Corner in 1 click, filter by Interactive Labs, and enjoy a cleaner collapsible tool bar!</div></div><a class="mini-btn wn-link" href="sites/game-of-life/index.html">Play Game of Life →</a></div>
-      <div class="wn-item"><div class="wn-body"><strong>🧠 Big People &amp; Feelings Upgrade (4 New Interactive Labs!)</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Added Amazing Brains &amp; Neurodiversity (Brain Owner&#x27;s Manual), Sensory &amp; Box-Breathing Calm Lab, Friendship Decoder, Brain Mission Control (Side-Quest Breaker), and Feelings Thermometer!</div></div><a class="mini-btn wn-link" href="sites/amazing-brains/index.html">Explore Amazing Brains →</a></div>
+      <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🧠 Big People &amp; Feelings Upgrade (4 New Interactive Labs!)</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Added Amazing Brains &amp; Neurodiversity (Brain Owner&#x27;s Manual), Sensory &amp; Box-Breathing Calm Lab, Friendship Decoder, Brain Mission Control (Side-Quest Breaker), and Feelings Thermometer!</div></div><a class="mini-btn wn-link" href="sites/amazing-brains/index.html">Explore Amazing Brains →</a></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🆕 New &#x27;What&#x27;s New&#x27; Board!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Check right here anytime to spot brand-new mini-sites, puzzles, and upgrades the moment they drop!</div></div></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>📚 Mega Content Bump Across All 71 Sites!</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Every single mini-site now has 10–12 facts, 5–7 reveals, and 2–4 Genius Deep Dives — plus 231 Trivia Boss questions!</div></div><button type="button" class="mini-btn wn-link" data-open-tool="tool-trivia">Play Trivia Boss →</button></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🤖 Robot Maze Coder v2.0 (12 Levels + F1 + Maze Maker!)</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Program reusable F1 functions, 2×–4× loops, IF sensors, Keys, Portals &amp; Ice slides — or build and share your own mazes!</div></div><a class="mini-btn wn-link" href="sites/robot-maze/index.html">Launch Robot Maze →</a></div>

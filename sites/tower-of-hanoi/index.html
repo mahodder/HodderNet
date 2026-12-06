@@ -6,10 +6,10 @@
 <title>Tower of Hanoi — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="tower-of-hanoi">
+<body data-slug="tower-of-hanoi" data-emoji="🗼" data-title="Tower of Hanoi">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🗼 Tower of Hanoi</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🗼 The legendary recursive math puzzle!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -41,7 +47,7 @@
       <div class="fact">🧠 Psychologists use Tower of Hanoi to measure &#x27;planning ahead&#x27; (executive function) in the brain — because you have to picture sub-goals several moves before executing them!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -52,13 +58,13 @@
     <details class="reveal"><summary>What is the &#x27;Gray Code&#x27; connection to Tower of Hanoi?</summary><p>A Gray code lists all binary numbers so only ONE bit flips at a time — and walking a Tower of Hanoi solution flips one disc at a time along the exact corners of an N-dimensional hypercube!</p></details>
     <details class="reveal"><summary>What happens if you add a 4th peg (the Reve&#x27;s Puzzle)?</summary><p>Adding just ONE extra peg slashes the moves dramatically! With 4 pegs, 4 discs drop from 15 moves down to just 9 moves, and 8 discs drop from 255 moves down to only 33!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Binary Counting Solves Tower of Hanoi!</summary><p>Count in binary: 001, 010, 011, 100, 101... Each time you add 1, look at WHICH binary bit flips from 0 to 1 — that tells you the EXACT disc to move next!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Recurrence Relations: T(n) = 2T(n−1) + 1</summary><p>In math, Tower of Hanoi defines a classic recurrence relation: moving n discs costs twice the work of moving (n−1) discs plus 1 bottom move. Solving T(n) = 2T(n−1) + 1 with T(1) = 1 telescopes neatly to the closed-form formula 2ⁿ − 1!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Fractals Inside the Hanoi Graph</summary><p>Draw a dot for every legal position of N discs on 3 pegs and connect any two dots separated by 1 legal move. For N = 1 you get a triangle; for N = 2, three triangles joined at corners; as N grows, the network converges into the self-similar Sierpiński gasket fractal!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🗼 Interactive Tower of Hanoi</h2>
     <p style="margin-bottom:10px">Move the entire stack from <strong>Peg A</strong> to <strong>Peg C</strong> without EVER putting a larger disc on top of a smaller one! Click a peg to pick up, then click a peg to drop!</p>
     <div class="game-controls">

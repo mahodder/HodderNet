@@ -6,10 +6,10 @@
 <title>Math Games Playground — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="math-games">
+<body data-slug="math-games" data-emoji="🧮" data-title="Math Games Playground">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🧮 Math Games Playground</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Numbers are fun — play and practise!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">⚡ Young Carl Friedrich Gauss amazed his teacher in the 1780s by adding 1 + 2 + 3 + ... + 100 in seconds: he paired 1+100, 2+99, ..., 50+51 to get 50 pairs of 101 = 5,050!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,12 +60,12 @@
     <details class="reveal"><summary>Why is 6,174 called Kaprekar&#x27;s Constant?</summary><p>Pick almost any 4-digit number (not four identical digits), subtract its digits sorted smallest-to-largest from largest-to-smallest, and repeat. Within at most 7 rounds, you ALWAYS hit 6,174!</p></details>
     <details class="reveal"><summary>How can you tell in 1 second if a giant number divides evenly by 9?</summary><p>Add up all of its digits! If the digit sum divides by 9 (like 7 + 4 + 2 + 5 = 18), then the whole number (7,425) divides evenly by 9 too!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Pigeonhole Principle</summary><p>If 10 pigeons squeeze into 9 pigeonholes, at least one hole MUST hold two or more pigeons! That simple idea lets mathematicians prove surprising facts — like why at least two people in a big city must have the exact same number of hairs on their head.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Modular Arithmetic: Clock Maths</summary><p>On a 12-hour clock, 9 hours after 5 o&#x27;clock isn&#x27;t 14 o&#x27;clock — it wraps around to 2 o&#x27;clock! Mathematicians write 5 + 9 ≡ 2 (mod 12), and this &#x27;clock maths&#x27; powers ISBN book check digits and modern internet encryption.</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🎮 Math Challenge Machine</h2>
     <p style="margin-bottom:12px">Pick a mode and tap the right answer — get 5 in a row to earn a ⭐ star!</p>
     <div class="game-controls" id="math-modes">

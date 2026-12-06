@@ -6,10 +6,10 @@
 <title>2048 Powers of 2 — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="game-2048">
+<body data-slug="game-2048" data-emoji="🔢" data-title="2048 Powers of 2">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🔢 2048 Powers of 2</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🔢 Merge binary powers of 2 all the way to 2048!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -41,7 +47,7 @@
       <div class="fact">🧬 Asher Vollmer&#x27;s hit puzzle game Threes! inspired 2048&#x27;s sliding-grid mechanics, which Gabriele Cirulli streamlined into pure doubling powers of 2!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -52,13 +58,13 @@
     <details class="reveal"><summary>What is &#x27;monotonicity&#x27; on a 2048 board?</summary><p>Keeping numbers steadily rising or falling along every row and column like smooth stairs — instead of trapping a tiny &#x27;2&#x27; wedged between a &#x27;128&#x27; and a &#x27;64&#x27;!</p></details>
     <details class="reveal"><summary>How fast do powers of 2 grow past 2048?</summary><p>At 2¹¹ = 2,048 you&#x27;re around two thousand; by 2¹⁶ = 65,536 you&#x27;re over sixty-five thousand; and 2²⁰ = 1,048,576 crosses ONE MILLION in just nine more doublings!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Exponential Scaling in Binary</summary><p>Going from 2 to 64 takes 6 doublings. Going from 64 to 2048 takes only 5 MORE doublings — yet 2048 is 32 TIMES larger than 64!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Expectimax AI: How Computers Beat 2048</summary><p>Strong 2048 AIs use &#x27;Expectimax&#x27; search: your move tries to MAXimize the board&#x27;s score (favouring empty cells and smooth corner snakes), while the game&#x27;s random 90%-2 / 10%-4 spawner acts as a chance node whose weighted average the AI plans around!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Information Entropy &amp; Empty Squares</summary><p>Every empty cell on the 4×4 grid is precious breathing room — having just 6 empty squares gives you huge freedom to merge safely, whereas dropping to 1 or 2 empty squares shrinks your options exponentially!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🔢 2048 Powers-of-2 Arcade</h2>
     <p style="margin-bottom:10px">Use <strong>Arrow keys / WASD</strong> or tap the directional buttons below to slide &amp; merge matching tiles! Reach <strong>256</strong> for a ⭐ star (or <strong>2048</strong> for glory!).</p>
     <div id="g2048-hud" class="quiz-score" style="text-align:center;margin-bottom:8px">Score: 0</div>

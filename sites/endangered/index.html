@@ -6,10 +6,10 @@
 <title>Endangered Animals — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="endangered">
+<body data-slug="endangered" data-emoji="🐼" data-title="Endangered Animals">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🐼 Endangered Animals</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Friends who need our help</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🌉 Wildlife bridges built over busy highways — covered in real grass and trees — let bears, deer, and turtles cross safely without meeting traffic!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>What is a &#x27;flagship species&#x27;?</summary><p>A well-loved animal like the giant panda or snow leopard! When people protect the huge forests needed to save one flagship animal, thousands of smaller frogs, insects, and plants living there get saved too.</p></details>
     <details class="reveal"><summary>Why did bald eagles bounce back from being endangered?</summary><p>In the 1960s, a chemical pesticide called DDT made eagle eggshells too thin to hatch safely. Once countries banned DDT and protected their nests, bald eagle populations recovered dramatically!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Genetic Bottlenecks &amp; Conservation Studbooks</summary><p>When a species drops to only a tiny handful of survivors, all future babies share a very small gene pool — called a genetic bottleneck. Conservation scientists keep careful &#x27;studbooks&#x27; (family trees) to match unrelated individuals across sanctuaries so rare animals stay healthy and disease-resistant!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Trophic Cascades (How One Predator Can Reshape Rivers)</summary><p>When wolves returned to Yellowstone National Park, elk stopped over-grazing riverbank plants. Trees grew back, beavers returned to build dams, and even the curves of the rivers stabilized — showing how protecting or restoring a single species supports an entire ecosystem!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

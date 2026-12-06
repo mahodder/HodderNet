@@ -6,10 +6,10 @@
 <title>Logic Minesweeper — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="logic-minesweeper">
+<body data-slug="logic-minesweeper" data-emoji="💣" data-title="Logic Minesweeper">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💣 Logic Minesweeper</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>💣 Pure deductive logic — no guessing required!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -43,7 +49,7 @@
       <div class="fact">🎲 Even great players occasionally hit a &#x27;50/50&#x27; guess near a corner where two arrangements satisfy every visible number equally — proving even pure logic games have edges where probability takes over!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,13 +60,13 @@
     <details class="reveal"><summary>How does Flood-Fill (Zero Cascade) work under the hood?</summary><p>When you click an empty &#x27;0&#x27; square, the game puts it into a queue, reveals all 8 neighbours, and adds any neighbour that is ALSO &#x27;0&#x27; into the queue — repeating until a border of numbered tiles stops the wave!</p></details>
     <details class="reveal"><summary>When should you count REMAINING mines in the counter?</summary><p>Near the very end of a board! If only 2 unclicked squares are left and the mine counter says 1, you can combine global mine count with local clues to crack the final corner!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Satisfiability &amp; Boolean Constraints</summary><p>Every numbered tile in Minesweeper is actually a Boolean algebra equation! Computer scientists use Minesweeper to teach &#x27;constraint satisfaction&#x27; — the exact same math used to schedule airline flights and solve Sudoku!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Graph Colouring &amp; Connected Components</summary><p>A computer solver splits the Minesweeper frontier into independent &#x27;islands&#x27; of touching clues. If two regions don&#x27;t share any unclicked squares, it can solve each small island separately instead of checking astronomical billions of combinations at once!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Probability When Logic Runs Out</summary><p>When no square is 100% guaranteed safe, an optimal Minesweeper AI counts EVERY valid mine layout across the frontier and picks the square that appears as a mine in the smallest fraction of valid boards!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>💣 Logic Minesweeper</h2>
     <p style="margin-bottom:10px">Reveal every safe square without hitting a mine! Toggle <strong>🚩 Flag Mode</strong> (or right-click) to mark mines — win any board to earn a ⭐ star!</p>
     <div class="game-controls">

@@ -6,10 +6,10 @@
 <title>Logic Gates &amp; Computers — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="redstone-logic">
+<body data-slug="redstone-logic" data-emoji="⚡" data-title="Logic Gates &amp; Computers">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⚡ Logic Gates &amp; Computers</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>⚡ How 1s, 0s, and Redstone gates think!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">➕ A Full Adder upgrades a Half Adder by adding THREE bits at once (A + B + a Carry-In bit from the column to its right), letting chains of adders calculate huge 64-bit numbers in a single clock tick!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>What is De Morgan&#x27;s Law, and why do Redstone builders love it?</summary><p>Mathematician Augustus De Morgan proved that NOT(A AND B) equals (NOT A) OR (NOT B)! In Minecraft, that means you can replace bulky AND gates with simple inverted Redstone torches feeding into one wire!</p></details>
     <details class="reveal"><summary>How do computers represent negative numbers using only 0s and 1s?</summary><p>Using &#x27;Two&#x27;s Complement&#x27;! The leftmost bit carries a negative value (for example -128 in an 8-bit number), which lets the exact same adder hardware perform both addition and subtraction seamlessly!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 NAND: The Universal Gate</summary><p>Mind-blowing computer science fact: you can build EVERY other logic gate (NOT, AND, OR, XOR) — and therefore an entire computer — using NOTHING except NAND (&#x27;NOT-AND&#x27;) gates!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Binary on One Hand</summary><p>Using binary, you can count up to 31 on just ONE hand (each finger is 1, 2, 4, 8, 16) — and up to 1,023 on two hands!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Finite State Machines: How Automatic Doors &amp; Boss AI Think</summary><p>A Finite State Machine (FSM) combines memory flip-flops with logic gates so a system chooses what to do based on BOTH current inputs AND its past state — just like a vending machine remembering how many coins you already inserted!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Hexadecimal: The Programmer&#x27;s Shortcut for Binary</summary><p>Writing 32 ones and zeros is exhausting, so programmers group 4 binary bits into one &#x27;nibble&#x27; using base-16 (0–9 then A–F). That&#x27;s why colour codes look like #FF8800 instead of 111111111000100000000000!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>⚡ Redstone Logic Gate &amp; Binary Lab</h2>
     <p style="margin-bottom:12px">Flip switches A &amp; B to test gates — or solve the <strong>Binary Challenge</strong> below to earn a ⭐ star!</p>
     <div class="game-controls" id="gate-picker">

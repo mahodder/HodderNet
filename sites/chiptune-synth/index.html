@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-Bit Chiptune Sequencer — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="chiptune-synth" data-emoji="🎹" data-title="8-Bit Chiptune Sequencer">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🎹 8-Bit Chiptune Sequencer</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🎵 How Retro Video Games Made Music With Math!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🎮 Classic 1980s consoles like the NES and Game Boy did NOT play recorded MP3 files — they had tiny sound chips that generated math waveforms in real time!</div>
+      <div class="fact">📈 A Square Wave jumps sharply between high and low voltage, giving classic retro games their punchy, buzzing lead melody sound!</div>
+      <div class="fact">🔺 A Triangle Wave ramps smoothly up and down like zig-zag mountains, creating a warm, hollow bass sound without needing much memory!</div>
+      <div class="fact">⚡ A Sawtooth Wave climbs steadily and drops like a cliff — synthesizers love it for bright, futuristic sci-fi leads!</div>
+      <div class="fact">🎹 Our sequencer uses a Pentatonic Scale (5 notes per octave: C, D, E, G, A), which is why almost ANY combination of squares you tap sounds musical!</div>
+      <div class="fact">⏱️ BPM stands for Beats Per Minute — 120 BPM means exactly 2 beats per second, the sweet spot for upbeat video game levels!</div>
+      <div class="fact">🥁 Early game composers invented drum sounds out of pure white noise (random static bursts) for hi-hats and rapid pitch drops for kick drums!</div>
+      <div class="fact">💾 The entire iconic Super Mario Bros. overworld theme took less than 2 kilobytes of data — smaller than a single tiny emoji image today!</div>
+      <div class="fact">🌊 Sound is really just air pressure vibrating back and forth — 440 vibrations per second (440 Hz) is the musical note A4!</div>
+      <div class="fact">🔁 A 16-step loop divides one musical measure into 16 equal slices (sixteenth notes), letting you build catchy rhythms fast!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why does a pentatonic scale almost never sound &#x27;wrong&#x27;?</summary><p>Because it skips the two half-step notes that clash sharply with other notes — musicians across the entire world have used pentatonic scales for thousands of years!</p></details>
+    <details class="reveal"><summary>How does your browser make sound with zero audio files?</summary><p>Using the built-in Web Audio API! It creates virtual oscillators that calculate sine, square, triangle, and sawtooth waves mathematically 44,100 times per second!</p></details>
+    <details class="reveal"><summary>What makes a Kick drum sound &#x27;punchy&#x27;?</summary><p>A kick drum starts at a medium pitch (~145 Hz) and drops super fast down to a deep bass (~42 Hz) in just a tenth of a second!</p></details>
+    <details class="reveal"><summary>Why did old game music have only 3 or 4 channels?</summary><p>Because each sound channel needed its own physical transistor circuit on the console&#x27;s silicon chip — composers had to be genius problem-solvers to make 4 channels sound like a full orchestra!</p></details>
+    <details class="reveal"><summary>What happens when you double a note&#x27;s frequency (Hz)?</summary><p>You jump up by exactly ONE OCTAVE — for example, C4 is 261.6 Hz and C5 is 523.3 Hz!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Fourier&#x27;s Secret Behind Wave Shapes</summary><p>Mathematician Joseph Fourier proved that ANY repeating wave — like a Square or Sawtooth wave — is actually built by stacking invisible pure Sine waves (called harmonics) on top of each other! Square waves contain only odd harmonics (1×, 3×, 5× frequency), which gives them their hollow, clarinet-like retro buzz.</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 How Digital Audio Samples Sound</summary><p>Your computer speaker moves smoothly, so to turn math into sound, it calculates the wave height 44,100 or 48,000 times every single second (the sample rate). According to the Nyquist Theorem, that&#x27;s fast enough to reproduce every frequency up to 22,050 Hz — right above the highest pitch human ears can hear!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🎹 Interactive 8-Bit Chiptune Sequencer</h2>
+    <p style="margin-bottom:10px">Tap squares to compose your own 16-step retro game soundtrack, switch waveforms, or try a preset — hit <strong>▶️ Play Loop</strong> with 6+ notes to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="chip-play">▶️ Play Loop</button>
+      <button class="mini-btn" type="button" id="chip-rand">🎲 Random Groove</button>
+      <button class="mini-btn" type="button" id="chip-clear">🧹 Clear</button>
+      <select id="chip-wave" class="mini-select" aria-label="Waveform">
+        <option value="square">📈 Square (NES)</option>
+        <option value="triangle">🔺 Triangle (Soft)</option>
+        <option value="sawtooth">⚡ Sawtooth (Synth)</option>
+      </select>
+      <label style="font-weight:bold;font-size:0.9rem">⏱️ <span id="chip-bpm-out">120 BPM</span> <input id="chip-bpm" type="range" min="80" max="165" value="120" style="width:90px"></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" type="button" data-chip-preset="chill">⛏️ Chill Blocks</button>
+      <button class="game-pill" type="button" data-chip-preset="boss">👾 8-Bit Boss</button>
+      <button class="game-pill" type="button" data-chip-preset="space">🚀 Space Pulse</button>
+    </div>
+    <div id="chip-grid" class="chip-grid"></div>
+    <div class="quiz-score" id="chip-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+    <script src="../../assets/chiptune-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../wild-random-facts/index.html">⬅️ 🤯 Wild &amp; Weird Facts</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../feelings/index.html">💗 Big Feelings ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

@@ -6,10 +6,10 @@
 <title>Extreme Elements — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="periodic-elements">
+<body data-slug="periodic-elements" data-emoji="⚛️" data-title="Extreme Elements">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>⚛️ Extreme Elements</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>⚛️ Meet the wildest elements on the Periodic Table!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🔋 Lithium (Li, #3) is the lightest solid metal on Earth — it is literally less dense than water and even floats on oil, which is why lightweight rechargeable batteries in phones and electric cars rely on it!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>Why is the Periodic Table shaped like a castle with gaps instead of a plain rectangle?</summary><p>Every new row adds a fresh shell of electrons. Elements stacked in the same vertical column share the same number of outer electrons, so they act like chemical cousins with matching reactions!</p></details>
     <details class="reveal"><summary>Which element was named after a living scientist — and which after Pluto?</summary><p>Oganesson (#118) was named in 2016 in honour of nuclear physicist Yuri Oganessian while he was alive! And Plutonium (#94) was named after Pluto, following Uranium (#92, Uranus) and Neptunium (#93, Neptune).</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Island of Stability</summary><p>Scientists have created synthetic elements all the way up to #118 (Oganesson), though most decay in milliseconds. Nuclear physicists predict an &#x27;Island of Stability&#x27; around elements 120–126 where superheavy atoms might last much longer!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Check the Portal Tool!</summary><p>Head back to the HodderNet Home page and click &#x27;⚛️ Periodic Table&#x27; under Fun Tools to click and explore 45 elements interactively!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Spectroscopy: Reading Starlight Barcodes</summary><p>Every element absorbs and emits unique wavelengths of light like a fingerprint barcode. By splitting starlight through a prism, astronomers can tell that a star 10 billion light-years away contains hydrogen, helium, and iron without ever touching it!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Radioactive Half-Life: Atomic Clocks Inside Rocks</summary><p>Unstable isotopes like Uranium-238 decay at an exact statistical rate: after one &#x27;half-life&#x27; (4.47 billion years for U-238), half the atoms have transformed into Lead. Measuring the uranium-to-lead ratio tells geologists Earth is about 4.54 billion years old!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

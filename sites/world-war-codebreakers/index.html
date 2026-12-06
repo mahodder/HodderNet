@@ -6,10 +6,10 @@
 <title>Secret Codes &amp; History — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="world-war-codebreakers">
+<body data-slug="world-war-codebreakers" data-emoji="🔐" data-title="Secret Codes &amp; History">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🔐 Secret Codes &amp; History</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🔐 How secret ciphers and math changed history!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">📦 Navajo Code Talkers carried zero codebooks into battle — they memorised over 400 Navajo code words and spelled extra names with a phonetic alphabet so messages took seconds instead of half an hour!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,13 +60,13 @@
     <details class="reveal"><summary>What is a &#x27;one-time pad&#x27; cipher?</summary><p>A mathematically unbreakable cipher when used properly! Each letter shifts by a truly random key written on a sheet used just ONCE and destroyed — without that sheet, every message of the same length looks equally possible.</p></details>
     <details class="reveal"><summary>How did Bletchley Park keep its secret for 30 years?</summary><p>Codebreakers signed the Official Secrets Act and told even their families they worked boring office jobs — many husbands, wives, and children had no idea until the 1970s!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The First Electronic Programmable Computer</summary><p>To crack an even harder cipher called Lorenz, engineer Tommy Flowers at Bletchley Park built Colossus in 1943 — the world&#x27;s first programmable electronic digital computer!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why &#x27;No Letter Encrypts to Itself&#x27; Broke Enigma</summary><p>If a codebreaker suspected the word &#x27;WETTER&#x27; hid inside an intercepted Enigma message, they could slide &#x27;WETTER&#x27; across the ciphertext and instantly cross out any position where W lined up with W, E with E, or T with T — eliminating millions of wrong guesses!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Marian Rejewski&#x27;s Permutation Group Breakthrough</summary><p>In 1932, Polish mathematician Marian Rejewski used abstract algebra (permutation group theory) to deduce the hidden internal wiring of Enigma&#x27;s rotating wheels purely from intercepted messages — one of the greatest mathematical feats in history!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🔐 Codebreaker Academy (23 Missions · Level 1 &amp; Level 2!)</h2>
     <p style="margin-bottom:10px">Use the <strong>Caesar Wheel</strong> below to test shifts or encode your own messages — then crack all <strong>23 secret missions</strong> across 10 real historical &amp; computer ciphers!</p>
     <div class="cipher-box">

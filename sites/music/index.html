@@ -6,10 +6,10 @@
 <title>Music Basics — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="music">
+<body data-slug="music" data-emoji="🎵" data-title="Music Basics">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🎵 Music Basics</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Every kid is a musician waiting to happen</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🎙️ An earworm — a song that gets stuck looping in your head — happens when your auditory cortex keeps replaying a catchy, predictable hook like a mental tape loop!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>Why does a trumpet sound completely different from a flute even when both play the exact same note?</summary><p>Because of &#x27;timbre&#x27; (tone colour)! Every instrument plays a main pitch plus a unique recipe of higher &#x27;overtones&#x27; vibrating at the same time — giving each instrument its own sonic fingerprint.</p></details>
     <details class="reveal"><summary>How can a singer shatter a glass cup with just their voice?</summary><p>Every glass has a natural resonant frequency — tap it to hear it! If a very loud voice sings that exact matching pitch without wavering, sound waves pump energy into the glass until it bends too far and cracks.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Math of Musical Octaves</summary><p>Musical notes are sound waves vibrating in Hertz (Hz). Middle A vibrates at 440 Hz. Double the frequency to 880 Hz and you hear the exact same note ONE OCTAVE higher — Pythagoras discovered musical ratios on vibrating strings over 2,500 years ago!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Timbre and Overtones: Why Instruments Have Unique Voices</summary><p>When a guitar string vibrates, it doesn&#x27;t just wobble in one big arc (the fundamental frequency) — it also vibrates in halves, thirds, and fourths at the same time! Those extra &#x27;harmonics&#x27; or overtones blend together in different strengths, which is why a clarinet, violin, and human voice playing Middle C sound wonderfully distinct.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Physics of Standing Waves in Pipes</summary><p>Flutes, clarinets, and organ pipes make notes using trapped air columns! Shorter pipes trap shorter sound waves that vibrate faster (higher pitch), while longer pipes hold longer waves that vibrate slower (lower pitch). Opening finger holes effectively shortens the pipe on the fly!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🎹 Offline Synth Piano &amp; Melody Challenge</h2>
     <p style="margin-bottom:10px">Tap the keys (or press keyboard keys <strong>A S D F G H J K</strong>) to jam — or hit <strong>🎵 Play Melody Game</strong> to copy the notes and earn a ⭐ star at Level 4!</p>
     <div class="piano-keys" id="piano-keys"></div>

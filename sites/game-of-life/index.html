@@ -6,10 +6,10 @@
 <title>Conway&#x27;s Game of Life — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="game-of-life">
+<body data-slug="game-of-life" data-emoji="🦠" data-title="Conway&#x27;s Game of Life">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🦠 Conway&#x27;s Game of Life</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🦠 Four tiny math rules that create living digital creatures!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -41,7 +47,7 @@
       <div class="fact">🎲 John Conway originally tested patterns by hand on a giant Go board using black and white stones before computers were fast enough to animate them!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -52,12 +58,12 @@
     <details class="reveal"><summary>Why does our grid wrap around the edges?</summary><p>Wrapping left-to-right and top-to-bottom turns the flat rectangle into a &#x27;torus&#x27; (a giant donut shape!) so gliders zoom cleanly off one side and reappear on the other!</p></details>
     <details class="reveal"><summary>Can you invent your own pattern?</summary><p>YES! Click &#x27;🧹 Clear&#x27;, paint 6–10 random pixels in the middle, and hit ▶️ Play — you might discover a brand-new oscillator or miniature explosion!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Universal Computation from 4 Rules</summary><p>Because Glider streams can collide to build AND, OR, and NOT gates (just like Minecraft Redstone!), any algorithm a modern laptop can run could theoretically be computed by colliding gliders on a giant Conway grid!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Halting Problem in Life</summary><p>Mathematicians proved there is NO shortcut formula that can predict whether an arbitrary starting pattern will eventually die out or grow forever — you literally have to run the simulation to find out!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🦠 Interactive Conway's Game of Life</h2>
     <p style="margin-bottom:10px">Click or drag on the grid to paint living cells — or load the famous <strong>🔫 Gosper Glider Gun</strong> and hit <strong>▶️ Play!</strong> Reach Generation 30 for a ⭐ star!</p>
     <div class="game-controls">
@@ -82,7 +88,7 @@
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../robot-maze/index.html">⬅️ 🤖 Robot Maze Coding Lab</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
-    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+    <a class="nav-pill" href="../bridge-builder/index.html">🌉 Bridge Builder Physics Lab ➡️</a>
   </nav>
 </main>
 <script src="../../assets/sites-index.js"></script>

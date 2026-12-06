@@ -6,10 +6,10 @@
 <title>The Solar System — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="solar-system">
+<body data-slug="solar-system" data-emoji="🪐" data-title="The Solar System">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🪐 The Solar System</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Our neighbourhood in space</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🧊 Europa, another moon of Jupiter, hides a salty liquid ocean beneath its cracked icy shell holding more than twice as much water as all of Earth&#x27;s oceans!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>Why does the Sun keep shining without burning out quickly?</summary><p>The Sun isn&#x27;t on fire like wood! Deep in its core, crushing gravity smashes hydrogen atoms together into helium in a reaction called nuclear fusion, releasing colossal energy for billions of years.</p></details>
     <details class="reveal"><summary>What are Saturn&#x27;s rings really made of?</summary><p>Not solid hoops! They are billions of chunks of water ice and rocky dust — ranging from tiny sand grains to boulders as big as houses — all orbiting Saturn together.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Diamond Rain on Ice Giants</summary><p>Deep inside Uranus and Neptune, the pressure is so extreme that scientists think carbon atoms get crushed into literal diamonds that rain down toward the core!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Space Is Completely Silent</summary><p>Sound needs air or matter to travel as vibration waves. Because space is a near-vacuum, even an exploding star would make zero sound if you floated nearby.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Tidal Heating on Jupiter&#x27;s Moons</summary><p>On Earth, the Moon&#x27;s gravity pulls our oceans into tides. Around Jupiter, huge gravity pulls on the solid rock of Io and Europa, flexing and kneading them as they travel along slightly oval orbits — generating enough friction heat to power volcanoes on Io and keep an ocean liquid under Europa&#x27;s ice!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Orbital Velocity (Why Satellites Don&#x27;t Fall Down)</summary><p>Satellites in orbit ARE actually falling toward Earth because of gravity! The trick is they move sideways so fast — around 28,000 km/h for the International Space Station — that as they fall, Earth&#x27;s curved surface drops away beneath them at the exact same rate.</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🔭 Animated Solar System Orrery</h2>
     <p style="margin-bottom:10px">Watch all 8 planets orbit the Sun at real relative speeds! Click any planet to highlight its orbit and inspect its stats (inspect 4 planets to earn a ⭐ star!).</p>
     <div class="game-controls" id="orr-planets"></div>
@@ -74,7 +80,7 @@
     <div class="fact" id="orr-info" style="text-align:center"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
-    <a class="nav-pill" href="../game-of-life/index.html">⬅️ 🦠 Conway&#x27;s Game of Life</a>
+    <a class="nav-pill" href="../bridge-builder/index.html">⬅️ 🌉 Bridge Builder Physics Lab</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
     <a class="nav-pill" href="../weather/index.html">⛈️ Weather &amp; Storms ➡️</a>
   </nav>

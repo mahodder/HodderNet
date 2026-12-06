@@ -153,6 +153,8 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "quiz-bank.js"),
             os.path.join(ROOT, "assets", "robot-maze.js"),
             os.path.join(ROOT, "assets", "game-of-life.js"),
+            os.path.join(ROOT, "assets", "chiptune-lab.js"),
+            os.path.join(ROOT, "assets", "bridge-builder.js"),
         ]
         for path in files_to_check:
             with open(path, encoding="utf-8") as fh:

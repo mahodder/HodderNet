@@ -6,10 +6,10 @@
 <title>Chemistry &amp; Atoms — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="chemistry-lab">
+<body data-slug="chemistry-lab" data-emoji="🧪" data-title="Chemistry &amp; Atoms">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🧪 Chemistry &amp; Atoms</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>🧪 Mix atoms, build molecules, unlock matter!</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🌟 Glow sticks shine using &#x27;chemiluminescence&#x27;: snapping the plastic tube breaks a tiny glass vial inside, mixing two liquids that excite dye molecules into glowing brightly for hours without producing heat!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>What is the difference between a physical change and a chemical reaction?</summary><p>In a physical change (like melting ice or dissolving sugar), the molecules stay the same and can usually be reversed. In a chemical reaction (like baking a cake or rusting iron), atoms break old bonds and rearrange into brand-new substances!</p></details>
     <details class="reveal"><summary>Why does slicing an onion make your eyes water?</summary><p>Cutting onion cells lets enzymes react with sulfur compounds to release an airborne gas. When that gas reaches your eyes, it forms a tiny trace of mild acid that triggers tear glands to wash it away!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Covalent vs. Ionic Bonds</summary><p>Atoms bond to fill their outer electron shells. In ionic bonds (like NaCl salt), one atom transfers an electron to another so opposite charges attract. In covalent bonds (like H₂O water), atoms share electrons!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Conservation of Mass</summary><p>In any chemical reaction, atoms are never created or destroyed — they just rearrange into new partners, like taking apart a LEGO model and rebuilding the exact same bricks into something new!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 States of Matter Beyond Solid, Liquid, and Gas</summary><p>Heat a gas high enough and electrons break free from atoms, creating PLASMA — the glowing stuff inside stars, lightning, and neon signs! Cool certain atoms down near absolute zero (-273.15°C) and they merge into a Bose-Einstein Condensate, behaving like one giant quantum super-atom.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Polymer Chains: From Slime to Kevlar</summary><p>Polymers are giant chain molecules built by linking thousands of identical small molecules (monomers) end-to-end. Mixing PVA glue with borate ions cross-links polymer chains into stretchy slime, while tightly aligned polymer chains create bulletproof Kevlar!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🧪 Molecule Maker Lab</h2>
     <p style="margin-bottom:12px">Click atoms to add them to the beaker, then hit <strong>⚗️ React!</strong> Discover 5 real molecules to earn a ⭐ star!</p>
     <div class="game-controls" id="chem-atoms">

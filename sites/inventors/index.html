@@ -6,10 +6,10 @@
 <title>Famous Inventors — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="inventors">
+<body data-slug="inventors" data-emoji="💡" data-title="Famous Inventors">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>💡 Famous Inventors</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ People who changed the world</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🧭 Long before Gutenberg, Chinese inventor Bi Sheng created movable clay type around 1040 CE, and Chinese craftspeople had already invented paper, magnetic compasses, and gunpowder!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,14 +60,14 @@
     <details class="reveal"><summary>How did Stephanie Kwolek discover bulletproof Kevlar?</summary><p>In 1965 she was trying to make lightweight fibres for car tyres. One cloudy liquid mixture looked odd instead of clear, yet when spun into thread it turned out five times stronger than steel by weight!</p></details>
     <details class="reveal"><summary>What did Grace Hopper find inside an early computer in 1947?</summary><p>A real moth trapped in a relay switch! Her team taped it into their logbook as the &#x27;First actual case of bug being found&#x27; — making the word &#x27;debugging&#x27; famous forever.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Ada Lovelace: The First Computer Programmer</summary><p>In 1843 — over 100 years before electronic computers existed — mathematician Ada Lovelace wrote the first algorithm designed for Charles Babbage&#x27;s mechanical Analytical Engine, and predicted computers would one day create music and art!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Marie Curie&#x27;s Two Nobel Prizes</summary><p>Marie Curie discovered the elements polonium and radium and became the first person ever to win TWO Nobel Prizes — in two different sciences (Physics AND Chemistry)!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Biomimicry: Copying Nature&#x27;s Engineers</summary><p>Engineers call nature-inspired design &#x27;biomimicry&#x27;. Japanese engineer Eiji Nakatsu fixed noisy Shinkansen bullet trains by shaping the train&#x27;s nose like a kingfisher&#x27;s beak, which dives into water with almost zero splash!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Frequency Hopping Stops Radio Jamming</summary><p>Hedy Lamarr and composer George Antheil realised that if a transmitter and receiver both jump rapidly across 88 secret radio frequencies in sync — like notes on a player-piano roll — an enemy can&#x27;t block the signal because they don&#x27;t know which channel comes next!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

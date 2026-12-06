@@ -6,10 +6,10 @@
 <title>Bugs &amp; Insects — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="bugs">
+<body data-slug="bugs" data-emoji="🐞" data-title="Bugs &amp; Insects">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🐞 Bugs &amp; Insects</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Six legs, lots of surprises</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦟 Only female mosquitoes bite animals — they need protein from blood to make eggs, while male mosquitoes sip only flower nectar and plant juices!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>How do crickets make their chirping music?</summary><p>Only male crickets chirp! They rub a scraper on one wing against a row of tiny teeth on the other wing, just like running a fingernail along a comb.</p></details>
     <details class="reveal"><summary>How can water striders walk on top of a pond without sinking?</summary><p>Water molecules cling tightly together at the surface like a stretchy skin called surface tension, and water striders have thousands of tiny water-repelling hairs on their feet!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Square-Cube Law (Why Ants Are So Strong)</summary><p>Muscle strength scales with cross-sectional area (width²), while weight scales with volume (width³). Shrinking down to ant-size makes strength-to-weight ratio skyrocket — if an ant were elephant-sized, its legs would collapse!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Tracheal Breathing (Why Insects Can&#x27;t Grow Giant Today)</summary><p>Insects don&#x27;t have lungs or carry oxygen in blood like we do. Instead, tiny holes along their sides called spiracles lead to branching air tubes (tracheae) that deliver oxygen straight to cells — which only works well at small sizes unless Earth&#x27;s air holds much more oxygen, like 300 million years ago!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Complete vs. Incomplete Metamorphosis</summary><p>Butterflies and beetles go through complete metamorphosis (egg, larva, pupa, adult), dissolving most larval tissues into stem cells inside the pupa to rebuild a brand-new body! Grasshoppers and dragonflies skip the pupa stage and shed their exoskeleton repeatedly as growing nymphs.</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

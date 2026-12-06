@@ -6,10 +6,10 @@
 <title>Dinosaurs — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="dinosaurs">
+<body data-slug="dinosaurs" data-emoji="🦖" data-title="Dinosaurs">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🦁 Animals &amp; Nature</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🦖 Dinosaurs</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Stomping through time</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🦶 Dinosaur footprints preserved in mud turned to stone are called trace fossils — and spacing between steps even reveals how fast dinosaurs ran!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,14 +59,14 @@
     <details class="reveal"><summary>What were the plates on Stegosaurus&#x27;s back for?</summary><p>Scientists think the bony plates may have helped Stegosaurus show off to other dinosaurs, look bigger to predators, or even warm up and cool down in the sun!</p></details>
     <details class="reveal"><summary>How do palaeontologists know what colour some dinosaurs were?</summary><p>In rare fossils with preserved feathers, scientists used powerful microscopes to find tiny pigment sacs called melanosomes — revealing ginger stripes on Sinosauropteryx and shiny black feathers on Microraptor!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Stegosaurus vs. T. rex Time Gap</summary><p>Stegosaurus lived about 150 million years ago, and T. rex lived about 66 million years ago — which means T. rex lived closer in time to US than to Stegosaurus!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Iridium Clues in the Rock</summary><p>Scientists proved an asteroid ended the dinosaur era by finding a thin worldwide layer of iridium — a rare metal that is super common in asteroids!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Fossilisation Actually Works (Permineralisation)</summary><p>Bones don&#x27;t stay original bone forever! When a dinosaur is buried quickly in mud or silt, mineral-rich groundwater slowly seeps into microscopic pores in the bone, replacing organic tissue molecule by molecule until the fossil turns completely into rock.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Warm-Blooded or Cold-Blooded? (Mesothermy)</summary><p>For decades people pictured dinosaurs as sluggish cold-blooded lizards. Today, bone growth rings and chemical clues suggest many dinosaurs were &#x27;mesotherms&#x27; — able to generate internal heat like tuna or leatherback turtles, letting them stay active and grow fast!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

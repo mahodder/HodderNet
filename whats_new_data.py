@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="chiptune-bridge-trophies-v2",
+        date="2026-12-06",
+        emoji="🎹",
+        title="8-Bit Chiptune Sequencer, Bridge Builder Lab, 12 Trophies & Jump-to-Lab!",
+        summary="Compose retro game beats, build & stress-test real truss bridges, unlock 4 bonus avatars across 12 trophies, resume your last site in 1 click, and jump straight to any Interactive Lab!",
+        link="sites/chiptune-synth/index.html",
+        link_label="Play Chiptune Sequencer →",
+    ),
+    dict(
         id="calm-portal-ux-cleanup",
         date="2026-12-06",
         emoji="✨",

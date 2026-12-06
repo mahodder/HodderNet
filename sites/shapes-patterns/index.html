@@ -6,10 +6,10 @@
 <title>Shapes &amp; Patterns — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="shapes-patterns">
+<body data-slug="shapes-patterns" data-emoji="🔷" data-title="Shapes &amp; Patterns">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔢 Math &amp; Logic Games</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🔷 Shapes &amp; Patterns</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Geometry hiding everywhere</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">💎 For any solid shape with flat faces (like a cube, pyramid, or soccer-ball polyhedron), Euler&#x27;s formula always hits the same magic number: Vertices − Edges + Faces = 2!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,13 +60,13 @@
     <details class="reveal"><summary>Why are manhole covers usually round instead of square?</summary><p>A circle has the exact same width in every direction, so a round lid can NEVER fall diagonally down into its own hole — unlike a square lid!</p></details>
     <details class="reveal"><summary>How many Platonic solids exist in geometry?</summary><p>Only five! They are the tetrahedron (4 triangles), cube (6 squares), octahedron (8 triangles), dodecahedron (12 pentagons), and icosahedron (20 triangles) — ancient Greeks proved no sixth regular 3D solid can exist.</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Honeycomb Conjecture Proof</summary><p>Mathematician Thomas Hales finally proved in 1999 what bees knew for millions of years: a regular hexagonal grid divides a flat plane into equal areas using the absolute MINIMUM total perimeter of wax!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Penrose Tilings: Patterns That Never Repeat</summary><p>In the 1970s, mathematician Roger Penrose discovered pairs of tile shapes (&#x27;kites&#x27; and &#x27;darts&#x27;) that cover an infinite floor with zero gaps — yet the pattern NEVER repeats itself identically anywhere, unlike ordinary wallpaper!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Euler&#x27;s Formula (V − E + F = 2) Check</summary><p>Test a cube: 8 corners (Vertices) − 12 edges + 6 faces = 2. Test a square pyramid: 5 corners − 8 edges + 5 faces = 2! Leonhard Euler proved this holds true for every convex polyhedron.</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

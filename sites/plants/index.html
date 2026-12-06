@@ -6,10 +6,10 @@
 <title>Plants &amp; Growing — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="plants">
+<body data-slug="plants" data-emoji="🌱" data-title="Plants &amp; Growing">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🌱 Plants &amp; Growing</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Quiet wonders that grow</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🌲 Giant sequoia trees have thick, spongy bark up to 60 centimetres thick that resists wildfires, and some cones even rely on fire&#x27;s heat to pop open and release seeds!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,13 +59,13 @@
     <details class="reveal"><summary>How does water climb all the way to the top of a 100-metre redwood tree?</summary><p>There&#x27;s no pump at the roots! As water evaporates from tiny pores in the leaves, water molecules cling to each other and pull upward in an unbroken chain through microscopic tubes called xylem.</p></details>
     <details class="reveal"><summary>Why do dandelions turn from yellow flowers into fluffy white puffballs?</summary><p>Each fluffy parachute carries a single seed. When wind catches the bristles, the seed swirls and glides for long distances to find fresh soil away from its parent!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Wood Wide Web</summary><p>Underground forests are wired together by vast networks of mycorrhizal fungi connecting tree roots — mother trees actually pump extra carbon sugars to shaded baby seedlings through this fungal internet!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Stomata &amp; Transpiration (Microscopic Leaf Doors)</summary><p>On the underside of leaves sit thousands of tiny pores called stomata, each controlled by two guard cells. Plants open them to take in carbon dioxide for photosynthesis while releasing water vapour — and snap them shut during droughts so the plant doesn&#x27;t dry out!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Plants Look Green (Chlorophyll&#x27;s Light Spectrum)</summary><p>Sunlight mixes every rainbow colour together. Chlorophyll molecules inside plant cells absorb red and blue wavelengths to power sugar-making, while reflecting green light right back to our eyes — making forests look lush green!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

@@ -6,10 +6,10 @@
 <title>World Flags Quiz — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="world-flags">
+<body data-slug="world-flags" data-emoji="🚩" data-title="World Flags Quiz">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🏛️ History &amp; World</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>🚩 World Flags Quiz</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ Every flag has a story</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🇧🇹 Bhutan&#x27;s bright yellow-and-orange flag features Druk, the &#x27;Thunder Dragon&#x27;, gripping precious jewels in its claws to stand for the nation&#x27;s wealth and protection.</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -54,13 +60,13 @@
     <details class="reveal"><summary>Why do the Nordic countries all share a sideways cross?</summary><p>Denmark, Sweden, Norway, Finland, and Iceland all use the &#x27;Nordic cross&#x27; — shifted toward the flagpole — inspired by Denmark&#x27;s medieval Dannebrog flag.</p></details>
     <details class="reveal"><summary>What did flying a flag upside down mean at sea?</summary><p>Historically, hoisting a national flag upside down on a ship or fort was an urgent distress signal meaning &#x27;We are in danger and need help!&#x27;</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 Why Almost No Flags Use Purple</summary><p>Until 1856, purple dye (&#x27;Tyrian purple&#x27;) had to be extracted from tens of thousands of tiny Mediterranean sea snails — making it more expensive than gold! Only two national flags (Dominica and Nicaragua) include purple today.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Five Rules of Great Flag Design</summary><p>Vexillologists follow five classic principles for memorable flags: keep it simple enough a child can draw it from memory, use meaningful symbols, stick to 2 or 3 basic colours, avoid tiny text or complex seals, and make it distinct from other flags.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Flag Colours Stay Visible From Far Away</summary><p>In traditional heraldry, the &#x27;Rule of Tincture&#x27; avoids placing dark colours (red, blue, green) directly on other dark colours, or light &#x27;metals&#x27; (white, yellow) on each other — high contrast lets sailors recognise a flag miles across smoky water!</p></details>
   </section>
-  <section class="card">
+  <section id="sec-lab" class="card">
     <h2>🚩 Endless 32-Flag World Challenge</h2>
     <p style="margin-bottom:10px">Guess which country belongs to each flag! Get <strong>8 right</strong> to earn a ⭐ star!</p>
     <div id="flag-emoji" style="font-size:4.5rem;text-align:center;line-height:1.2;margin:8px 0"></div>

@@ -6,10 +6,10 @@
 <title>The Five Senses — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body data-slug="five-senses">
+<body data-slug="five-senses" data-emoji="👁️" data-title="The Five Senses">
 <header class="site-header">
   <div class="site-header-top">
-    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <a class="back-home" href="../../index.html">🏠 Home</a>
     <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
@@ -23,7 +23,13 @@
   <h1>👁️ The Five Senses</h1>
 </header>
 <main class="container">
-  <section class="card">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
+  </nav>
+  <section class="card" id="sec-facts">
     <div class="card-head">
       <h2>✨ How your body explores the world</h2>
       <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
@@ -42,7 +48,7 @@
       <div class="fact">🌶️ Spicy chillies feel &#x27;hot&#x27; and mint feels &#x27;cool&#x27; because chemicals inside them trigger temperature and pain receptors on your tongue rather than taste buds!</div>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="sec-reveals">
     <div class="card-head">
       <h2>🤔 Click to reveal a fun fact!</h2>
       <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
@@ -53,12 +59,12 @@
     <details class="reveal"><summary>Why does food taste bland when you have a stuffy nose?</summary><p>Because &#x27;flavour&#x27; is teamwork between your tongue and your nose! As you chew, food aromas drift up the back of your throat into your nose — when mucus blocks that path, only basic tongue tastes remain.</p></details>
     <details class="reveal"><summary>Why do your ears &#x27;pop&#x27; on an aeroplane or mountain drive?</summary><p>Air pressure outside drops as you climb higher, while air stays trapped behind your eardrum. Swallowing or yawning opens a tiny airway from your throat to equalise the pressure!</p></details>
   </section>
-  <section class="card card-deep">
+  <section class="card card-deep" id="sec-deep">
     <h2>🚀 Genius Deep Dive</h2>
     <details class="reveal deep-reveal"><summary>🧠 The Cochlea: Turning Vibrations Into Brain Signals</summary><p>Sound waves vibrate your eardrum, moving the three tiny ear bones to tap a fluid-filled spiral tube called the cochlea. Inside, microscopic hair cells bend at different spots depending on pitch — high notes near the entrance, low notes deep at the tip — firing electrical messages to your brain!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Two-Point Discrimination &amp; Your Brain&#x27;s Sensory Map</summary><p>Your brain gives way more processing space to your fingertips, lips, and tongue than to your back or legs. Because touch sensors on your back sit centimetres apart while fingertip sensors sit millimetres apart, your fingers feel two close pencil tips where your back feels only one!</p></details>
   </section>
-  <section class="card">
+  <section class="card" id="sec-lab">
     <h2>🎮 Quiz time!</h2>
     <div data-quiz>
         <div class="quiz-item">

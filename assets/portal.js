@@ -220,13 +220,19 @@
         { label: "🔐 Codebreaker", ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
         { label: "🧱 Builder", ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
         { label: "🌌 Space Ace", ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
+        { label: "🤖 Maze Coder", ok: data.stars.indexOf("robot-maze") !== -1 || data.visited.indexOf("robot-maze") !== -1 },
+        { label: "🦠 Life Architect", ok: data.stars.indexOf("game-of-life") !== -1 || data.visited.indexOf("game-of-life") !== -1 },
+        { label: "🎹 Chiptune DJ", ok: data.stars.indexOf("chiptune-synth") !== -1 || data.visited.indexOf("chiptune-synth") !== -1 },
+        { label: "🌉 Bridge Engineer", ok: data.stars.indexOf("bridge-builder") !== -1 || data.visited.indexOf("bridge-builder") !== -1 },
+        { label: "💛 Brain Explorer", ok: data.visited.indexOf("amazing-brains") !== -1 || data.visited.indexOf("sensory-superpowers") !== -1 || data.visited.indexOf("friendship-decoder") !== -1 },
+        { label: "🌍 World Navigator", ok: data.visited.indexOf("world-explorer") !== -1 || data.stars.indexOf("world-flags") !== -1 },
         { label: "🎲 Fact Hunter", ok: factsSeen >= 10 },
-        { label: "⭐ Star Collector", ok: stars >= 5 },
         { label: "👑 Master Detective", ok: huntDone }
       ];
 
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
       var unlockedCount = trophies.filter(function (tr) { return tr.ok; }).length;
+      window.HODDERNET_TROPHIES_UNLOCKED = unlockedCount;
       var shelf = trophies.map(function (tr) {
         return '<span class="trophy-pill' + (tr.ok ? '' : ' locked') + '">' + tr.label + '</span>';
       }).join("");
@@ -311,6 +317,25 @@
       });
     }
     renderProgress();
+
+    /* ---------- 1-Click Recently Visited Quick-Resume ---------- */
+    var resumeBtn = document.getElementById("resume-last-btn");
+    if (resumeBtn) {
+      try {
+        var last = JSON.parse(localStorage.getItem("hoddernet-last-site") || "null");
+        if (last && last.slug) {
+          var exists = tiles.some(function (t) { return t.dataset.slug === last.slug; });
+          if (exists) {
+            var shortTitle = String(last.title || last.slug);
+            if (shortTitle.length > 20) shortTitle = shortTitle.slice(0, 19) + "…";
+            resumeBtn.href = "sites/" + last.slug + "/index.html";
+            resumeBtn.textContent = "⏪ " + (last.emoji || "✨") + " " + shortTitle;
+            resumeBtn.title = "Pick up where you left off: " + (last.title || last.slug);
+            resumeBtn.hidden = false;
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
   })();
 
   /* ---------- Daily 3-Mission Quest Card (collapsible 1-line bar) ---------- */
@@ -1584,7 +1609,20 @@
     var printBtn = document.getElementById("prof-cert-btn");
     if (!form || !picker) return;
 
-    var avatars = ["🧑‍🚀", "🧪", "🧱", "⛏️", "🤖", "🦖", "🧙‍♂️", "🦊"];
+    var avatars = [
+      { icon: "🧑‍🚀", req: 0 },
+      { icon: "🧪", req: 0 },
+      { icon: "🧱", req: 0 },
+      { icon: "⛏️", req: 0 },
+      { icon: "🤖", req: 0 },
+      { icon: "🦖", req: 0 },
+      { icon: "🧙‍♂️", req: 0 },
+      { icon: "🦊", req: 0 },
+      { icon: "⚡", req: 3 },
+      { icon: "🛸", req: 6 },
+      { icon: "🐉", req: 9 },
+      { icon: "👑", req: 12 }
+    ];
     var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
     try {
       var saved = JSON.parse(localStorage.getItem(PROF_KEY));
@@ -1634,18 +1672,30 @@
         '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
     }
 
-    avatars.forEach(function (av) {
+    var unlockedTrophies = Number(window.HODDERNET_TROPHIES_UNLOCKED || 0);
+    avatars.forEach(function (avObj) {
+      var av = avObj.icon;
+      var locked = unlockedTrophies < avObj.req;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "game-pill" + (av === prof.avatar ? " active" : "");
-      b.style.fontSize = "1.3rem";
-      b.textContent = av;
-      b.addEventListener("click", function () {
-        prof.avatar = av;
-        picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
-        b.classList.add("active");
-        renderProfile();
-      });
+      b.style.fontSize = "1.25rem";
+      b.disabled = locked;
+      if (locked) {
+        b.style.opacity = "0.45";
+        b.style.cursor = "not-allowed";
+        b.textContent = "🔒" + av;
+        b.title = "Unlock at " + avObj.req + " trophies! (Currently " + unlockedTrophies + "/12)";
+      } else {
+        b.textContent = av;
+        b.title = avObj.req > 0 ? "Unlocked bonus avatar!" : "Choose avatar";
+        b.addEventListener("click", function () {
+          prof.avatar = av;
+          picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderProfile();
+        });
+      }
       picker.appendChild(b);
     });
 
@@ -1912,7 +1962,20 @@
     var printBtn = document.getElementById("prof-cert-btn");
     if (!form || !picker) return;
 
-    var avatars = ["🧑‍🚀", "🧪", "🧱", "⛏️", "🤖", "🦖", "🧙‍♂️", "🦊"];
+    var avatars = [
+      { icon: "🧑‍🚀", req: 0 },
+      { icon: "🧪", req: 0 },
+      { icon: "🧱", req: 0 },
+      { icon: "⛏️", req: 0 },
+      { icon: "🤖", req: 0 },
+      { icon: "🦖", req: 0 },
+      { icon: "🧙‍♂️", req: 0 },
+      { icon: "🦊", req: 0 },
+      { icon: "⚡", req: 3 },
+      { icon: "🛸", req: 6 },
+      { icon: "🐉", req: 9 },
+      { icon: "👑", req: 12 }
+    ];
     var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
     try {
       var saved = JSON.parse(localStorage.getItem(PROF_KEY));
@@ -1962,18 +2025,30 @@
         '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
     }
 
-    avatars.forEach(function (av) {
+    var unlockedTrophies = Number(window.HODDERNET_TROPHIES_UNLOCKED || 0);
+    avatars.forEach(function (avObj) {
+      var av = avObj.icon;
+      var locked = unlockedTrophies < avObj.req;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "game-pill" + (av === prof.avatar ? " active" : "");
-      b.style.fontSize = "1.3rem";
-      b.textContent = av;
-      b.addEventListener("click", function () {
-        prof.avatar = av;
-        picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
-        b.classList.add("active");
-        renderProfile();
-      });
+      b.style.fontSize = "1.25rem";
+      b.disabled = locked;
+      if (locked) {
+        b.style.opacity = "0.45";
+        b.style.cursor = "not-allowed";
+        b.textContent = "🔒" + av;
+        b.title = "Unlock at " + avObj.req + " trophies! (Currently " + unlockedTrophies + "/12)";
+      } else {
+        b.textContent = av;
+        b.title = avObj.req > 0 ? "Unlocked bonus avatar!" : "Choose avatar";
+        b.addEventListener("click", function () {
+          prof.avatar = av;
+          picker.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderProfile();
+        });
+      }
       picker.appendChild(b);
     });
 

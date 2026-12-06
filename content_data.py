@@ -4659,3 +4659,123 @@ SITES.append(dict(
         js=""
     ),
 ))
+
+# 77. 8-Bit Chiptune Beat & Melody Sequencer
+SITES.append(dict(
+    slug="chiptune-synth",
+    emoji="🎹",
+    title="8-Bit Chiptune Sequencer",
+    category="fun",
+    tags="music chiptune 8bit retro synth sequencer beats melody sound waves video game audio",
+    intro_emoji="🎵",
+    intro_title="How Retro Video Games Made Music With Math!",
+    facts=[
+        "🎮 Classic 1980s consoles like the NES and Game Boy did NOT play recorded MP3 files — they had tiny sound chips that generated math waveforms in real time!",
+        "📈 A Square Wave jumps sharply between high and low voltage, giving classic retro games their punchy, buzzing lead melody sound!",
+        "🔺 A Triangle Wave ramps smoothly up and down like zig-zag mountains, creating a warm, hollow bass sound without needing much memory!",
+        "⚡ A Sawtooth Wave climbs steadily and drops like a cliff — synthesizers love it for bright, futuristic sci-fi leads!",
+        "🎹 Our sequencer uses a Pentatonic Scale (5 notes per octave: C, D, E, G, A), which is why almost ANY combination of squares you tap sounds musical!",
+        "⏱️ BPM stands for Beats Per Minute — 120 BPM means exactly 2 beats per second, the sweet spot for upbeat video game levels!",
+        "🥁 Early game composers invented drum sounds out of pure white noise (random static bursts) for hi-hats and rapid pitch drops for kick drums!",
+        "💾 The entire iconic Super Mario Bros. overworld theme took less than 2 kilobytes of data — smaller than a single tiny emoji image today!",
+        "🌊 Sound is really just air pressure vibrating back and forth — 440 vibrations per second (440 Hz) is the musical note A4!",
+        "🔁 A 16-step loop divides one musical measure into 16 equal slices (sixteenth notes), letting you build catchy rhythms fast!",
+    ],
+    reveals=[
+        ("Why does a pentatonic scale almost never sound 'wrong'?", "Because it skips the two half-step notes that clash sharply with other notes — musicians across the entire world have used pentatonic scales for thousands of years!"),
+        ("How does your browser make sound with zero audio files?", "Using the built-in Web Audio API! It creates virtual oscillators that calculate sine, square, triangle, and sawtooth waves mathematically 44,100 times per second!"),
+        ("What makes a Kick drum sound 'punchy'?", "A kick drum starts at a medium pitch (~145 Hz) and drops super fast down to a deep bass (~42 Hz) in just a tenth of a second!"),
+        ("Why did old game music have only 3 or 4 channels?", "Because each sound channel needed its own physical transistor circuit on the console's silicon chip — composers had to be genius problem-solvers to make 4 channels sound like a full orchestra!"),
+        ("What happens when you double a note's frequency (Hz)?", "You jump up by exactly ONE OCTAVE — for example, C4 is 261.6 Hz and C5 is 523.3 Hz!"),
+    ],
+    deep_dive=[
+        ("Fourier's Secret Behind Wave Shapes", "Mathematician Joseph Fourier proved that ANY repeating wave — like a Square or Sawtooth wave — is actually built by stacking invisible pure Sine waves (called harmonics) on top of each other! Square waves contain only odd harmonics (1×, 3×, 5× frequency), which gives them their hollow, clarinet-like retro buzz."),
+        ("How Digital Audio Samples Sound", "Your computer speaker moves smoothly, so to turn math into sound, it calculates the wave height 44,100 or 48,000 times every single second (the sample rate). According to the Nyquist Theorem, that's fast enough to reproduce every frequency up to 22,050 Hz — right above the highest pitch human ears can hear!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎹 Interactive 8-Bit Chiptune Sequencer</h2>
+    <p style="margin-bottom:10px">Tap squares to compose your own 16-step retro game soundtrack, switch waveforms, or try a preset — hit <strong>▶️ Play Loop</strong> with 6+ notes to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="chip-play">▶️ Play Loop</button>
+      <button class="mini-btn" type="button" id="chip-rand">🎲 Random Groove</button>
+      <button class="mini-btn" type="button" id="chip-clear">🧹 Clear</button>
+      <select id="chip-wave" class="mini-select" aria-label="Waveform">
+        <option value="square">📈 Square (NES)</option>
+        <option value="triangle">🔺 Triangle (Soft)</option>
+        <option value="sawtooth">⚡ Sawtooth (Synth)</option>
+      </select>
+      <label style="font-weight:bold;font-size:0.9rem">⏱️ <span id="chip-bpm-out">120 BPM</span> <input id="chip-bpm" type="range" min="80" max="165" value="120" style="width:90px"></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" type="button" data-chip-preset="chill">⛏️ Chill Blocks</button>
+      <button class="game-pill" type="button" data-chip-preset="boss">👾 8-Bit Boss</button>
+      <button class="game-pill" type="button" data-chip-preset="space">🚀 Space Pulse</button>
+    </div>
+    <div id="chip-grid" class="chip-grid"></div>
+    <div class="quiz-score" id="chip-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+    <script src="../../assets/chiptune-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+# 78. Bridge Builder Physics Lab
+SITES.append(dict(
+    slug="bridge-builder",
+    emoji="🌉",
+    title="Bridge Builder Physics Lab",
+    category="builders",
+    tags="bridge engineering truss triangles physics forces tension compression lego architecture building",
+    intro_emoji="🏗️",
+    intro_title="Why Triangles Are the Strongest Shape on Earth!",
+    facts=[
+        "🔺 A triangle is the ONLY simple polygon that CANNOT change its shape without bending or breaking one of its sides — that's why bridges, cranes, and the Eiffel Tower are packed with triangles!",
+        "🟦 A rectangle or square collapses sideways into a diamond when pushed from the corner — adding just ONE diagonal brace turns it into two rock-solid triangles!",
+        "↔️ Every beam in a bridge experiences either TENSION (being pulled/stretched apart) or COMPRESSION (being squeezed together)!",
+        "🌉 A Warren Truss uses a row of equilateral triangles that alternate up and down, spreading heavy truck weight evenly all the way to the solid cliffs on both ends!",
+        "🏛️ Ancient Roman stone arch bridges work almost purely in compression — the keystone at the very top locks all the stones tighter the heavier the load gets!",
+        "🕷️ Suspension bridges like the Golden Gate Bridge hang their road deck from giant steel cables that are stretched under colossal tension!",
+        "⚙️ Real structural engineers use a 'Factor of Safety' — they build bridges strong enough to hold 3 to 5 times the heaviest traffic that will ever cross them!",
+        "💨 Wind can be even trickier than weight: engineers test bridge models in wind tunnels so gusts can't make the deck bounce in rhythm (resonance)!",
+        "🧱 LEGO Technic builders use the exact same triangle bracing rules — a flat beam bends easily, while a triangulated truss stays rigid!",
+        "🪨 The two red anchor dots on the cliffs are called ABUTMENTS — they transfer the entire weight of the bridge and truck safely into solid bedrock!",
+    ],
+    reveals=[
+        ("Why does a flat road with no supports snap in our simulator?", "Because downward weight in the middle pulls the middle joints down, creating huge sideways stretching force on the flat beams with nothing above to redirect that load to the cliffs!"),
+        ("What does green, yellow, and red mean when the truck crosses?", "It's a live stress map! Green means low stress, yellow means the beam is working hard, and red means it's right at its breaking point!"),
+        ("Why is Steel more expensive than Wood/Road?", "Steel handles far more tension and compression before snapping, so smart engineers use Road only where the truck drives and Steel trusses where forces are highest!"),
+        ("What is the world's longest suspension bridge?", "The 1915 Çanakkale Bridge in Türkiye, whose main central span stretches an astonishing 2,023 meters (over 1.25 miles) between two towers!"),
+        ("How do engineers know if a bridge will hold before building it?", "They run computer physics simulations — just like the Verlet truss solver running right here in your browser!"),
+    ],
+    deep_dive=[
+        ("Tension vs. Compression in a Truss", "When a heavy truck rolls across the middle of a Warren Truss, the bottom road deck is pulled outward in TENSION while the top horizontal beam is squeezed inward in COMPRESSION. The diagonal braces alternate between tension and compression, channeling the downward weight smoothly into the rocky cliff abutments!"),
+        ("Why Triangles Are Statically Determinate", "By Euclid's Side-Side-Side (SSS) theorem in geometry, once you fix the lengths of a triangle's three sides, its three angles are mathematically locked forever. That geometric theorem is literally the reason real steel bridges, radio towers, and spacecraft frames don't fold up under gravity!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌉 Interactive Bridge Builder Physics Lab</h2>
+    <p style="margin-bottom:10px">Tap two dots to connect them with a beam! Add <strong>🏗️ Steel Triangles</strong> to brace the road deck, then hit <strong>🚚 Test Truck!</strong> Cross safely to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-br-lvl="0">1️⃣ Creek</button>
+      <button class="game-pill" type="button" data-br-lvl="1">2️⃣ Canyon</button>
+      <button class="game-pill" type="button" data-br-lvl="2">3️⃣ Mega Hauler</button>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-br-mat="road">🪵 Road ($20)</button>
+      <button class="game-pill" type="button" data-br-mat="steel">🏗️ Steel ($35)</button>
+      <button class="game-pill" type="button" data-br-mat="erase">🗑️ Erase</button>
+      <button class="surprise-btn" type="button" id="br-test">🚚 Test Truck!</button>
+      <button class="mini-btn" type="button" id="br-hint">💡 Truss Hint</button>
+      <button class="mini-btn" type="button" id="br-clear">🔄 Reset</button>
+    </div>
+    <div id="br-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="bridge-canvas" width="620" height="340" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer;touch-action:none"></canvas>
+    </div>
+    <div class="quiz-score" id="br-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/bridge-builder.js"></script>
+  </section>''',
+        js=""
+    ),
+))

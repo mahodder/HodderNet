@@ -441,8 +441,13 @@
       var totalCount = card.querySelectorAll(".wn-item").length;
       toggleBtn.addEventListener("click", function () {
         expanded = !expanded;
+        toggleBtn.dataset.expanded = expanded ? "1" : "0";
         card.querySelectorAll(".wn-extra").forEach(function (el) { el.hidden = !expanded; });
-        toggleBtn.textContent = expanded ? "🔼 Show Latest 3" : "📜 All Updates (" + totalCount + ")";
+        if (isFr()) {
+          toggleBtn.textContent = expanded ? (frUi().wn_latest || "🔼 Afficher les 3 dernières") : (frUi().wn_all || "📜 Toutes les nouveautés ({n})").replace("{n}", totalCount);
+        } else {
+          toggleBtn.textContent = expanded ? "🔼 Show Latest 3" : "📜 All Updates (" + totalCount + ")";
+        }
         markSeen();
       });
     }

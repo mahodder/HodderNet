@@ -144,6 +144,16 @@
       }
       if (pill) pill.textContent = isFr ? "NOUVEAU !" : "NEW!";
     }
+    var wnToggle = document.getElementById("wn-toggle");
+    if (wnToggle) {
+      var wnTotal = document.querySelectorAll("#whats-new-card .wn-item").length;
+      var wnOpen = wnToggle.dataset.expanded === "1";
+      if (isFr) {
+        wnToggle.textContent = wnOpen ? ui.wn_latest : ui.wn_all.replace("{n}", wnTotal);
+      } else {
+        wnToggle.textContent = wnOpen ? "🔼 Show Latest 3" : "📜 All Updates (" + wnTotal + ")";
+      }
+    }
     var wnFr = fr.whatsNew || {};
     document.querySelectorAll("#whats-new-card .wn-item[data-wn-id]").forEach(function (row) {
       var item = wnFr[row.dataset.wnId];

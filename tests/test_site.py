@@ -230,6 +230,8 @@ class TestHodderNet(unittest.TestCase):
             self.assertEqual(len(fr.get("deep_dive", [])), len(site.get("deep_dive", [])), f"{slug}: fr-CA deep_dive count mismatch")
             self.assertEqual(len(fr.get("quiz", [])), len(site.get("quiz", [])), f"{slug}: fr-CA quiz count mismatch")
         self.assertEqual(len(i18n_fr.ELEMENTS_FR), 118, "All 118 elements must have fr-CA translations")
+        for item in whats_new_data.WHATS_NEW:
+            self.assertIn(item["id"], i18n_fr.WHATS_NEW_FR, f"Missing fr-CA What's New entry for '{item['id']}'")
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "i18n-fr.js")))
 
     def test_fact_machine_data_integrity(self):

@@ -197,4 +197,29 @@ WHATS_NEW_FR = {
         "summary": "Viens jeter un coup d'œil ici pour découvrir instantanément les nouveaux mini-sites, jeux et améliorations !",
         "link_label": "",
     },
+    "all-71-sites-content-bump": {
+        "title": "Méga ajout de contenu sur tous les 71 sites !",
+        "summary": "Chaque mini-site compte maintenant 10 à 12 faits, 5 à 7 révélations et 2 à 4 Plongées géniales — plus 231 questions pour le Défi jeu-questionnaire !",
+        "link_label": "Jouer au Défi →",
+    },
+    "robot-maze-v2": {
+        "title": "Labyrinthe robot codeur v2.0 (12 niveaux + F1 + Créateur !)",
+        "summary": "Programme des fonctions F1 réutilisables, des boucles 2×–4×, des capteurs SI, des clés, des portails et de la glace — ou crée et partage tes propres labyrinthes !",
+        "link_label": "Lancer le Robot →",
+    },
+    "v2-profile-arcade-sims": {
+        "title": "HodderNet v2.0 : Simulateurs de physique, arcade logique et profil !",
+        "summary": "Ajout de la Chambre des états de la matière, du Simulateur d'orbite de fusée, du Démineur, de 2048, de la Tour de Hanoï, de la Carte du monde et des Certificats imprimables !",
+        "link_label": "Lancer la fusée →",
+    },
+    "periodic-118-scavenger": {
+        "title": "Les 118 éléments + Constructeur d'atomes + Chasse au trésor !",
+        "summary": "Explore le vrai Tableau périodique à 18 colonnes, construis des atomes de Bohr, résous 10 indices de la Chasse au trésor et équilibre des équations chimiques !",
+        "link_label": "Ouvrir le Tableau périodique →",
+    },
+    "codebreaker-23-facts-1216": {
+        "title": "Académie des codes (23 missions) et 1 216 faits étonnants !",
+        "summary": "Décrypte le binaire ASCII, le chiffre de Vigenère, le code Morse et César, et explore plus de 1 200 faits sur les sciences, l'histoire, LEGO et Minecraft !",
+        "link_label": "Ouvrir l'Académie des codes →",
+    },
 }

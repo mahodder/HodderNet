@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (cache-first for offline PWA support) */
-var CACHE_NAME = "hoddernet-offline-v7";
+var CACHE_NAME = "hoddernet-offline-v8";
 var CORE_ASSETS = [
   "./",
   "./index.html",

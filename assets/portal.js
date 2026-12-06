@@ -184,6 +184,7 @@
     ["tool-periodic", "modal-periodic"],
     ["tool-blocks", "modal-blocks"],
     ["tool-fact", "modal-fact"],
+    ["tool-morse", "modal-morse"],
     ["tool-timer", "modal-timer"],
     ["tool-calc", "modal-calc"],
     ["tool-msg", "modal-msg"],
@@ -442,159 +443,16 @@
     drawBoard();
   })();
 
-  /* ---------- TOOL 3: Wild Fact Machine (126 facts + category filter + non-repeating deck) ---------- */
+  /* ---------- TOOL 3: Wild Fact Machine (powered by assets/facts-data.js + category filter + search) ---------- */
   (function () {
     var box = document.getElementById("fact-machine-box");
     var nextBtn = document.getElementById("fact-next-btn");
     var catBar = document.getElementById("fact-cat-bar");
     var counterEl = document.getElementById("fact-counter");
+    var searchEl = document.getElementById("fact-search");
     if (!box || !nextBtn) return;
 
-    var facts = [
-      /* --- Original 26 --- */
-      ["⚛️ Chemistry", "Gallium melts at 29.8°C — you can literally melt a solid gallium spoon in the palm of your hand!"],
-      ["🧱 LEGO", "Six 2×4 LEGO bricks can be snapped together in 915,103,765 different combinations!"],
-      ["⛏️ Minecraft", "A Minecraft Java world is 60,000 × 60,000 km — about 7 times the entire surface area of planet Earth!"],
-      ["🏛️ History", "Cleopatra lived closer in time to the invention of the iPhone than to the building of the Great Pyramid!"],
-      ["🌌 Space", "A single teaspoon of neutron star matter would weigh about a BILLION tonnes — heavier than Mount Everest!"],
-      ["⚛️ Chemistry", "Pure sodium explodes in water and chlorine is a toxic gas, yet bonded together (NaCl) they're ordinary table salt!"],
-      ["🦕 Science", "T. rex lived closer in time to humans today than to Stegosaurus!"],
-      ["🏛️ History", "Oxford University was already teaching students over 300 years BEFORE the Aztec Empire began!"],
-      ["🧱 LEGO", "LEGO bricks from 1958 still snap onto brand-new bricks because moulds are accurate to 0.002 millimetres!"],
-      ["⚡ Tech & Codes", "Every single logic gate in a computer (AND, OR, XOR, NOT) can be built using ONLY NAND gates!"],
-      ["🌌 Space", "Deep inside Uranus and Neptune, extreme pressure may crush carbon into literal diamond rain!"],
-      ["⚛️ Chemistry", "Liquid helium cooled near absolute zero becomes a zero-friction superfluid that climbs up glass walls!"],
-      ["🦕 Science", "Sharks have existed for ~450 million years — older than trees AND older than Saturn's rings!"],
-      ["🏛️ History", "The Bluetooth wireless symbol is made from two Viking runes — the initials of King Harald Bluetooth!"],
-      ["⚛️ Chemistry", "Bismuth metal cools into rainbow-coloured spiral 'hopper crystals' that look like tiny sci-fi pyramids!"],
-      ["⛏️ Minecraft", "The Creeper was created by accident in 2009 when Notch swapped a pig's height and length in code!"],
-      ["🌌 Space", "Because of Einstein's General Relativity, time ticks slightly faster on top of Mount Everest than at sea level!"],
-      ["🏛️ History", "In 240 BCE, Eratosthenes measured Earth's circumference using two sticks and shadows — within ~2% of the true size!"],
-      ["🧱 LEGO", "NASA's Juno spacecraft carried three custom aluminium LEGO minifigures all the way to Jupiter!"],
-      ["🦕 Science", "An average puffy white cumulus cloud weighs around 500,000 kg — about the weight of 100 elephants!"],
-      ["⚛️ Chemistry", "Gold atoms on Earth weren't made inside normal stars — they were forged in violent collisions of neutron stars!"],
-      ["🏛️ History", "Real honey practically never spoils — 3,000-year-old honey found in Egyptian tombs was still edible!"],
-      ["🦕 Science", "Earth has about 3 TRILLION trees — roughly 10 times more trees than stars in our Milky Way galaxy!"],
-      ["⚡ Tech & Codes", "The World War II Enigma machine had over 158 quintillion possible settings, changed every midnight!"],
-      ["⚛️ Chemistry", "Atoms are more than 99.9999999% empty space — held apart by electromagnetic forces!"],
-      ["🦕 Science", "If you could fold a sheet of paper in half 42 times, it would reach all the way to the Moon!"],
-
-      /* --- +100 BRAND-NEW FACTS --- */
-      /* Chemistry (+20) */
-      ["⚛️ Chemistry", "Only one letter in the entire English alphabet never appears anywhere on the Periodic Table: the letter J!"],
-      ["⚛️ Chemistry", "Liquid oxygen isn't clear like air — it's actually a gorgeous pale sky-blue colour AND it's magnetic!"],
-      ["⚛️ Chemistry", "Before 1886, aluminium was so hard to extract that it was MORE expensive than gold — Napoleon III served VIP guests on aluminium plates!"],
-      ["⚛️ Chemistry", "Helium was discovered on the SUN (in 1868) 27 years before anyone ever found it on Earth — that's why it's named after Helios, the Greek sun god!"],
-      ["⚛️ Chemistry", "Glass is not a slow-flowing liquid — medieval church windows are thicker at the bottom simply because glassmakers set the heavier edge down!"],
-      ["⚛️ Chemistry", "Diamond and pencil graphite are both 100% pure carbon — the ONLY difference is how their atoms are linked together!"],
-      ["⚛️ Chemistry", "The metal osmium is the densest naturally occurring element on Earth — a single brick of osmium weighs over 22 kg!"],
-      ["⚛️ Chemistry", "Lithium is so light it's less dense than water AND oil — it floats right on top of cooking oil!"],
-      ["⚛️ Chemistry", "Fireworks get their colours from metal salts: strontium makes red, copper makes blue, barium makes green, and sodium makes bright yellow!"],
-      ["⚛️ Chemistry", "Bromine and mercury are the ONLY two elements on the entire Periodic Table that are liquid at room temperature!"],
-      ["⚛️ Chemistry", "Every atom of iron in your blood was forged inside the core of a giant star that exploded billions of years ago!"],
-      ["⚛️ Chemistry", "When lightning strikes beach sand, the extreme heat melts quartz into hollow glass tubes called 'fulgurites' (fossilized lightning)!"],
-      ["⚛️ Chemistry", "Dry ice is frozen carbon dioxide (-78.5°C) — instead of melting into a puddle, it 'sublimates' straight from a solid into spooky fog!"],
-      ["⚛️ Chemistry", "A single gram of pure gold can be hammered into a super-thin sheet covering a full square metre (you can even see light through it)!"],
-      ["⚛️ Chemistry", "Caesium atoms vibrate 9,192,631,770 times per second — atomic clocks count those vibrations to define the exact length of 1 second!"],
-      ["⚛️ Chemistry", "Copper is one of the only naturally coloured metals — and when it reacts with air and rain over decades, it turns mint-green like the Statue of Liberty!"],
-      ["⚛️ Chemistry", "Water is one of the very few substances on Earth that EXPANDS when it freezes, which is why icebergs float and lakes don't freeze solid from the bottom up!"],
-      ["⚛️ Chemistry", "Tungsten's chemical symbol is 'W' because its old German name was 'Wolfram' — literally 'wolf foam' because it gobbled up tin during smelting!"],
-      ["⚛️ Chemistry", "Hot water can sometimes freeze faster than cold water in special conditions — a mysterious physics puzzle called the Mpemba effect!"],
-      ["⚛️ Chemistry", "Astatine (#85) is the rarest naturally occurring element on Earth — scientists estimate there is less than 30 grams of it in the entire planet's crust at any moment!"],
-
-      /* Minecraft & Gaming (+10) */
-      ["⛏️ Minecraft", "Minecraft's very first prototype was coded by Notch in just SIX DAYS in May 2009 — originally called 'Cave Game'!"],
-      ["⛏️ Minecraft", "In Minecraft, the Ghast's eerie sound effects are actually sped-up and slowed-down recordings of sound designer C418's sleeping cat!"],
-      ["⛏️ Minecraft", "Endermen speak English backwards, pitched down and distorted — listen closely and you can hear 'Hi!', 'Hello!', and 'What's up?'!"],
-      ["⛏️ Minecraft", "In Minecraft, a full day-night cycle takes 20 real-world minutes — meaning time in Minecraft runs 72 times faster than on Earth!"],
-      ["⛏️ Minecraft", "One Minecraft block equals 1 cubic metre — which means Steve is 1.8 metres (almost 6 feet) tall!"],
-      ["⛏️ Minecraft", "The 'Far Lands' in early Minecraft were caused by 32-bit math overflow errors 12.5 million blocks from spawn, turning terrain into surreal Swiss-cheese walls!"],
-      ["⛏️ Minecraft", "Players built a working 1-Hz computer inside Minecraft using Redstone that can actually run a tiny playable version of Minecraft inside Minecraft!"],
-      ["⛏️ Minecraft", "Minecraft is the best-selling video game in human history, with over 300 million copies sold across platforms!"],
-      ["⛏️ Minecraft", "Real-world emerald crystals are actually a variety of the mineral beryl coloured vivid green by tiny traces of chromium or vanadium!"],
-      ["⛏️ Minecraft", "In Minecraft, snow golems leave snow trails in cold biomes — just like real atmospheric freezing points depend on temperature and altitude!"],
-
-      /* LEGO & Engineering (+10) */
-      ["🧱 LEGO", "The LEGO Group is actually the world's largest tyre manufacturer by sheer number of tyres — producing over 300 million tiny rubber tyres every year!"],
-      ["🧱 LEGO", "Every classic LEGO minifigure is exactly 4 bricks tall without hair or a hat — designed so minifigures fit cleanly inside brick-built doorways!"],
-      ["🧱 LEGO", "In 2009, TV host James May built a full-sized two-storey house out of 3.3 million LEGO bricks — complete with a working shower and LEGO bed!"],
-      ["🧱 LEGO", "LEGO bricks have a secret 'tube-and-stud' coupling system patented in 1958 — those hollow tubes underneath are what give bricks their snap-tight clutch power!"],
-      ["🧱 LEGO", "You would need about 40 BILLION LEGO bricks stacked one on top of another to build a tower all the way from Earth to the Moon!"],
-      ["🧱 LEGO", "LEGO makes some plant and tree pieces out of sugarcane-based bio-polyethylene plastic instead of oil-based plastic!"],
-      ["🧱 LEGO", "The tallest LEGO tower ever built reached over 35 metres (115 feet) high — taller than a 10-storey building!"],
-      ["🧱 LEGO", "A single 2×4 LEGO brick can be snapped together and pulled apart more than 37,000 times before it starts losing its grip!"],
-      ["🧱 LEGO", "In LEGO Technic, a worm gear can drive a regular gear, but the regular gear CANNOT turn the worm gear backwards — that's called a self-locking mechanism!"],
-      ["🧱 LEGO", "The golden yellow colour of classic LEGO minifigures was chosen in 1978 so every kid could imagine the characters as anyone they wanted!"],
-
-      /* History (+20) */
-      ["🏛️ History", "Nintendo was founded in 1889 in Kyoto, Japan — the same year the Eiffel Tower opened — originally making hand-painted playing cards!"],
-      ["🏛️ History", "Ancient Roman concrete actually heals its own cracks over centuries because tiny bits of quicklime dissolve in rainwater and recrystallize!"],
-      ["🏛️ History", "The shortest war in recorded history lasted only 38 to 45 minutes — between Britain and Zanzibar in 1896!"],
-      ["🏛️ History", "Ancient Egyptians invented bowling (with stone balls and pins), toothpaste (with crushed eggshells and mint), and 365-day solar calendars!"],
-      ["🏛️ History", "The Great Wall of China isn't one continuous wall — it's a network of walls, forts, and watchtowers built by multiple dynasties over 2,000 years!"],
-      ["🏛️ History", "When the Titanic sank in 1912, the ancient city of Machu Picchu had only been rediscovered by outside explorers ONE year earlier (1911)!"],
-      ["🏛️ History", "Vikings were actually super clean for their era — archaeologists find more combs, tweezers, and ear spoons in Viking graves than almost any other tool!"],
-      ["🏛️ History", "In 1903, the Wright brothers' first powered flight lasted 12 seconds and covered 36 metres — shorter than the wingspan of a modern Boeing 747!"],
-      ["🏛️ History", "Only 66 years separated the Wright brothers' 12-second flight (1903) from Neil Armstrong walking on the Moon (1969)!"],
-      ["🏛️ History", "The Antikythera Mechanism from ancient Greece (~100 BCE) had over 30 precision bronze gears — technology that didn't reappear in Europe for 1,400 years!"],
-      ["🏛️ History", "During the Middle Ages, pepper and nutmeg were so rare and valuable that people sometimes paid their rent in peppercorns!"],
-      ["🏛️ History", "The Inca Empire in South America built 40,000 km of mountain roads and kept records using knotted strings called 'quipus' instead of written books!"],
-      ["🏛️ History", "Ancient Mesopotamians invented the 60-minute hour and 360-degree circle over 4,000 years ago because 60 can be divided evenly by 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, and 30!"],
-      ["🏛️ History", "In 1816, a massive volcano eruption in Indonesia (Mount Tambora) filled the sky with ash and caused 'The Year Without a Summer' — with snow in June!"],
-      ["🏛️ History", "Woolly mammoths were still walking around on Wrangel Island in the Arctic while the ancient Egyptians were building the Great Pyramid!"],
-      ["🏛️ History", "Roman gladiators rarely fought to the death — training them was super expensive, so most matches ended with a referee stopping the bout!"],
-      ["🏛️ History", "Before alarm clocks existed, 'knocker-uppers' in 1800s Britain got paid to walk down streets tapping on bedroom windows with long bamboo sticks!"],
-      ["🏛️ History", "The Library of Timbuktu in medieval Mali held hundreds of thousands of manuscripts on astronomy, math, medicine, and poetry!"],
-      ["🏛️ History", "Paper was invented in Han Dynasty China around 105 CE — more than 1,000 years before the first paper mill opened in Europe!"],
-      ["🏛️ History", "In 1859, a giant solar storm called the Carrington Event hit Earth so hard that telegraph wires sparked and operators sent messages with the batteries unplugged!"],
-
-      /* Space & Physics (+15) */
-      ["🌌 Space", "A single day on Venus (one full spin) takes 243 Earth days — LONGER than a full Venusian year (225 Earth days)!"],
-      ["🌌 Space", "Saturn's average density is lower than liquid water — if you had a bathtub big enough for the whole planet, Saturn would float!"],
-      ["🌌 Space", "Footprints left by Apollo astronauts on the Moon could stay there for millions of years because there is no wind or rain to erase them!"],
-      ["🌌 Space", "Light from the Sun takes 8 minutes and 20 seconds to reach Earth — meaning whenever you look at the Sun's light, you're seeing 8 minutes into the past!"],
-      ["🌌 Space", "Voyager 1 (launched in 1977) is over 24 BILLION km away in interstellar space and STILL sends radio signals back to NASA using less power than a fridge lightbulb!"],
-      ["🌌 Space", "Jupiter's moon Io is the most volcanically active world in our Solar System — squeezed and heated by Jupiter's giant gravity!"],
-      ["🌌 Space", "The International Space Station zooms around Earth at 27,600 km/h — astronauts onboard see 16 sunrises and 16 sunsets every single day!"],
-      ["🌌 Space", "On Mars, sunsets look BLUE instead of red because fine Martian dust scatters red light away and lets blue light pass straight through!"],
-      ["🌌 Space", "The largest known star, UY Scuti / Stephenson 2-18, is so gigantic that over 5 BILLION Suns could fit inside it!"],
-      ["🌌 Space", "In zero gravity, a candle flame doesn't point upward — it forms a tiny glowing blue sphere!"],
-      ["🌌 Space", "Astronauts grow up to 5 centimetres (2 inches) taller in space because without gravity compressing their spines, the discs between their vertebrae expand!"],
-      ["🌌 Space", "Sound travels more than 4 times faster through water — and 15 times faster through solid steel — than through air!"],
-      ["🌌 Space", "Jupiter is so massive it doesn't just orbit the Sun's centre — the balance point (barycentre) between Jupiter and the Sun actually sits slightly OUTSIDE the Sun!"],
-      ["🌌 Space", "There is a giant cloud of space gas near the centre of the Milky Way (Sagittarius B2) containing ethyl formate — the chemical that gives raspberries their flavour!"],
-      ["🌌 Space", "A bolt of lightning heats the air around it to ~30,000°C — about FIVE TIMES hotter than the surface of the Sun!"],
-
-      /* Tech, Math & Codes (+10) */
-      ["⚡ Tech & Codes", "The very first computer 'bug' logged in 1947 was a literal moth found trapped inside a relay switch of the Harvard Mark II computer!"],
-      ["⚡ Tech & Codes", "The Apollo 11 computer that landed humans on the Moon had less processing power and memory than a modern USB-C charger!"],
-      ["⚡ Tech & Codes", "A standard deck of 52 playing cards can be shuffled in 52! (8 × 10⁶⁷) ways — every time you shuffle well, that exact order has probably NEVER existed before in human history!"],
-      ["⚡ Tech & Codes", "Zero wasn't invented until around the 5th century CE in India — before that, Roman numerals had no symbol for nothing!"],
-      ["⚡ Tech & Codes", "Morse code's SOS (··· −−− ···) doesn't stand for 'Save Our Ship' — it was picked purely because 3 dots, 3 dashes, 3 dots is unmistakable in radio static!"],
-      ["⚡ Tech & Codes", "There are infinitely many prime numbers — proved by Greek mathematician Euclid over 2,300 years ago in just five lines of logic!"],
-      ["⚡ Tech & Codes", "ROT13 is a Caesar cipher shifted by 13 letters — because the alphabet has 26 letters, running ROT13 TWICE automatically decodes the message!"],
-      ["⚡ Tech & Codes", "The Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, 21...) shows up naturally in sunflower seed spirals, pinecones, and pineapple scales!"],
-      ["⚡ Tech & Codes", "Counting in binary on your fingers lets you count from 0 to 31 on ONE hand — and all the way to 1,023 on two hands!"],
-      ["⚡ Tech & Codes", "In 1943, British engineer Tommy Flowers built Colossus at Bletchley Park — the world's first programmable electronic digital computer — to break secret ciphers!"],
-
-      /* Science & Nature (+15) */
-      ["🦕 Science", "An octopus has THREE hearts, NINE brains (one central brain plus a mini-brain in each arm), and bright blue copper-based blood!"],
-      ["🦕 Science", "Tardigrades ('water bears') are microscopic animals that can survive boiling water, freezing liquid nitrogen, crushing deep-sea pressure, AND the vacuum of outer space!"],
-      ["🦕 Science", "Mantis shrimp punch so fast (80 km/h underwater) that they boil the water around their claws, creating tiny collapsing bubbles that flash with light!"],
-      ["🦕 Science", "Your body replaces billions of cells every day — and your stomach lining completely rebuilds itself every few days so its own acid doesn't digest it!"],
-      ["🦕 Science", "Honeybees can understand the mathematical concept of ZERO and can even be trained to recognise human faces!"],
-      ["🦕 Science", "The immortal jellyfish (Turritopsis dohrnii) can hit 'reset' when injured or old, turning its cells back into a baby polyp and starting life over again!"],
-      ["🦕 Science", "A blue whale's tongue alone weighs as much as an entire adult African elephant!"],
-      ["🦕 Science", "Crows are so clever they can bend wire into hooks to grab food, remember human faces for years, and even drop nuts onto crosswalks so cars crack them open!"],
-      ["🦕 Science", "You share roughly 60% of your DNA with a banana — because all living things on Earth use the same basic cellular machinery!"],
-      ["🦕 Science", "The world's largest living organism isn't a whale or a redwood — it's a giant underground honey fungus in Oregon covering nearly 10 square kilometres!"],
-      ["🦕 Science", "A single lightning-fast snap of a pistol shrimp's claw creates a sound louder than 200 decibels — briefly louder than a jet engine!"],
-      ["🦕 Science", "Bamboo isn't a tree — it's actually a giant grass, and some species can grow up to 91 centimetres (3 feet) in a single day!"],
-      ["🦕 Science", "Humans have a tiny blind spot in each eye where the optic nerve connects — your brain secretly paints over it so you never notice!"],
-      ["🦕 Science", "Platypuses glow bright blue-green under ultraviolet (UV) blacklight — and males even have venomous spurs on their back ankles!"],
-      ["🦕 Science", "Earth's inner core is as hot as the surface of the Sun (~5,500°C), yet it stays solid iron because of the mind-boggling pressure crushing it from above!"]
-    ];
-
+    var facts = Array.isArray(window.HODDERNET_FACTS) ? window.HODDERNET_FACTS : [];
     var activeCat = "All";
     var deck = [];
     var deckPos = 0;
@@ -609,15 +467,23 @@
     }
 
     function buildDeck() {
-      var pool = activeCat === "All"
-        ? facts
-        : facts.filter(function (f) { return f[0] === activeCat; });
+      var q = searchEl ? searchEl.value.toLowerCase().trim() : "";
+      var pool = facts.filter(function (f) {
+        var matchCat = activeCat === "All" || f[0] === activeCat;
+        var matchQ = !q || f[1].toLowerCase().indexOf(q) !== -1 || f[0].toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
       deck = shuffle(pool);
       deckPos = 0;
     }
 
     function showNext() {
-      if (!deck.length || deckPos >= deck.length) buildDeck();
+      if (!deck.length) {
+        box.innerHTML = '<span class="fact-cat-tag">🔍 No matches</span><div>No facts matched that search — try another keyword or pick All!</div>';
+        if (counterEl) counterEl.textContent = "0 matches (" + facts.length + " total)";
+        return;
+      }
+      if (deckPos >= deck.length) buildDeck();
       var item = deck[deckPos++];
       box.innerHTML = '<span class="fact-cat-tag">' + item[0] + '</span><div>' + item[1] + '</div>';
       if (counterEl) counterEl.textContent = "Fact " + deckPos + " of " + deck.length + " (" + facts.length + " total!)";
@@ -641,9 +507,107 @@
       });
     }
 
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        buildDeck();
+        showNext();
+      });
+    }
+
     nextBtn.addEventListener("click", showNext);
     buildDeck();
     showNext();
+  })();
+
+  /* ---------- TOOL 3B: Morse Code Translator & Beeper ---------- */
+  (function () {
+    var inp = document.getElementById("morse-input");
+    var out = document.getElementById("morse-output");
+    var playBtn = document.getElementById("morse-play");
+    var stopBtn = document.getElementById("morse-stop");
+    var lamp = document.getElementById("morse-lamp");
+    if (!inp || !out) return;
+
+    var MAP = {
+      A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....",
+      I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.",
+      Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-",
+      Y: "-.--", Z: "--..",
+      "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
+      "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----."
+    };
+
+    var timers = [];
+    var audioCtx = null;
+
+    function stopPlayback() {
+      timers.forEach(function (id) { clearTimeout(id); });
+      timers = [];
+      lamp.classList.remove("lit");
+      lamp.textContent = "⚫ Signal Off";
+    }
+
+    function translate(text) {
+      return text.toUpperCase().split("").map(function (ch) {
+        if (ch === " ") return "/";
+        return MAP[ch] ? MAP[ch].replace(/\./g, "·").replace(/-/g, "−") : "";
+      }).filter(Boolean).join(" ");
+    }
+
+    function beep(durationMs) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 680;
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durationMs / 1000 + 0.02);
+      } catch (e) { /* ignore */ }
+    }
+
+    function update() {
+      out.textContent = translate(inp.value) || "Type letters or numbers above!";
+    }
+
+    inp.addEventListener("input", update);
+    stopBtn.addEventListener("click", stopPlayback);
+    playBtn.addEventListener("click", function () {
+      stopPlayback();
+      var code = translate(inp.value);
+      var unit = 95;
+      var t = 0;
+      for (var i = 0; i < code.length; i++) {
+        var sym = code[i];
+        if (sym === "·" || sym === "−") {
+          var dur = sym === "·" ? unit : unit * 3;
+          (function (startAt, d, label) {
+            timers.push(setTimeout(function () {
+              lamp.classList.add("lit");
+              lamp.textContent = label;
+              beep(d);
+            }, startAt));
+            timers.push(setTimeout(function () {
+              lamp.classList.remove("lit");
+              lamp.textContent = "⚫ Signal Off";
+            }, startAt + d));
+          })(t, dur, sym === "·" ? "💡 DOT (·)" : "💡 DASH (−)");
+          t += dur + unit;
+        } else if (sym === " ") {
+          t += unit * 2;
+        } else if (sym === "/") {
+          t += unit * 4;
+        }
+      }
+    });
+    update();
   })();
 
   /* ---------- TOOL 4: Quest Focus Timer ---------- */

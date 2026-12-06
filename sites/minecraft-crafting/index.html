@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crafting &amp; Materials Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="minecraft-crafting">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>⚒️ Crafting &amp; Materials Lab</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>⚒️ Real-world material science behind crafting!</h2>
+    <div class="factgrid">
+      <div class="fact">🔥 Real iron smelting works a bit like a Minecraft furnace: you heat iron ore (iron oxide) with carbon-rich charcoal or coke so the carbon steals the oxygen away, leaving pure liquid iron!</div>
+      <div class="fact">🏜️ Real glass really IS made by melting silica sand — at around 1,700°C! Adding tiny amounts of metal oxides colours it (cobalt makes blue, gold makes ruby red!).</div>
+      <div class="fact">⚔️ Mixing pure iron with a tiny pinch of carbon (about 0.2%–2%) transforms it into STEEL — way harder and less brittle than raw iron!</div>
+      <div class="fact">🧭 Real compasses work because Earth&#x27;s spinning liquid-iron outer core generates a giant magnetic field that aligns magnetized steel needles north-south!</div>
+      <div class="fact">🧱 Charcoal and diamonds are both carbon — burning wood with almost zero oxygen drives off water and gases, leaving lightweight black charcoal that burns hotter than wood!</div>
+      <div class="fact">⚙️ Real gears, pistons, and levers convert motion from one direction to another — engineers call them &#x27;simple machines&#x27; and every complex factory is built from them!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why can&#x27;t you craft a diamond pickaxe in real life?</summary><p>Real diamonds are the hardest natural mineral for scratching, BUT they are brittle along crystal planes — whack a rock hard with a solid diamond hammer and it would shatter!</p></details>
+    <details class="reveal"><summary>How hot is a real blast furnace?</summary><p>Over 1,500°C — hot enough to melt iron into glowing orange liquid!</p></details>
+    <details class="reveal"><summary>What is an alloy?</summary><p>A recipe of two or more metals (or a metal + carbon) melted together to invent a brand-new material stronger than any ingredient alone — like bronze (copper + tin) or steel (iron + carbon)!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The Bronze Age → Iron Age Leap</summary><p>Early humans made bronze by melting copper (melts at 1,085°C) with tin. Iron melts much hotter (1,538°C), so humans had to invent better bellows and hotter furnaces before the Iron Age could begin around 1200 BCE!</p></details>
+  </section>
+  <section class="card">
+    <h2>⚒️ 3×3 Crafting Table Puzzle Lab</h2>
+    <p style="margin-bottom:10px">Pick an ingredient below, click squares on the 3×3 grid, and hit <strong>⚒️ Craft!</strong> Discover 5 recipes to earn a ⭐ star!</p>
+    <div class="game-controls" id="craft-inv">
+      <button class="game-pill active" type="button" data-item="W">🪵 Wood</button>
+      <button class="game-pill" type="button" data-item="S">🦯 Stick</button>
+      <button class="game-pill" type="button" data-item="C">🪨 Stone</button>
+      <button class="game-pill" type="button" data-item="I">⚙️ Iron</button>
+      <button class="game-pill" type="button" data-item="D">💎 Diamond</button>
+      <button class="game-pill" type="button" data-item="R">⚡ Redstone</button>
+      <button class="game-pill" type="button" data-item="K">🔥 Coal</button>
+      <button class="game-pill" type="button" data-item="">🧽 Erase</button>
+    </div>
+    <div class="craft-grid" id="craft-grid"></div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="craft-go">⚒️ Craft!</button>
+      <button class="mini-btn" type="button" id="craft-clear">🗑️ Clear Grid</button>
+      <button class="mini-btn" type="button" id="craft-hint">📖 Recipe Hint</button>
+    </div>
+    <div class="quiz-score" id="craft-status" aria-live="polite">Discovered: 0 / 8 recipes</div>
+    <div class="chem-log" id="craft-log"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../redstone-logic/index.html">⬅️ ⚡ Logic Gates &amp; Computers</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var icons={W:"🪵",S:"🦯",C:"🪨",I:"⚙️",D:"💎",R:"⚡",K:"🔥","":""};
+  var recipes=[
+    {id:"torch",name:"🔥 Torch",grid:".K..S....",alt:"....K..S.",hint:"Put 🔥 Coal right above a 🦯 Stick in the middle column!"},
+    {id:"sword",name:"💎 Diamond Sword",grid:".D..D..S.",hint:"Middle column top-to-bottom: 💎 Diamond, 💎 Diamond, 🦯 Stick!"},
+    {id:"pickaxe",name:"⛏️ Iron Pickaxe",grid:"III.S..S.",hint:"Top row all ⚙️ Iron (3 across), then two 🦯 Sticks down the middle!"},
+    {id:"dpick",name:"⛏️ Diamond Pickaxe",grid:"DDD.S..S.",hint:"Top row all 💎 Diamond (3 across), then two 🦯 Sticks down the middle!"},
+    {id:"chest",name:"📦 Wooden Chest",grid:"WWWW.WWWW",hint:"Ring of 8 🪵 Wood all around the edges with the centre empty!"},
+    {id:"furnace",name:"🔥 Stone Furnace",grid:"CCCC.CCCC",hint:"Ring of 8 🪨 Stone all around the edges with the centre empty!"},
+    {id:"compass",name:"🧭 Compass",grid:".I.IRI.I.",hint:"4 ⚙️ Iron in a plus/cross shape (top, bottom, left, right) with ⚡ Redstone in the exact centre!"},
+    {id:"dblock",name:"💠 Block of Diamond",grid:"DDDDDDDDD",hint:"Fill all 9 squares with 💎 Diamond!"}
+  ];
+  var cells=["","","","","","","","",""];
+  var selected="W",found={},hintIdx=0;
+  var gridEl=document.getElementById("craft-grid"),statusEl=document.getElementById("craft-status"),logEl=document.getElementById("craft-log");
+
+  function renderGrid(){
+    gridEl.innerHTML="";
+    cells.forEach(function(val,i){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="craft-slot"+(val?" filled":"");
+      b.textContent=icons[val]||"";
+      b.setAttribute("aria-label","Grid slot "+(i+1));
+      b.addEventListener("click",function(){
+        cells[i]=selected;
+        renderGrid();
+      });
+      gridEl.appendChild(b);
+    });
+  }
+  function renderLog(){
+    logEl.innerHTML=Object.keys(found).map(function(k){
+      return '<div class="fact">✅ Crafted <strong>'+found[k].name+'</strong>!</div>';
+    }).join("");
+  }
+  document.getElementById("craft-inv").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-item]");
+    if(!btn)return;
+    selected=btn.dataset.item;
+    document.querySelectorAll("#craft-inv .game-pill").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+  });
+  document.getElementById("craft-clear").addEventListener("click",function(){
+    cells=["","","","","","","","",""];
+    renderGrid();
+  });
+  document.getElementById("craft-hint").addEventListener("click",function(){
+    var unfound=recipes.filter(function(r){return !found[r.id];});
+    var pool=unfound.length?unfound:recipes;
+    var r=pool[hintIdx%pool.length];
+    hintIdx++;
+    statusEl.textContent="📖 Hint for "+r.name+": "+r.hint;
+  });
+  document.getElementById("craft-go").addEventListener("click",function(){
+    var sig=cells.map(function(x){return x||".";}).join("");
+    var hit=null;
+    recipes.forEach(function(r){if(r.grid===sig||r.alt===sig)hit=r;});
+    if(hit){
+      var isNew=!found[hit.id];
+      found[hit.id]=hit;
+      var count=Object.keys(found).length;
+      var extra="";
+      if(count===5&&isNew&&window.HodderNet){window.HodderNet.markStar("minecraft-crafting");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      else if(count===recipes.length&&isNew&&window.HodderNet){window.HodderNet.markStar("minecraft-crafting");window.HodderNet.celebrate();extra=" 🏆 MASTER CRAFTER!";}
+      statusEl.textContent=(isNew?"🎉 NEW RECIPE CRAFTED: ":"✨ Crafted again: ")+hit.name+" ("+count+" / "+recipes.length+")"+extra;
+      renderLog();
+      cells=["","","","","","","","",""];
+      renderGrid();
+    }else{
+      statusEl.textContent="🤔 Hmm, nothing crafted from that pattern — click 📖 Recipe Hint for a clue!";
+    }
+  });
+  renderGrid();
+})();
+</script>
+</body>
+</html>

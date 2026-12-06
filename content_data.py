@@ -1115,11 +1115,131 @@ SITES.append(dict(
         ("What is the difference between music and noise?", "Music has patterns — regular beats, repeated melodies, recognisable structure. Your brain loves patterns, which is why music feels so good."),
         ("Can animals make music?", "Some can! Birds sing complex songs, whales sing across hundreds of kilometres of ocean, and elephants hum at frequencies too low for human ears to hear."),
     ],
-    quiz=[
-        ("How many keys does a piano have?", ["88", "66", "100"], 0),
-        ("What is the oldest musical tradition?", ["Drumming", "Piano", "Guitar"], 0),
-        ("Why does singing in the shower sound good?", ["Hard walls bounce sound back at you", "You're more relaxed", "You have more energy"], 0),
+    deep_dive=[
+        ("The Math of Musical Octaves", "Musical notes are sound waves vibrating in Hertz (Hz). Middle A vibrates at 440 Hz. Double the frequency to 880 Hz and you hear the exact same note ONE OCTAVE higher — Pythagoras discovered musical ratios on vibrating strings over 2,500 years ago!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎹 Offline Synth Piano &amp; Melody Challenge</h2>
+    <p style="margin-bottom:10px">Tap the keys (or press keyboard keys <strong>A S D F G H J K</strong>) to jam — or hit <strong>🎵 Play Melody Game</strong> to copy the notes and earn a ⭐ star at Level 4!</p>
+    <div class="piano-keys" id="piano-keys"></div>
+    <div class="game-controls" style="margin-top:12px">
+      <button class="surprise-btn" type="button" id="melody-start">🎵 Play Melody Game</button>
+      <button class="mini-btn" type="button" id="melody-replay" hidden>🔁 Replay Pattern</button>
+    </div>
+    <div class="quiz-score" id="piano-status" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
+  </section>''',
+        js='''(function(){
+  var notes=[
+    {n:"C",k:"a",f:261.63},{n:"D",k:"s",f:293.66},{n:"E",k:"d",f:329.63},{n:"F",k:"f",f:349.23},
+    {n:"G",k:"g",f:392.00},{n:"A",k:"h",f:440.00},{n:"B",k:"j",f:493.88},{n:"C5",k:"k",f:523.25}
+  ];
+  var ctx=null;
+  function tone(freq){
+    try{
+      var Ctx=window.AudioContext||window.webkitAudioContext;
+      if(!Ctx)return;
+      if(!ctx)ctx=new Ctx();
+      if(ctx.state==="suspended")ctx.resume();
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="triangle";
+      osc.frequency.value=freq;
+      g.gain.setValueAtTime(0.18,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38);
+      osc.connect(g);g.connect(ctx.destination);
+      osc.start();osc.stop(ctx.currentTime+0.4);
+    }catch(e){}
+  }
+
+  var wrap=document.getElementById("piano-keys"),statusEl=document.getElementById("piano-status");
+  var startBtn=document.getElementById("melody-start"),replayBtn=document.getElementById("melody-replay");
+  var btns=[],pattern=[],inputPos=0,playingBack=false,inGame=false;
+
+  function flash(i){
+    var b=btns[i];
+    if(!b)return;
+    b.classList.add("active");
+    tone(notes[i].f);
+    setTimeout(function(){b.classList.remove("active");},240);
+  }
+
+  function playPattern(){
+    playingBack=true;
+    statusEl.textContent="👂 Listen closely... (Level "+pattern.length+")";
+    pattern.forEach(function(ni,step){
+      setTimeout(function(){
+        flash(ni);
+        if(step===pattern.length-1){
+          setTimeout(function(){
+            playingBack=false;
+            statusEl.textContent="🎹 Your turn! Repeat the "+pattern.length+" notes.";
+          },350);
+        }
+      },step*520+250);
+    });
+  }
+
+  function handleNote(i){
+    if(playingBack)return;
+    flash(i);
+    if(!inGame){
+      statusEl.textContent="🎵 Played "+notes[i].n+" ("+Math.round(notes[i].f)+" Hz)";
+      return;
+    }
+    if(i===pattern[inputPos]){
+      inputPos++;
+      if(inputPos===pattern.length){
+        var lvl=pattern.length;
+        var extra="";
+        if(lvl===4&&window.HodderNet){
+          window.HodderNet.markStar("music");
+          window.HodderNet.celebrate();
+          extra=" 🌟 Star earned!";
+        }
+        statusEl.textContent="🎉 Level "+lvl+" cleared!"+extra+" Next note incoming...";
+        pattern.push(Math.floor(Math.random()*notes.length));
+        inputPos=0;
+        setTimeout(playPattern,950);
+      }
+    }else{
+      inGame=false;
+      replayBtn.hidden=true;
+      statusEl.textContent="😅 Oops! You reached Level "+pattern.length+". Hit 🎵 Play Melody Game to try again!";
+    }
+  }
+
+  notes.forEach(function(note,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="piano-key";
+    b.innerHTML="<strong>"+note.n+"</strong><small>"+note.k.toUpperCase()+"</small>";
+    b.addEventListener("click",function(){handleNote(i);});
+    wrap.appendChild(b);
+    btns.push(b);
+  });
+
+  document.addEventListener("keydown",function(e){
+    if(e.repeat)return;
+    var k=e.key.toLowerCase();
+    for(var i=0;i<notes.length;i++){
+      if(notes[i].k===k){handleNote(i);break;}
+    }
+  });
+
+  startBtn.addEventListener("click",function(){
+    inGame=true;
+    pattern=[Math.floor(Math.random()*notes.length),Math.floor(Math.random()*notes.length)];
+    inputPos=0;
+    replayBtn.hidden=false;
+    playPattern();
+  });
+  replayBtn.addEventListener("click",function(){
+    if(!inGame||playingBack)return;
+    inputPos=0;
+    playPattern();
+  });
+})();'''
+    ),
 ))
 
 SITES.append(dict(
@@ -1824,4 +1944,322 @@ SITES.append(dict(
         ("What powered a medieval trebuchet?", ["A heavy falling counterweight and gravity", "Giant rubber bands", "Steam pressure"], 0),
         ("Around what year did Gutenberg's printing press spark a book revolution?", ["1440", "1940", "500 BCE"], 0),
     ],
+))
+
+
+# ==================== WAVE 2: INTERACTIVE PUZZLE & SANDBOX LABS ====================
+
+SITES.append(dict(
+    slug="number-sequences", emoji="🧩", title="Sequence & Pattern Cracker",
+    category="math", tags="math patterns sequences fibonacci primes squares binary logic puzzles brain",
+    intro_emoji="🧩", intro_title="Spot the hidden rule behind every number pattern!",
+    facts=[
+        "🌻 The Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, 21...) is built by adding the previous two numbers — and appears in sunflower spirals, pinecones, and nautilus shells!",
+        "🔢 Prime numbers (2, 3, 5, 7, 11, 13...) can ONLY be divided evenly by 1 and themselves. The largest known prime has over 41 MILLION digits!",
+        "💻 Powers of 2 (1, 2, 4, 8, 16, 32, 64...) are the heartbeat of computers — notice how Minecraft item stacks max out at 64 (2⁶)!",
+        "🔺 Triangular numbers (1, 3, 6, 10, 15, 21...) count how many bowling pins or dots form a neat triangle — add 1+2+3+4+5 and you get 15!",
+        "📦 Square numbers (1, 4, 9, 16, 25...) have a secret shortcut: the gap between each square is always the next ODD number (+3, +5, +7, +9...)!",
+        "❗ Factorials (1!, 2!, 3!, 4!, 5! = 1, 2, 6, 24, 120) grow astonishingly fast — 5! is how many ways you can line up 5 LEGO minifigures (120 ways)!",
+    ],
+    reveals=[
+        ("Why do Minecraft stacks stop at 64?", "Because 64 = 2⁶ is a clean power of 2 in binary (1000000), making inventory math super tidy for computers!"),
+        ("What is the Collatz Conjecture?", "Pick ANY positive whole number: if it's even, divide by 2; if it's odd, multiply by 3 and add 1. Repeat! Every number ever tested eventually reaches 1 — yet nobody in history has proved WHY!"),
+        ("How do you add 1 + 2 + 3 + ... + 100 in 5 seconds?", "Young Carl Friedrich Gauss paired them up: (1+100) + (2+99) + ... = 50 pairs of 101 = 5,050!"),
+    ],
+    deep_dive=[
+        ("Pascal's Triangle Secrets", "Start with 1 at the top; each number below is the sum of the two numbers above it (1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1). Hidden inside it are powers of 2 (row sums), triangular numbers, AND Fibonacci numbers!"),
+        ("The Golden Ratio (φ ≈ 1.618)", "Divide any big Fibonacci number by the one before it (like 89 ÷ 55 or 144 ÷ 89) and you zoom right in on φ = 1.6180339..., the Golden Ratio!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧩 Pattern Sequence Cracker (12 Levels!)</h2>
+    <p style="margin-bottom:10px">Find the hidden math rule and type the next number in the sequence — solve 5 for a ⭐ star or crack all 12!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="seq-title" style="color:var(--pink-dark);margin:0"></h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="seq-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="seq-next">Next ➡️</button>
+      </div>
+    </div>
+    <div class="fact" id="seq-prompt" style="font-family:monospace;font-size:1.5rem;font-weight:bold;text-align:center;letter-spacing:2px"></div>
+    <form class="mission-input-row" id="seq-form">
+      <input id="seq-guess" type="number" placeholder="Next number?" autocomplete="off" aria-label="Next number in sequence">
+      <button class="mini-btn" type="submit">✅ Check</button>
+      <button class="mini-btn" type="button" id="seq-hint">💡 Hint</button>
+      <button class="mini-btn" type="button" id="seq-choices-btn">👀 Choices</button>
+    </form>
+    <div class="quiz-opts" id="seq-opts" style="justify-content:center;margin-top:8px" hidden></div>
+    <div class="quiz-score" id="seq-score" aria-live="polite" style="margin-top:10px">Solved: 0 / 12 (Solve 5 for a ⭐ star!)</div>
+  </section>''',
+        js='''(function(){
+  var puzzles=[
+    {rank:"🟢 Warm-Up",seq:"2, 4, 6, 8, 10, ?",ans:12,hint:"Add 2 each step!",choices:[11,12,14]},
+    {rank:"🟢 Warm-Up",seq:"5, 10, 15, 20, 25, ?",ans:30,hint:"Count by 5s!",choices:[28,30,35]},
+    {rank:"🟢 Warm-Up",seq:"1, 2, 4, 8, 16, ?",ans:32,hint:"Powers of 2 — double the number each time!",choices:[24,30,32]},
+    {rank:"🔵 Clever",seq:"1, 4, 9, 16, 25, ?",ans:36,hint:"Square numbers: 1×1, 2×2, 3×3, 4×4, 5×5, 6×6!",choices:[32,36,42]},
+    {rank:"🔵 Clever",seq:"1, 1, 2, 3, 5, 8, 13, ?",ans:21,hint:"Fibonacci! Add the previous two numbers together (8 + 13).",choices:[19,20,21]},
+    {rank:"🔵 Clever",seq:"1, 3, 6, 10, 15, ?",ans:21,hint:"Triangular numbers: the gap grows by 1 each time (+2, +3, +4, +5, +6)!",choices:[20,21,22]},
+    {rank:"🔵 Clever",seq:"2, 3, 5, 7, 11, 13, ?",ans:17,hint:"Prime numbers! What is the next number after 13 divisible only by 1 and itself?",choices:[15,17,19]},
+    {rank:"🟣 Tricky",seq:"1, 8, 27, 64, ?",ans:125,hint:"Cube numbers! 1³, 2³, 3³, 4³, 5³ (5×5×5)!",choices:[100,125,128]},
+    {rank:"🟣 Tricky",seq:"3, 6, 12, 24, 48, ?",ans:96,hint:"Multiply by 2 every step (48 × 2)!",choices:[72,84,96]},
+    {rank:"🟣 Tricky",seq:"100, 95, 85, 70, 50, ?",ans:25,hint:"Subtract 5, then 10, then 15, then 20, then 25!",choices:[20,25,30]},
+    {rank:"🏆 Genius",seq:"1, 2, 6, 24, 120, ?",ans:720,hint:"Factorials! Multiply by 2, then ×3, then ×4, then ×5, then ×6 (120 × 6)!",choices:[240,600,720]},
+    {rank:"🏆 Genius",seq:"2, 5, 11, 23, 47, ?",ans:95,hint:"Each step: double the number and add 1! (47 × 2 + 1)",choices:[94,95,96]}
+  ];
+  var idx=0,solved={};
+  var titleEl=document.getElementById("seq-title"),promptEl=document.getElementById("seq-prompt");
+  var guessEl=document.getElementById("seq-guess"),optsEl=document.getElementById("seq-opts"),scoreEl=document.getElementById("seq-score");
+
+  function countSolved(){return Object.keys(solved).length;}
+  function check(val){
+    var n=Number(val);
+    if(isNaN(n)||val==="")return;
+    var p=puzzles[idx];
+    if(n===p.ans){
+      var isNew=!solved[idx];
+      solved[idx]=true;
+      var c=countSolved();
+      var extra="";
+      if(c===5&&isNew&&window.HodderNet){window.HodderNet.markStar("number-sequences");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      else if(c===puzzles.length&&isNew&&window.HodderNet){window.HodderNet.markStar("number-sequences");window.HodderNet.celebrate();extra=" 🏆 ALL 12 PATTERNS CRACKED!";}
+      scoreEl.textContent="🎉 Spot on! Answer = "+p.ans+" · Solved: "+c+" / "+puzzles.length+extra;
+      guessEl.value="";
+      render(true);
+    }else{
+      scoreEl.textContent="🤔 Not "+n+" — look closely at how each step changes, or click 💡 Hint!";
+    }
+  }
+  function render(keepScore){
+    var p=puzzles[idx];
+    titleEl.textContent="Level "+(idx+1)+"/"+puzzles.length+" · "+p.rank+(solved[idx]?" ✅":"");
+    promptEl.textContent=p.seq;
+    optsEl.hidden=true;
+    optsEl.innerHTML="";
+    p.choices.slice().sort(function(){return Math.random()-0.5;}).forEach(function(num){
+      var b=document.createElement("button");
+      b.type="button";b.className="quiz-opt";b.textContent=num;
+      b.addEventListener("click",function(){check(num);});
+      optsEl.appendChild(b);
+    });
+    if(!keepScore)scoreEl.textContent="Solved: "+countSolved()+" / "+puzzles.length+(solved[idx]?" (Already solved! ✅)":" (Solve 5 for a ⭐ star!)");
+  }
+  document.getElementById("seq-form").addEventListener("submit",function(e){e.preventDefault();check(guessEl.value);});
+  document.getElementById("seq-hint").addEventListener("click",function(){scoreEl.textContent="💡 Hint: "+puzzles[idx].hint;});
+  document.getElementById("seq-choices-btn").addEventListener("click",function(){optsEl.hidden=!optsEl.hidden;});
+  document.getElementById("seq-prev").addEventListener("click",function(){idx=(idx-1+puzzles.length)%puzzles.length;guessEl.value="";render(false);});
+  document.getElementById("seq-next").addEventListener("click",function(){idx=(idx+1)%puzzles.length;guessEl.value="";render(false);});
+  render(false);
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="minecraft-crafting", emoji="⚒️", title="Crafting & Materials Lab",
+    category="builders", tags="minecraft crafting grid recipes iron smelting glass compass metallurgy engineering",
+    intro_emoji="⚒️", intro_title="Real-world material science behind crafting!",
+    facts=[
+        "🔥 Real iron smelting works a bit like a Minecraft furnace: you heat iron ore (iron oxide) with carbon-rich charcoal or coke so the carbon steals the oxygen away, leaving pure liquid iron!",
+        "🏜️ Real glass really IS made by melting silica sand — at around 1,700°C! Adding tiny amounts of metal oxides colours it (cobalt makes blue, gold makes ruby red!).",
+        "⚔️ Mixing pure iron with a tiny pinch of carbon (about 0.2%–2%) transforms it into STEEL — way harder and less brittle than raw iron!",
+        "🧭 Real compasses work because Earth's spinning liquid-iron outer core generates a giant magnetic field that aligns magnetized steel needles north-south!",
+        "🧱 Charcoal and diamonds are both carbon — burning wood with almost zero oxygen drives off water and gases, leaving lightweight black charcoal that burns hotter than wood!",
+        "⚙️ Real gears, pistons, and levers convert motion from one direction to another — engineers call them 'simple machines' and every complex factory is built from them!",
+    ],
+    reveals=[
+        ("Why can't you craft a diamond pickaxe in real life?", "Real diamonds are the hardest natural mineral for scratching, BUT they are brittle along crystal planes — whack a rock hard with a solid diamond hammer and it would shatter!"),
+        ("How hot is a real blast furnace?", "Over 1,500°C — hot enough to melt iron into glowing orange liquid!"),
+        ("What is an alloy?", "A recipe of two or more metals (or a metal + carbon) melted together to invent a brand-new material stronger than any ingredient alone — like bronze (copper + tin) or steel (iron + carbon)!"),
+    ],
+    deep_dive=[
+        ("The Bronze Age → Iron Age Leap", "Early humans made bronze by melting copper (melts at 1,085°C) with tin. Iron melts much hotter (1,538°C), so humans had to invent better bellows and hotter furnaces before the Iron Age could begin around 1200 BCE!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚒️ 3×3 Crafting Table Puzzle Lab</h2>
+    <p style="margin-bottom:10px">Pick an ingredient below, click squares on the 3×3 grid, and hit <strong>⚒️ Craft!</strong> Discover 5 recipes to earn a ⭐ star!</p>
+    <div class="game-controls" id="craft-inv">
+      <button class="game-pill active" type="button" data-item="W">🪵 Wood</button>
+      <button class="game-pill" type="button" data-item="S">🦯 Stick</button>
+      <button class="game-pill" type="button" data-item="C">🪨 Stone</button>
+      <button class="game-pill" type="button" data-item="I">⚙️ Iron</button>
+      <button class="game-pill" type="button" data-item="D">💎 Diamond</button>
+      <button class="game-pill" type="button" data-item="R">⚡ Redstone</button>
+      <button class="game-pill" type="button" data-item="K">🔥 Coal</button>
+      <button class="game-pill" type="button" data-item="">🧽 Erase</button>
+    </div>
+    <div class="craft-grid" id="craft-grid"></div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="craft-go">⚒️ Craft!</button>
+      <button class="mini-btn" type="button" id="craft-clear">🗑️ Clear Grid</button>
+      <button class="mini-btn" type="button" id="craft-hint">📖 Recipe Hint</button>
+    </div>
+    <div class="quiz-score" id="craft-status" aria-live="polite">Discovered: 0 / 8 recipes</div>
+    <div class="chem-log" id="craft-log"></div>
+  </section>''',
+        js='''(function(){
+  var icons={W:"🪵",S:"🦯",C:"🪨",I:"⚙️",D:"💎",R:"⚡",K:"🔥","":""};
+  var recipes=[
+    {id:"torch",name:"🔥 Torch",grid:".K..S....",alt:"....K..S.",hint:"Put 🔥 Coal right above a 🦯 Stick in the middle column!"},
+    {id:"sword",name:"💎 Diamond Sword",grid:".D..D..S.",hint:"Middle column top-to-bottom: 💎 Diamond, 💎 Diamond, 🦯 Stick!"},
+    {id:"pickaxe",name:"⛏️ Iron Pickaxe",grid:"III.S..S.",hint:"Top row all ⚙️ Iron (3 across), then two 🦯 Sticks down the middle!"},
+    {id:"dpick",name:"⛏️ Diamond Pickaxe",grid:"DDD.S..S.",hint:"Top row all 💎 Diamond (3 across), then two 🦯 Sticks down the middle!"},
+    {id:"chest",name:"📦 Wooden Chest",grid:"WWWW.WWWW",hint:"Ring of 8 🪵 Wood all around the edges with the centre empty!"},
+    {id:"furnace",name:"🔥 Stone Furnace",grid:"CCCC.CCCC",hint:"Ring of 8 🪨 Stone all around the edges with the centre empty!"},
+    {id:"compass",name:"🧭 Compass",grid:".I.IRI.I.",hint:"4 ⚙️ Iron in a plus/cross shape (top, bottom, left, right) with ⚡ Redstone in the exact centre!"},
+    {id:"dblock",name:"💠 Block of Diamond",grid:"DDDDDDDDD",hint:"Fill all 9 squares with 💎 Diamond!"}
+  ];
+  var cells=["","","","","","","","",""];
+  var selected="W",found={},hintIdx=0;
+  var gridEl=document.getElementById("craft-grid"),statusEl=document.getElementById("craft-status"),logEl=document.getElementById("craft-log");
+
+  function renderGrid(){
+    gridEl.innerHTML="";
+    cells.forEach(function(val,i){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="craft-slot"+(val?" filled":"");
+      b.textContent=icons[val]||"";
+      b.setAttribute("aria-label","Grid slot "+(i+1));
+      b.addEventListener("click",function(){
+        cells[i]=selected;
+        renderGrid();
+      });
+      gridEl.appendChild(b);
+    });
+  }
+  function renderLog(){
+    logEl.innerHTML=Object.keys(found).map(function(k){
+      return '<div class="fact">✅ Crafted <strong>'+found[k].name+'</strong>!</div>';
+    }).join("");
+  }
+  document.getElementById("craft-inv").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-item]");
+    if(!btn)return;
+    selected=btn.dataset.item;
+    document.querySelectorAll("#craft-inv .game-pill").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+  });
+  document.getElementById("craft-clear").addEventListener("click",function(){
+    cells=["","","","","","","","",""];
+    renderGrid();
+  });
+  document.getElementById("craft-hint").addEventListener("click",function(){
+    var unfound=recipes.filter(function(r){return !found[r.id];});
+    var pool=unfound.length?unfound:recipes;
+    var r=pool[hintIdx%pool.length];
+    hintIdx++;
+    statusEl.textContent="📖 Hint for "+r.name+": "+r.hint;
+  });
+  document.getElementById("craft-go").addEventListener("click",function(){
+    var sig=cells.map(function(x){return x||".";}).join("");
+    var hit=null;
+    recipes.forEach(function(r){if(r.grid===sig||r.alt===sig)hit=r;});
+    if(hit){
+      var isNew=!found[hit.id];
+      found[hit.id]=hit;
+      var count=Object.keys(found).length;
+      var extra="";
+      if(count===5&&isNew&&window.HodderNet){window.HodderNet.markStar("minecraft-crafting");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      else if(count===recipes.length&&isNew&&window.HodderNet){window.HodderNet.markStar("minecraft-crafting");window.HodderNet.celebrate();extra=" 🏆 MASTER CRAFTER!";}
+      statusEl.textContent=(isNew?"🎉 NEW RECIPE CRAFTED: ":"✨ Crafted again: ")+hit.name+" ("+count+" / "+recipes.length+")"+extra;
+      renderLog();
+      cells=["","","","","","","","",""];
+      renderGrid();
+    }else{
+      statusEl.textContent="🤔 Hmm, nothing crafted from that pattern — click 📖 Recipe Hint for a clue!";
+    }
+  });
+  renderGrid();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="timeline-detective", emoji="⏳", title="History Timeline Detective",
+    category="history", tags="history timeline dates overlaps ancient modern detective quiz trivia",
+    intro_emoji="⏳", intro_title="History overlaps in ways that will blow your mind!",
+    facts=[
+        "🦣 When ancient Egyptians finished the Great Pyramid of Giza (~2560 BCE), woolly mammoths were STILL alive on Wrangel Island in the Arctic (until ~2000 BCE)!",
+        "🎮 Nintendo was founded in 1889 — 14 years BEFORE the Wright brothers ever flew an aeroplane (1903)!",
+        "📠 The first electric fax machine was patented in 1843 — while samurai warriors were STILL active in Japan (until the 1870s)!",
+        "🎓 Oxford University began teaching around 1096 — over 330 years BEFORE the Aztec Empire was founded (1428)!",
+        "🚂 The first passenger steam railway opened in 1825 — BEFORE the first bicycle with pedals was invented (1860s)!",
+        "🌌 Harvard University (founded 1636) is older than Isaac Newton's theory of gravity (1687) — early students couldn't even study calculus yet!",
+    ],
+    reveals=[
+        ("How do scientists know how old ancient objects are?", "Radiocarbon dating! Living things absorb tiny amounts of radioactive Carbon-14. After they die, it decays at a steady clockwork rate (half-life = 5,730 years), letting scientists read the age!"),
+        ("What is stratigraphy?", "Reading layers of rock and soil like pages in a book — unless an earthquake flips them, deeper layers are older than the layers stacked on top!"),
+        ("Why do timelines trick our brains?", "Because we usually study 'Ancient Egypt' in one chapter and 'Woolly Mammoths' in another, our brains forget they overlapped in real time!"),
+    ],
+    deep_dive=[
+        ("Dendrochronology (Tree-Ring Clocks)", "Trees grow one ring per year — wide in wet years, narrow in dry years. By matching overlapping ring patterns from living trees and ancient wooden beams, scientists built an unbroken year-by-year calendar going back over 12,000 years!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⏳ Which Happened FIRST? History Duel</h2>
+    <p style="margin-bottom:12px">Tap whichever event happened <strong>EARLIER in history</strong>! Get a 6-in-a-row streak to earn a ⭐ star!</p>
+    <div class="duel-wrap" id="duel-wrap"></div>
+    <div class="quiz-score" id="duel-score" aria-live="polite" style="margin-top:12px">Streak: 0 · Best: 0</div>
+  </section>''',
+        js='''(function(){
+  var pairs=[
+    [{t:"🎓 Oxford University starts teaching",y:1096},{t:"🏛️ Aztec Empire founded",y:1428}],
+    [{t:"🔺 Great Pyramid of Giza built",y:-2560},{t:"🦣 Last woolly mammoths disappear",y:-2000}],
+    [{t:"🎮 Nintendo founded in Japan",y:1889},{t:"✈️ Wright brothers' first flight",y:1903}],
+    [{t:"🖨️ Gutenberg printing press",y:1440},{t:"🏔️ Machu Picchu built by the Inca",y:1450}],
+    [{t:"📠 First fax machine patented",y:1843},{t:"⚔️ End of the Samurai era in Japan",y:1877}],
+    [{t:"🚂 First public steam railway",y:1825},{t:"🚲 First pedal bicycle invented",y:1861}],
+    [{t:"🧭 Magnetic compass invented in China",y:-200},{t:"🏛️ Roman Colosseum opens",y:80}],
+    [{t:"📖 Harvard University founded",y:1636},{t:"🍎 Newton publishes laws of gravity",y:1687}],
+    [{t:"🧱 First plastic LEGO bricks made",y:1949},{t:"🚀 First satellite Sputnik launched",y:1957}],
+    [{t:"🦈 First sharks swim Earth's oceans",y:-450000000},{t:"🌳 First trees appear on Earth",y:-385000000}],
+    [{t:"🦕 Stegosaurus roams Earth",y:-150000000},{t:"🦖 T. rex roams Earth",y:-66000000}],
+    [{t:"⚡ First electric battery (Volta)",y:1800},{t:"📸 First permanent photograph taken",y:1826}],
+    [{t:"📜 Paper invented in Han China",y:105},{t:"⛵ Viking raid on Lindisfarne",y:793}],
+    [{t:"🌍 Eratosthenes measures Earth",y:-240},{t:"👑 Queen Cleopatra born",y:-69}],
+    [{t:"💻 Ada Lovelace writes first algorithm",y:1843},{t:"📞 First telephone call made",y:1876}],
+    [{t:"⚛️ Mendeleev's Periodic Table",y:1869},{t:"💡 Edison's practical lightbulb",y:1879}]
+  ];
+  function fmtYear(y){
+    if(y<=-1000000)return Math.abs(y/1000000)+" million BCE";
+    return y<0?Math.abs(y)+" BCE":String(y)+" CE";
+  }
+  var wrap=document.getElementById("duel-wrap"),scoreEl=document.getElementById("duel-score");
+  var streak=0,best=0,last=-1,busy=false;
+  function next(){
+    busy=false;
+    var i;
+    do{i=Math.floor(Math.random()*pairs.length);}while(i===last&&pairs.length>1);
+    last=i;
+    var pair=pairs[i].slice();
+    if(Math.random()<0.5)pair.reverse();
+    wrap.innerHTML="";
+    pair.forEach(function(item,idx){
+      var other=pair[1-idx];
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="duel-btn";
+      b.textContent=item.t;
+      b.addEventListener("click",function(){
+        if(busy)return;
+        busy=true;
+        var win=item.y<other.y;
+        b.classList.add(win?"correct":"wrong");
+        if(win){
+          streak++;if(streak>best)best=streak;
+          var extra="";
+          if(streak===6&&window.HodderNet){window.HodderNet.markStar("timeline-detective");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          scoreEl.textContent="✅ YES! "+item.t+" ("+fmtYear(item.y)+") beat "+other.t+" ("+fmtYear(other.y)+") · Streak: "+streak+" (Best: "+best+")"+extra;
+        }else{
+          streak=0;
+          scoreEl.textContent="🤯 Plot twist! "+other.t+" ("+fmtYear(other.y)+") came BEFORE "+item.t+" ("+fmtYear(item.y)+")! (Best streak: "+best+")";
+        }
+        setTimeout(next,2200);
+      });
+      wrap.appendChild(b);
+    });
+  }
+  next();
+})();'''
+    ),
 ))

@@ -41,38 +41,19 @@
     <details class="reveal"><summary>What is the difference between music and noise?</summary><p>Music has patterns — regular beats, repeated melodies, recognisable structure. Your brain loves patterns, which is why music feels so good.</p></details>
     <details class="reveal"><summary>Can animals make music?</summary><p>Some can! Birds sing complex songs, whales sing across hundreds of kilometres of ocean, and elephants hum at frequencies too low for human ears to hear.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The Math of Musical Octaves</summary><p>Musical notes are sound waves vibrating in Hertz (Hz). Middle A vibrates at 440 Hz. Double the frequency to 880 Hz and you hear the exact same note ONE OCTAVE higher — Pythagoras discovered musical ratios on vibrating strings over 2,500 years ago!</p></details>
+  </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many keys does a piano have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>88</button>
-          <button class="quiz-opt" type="button">66</button>
-          <button class="quiz-opt" type="button">100</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the oldest musical tradition?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Drumming</button>
-          <button class="quiz-opt" type="button">Piano</button>
-          <button class="quiz-opt" type="button">Guitar</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why does singing in the shower sound good?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Hard walls bounce sound back at you</button>
-          <button class="quiz-opt" type="button">You&#x27;re more relaxed</button>
-          <button class="quiz-opt" type="button">You have more energy</button>
-          </div>
-        </div>
+    <h2>🎹 Offline Synth Piano &amp; Melody Challenge</h2>
+    <p style="margin-bottom:10px">Tap the keys (or press keyboard keys <strong>A S D F G H J K</strong>) to jam — or hit <strong>🎵 Play Melody Game</strong> to copy the notes and earn a ⭐ star at Level 4!</p>
+    <div class="piano-keys" id="piano-keys"></div>
+    <div class="game-controls" style="margin-top:12px">
+      <button class="surprise-btn" type="button" id="melody-start">🎵 Play Melody Game</button>
+      <button class="mini-btn" type="button" id="melody-replay" hidden>🔁 Replay Pattern</button>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="quiz-score" id="piano-status" aria-live="polite">Free-play mode! Tap any key to hear real sound waves.</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../art/index.html">⬅️ 🎨 Art for Kids</a>
@@ -82,5 +63,117 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var notes=[
+    {n:"C",k:"a",f:261.63},{n:"D",k:"s",f:293.66},{n:"E",k:"d",f:329.63},{n:"F",k:"f",f:349.23},
+    {n:"G",k:"g",f:392.00},{n:"A",k:"h",f:440.00},{n:"B",k:"j",f:493.88},{n:"C5",k:"k",f:523.25}
+  ];
+  var ctx=null;
+  function tone(freq){
+    try{
+      var Ctx=window.AudioContext||window.webkitAudioContext;
+      if(!Ctx)return;
+      if(!ctx)ctx=new Ctx();
+      if(ctx.state==="suspended")ctx.resume();
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="triangle";
+      osc.frequency.value=freq;
+      g.gain.setValueAtTime(0.18,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38);
+      osc.connect(g);g.connect(ctx.destination);
+      osc.start();osc.stop(ctx.currentTime+0.4);
+    }catch(e){}
+  }
+
+  var wrap=document.getElementById("piano-keys"),statusEl=document.getElementById("piano-status");
+  var startBtn=document.getElementById("melody-start"),replayBtn=document.getElementById("melody-replay");
+  var btns=[],pattern=[],inputPos=0,playingBack=false,inGame=false;
+
+  function flash(i){
+    var b=btns[i];
+    if(!b)return;
+    b.classList.add("active");
+    tone(notes[i].f);
+    setTimeout(function(){b.classList.remove("active");},240);
+  }
+
+  function playPattern(){
+    playingBack=true;
+    statusEl.textContent="👂 Listen closely... (Level "+pattern.length+")";
+    pattern.forEach(function(ni,step){
+      setTimeout(function(){
+        flash(ni);
+        if(step===pattern.length-1){
+          setTimeout(function(){
+            playingBack=false;
+            statusEl.textContent="🎹 Your turn! Repeat the "+pattern.length+" notes.";
+          },350);
+        }
+      },step*520+250);
+    });
+  }
+
+  function handleNote(i){
+    if(playingBack)return;
+    flash(i);
+    if(!inGame){
+      statusEl.textContent="🎵 Played "+notes[i].n+" ("+Math.round(notes[i].f)+" Hz)";
+      return;
+    }
+    if(i===pattern[inputPos]){
+      inputPos++;
+      if(inputPos===pattern.length){
+        var lvl=pattern.length;
+        var extra="";
+        if(lvl===4&&window.HodderNet){
+          window.HodderNet.markStar("music");
+          window.HodderNet.celebrate();
+          extra=" 🌟 Star earned!";
+        }
+        statusEl.textContent="🎉 Level "+lvl+" cleared!"+extra+" Next note incoming...";
+        pattern.push(Math.floor(Math.random()*notes.length));
+        inputPos=0;
+        setTimeout(playPattern,950);
+      }
+    }else{
+      inGame=false;
+      replayBtn.hidden=true;
+      statusEl.textContent="😅 Oops! You reached Level "+pattern.length+". Hit 🎵 Play Melody Game to try again!";
+    }
+  }
+
+  notes.forEach(function(note,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="piano-key";
+    b.innerHTML="<strong>"+note.n+"</strong><small>"+note.k.toUpperCase()+"</small>";
+    b.addEventListener("click",function(){handleNote(i);});
+    wrap.appendChild(b);
+    btns.push(b);
+  });
+
+  document.addEventListener("keydown",function(e){
+    if(e.repeat)return;
+    var k=e.key.toLowerCase();
+    for(var i=0;i<notes.length;i++){
+      if(notes[i].k===k){handleNote(i);break;}
+    }
+  });
+
+  startBtn.addEventListener("click",function(){
+    inGame=true;
+    pattern=[Math.floor(Math.random()*notes.length),Math.floor(Math.random()*notes.length)];
+    inputPos=0;
+    replayBtn.hidden=false;
+    playPattern();
+  });
+  replayBtn.addEventListener("click",function(){
+    if(!inGame||playingBack)return;
+    inputPos=0;
+    playPattern();
+  });
+})();
+</script>
 </body>
 </html>

@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 
 import build
 import content_data
+import facts_data
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -145,6 +146,7 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "kidnet.css"),
             os.path.join(ROOT, "assets", "kidnet.js"),
             os.path.join(ROOT, "assets", "portal.js"),
+            os.path.join(ROOT, "assets", "facts-data.js"),
         ]
         for path in files_to_check:
             with open(path, encoding="utf-8") as fh:
@@ -162,6 +164,7 @@ class TestHodderNet(unittest.TestCase):
             "tool-periodic",
             "tool-blocks",
             "tool-fact",
+            "tool-morse",
             "tool-timer",
             "tool-calc",
             "tool-draw",
@@ -179,6 +182,16 @@ class TestHodderNet(unittest.TestCase):
             with open(path, encoding="utf-8") as fh:
                 html_text = fh.read()
             self.assertIn("Genius Deep Dive", html_text, f"{s['slug']} missing Genius Deep Dive section")
+
+    def test_fact_machine_data_integrity(self):
+        self.assertGreaterEqual(len(facts_data.FACTS), 1126)
+        seen = set()
+        for cat, text in facts_data.FACTS:
+            self.assertTrue(cat and text)
+            key = text.strip().lower()
+            self.assertNotIn(key, seen, f"Duplicate fact in facts_data.py: {text[:60]}")
+            seen.add(key)
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "facts-data.js")))
 
 
 if __name__ == "__main__":

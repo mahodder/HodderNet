@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Timeline Detective — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="timeline-detective">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>⏳ History Timeline Detective</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>⏳ History overlaps in ways that will blow your mind!</h2>
+    <div class="factgrid">
+      <div class="fact">🦣 When ancient Egyptians finished the Great Pyramid of Giza (~2560 BCE), woolly mammoths were STILL alive on Wrangel Island in the Arctic (until ~2000 BCE)!</div>
+      <div class="fact">🎮 Nintendo was founded in 1889 — 14 years BEFORE the Wright brothers ever flew an aeroplane (1903)!</div>
+      <div class="fact">📠 The first electric fax machine was patented in 1843 — while samurai warriors were STILL active in Japan (until the 1870s)!</div>
+      <div class="fact">🎓 Oxford University began teaching around 1096 — over 330 years BEFORE the Aztec Empire was founded (1428)!</div>
+      <div class="fact">🚂 The first passenger steam railway opened in 1825 — BEFORE the first bicycle with pedals was invented (1860s)!</div>
+      <div class="fact">🌌 Harvard University (founded 1636) is older than Isaac Newton&#x27;s theory of gravity (1687) — early students couldn&#x27;t even study calculus yet!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>How do scientists know how old ancient objects are?</summary><p>Radiocarbon dating! Living things absorb tiny amounts of radioactive Carbon-14. After they die, it decays at a steady clockwork rate (half-life = 5,730 years), letting scientists read the age!</p></details>
+    <details class="reveal"><summary>What is stratigraphy?</summary><p>Reading layers of rock and soil like pages in a book — unless an earthquake flips them, deeper layers are older than the layers stacked on top!</p></details>
+    <details class="reveal"><summary>Why do timelines trick our brains?</summary><p>Because we usually study &#x27;Ancient Egypt&#x27; in one chapter and &#x27;Woolly Mammoths&#x27; in another, our brains forget they overlapped in real time!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Dendrochronology (Tree-Ring Clocks)</summary><p>Trees grow one ring per year — wide in wet years, narrow in dry years. By matching overlapping ring patterns from living trees and ancient wooden beams, scientists built an unbroken year-by-year calendar going back over 12,000 years!</p></details>
+  </section>
+  <section class="card">
+    <h2>⏳ Which Happened FIRST? History Duel</h2>
+    <p style="margin-bottom:12px">Tap whichever event happened <strong>EARLIER in history</strong>! Get a 6-in-a-row streak to earn a ⭐ star!</p>
+    <div class="duel-wrap" id="duel-wrap"></div>
+    <div class="quiz-score" id="duel-score" aria-live="polite" style="margin-top:12px">Streak: 0 · Best: 0</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../medieval-inventions/index.html">⬅️ ⚙️ History&#x27;s Wild Inventions</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../math-games/index.html">🧮 Math Games Playground ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var pairs=[
+    [{t:"🎓 Oxford University starts teaching",y:1096},{t:"🏛️ Aztec Empire founded",y:1428}],
+    [{t:"🔺 Great Pyramid of Giza built",y:-2560},{t:"🦣 Last woolly mammoths disappear",y:-2000}],
+    [{t:"🎮 Nintendo founded in Japan",y:1889},{t:"✈️ Wright brothers' first flight",y:1903}],
+    [{t:"🖨️ Gutenberg printing press",y:1440},{t:"🏔️ Machu Picchu built by the Inca",y:1450}],
+    [{t:"📠 First fax machine patented",y:1843},{t:"⚔️ End of the Samurai era in Japan",y:1877}],
+    [{t:"🚂 First public steam railway",y:1825},{t:"🚲 First pedal bicycle invented",y:1861}],
+    [{t:"🧭 Magnetic compass invented in China",y:-200},{t:"🏛️ Roman Colosseum opens",y:80}],
+    [{t:"📖 Harvard University founded",y:1636},{t:"🍎 Newton publishes laws of gravity",y:1687}],
+    [{t:"🧱 First plastic LEGO bricks made",y:1949},{t:"🚀 First satellite Sputnik launched",y:1957}],
+    [{t:"🦈 First sharks swim Earth's oceans",y:-450000000},{t:"🌳 First trees appear on Earth",y:-385000000}],
+    [{t:"🦕 Stegosaurus roams Earth",y:-150000000},{t:"🦖 T. rex roams Earth",y:-66000000}],
+    [{t:"⚡ First electric battery (Volta)",y:1800},{t:"📸 First permanent photograph taken",y:1826}],
+    [{t:"📜 Paper invented in Han China",y:105},{t:"⛵ Viking raid on Lindisfarne",y:793}],
+    [{t:"🌍 Eratosthenes measures Earth",y:-240},{t:"👑 Queen Cleopatra born",y:-69}],
+    [{t:"💻 Ada Lovelace writes first algorithm",y:1843},{t:"📞 First telephone call made",y:1876}],
+    [{t:"⚛️ Mendeleev's Periodic Table",y:1869},{t:"💡 Edison's practical lightbulb",y:1879}]
+  ];
+  function fmtYear(y){
+    if(y<=-1000000)return Math.abs(y/1000000)+" million BCE";
+    return y<0?Math.abs(y)+" BCE":String(y)+" CE";
+  }
+  var wrap=document.getElementById("duel-wrap"),scoreEl=document.getElementById("duel-score");
+  var streak=0,best=0,last=-1,busy=false;
+  function next(){
+    busy=false;
+    var i;
+    do{i=Math.floor(Math.random()*pairs.length);}while(i===last&&pairs.length>1);
+    last=i;
+    var pair=pairs[i].slice();
+    if(Math.random()<0.5)pair.reverse();
+    wrap.innerHTML="";
+    pair.forEach(function(item,idx){
+      var other=pair[1-idx];
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="duel-btn";
+      b.textContent=item.t;
+      b.addEventListener("click",function(){
+        if(busy)return;
+        busy=true;
+        var win=item.y<other.y;
+        b.classList.add(win?"correct":"wrong");
+        if(win){
+          streak++;if(streak>best)best=streak;
+          var extra="";
+          if(streak===6&&window.HodderNet){window.HodderNet.markStar("timeline-detective");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          scoreEl.textContent="✅ YES! "+item.t+" ("+fmtYear(item.y)+") beat "+other.t+" ("+fmtYear(other.y)+") · Streak: "+streak+" (Best: "+best+")"+extra;
+        }else{
+          streak=0;
+          scoreEl.textContent="🤯 Plot twist! "+other.t+" ("+fmtYear(other.y)+") came BEFORE "+item.t+" ("+fmtYear(item.y)+")! (Best streak: "+best+")";
+        }
+        setTimeout(next,2200);
+      });
+      wrap.appendChild(b);
+    });
+  }
+  next();
+})();
+</script>
+</body>
+</html>

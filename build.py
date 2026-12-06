@@ -99,7 +99,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <p class="tagline">Your friendly offline corner of the internet — {site_count} fun places to explore, learn and play! 🎉</p>
   <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
   <div class="daily-quest-card" id="daily-quest-card"></div>
-{whats_new}
 </header>
 
 <div class="searchbar">
@@ -139,6 +138,8 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 </div>
 
 {sections}
+
+{whats_new}
 
 <!-- Periodic Table + Atom Builder Modal -->
 <div class="modal" id="modal-periodic" role="dialog" aria-modal="true" aria-labelledby="periodic-title">

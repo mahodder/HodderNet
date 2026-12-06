@@ -1048,6 +1048,35 @@ body[data-theme="calm"] .portal-hero h1 {
 .maze-cell.lava { background: #ff922b; border-color: #d9480f; }
 .maze-cell.goal { background: var(--blue-soft); border-color: #22d3ee; }
 
+.cir-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 46px);
+  gap: 5px;
+  justify-content: center;
+  margin: 10px auto;
+}
+.cir-cell {
+  width: 46px;
+  height: 46px;
+  font-size: 1.25rem;
+  border-radius: 10px;
+  border: 2px solid var(--blue);
+  background: var(--surface-alt);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cir-cell.powered {
+  background: var(--yellow-soft);
+  border-color: var(--yellow);
+}
+.cir-cell.lit-lamp {
+  background: #ffd43b;
+  border-color: #f08c00;
+  box-shadow: 0 0 14px #ffd43b;
+}
+
 /* Focus Timer Tool */
 .timer-quest {
   width: 100%;

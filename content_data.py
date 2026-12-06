@@ -2603,11 +2603,121 @@ SITES.append(dict(
     deep_dive=[
         ("Michael Faraday's Motor (1821)", "Self-taught bookbinder's apprentice Michael Faraday discovered electromagnetic induction — the exact principle behind every wind turbine, hydro dam, and power plant generator on Earth today!"),
     ],
-    quiz=[
-        ("What happens if you break a bar magnet in half?", ["You get two smaller magnets, each with North & South", "One half is only North and one is only South", "It stops being magnetic"], 0),
-        ("Who invented the first electric battery in 1800?", ["Alessandro Volta", "Isaac Newton", "Galileo"], 0),
-        ("In the water-pipe analogy for electricity, what is Voltage like?", ["Water pressure", "Pipe colour", "Water temperature"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚡ Live Electric &amp; Redstone Circuit Grid</h2>
+    <p style="margin-bottom:10px">Place <strong>🔋 Battery</strong>, <strong>🔘 Switch</strong>, <strong>〰️ Wire</strong>, and <strong>💡 Lamp</strong> on the 8×6 board — click any placed Switch to flip it ON/OFF! Light up <strong>2+ Lamps</strong> to earn a ⭐ star!</p>
+    <div class="game-controls" id="cir-tools">
+      <button class="game-pill active" type="button" data-ctool="W">〰️ Wire</button>
+      <button class="game-pill" type="button" data-ctool="P">🔋 Battery</button>
+      <button class="game-pill" type="button" data-ctool="S">🔘 Switch</button>
+      <button class="game-pill" type="button" data-ctool="L">💡 Lamp</button>
+      <button class="game-pill" type="button" data-ctool="">🧽 Erase</button>
+    </div>
+    <div id="cir-grid" class="cir-grid"></div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="mini-btn" type="button" id="cir-demo1">💡 Load Switch Demo</button>
+      <button class="mini-btn" type="button" id="cir-demo2">⚡ Load Dual Lamp</button>
+      <button class="mini-btn" type="button" id="cir-clear">🗑️ Clear Grid</button>
+    </div>
+    <div class="quiz-score" id="cir-status" aria-live="polite">Build a circuit connecting 🔋 Battery → 〰️ Wire → 💡 Lamp!</div>
+  </section>''',
+        js='''(function(){
+  var R=6,C=8,grid=[],tool="W",starred=false;
+  for(var r=0;r<R;r++){grid[r]=[];for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
+  var wrap=document.getElementById("cir-grid"),st=document.getElementById("cir-status");
+
+  function computePower(){
+    var pow=[];
+    for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
+    var q=[];
+    for(var r2=0;r2<R;r2++){
+      for(var c2=0;c2<C;c2++){
+        if(grid[r2][c2].t==="P"){pow[r2][c2]=true;q.push([r2,c2]);}
+      }
+    }
+    var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+    while(q.length){
+      var cur=q.shift();
+      dirs.forEach(function(d){
+        var nr=cur[0]+d[0],nc=cur[1]+d[1];
+        if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
+        var cell=grid[nr][nc];
+        if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
+          pow[nr][nc]=true;
+          if(cell.t!=="L")q.push([nr,nc]);
+        }
+      });
+    }
+    return pow;
+  }
+
+  function render(){
+    var pow=computePower(),litLamps=0;
+    wrap.innerHTML="";
+    for(var r=0;r<R;r++){
+      for(var c=0;c<C;c++){
+        (function(rr,cc){
+          var cell=grid[rr][cc],isPow=pow[rr][cc];
+          var b=document.createElement("button");
+          b.type="button";
+          b.className="cir-cell"+(isPow?" powered":"")+(cell.t==="L"&&isPow?" lit-lamp":"");
+          if(cell.t==="P")b.textContent="🔋";
+          else if(cell.t==="W")b.textContent=isPow?"⚡":"〰️";
+          else if(cell.t==="S")b.textContent=cell.on?"🟢":"🔴";
+          else if(cell.t==="L"){b.textContent=isPow?"💡":"⚫";if(isPow)litLamps++;}
+          b.title=cell.t==="S"?"Click to toggle switch (or use Erase)":"Click to place";
+          b.addEventListener("click",function(){
+            if(cell.t==="S"&&tool!==""){
+              cell.on=!cell.on;
+            }else{
+              grid[rr][cc]={t:tool,on:tool==="S"};
+            }
+            render();
+          });
+          wrap.appendChild(b);
+        })(r,c);
+      }
+    }
+    if(litLamps>=2&&!starred){
+      starred=true;
+      if(window.HodderNet){window.HodderNet.markStar("electricity-magnets");window.HodderNet.celebrate();}
+      st.textContent="⚡ AWESOME! "+litLamps+" lamps powered simultaneously! 🌟 Star earned!";
+    }else if(litLamps>0){
+      st.textContent="💡 "+litLamps+" lamp"+(litLamps===1?"":"s")+" lit! (Light 2+ lamps at once for a ⭐ star!)";
+    }else{
+      st.textContent="Place 🔋 Battery, 〰️ Wire, 🔘 Switch (click to toggle!), and 💡 Lamp!";
+    }
+  }
+
+  function clearAll(){for(var r=0;r<R;r++)for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
+  function demo1(){
+    clearAll();
+    grid[2][1]={t:"P",on:true};grid[2][2]={t:"W",on:false};grid[2][3]={t:"S",on:true};
+    grid[2][4]={t:"W",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
+    render();
+  }
+  function demo2(){
+    clearAll();
+    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
+    grid[1][3]={t:"W",on:false};grid[1][4]={t:"W",on:false};grid[1][5]={t:"L",on:false};
+    grid[3][3]={t:"W",on:false};grid[3][4]={t:"W",on:false};grid[3][5]={t:"L",on:false};
+    render();
+  }
+
+  document.getElementById("cir-tools").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-ctool]");
+    if(!btn)return;
+    tool=btn.dataset.ctool;
+    document.querySelectorAll("#cir-tools .game-pill").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+  });
+  document.getElementById("cir-demo1").addEventListener("click",demo1);
+  document.getElementById("cir-demo2").addEventListener("click",demo2);
+  document.getElementById("cir-clear").addEventListener("click",function(){clearAll();render();});
+  demo1();
+})();'''
+    ),
 ))
 
 SITES.append(dict(
@@ -2849,11 +2959,12 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🤖 Robot Maze Coder (5 Levels!)</h2>
-    <p style="margin-bottom:10px">Queue up commands to guide 🤖 to the 💎 diamond while avoiding 🌋 lava and 🧱 walls! Clear Level 3 for a ⭐ star or beat all 5!</p>
+    <h2>🤖 Robot Maze Coder (5 Levels + Loops + Maze Editor!)</h2>
+    <p style="margin-bottom:10px">Queue up commands (including <strong>🔁 ×2 / ×3</strong> loop repeaters!) to guide 🤖 to the 💎 diamond while avoiding 🌋 lava — or click <strong>🛠️ Edit Maze</strong> to design your own!</p>
     <div class="card-head" style="margin-bottom:8px">
       <h3 id="maze-lvl-title" style="color:var(--pink-dark);margin:0">Level 1 / 5</h3>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mini-btn" type="button" id="maze-edit-btn">🛠️ Edit Maze</button>
         <button class="mini-btn" type="button" id="maze-prev">⬅️ Prev</button>
         <button class="mini-btn" type="button" id="maze-next">Next ➡️</button>
       </div>
@@ -2863,6 +2974,8 @@ SITES.append(dict(
       <button class="game-pill" type="button" data-cmd="F">⬆️ Forward</button>
       <button class="game-pill" type="button" data-cmd="L">↩️ Turn Left</button>
       <button class="game-pill" type="button" data-cmd="R">↪️ Turn Right</button>
+      <button class="game-pill" type="button" id="maze-x2">🔁 Repeat Last ×2</button>
+      <button class="game-pill" type="button" id="maze-x3">🔁 Repeat Last ×3</button>
       <button class="mini-btn" type="button" id="maze-pop">⌫ Undo</button>
       <button class="mini-btn" type="button" id="maze-clear">🧹 Clear</button>
     </div>
@@ -2882,9 +2995,10 @@ SITES.append(dict(
     {name:"Level 5: Diamond Vault",start:[4,0,0],map:["L...D","L.#L#","..#..",".##.#","....L"]}
   ];
   var dr=[-1,0,1,0],dc=[0,1,0,-1],arrows=["⬆️","➡️","⬇️","⬅️"],cmdIcons={F:"⬆️",L:"↩️",R:"↪️"};
-  var lvl=0,prog=[],cleared={},running=false,bot={r:0,c:0,d:1};
+  var lvl=0,prog=[],cleared={},running=false,editing=false,bot={r:0,c:0,d:1};
   var gridEl=document.getElementById("maze-grid"),progEl=document.getElementById("maze-prog");
   var statusEl=document.getElementById("maze-status"),titleEl=document.getElementById("maze-lvl-title");
+  var editBtn=document.getElementById("maze-edit-btn");
 
   function resetBot(){
     var s=levels[lvl].start;
@@ -2895,27 +3009,57 @@ SITES.append(dict(
   }
   function renderGrid(){
     var m=levels[lvl].map;
-    titleEl.textContent=levels[lvl].name+(cleared[lvl]?" ✅":"");
+    titleEl.textContent=levels[lvl].name+(editing?" (🛠️ Editing — click tiles!)":(cleared[lvl]?" ✅":""));
     gridEl.innerHTML="";
     for(var r=0;r<5;r++){
       for(var c=0;c<5;c++){
-        var cell=document.createElement("div");
-        var ch=m[r][c];
-        cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
-        if(bot.r===r&&bot.c===c)cell.textContent="🤖"+arrows[bot.d];
-        else if(ch==="#")cell.textContent="🧱";
-        else if(ch==="L")cell.textContent="🌋";
-        else if(ch==="D")cell.textContent="💎";
-        gridEl.appendChild(cell);
+        (function(rr,cc){
+          var cell=document.createElement("div");
+          var ch=m[rr][cc];
+          cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
+          if(editing)cell.style.cursor="pointer";
+          if(bot.r===rr&&bot.c===cc)cell.textContent="🤖"+arrows[bot.d];
+          else if(ch==="#")cell.textContent="🧱";
+          else if(ch==="L")cell.textContent="🌋";
+          else if(ch==="D")cell.textContent="💎";
+          cell.addEventListener("click",function(){
+            if(!editing||(bot.r===rr&&bot.c===cc))return;
+            var cycle=[".","#","L","D"];
+            var nextCh=cycle[(cycle.indexOf(ch)+1)%cycle.length];
+            var row=m[rr];
+            m[rr]=row.slice(0,cc)+nextCh+row.slice(cc+1);
+            renderGrid();
+          });
+          gridEl.appendChild(cell);
+        })(r,c);
       }
     }
   }
 
   function loadLevel(n){
-    running=false;lvl=(n+levels.length)%levels.length;prog=[];
+    running=false;editing=false;if(editBtn)editBtn.textContent="🛠️ Edit Maze";
+    lvl=(n+levels.length)%levels.length;prog=[];
     resetBot();renderProg();renderGrid();
     statusEl.textContent="Cleared: "+Object.keys(cleared).length+" / "+levels.length;
   }
+
+  if(editBtn){
+    editBtn.addEventListener("click",function(){
+      if(running)return;
+      editing=!editing;
+      editBtn.textContent=editing?"✅ Done Editing":"🛠️ Edit Maze";
+      statusEl.textContent=editing?"🛠️ Click any tile to cycle: Empty → 🧱 Wall → 🌋 Lava → 💎 Diamond!":"Cleared: "+Object.keys(cleared).length+" / "+levels.length;
+      renderGrid();
+    });
+  }
+  document.getElementById("maze-x2").addEventListener("click",function(){
+    if(running||!prog.length||prog.length+1>22)return;
+    prog.push(prog[prog.length-1]);renderProg();
+  });
+  document.getElementById("maze-x3").addEventListener("click",function(){
+    if(running||!prog.length||prog.length+2>22)return;
+    var last=prog[prog.length-1];prog.push(last,last);renderProg();
+  });
 
   document.querySelectorAll("[data-cmd]").forEach(function(b){
     b.addEventListener("click",function(){

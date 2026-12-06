@@ -50,37 +50,22 @@
     <details class="reveal deep-reveal"><summary>🧠 Michael Faraday&#x27;s Motor (1821)</summary><p>Self-taught bookbinder&#x27;s apprentice Michael Faraday discovered electromagnetic induction — the exact principle behind every wind turbine, hydro dam, and power plant generator on Earth today!</p></details>
   </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What happens if you break a bar magnet in half?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>You get two smaller magnets, each with North &amp; South</button>
-          <button class="quiz-opt" type="button">One half is only North and one is only South</button>
-          <button class="quiz-opt" type="button">It stops being magnetic</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Who invented the first electric battery in 1800?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Alessandro Volta</button>
-          <button class="quiz-opt" type="button">Isaac Newton</button>
-          <button class="quiz-opt" type="button">Galileo</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">In the water-pipe analogy for electricity, what is Voltage like?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Water pressure</button>
-          <button class="quiz-opt" type="button">Pipe colour</button>
-          <button class="quiz-opt" type="button">Water temperature</button>
-          </div>
-        </div>
+    <h2>⚡ Live Electric &amp; Redstone Circuit Grid</h2>
+    <p style="margin-bottom:10px">Place <strong>🔋 Battery</strong>, <strong>🔘 Switch</strong>, <strong>〰️ Wire</strong>, and <strong>💡 Lamp</strong> on the 8×6 board — click any placed Switch to flip it ON/OFF! Light up <strong>2+ Lamps</strong> to earn a ⭐ star!</p>
+    <div class="game-controls" id="cir-tools">
+      <button class="game-pill active" type="button" data-ctool="W">〰️ Wire</button>
+      <button class="game-pill" type="button" data-ctool="P">🔋 Battery</button>
+      <button class="game-pill" type="button" data-ctool="S">🔘 Switch</button>
+      <button class="game-pill" type="button" data-ctool="L">💡 Lamp</button>
+      <button class="game-pill" type="button" data-ctool="">🧽 Erase</button>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    <div id="cir-grid" class="cir-grid"></div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="mini-btn" type="button" id="cir-demo1">💡 Load Switch Demo</button>
+      <button class="mini-btn" type="button" id="cir-demo2">⚡ Load Dual Lamp</button>
+      <button class="mini-btn" type="button" id="cir-clear">🗑️ Clear Grid</button>
     </div>
+    <div class="quiz-score" id="cir-status" aria-live="polite">Build a circuit connecting 🔋 Battery → 〰️ Wire → 💡 Lamp!</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../microbes-worlds/index.html">⬅️ 🦠 Microbes &amp; Invisible Worlds</a>
@@ -90,5 +75,102 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var R=6,C=8,grid=[],tool="W",starred=false;
+  for(var r=0;r<R;r++){grid[r]=[];for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
+  var wrap=document.getElementById("cir-grid"),st=document.getElementById("cir-status");
+
+  function computePower(){
+    var pow=[];
+    for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
+    var q=[];
+    for(var r2=0;r2<R;r2++){
+      for(var c2=0;c2<C;c2++){
+        if(grid[r2][c2].t==="P"){pow[r2][c2]=true;q.push([r2,c2]);}
+      }
+    }
+    var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+    while(q.length){
+      var cur=q.shift();
+      dirs.forEach(function(d){
+        var nr=cur[0]+d[0],nc=cur[1]+d[1];
+        if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
+        var cell=grid[nr][nc];
+        if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
+          pow[nr][nc]=true;
+          if(cell.t!=="L")q.push([nr,nc]);
+        }
+      });
+    }
+    return pow;
+  }
+
+  function render(){
+    var pow=computePower(),litLamps=0;
+    wrap.innerHTML="";
+    for(var r=0;r<R;r++){
+      for(var c=0;c<C;c++){
+        (function(rr,cc){
+          var cell=grid[rr][cc],isPow=pow[rr][cc];
+          var b=document.createElement("button");
+          b.type="button";
+          b.className="cir-cell"+(isPow?" powered":"")+(cell.t==="L"&&isPow?" lit-lamp":"");
+          if(cell.t==="P")b.textContent="🔋";
+          else if(cell.t==="W")b.textContent=isPow?"⚡":"〰️";
+          else if(cell.t==="S")b.textContent=cell.on?"🟢":"🔴";
+          else if(cell.t==="L"){b.textContent=isPow?"💡":"⚫";if(isPow)litLamps++;}
+          b.title=cell.t==="S"?"Click to toggle switch (or use Erase)":"Click to place";
+          b.addEventListener("click",function(){
+            if(cell.t==="S"&&tool!==""){
+              cell.on=!cell.on;
+            }else{
+              grid[rr][cc]={t:tool,on:tool==="S"};
+            }
+            render();
+          });
+          wrap.appendChild(b);
+        })(r,c);
+      }
+    }
+    if(litLamps>=2&&!starred){
+      starred=true;
+      if(window.HodderNet){window.HodderNet.markStar("electricity-magnets");window.HodderNet.celebrate();}
+      st.textContent="⚡ AWESOME! "+litLamps+" lamps powered simultaneously! 🌟 Star earned!";
+    }else if(litLamps>0){
+      st.textContent="💡 "+litLamps+" lamp"+(litLamps===1?"":"s")+" lit! (Light 2+ lamps at once for a ⭐ star!)";
+    }else{
+      st.textContent="Place 🔋 Battery, 〰️ Wire, 🔘 Switch (click to toggle!), and 💡 Lamp!";
+    }
+  }
+
+  function clearAll(){for(var r=0;r<R;r++)for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
+  function demo1(){
+    clearAll();
+    grid[2][1]={t:"P",on:true};grid[2][2]={t:"W",on:false};grid[2][3]={t:"S",on:true};
+    grid[2][4]={t:"W",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
+    render();
+  }
+  function demo2(){
+    clearAll();
+    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
+    grid[1][3]={t:"W",on:false};grid[1][4]={t:"W",on:false};grid[1][5]={t:"L",on:false};
+    grid[3][3]={t:"W",on:false};grid[3][4]={t:"W",on:false};grid[3][5]={t:"L",on:false};
+    render();
+  }
+
+  document.getElementById("cir-tools").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-ctool]");
+    if(!btn)return;
+    tool=btn.dataset.ctool;
+    document.querySelectorAll("#cir-tools .game-pill").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+  });
+  document.getElementById("cir-demo1").addEventListener("click",demo1);
+  document.getElementById("cir-demo2").addEventListener("click",demo2);
+  document.getElementById("cir-clear").addEventListener("click",function(){clearAll();render();});
+  demo1();
+})();
+</script>
 </body>
 </html>

@@ -50,11 +50,12 @@
     <details class="reveal deep-reveal"><summary>🧠 The Left-Hand Maze Rule</summary><p>In any simple maze whose walls are all connected to the outer boundary, keeping your left hand continuously touching the wall is a guaranteed algorithm that will ALWAYS lead you to the exit!</p></details>
   </section>
   <section class="card">
-    <h2>🤖 Robot Maze Coder (5 Levels!)</h2>
-    <p style="margin-bottom:10px">Queue up commands to guide 🤖 to the 💎 diamond while avoiding 🌋 lava and 🧱 walls! Clear Level 3 for a ⭐ star or beat all 5!</p>
+    <h2>🤖 Robot Maze Coder (5 Levels + Loops + Maze Editor!)</h2>
+    <p style="margin-bottom:10px">Queue up commands (including <strong>🔁 ×2 / ×3</strong> loop repeaters!) to guide 🤖 to the 💎 diamond while avoiding 🌋 lava — or click <strong>🛠️ Edit Maze</strong> to design your own!</p>
     <div class="card-head" style="margin-bottom:8px">
       <h3 id="maze-lvl-title" style="color:var(--pink-dark);margin:0">Level 1 / 5</h3>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mini-btn" type="button" id="maze-edit-btn">🛠️ Edit Maze</button>
         <button class="mini-btn" type="button" id="maze-prev">⬅️ Prev</button>
         <button class="mini-btn" type="button" id="maze-next">Next ➡️</button>
       </div>
@@ -64,6 +65,8 @@
       <button class="game-pill" type="button" data-cmd="F">⬆️ Forward</button>
       <button class="game-pill" type="button" data-cmd="L">↩️ Turn Left</button>
       <button class="game-pill" type="button" data-cmd="R">↪️ Turn Right</button>
+      <button class="game-pill" type="button" id="maze-x2">🔁 Repeat Last ×2</button>
+      <button class="game-pill" type="button" id="maze-x3">🔁 Repeat Last ×3</button>
       <button class="mini-btn" type="button" id="maze-pop">⌫ Undo</button>
       <button class="mini-btn" type="button" id="maze-clear">🧹 Clear</button>
     </div>
@@ -92,9 +95,10 @@
     {name:"Level 5: Diamond Vault",start:[4,0,0],map:["L...D","L.#L#","..#..",".##.#","....L"]}
   ];
   var dr=[-1,0,1,0],dc=[0,1,0,-1],arrows=["⬆️","➡️","⬇️","⬅️"],cmdIcons={F:"⬆️",L:"↩️",R:"↪️"};
-  var lvl=0,prog=[],cleared={},running=false,bot={r:0,c:0,d:1};
+  var lvl=0,prog=[],cleared={},running=false,editing=false,bot={r:0,c:0,d:1};
   var gridEl=document.getElementById("maze-grid"),progEl=document.getElementById("maze-prog");
   var statusEl=document.getElementById("maze-status"),titleEl=document.getElementById("maze-lvl-title");
+  var editBtn=document.getElementById("maze-edit-btn");
 
   function resetBot(){
     var s=levels[lvl].start;
@@ -105,27 +109,57 @@
   }
   function renderGrid(){
     var m=levels[lvl].map;
-    titleEl.textContent=levels[lvl].name+(cleared[lvl]?" ✅":"");
+    titleEl.textContent=levels[lvl].name+(editing?" (🛠️ Editing — click tiles!)":(cleared[lvl]?" ✅":""));
     gridEl.innerHTML="";
     for(var r=0;r<5;r++){
       for(var c=0;c<5;c++){
-        var cell=document.createElement("div");
-        var ch=m[r][c];
-        cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
-        if(bot.r===r&&bot.c===c)cell.textContent="🤖"+arrows[bot.d];
-        else if(ch==="#")cell.textContent="🧱";
-        else if(ch==="L")cell.textContent="🌋";
-        else if(ch==="D")cell.textContent="💎";
-        gridEl.appendChild(cell);
+        (function(rr,cc){
+          var cell=document.createElement("div");
+          var ch=m[rr][cc];
+          cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
+          if(editing)cell.style.cursor="pointer";
+          if(bot.r===rr&&bot.c===cc)cell.textContent="🤖"+arrows[bot.d];
+          else if(ch==="#")cell.textContent="🧱";
+          else if(ch==="L")cell.textContent="🌋";
+          else if(ch==="D")cell.textContent="💎";
+          cell.addEventListener("click",function(){
+            if(!editing||(bot.r===rr&&bot.c===cc))return;
+            var cycle=[".","#","L","D"];
+            var nextCh=cycle[(cycle.indexOf(ch)+1)%cycle.length];
+            var row=m[rr];
+            m[rr]=row.slice(0,cc)+nextCh+row.slice(cc+1);
+            renderGrid();
+          });
+          gridEl.appendChild(cell);
+        })(r,c);
       }
     }
   }
 
   function loadLevel(n){
-    running=false;lvl=(n+levels.length)%levels.length;prog=[];
+    running=false;editing=false;if(editBtn)editBtn.textContent="🛠️ Edit Maze";
+    lvl=(n+levels.length)%levels.length;prog=[];
     resetBot();renderProg();renderGrid();
     statusEl.textContent="Cleared: "+Object.keys(cleared).length+" / "+levels.length;
   }
+
+  if(editBtn){
+    editBtn.addEventListener("click",function(){
+      if(running)return;
+      editing=!editing;
+      editBtn.textContent=editing?"✅ Done Editing":"🛠️ Edit Maze";
+      statusEl.textContent=editing?"🛠️ Click any tile to cycle: Empty → 🧱 Wall → 🌋 Lava → 💎 Diamond!":"Cleared: "+Object.keys(cleared).length+" / "+levels.length;
+      renderGrid();
+    });
+  }
+  document.getElementById("maze-x2").addEventListener("click",function(){
+    if(running||!prog.length||prog.length+1>22)return;
+    prog.push(prog[prog.length-1]);renderProg();
+  });
+  document.getElementById("maze-x3").addEventListener("click",function(){
+    if(running||!prog.length||prog.length+2>22)return;
+    var last=prog[prog.length-1];prog.push(last,last);renderProg();
+  });
 
   document.querySelectorAll("[data-cmd]").forEach(function(b){
     b.addEventListener("click",function(){

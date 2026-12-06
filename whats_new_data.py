@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="magic-save-merge-multiprofile",
+        date="2026-12-06",
+        emoji="🔑",
+        title="Magic Transfer Links, Smart Merge & Multi-Kid Local Profiles!",
+        summary="Move progress between laptop & iPad in 1 tap with zero accounts or databases, Smart Merge stars without losing anything, and switch between up to 4 local family profiles!",
+        link="",
+        link_label="",
+    ),
+    dict(
         id="laser-optics-fr-trivia-mastery",
         date="2026-12-06",
         emoji="🔦",

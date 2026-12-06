@@ -180,12 +180,34 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
     <div class="display-group">
-      <div class="display-label">💾 Save Data &amp; Backup (Parent / Device Transfer)</div>
-      <div class="game-controls" style="margin-bottom:0">
-        <button class="mini-btn" type="button" id="progress-export" title="Download backup JSON">💾 Export Save</button>
-        <button class="mini-btn" type="button" id="progress-import" title="Restore backup JSON">📂 Import Save</button>
+      <div class="display-label">💾 Save Data &amp; Device Transfer (No Database Needed!)</div>
+      <div class="game-controls" style="margin-bottom:8px">
+        <button class="mini-btn" type="button" id="progress-copy-link" title="Copy a 1-click transfer link to open on another device">🔗 Copy Transfer Link</button>
+        <button class="mini-btn" type="button" id="progress-copy-code" title="Copy a compact save code to paste on another device">🔑 Copy Save Code</button>
+        <button class="mini-btn" type="button" id="progress-paste-code" title="Paste a save code from another device">📥 Paste Save Code</button>
+      </div>
+      <div class="game-controls" style="margin-bottom:6px">
+        <button class="mini-btn" type="button" id="progress-export" title="Download backup JSON">💾 Export File</button>
+        <button class="mini-btn" type="button" id="progress-import" title="Restore or merge backup JSON">📂 Import File</button>
         <button class="mini-btn" type="button" id="progress-reset" style="border-color:var(--red);color:var(--red)">🗑️ Reset Progress</button>
       </div>
+      <div id="save-status-msg" style="font-size:0.84rem;font-weight:bold;color:var(--green-dark);min-height:1.1em" aria-live="polite"></div>
+      <div id="save-last-backup" style="font-size:0.78rem;color:var(--muted);margin-top:4px"></div>
+    </div>
+    <p id="privacy-note" style="font-size:0.8rem;color:var(--muted);text-align:center;margin-top:8px">🔒 100% Private — No accounts, no tracking, nothing is sent to the internet. Everything stays safely on your device.</p>
+  </div>
+</div>
+
+<!-- Smart Merge / Restore Save Confirmation Modal -->
+<div class="modal" id="modal-import-confirm" role="dialog" aria-modal="true" aria-labelledby="import-confirm-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="import-confirm-title">📦 Restore Saved Progress</h2>
+    <div id="import-confirm-summary" class="fact" style="text-align:center;margin-bottom:12px"></div>
+    <p class="modal-sub" id="import-confirm-sub">Choose <strong>Merge</strong> to combine progress from both devices without losing anything, or <strong>Replace</strong> to overwrite this device.</p>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="import-btn-merge">🔀 Merge (Keep Both)</button>
+      <button class="mini-btn" type="button" id="import-btn-replace">📥 Replace All</button>
     </div>
   </div>
 </div>
@@ -398,6 +420,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <div class="modal-panel">
     <button class="modal-close" type="button" aria-label="Close">✖</button>
     <h2 id="msg-title">💌 HodderNet Message Box</h2>
+    <p class="modal-sub" id="msg-privacy-sub">🔒 Private to this device only — notes &amp; messages are never posted to the internet!</p>
     <form class="msgform" id="msgform">
       <input id="msg-name" type="text" maxlength="30" placeholder="Your first name (optional)">
       <textarea id="msg-text" maxlength="300" rows="3" placeholder="Say something nice or tell us what to add next!" required></textarea>
@@ -413,6 +436,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button class="modal-close" type="button" aria-label="Close">✖</button>
     <h2 id="profile-title">👤 Explorer Profile, Trophies &amp; Certificate</h2>
     <p class="modal-sub">Track your Explorer Rank &amp; Trophies, customise your avatar, and print your Achievement Certificate!</p>
+    <div id="profile-switcher-bar" class="display-group" style="padding:8px 10px;margin-bottom:10px"></div>
     <div id="profile-trophies-slot" class="profile-trophies-box"></div>
     <form class="msgform" id="profile-form">
       <div class="game-controls" id="avatar-picker"></div>

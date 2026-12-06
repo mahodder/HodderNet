@@ -332,21 +332,215 @@
       }
     }
 
+    /* ---------- Zero-Database Save Engine: Magic Code, Transfer Link, Smart Merge & Last Backup ---------- */
+    var BACKUP_KEY = "hoddernet-last-backup";
+    var PROFILES_KEY = "hoddernet-profiles-v1";
+    var saveStatusEl = document.getElementById("save-status-msg");
+    var lastBackupEl = document.getElementById("save-last-backup");
+
+    function setSaveMsg(msg) {
+      if (!saveStatusEl) return;
+      saveStatusEl.textContent = msg;
+      setTimeout(function () { if (saveStatusEl.textContent === msg) saveStatusEl.textContent = ""; }, 4000);
+    }
+
+    function markBackedUp() {
+      try { localStorage.setItem(BACKUP_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+      renderLastBackup();
+    }
+
+    function renderLastBackup() {
+      if (!lastBackupEl) return;
+      var ts = 0;
+      try { ts = Number(localStorage.getItem(BACKUP_KEY) || "0"); } catch (e) { /* ignore */ }
+      var fr = isFr();
+      if (!ts) {
+        lastBackupEl.textContent = fr ? "Dernière sauvegarde : jamais sauvegardé" : "Last backup: Not backed up yet";
+        return;
+      }
+      var days = Math.floor((Date.now() - ts) / 86400000);
+      if (days <= 0) lastBackupEl.textContent = fr ? "Dernière sauvegarde : Aujourd'hui ✅" : "Last backup: Today ✅";
+      else if (days === 1) lastBackupEl.textContent = fr ? "Dernière sauvegarde : Il y a 1 jour" : "Last backup: 1 day ago";
+      else lastBackupEl.textContent = fr ? ("Dernière sauvegarde : Il y a " + days + " jours") : ("Last backup: " + days + " days ago");
+    }
+    document.addEventListener("hoddernet:langchange", renderLastBackup);
+    renderLastBackup();
+
+    function collectSaveDump() {
+      var dump = {};
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("hoddernet-") === 0 && k !== PROFILES_KEY) {
+            dump[k] = localStorage.getItem(k);
+          }
+        }
+      } catch (e) { /* ignore */ }
+      return dump;
+    }
+
+    function encodeSaveCode(dump) {
+      var json = JSON.stringify(dump);
+      var b64 = btoa(unescape(encodeURIComponent(json)))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return "HN1:" + b64;
+    }
+
+    function decodeSaveCode(raw) {
+      var s = String(raw || "").trim();
+      var hashIdx = s.indexOf("#save=");
+      if (hashIdx !== -1) s = s.slice(hashIdx + 6);
+      if (s.indexOf("HN1:") === 0) s = s.slice(4);
+      s = s.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      var json = decodeURIComponent(escape(atob(s)));
+      var parsed = JSON.parse(json);
+      if (!parsed || typeof parsed !== "object") throw new Error("Invalid save");
+      return parsed;
+    }
+
+    function copyTextFallback(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          markBackedUp();
+          setSaveMsg(okMsg);
+        }).catch(function () {
+          window.prompt(isFr() ? "Copie ce code :" : "Copy this code:", text);
+          markBackedUp();
+        });
+      } else {
+        window.prompt(isFr() ? "Copie ce code :" : "Copy this code:", text);
+        markBackedUp();
+      }
+    }
+
+    var pendingImportData = null;
+    var importModal = document.getElementById("modal-import-confirm");
+    var importSummary = document.getElementById("import-confirm-summary");
+    var mergeBtn = document.getElementById("import-btn-merge");
+    var replaceBtn = document.getElementById("import-btn-replace");
+
+    function openImportConfirm(parsed) {
+      pendingImportData = parsed;
+      var pObj = { visited: [], stars: [] };
+      var profObj = {};
+      try { if (parsed[PROGRESS_KEY]) pObj = JSON.parse(parsed[PROGRESS_KEY]); } catch (e) { /* ignore */ }
+      try { if (parsed["hoddernet-profile"]) profObj = JSON.parse(parsed["hoddernet-profile"]); } catch (e) { /* ignore */ }
+      var vCnt = Array.isArray(pObj.visited) ? pObj.visited.length : 0;
+      var sCnt = Array.isArray(pObj.stars) ? pObj.stars.length : 0;
+      var who = (profObj.avatar || "🧑‍🚀") + " " + (profObj.name || (isFr() ? "Explorateur" : "Explorer"));
+      if (importSummary) {
+        importSummary.innerHTML = isFr()
+          ? ("<strong>" + who.replace(/</g, "&lt;") + "</strong><br>🧭 " + vCnt + " sites explorés · ⭐ " + sCnt + " étoiles")
+          : ("<strong>" + who.replace(/</g, "&lt;") + "</strong><br>🧭 " + vCnt + " sites explored · ⭐ " + sCnt + " stars");
+      }
+      if (importModal) {
+        importModal.classList.add("open");
+        var cb = importModal.querySelector(".modal-close");
+        if (cb) cb.focus();
+      }
+    }
+
+    function unionArr(a, b) {
+      var out = Array.isArray(a) ? a.slice() : [];
+      (Array.isArray(b) ? b : []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+      return out;
+    }
+
+    function applySaveData(parsed, mode) {
+      try {
+        if (mode === "replace") {
+          var toDel = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("hoddernet-") === 0 && k !== PROFILES_KEY) toDel.push(k);
+          }
+          toDel.forEach(function (k) { localStorage.removeItem(k); });
+          Object.keys(parsed).forEach(function (k) {
+            if (k.indexOf("hoddernet-") === 0 && k !== PROFILES_KEY) localStorage.setItem(k, parsed[k]);
+          });
+        } else {
+          // Smart Merge
+          Object.keys(parsed).forEach(function (k) {
+            if (k.indexOf("hoddernet-") !== 0 || k === PROFILES_KEY) return;
+            var curRaw = localStorage.getItem(k);
+            if (!curRaw) { localStorage.setItem(k, parsed[k]); return; }
+            if (k === PROGRESS_KEY) {
+              var cP = JSON.parse(curRaw), nP = JSON.parse(parsed[k]);
+              localStorage.setItem(k, JSON.stringify({
+                visited: unionArr(cP.visited, nP.visited),
+                stars: unionArr(cP.stars, nP.stars)
+              }));
+            } else if (k === FAV_KEY || k === "hoddernet-fav-facts") {
+              localStorage.setItem(k, JSON.stringify(unionArr(JSON.parse(curRaw), JSON.parse(parsed[k]))));
+            } else if (k === HUNT_KEY) {
+              var cH = JSON.parse(curRaw), nH = JSON.parse(parsed[k]);
+              Object.keys(nH).forEach(function (hk) { if (nH[hk]) cH[hk] = true; });
+              localStorage.setItem(k, JSON.stringify(cH));
+            } else if (k === FACTS_COUNT_KEY || k === "hoddernet-trivia-best") {
+              localStorage.setItem(k, String(Math.max(Number(curRaw) || 0, Number(parsed[k]) || 0)));
+            }
+          });
+        }
+      } catch (e) { /* ignore */ }
+      window.location.reload();
+    }
+
+    if (mergeBtn) mergeBtn.addEventListener("click", function () { if (pendingImportData) applySaveData(pendingImportData, "merge"); });
+    if (replaceBtn) replaceBtn.addEventListener("click", function () { if (pendingImportData) applySaveData(pendingImportData, "replace"); });
+
+    // Check for #save=... Magic Transfer Link in URL hash!
+    try {
+      if (window.location.hash && window.location.hash.indexOf("#save=") === 0) {
+        var decoded = decodeSaveCode(window.location.hash);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        setTimeout(function () { openImportConfirm(decoded); }, 180);
+      }
+    } catch (e) { /* ignore invalid hash */ }
+
+    var copyLinkBtn = document.getElementById("progress-copy-link");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", function () {
+        var code = encodeSaveCode(collectSaveDump());
+        var base = window.location.href.split("#")[0];
+        var link = base + "#save=" + code;
+        copyTextFallback(link, isFr() ? "✅ Lien magique copié ! Ouvre-le sur un autre appareil." : "✅ Transfer link copied! Open it on another device.");
+      });
+    }
+    var copyCodeBtn = document.getElementById("progress-copy-code");
+    if (copyCodeBtn) {
+      copyCodeBtn.addEventListener("click", function () {
+        var code = encodeSaveCode(collectSaveDump());
+        copyTextFallback(code, isFr() ? "✅ Code de sauvegarde copié !" : "✅ Save code copied!");
+      });
+    }
+    var pasteCodeBtn = document.getElementById("progress-paste-code");
+    if (pasteCodeBtn) {
+      pasteCodeBtn.addEventListener("click", function () {
+        var raw = window.prompt(isFr() ? "Colle ton code de sauvegarde (HN1:...) ou ton lien magique ici :" : "Paste your Save Code (HN1:...) or Transfer Link here:");
+        if (!raw) return;
+        try {
+          var parsed = decodeSaveCode(raw);
+          openImportConfirm(parsed);
+        } catch (err) {
+          window.alert(isFr() ? "Impossible de lire ce code — vérifie que tu l'as copié au complet !" : "Could not read that save code — make sure you copied the whole thing!");
+        }
+      });
+    }
+
     var exportBtn = document.getElementById("progress-export");
     if (exportBtn) {
       exportBtn.addEventListener("click", function () {
-        var dump = {};
-        try {
-          for (var i = 0; i < localStorage.length; i++) {
-            var k = localStorage.key(i);
-            if (k && k.indexOf("hoddernet-") === 0) dump[k] = localStorage.getItem(k);
-          }
-        } catch (e) { /* ignore */ }
+        var dump = collectSaveDump();
         var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = "hoddernet-save.json";
         a.click();
+        markBackedUp();
+        setSaveMsg(isFr() ? "✅ Fichier hoddernet-save.json téléchargé !" : "✅ Downloaded hoddernet-save.json!");
       });
     }
     var importBtn = document.getElementById("progress-import");
@@ -362,12 +556,9 @@
           reader.onload = function () {
             try {
               var parsed = JSON.parse(String(reader.result || "{}"));
-              Object.keys(parsed).forEach(function (k) {
-                if (k.indexOf("hoddernet-") === 0) localStorage.setItem(k, parsed[k]);
-              });
-              window.location.reload();
+              openImportConfirm(parsed);
             } catch (err) {
-              window.alert("Could not read that save file — make sure it's a valid hoddernet-save.json!");
+              window.alert(isFr() ? "Impossible de lire ce fichier — assure-toi qu'il s'agit d'un fichier hoddernet-save.json valide !" : "Could not read that save file — make sure it's a valid hoddernet-save.json!");
             }
           };
           reader.readAsText(file);
@@ -1965,6 +2156,89 @@
       });
     }
     renderProfile();
+
+    /* ---------- Multi-Kid Local Profile Switcher (up to 4 siblings on shared devices) ---------- */
+    var swBar = document.getElementById("profile-switcher-bar");
+    if (swBar) {
+      var P_KEY = "hoddernet-profiles-v1";
+      function snapshotCur() {
+        var d = {};
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("hoddernet-") === 0 && k !== P_KEY) d[k] = localStorage.getItem(k);
+          }
+        } catch (e) { /* ignore */ }
+        return d;
+      }
+      function loadStore() {
+        var st = null;
+        try { st = JSON.parse(localStorage.getItem(P_KEY) || "null"); } catch (e) { st = null; }
+        if (!st || !Array.isArray(st.slots) || !st.slots.length) {
+          st = { active: 0, slots: [{ id: 1, name: prof.name || "Explorer 1", avatar: prof.avatar || "🧑‍🚀", data: snapshotCur() }] };
+          try { localStorage.setItem(P_KEY, JSON.stringify(st)); } catch (e) { /* ignore */ }
+        }
+        return st;
+      }
+      function switchSlot(targetIdx) {
+        var st = loadStore();
+        if (targetIdx === st.active || !st.slots[targetIdx]) return;
+        st.slots[st.active].data = snapshotCur();
+        st.slots[st.active].name = prof.name || st.slots[st.active].name;
+        st.slots[st.active].avatar = prof.avatar || st.slots[st.active].avatar;
+        st.active = targetIdx;
+        try {
+          var toDel = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("hoddernet-") === 0 && k !== P_KEY) toDel.push(k);
+          }
+          toDel.forEach(function (k) { localStorage.removeItem(k); });
+          var nextData = st.slots[targetIdx].data || {};
+          Object.keys(nextData).forEach(function (k) { localStorage.setItem(k, nextData[k]); });
+          localStorage.setItem(P_KEY, JSON.stringify(st));
+        } catch (e) { /* ignore */ }
+        window.location.reload();
+      }
+      function renderSwitcher() {
+        var st = loadStore();
+        st.slots[st.active].name = prof.name || st.slots[st.active].name;
+        st.slots[st.active].avatar = prof.avatar || st.slots[st.active].avatar;
+        var fr = isFr();
+        swBar.innerHTML =
+          '<div class="display-label" style="margin-bottom:6px">' +
+            (fr ? '👨‍👩‍👧‍👦 Explorateurs sur cet appareil (jusqu\'à 4 profils locaux)' : '👨‍👩‍👧‍👦 Explorers on This Device (Up to 4 Local Profiles)') +
+          '</div><div class="game-controls" id="prof-slot-btns" style="margin-bottom:0"></div>';
+        var wrap = document.getElementById("prof-slot-btns");
+        st.slots.forEach(function (sl, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "game-pill" + (idx === st.active ? " active" : "");
+          b.textContent = (sl.avatar || "🧑‍🚀") + " " + (sl.name || ((fr ? "Explorateur " : "Explorer ") + (idx + 1)));
+          b.addEventListener("click", function () { switchSlot(idx); });
+          wrap.appendChild(b);
+        });
+        if (st.slots.length < 4) {
+          var addB = document.createElement("button");
+          addB.type = "button";
+          addB.className = "mini-btn";
+          addB.textContent = fr ? "➕ Ajouter un profil" : "➕ Add Explorer";
+          addB.addEventListener("click", function () {
+            var nm = window.prompt(fr ? "Prénom du nouvel explorateur :" : "New explorer's first name:");
+            if (!nm || !nm.trim()) return;
+            var cur = loadStore();
+            cur.slots[cur.active].data = snapshotCur();
+            var newProf = { avatar: "🦊", name: nm.trim().slice(0, 30), title: fr ? "Explorateur curieux" : "Curious Explorer" };
+            cur.slots.push({ id: Date.now(), name: newProf.name, avatar: newProf.avatar, data: { "hoddernet-profile": JSON.stringify(newProf) } });
+            try { localStorage.setItem(P_KEY, JSON.stringify(cur)); } catch (e) { /* ignore */ }
+            switchSlot(cur.slots.length - 1);
+          });
+          wrap.appendChild(addB);
+        }
+      }
+      document.addEventListener("hoddernet:langchange", renderSwitcher);
+      renderSwitcher();
+    }
   })();
 
   document.addEventListener("keydown", function (e) {

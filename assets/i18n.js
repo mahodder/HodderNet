@@ -123,9 +123,18 @@
     document.querySelectorAll("[data-read-comfort]").forEach(function (b) {
       if (b.closest("#modal-display")) applyText(b, ui.comfort_btn, isFr);
     });
+    applyText(document.getElementById("progress-copy-link"), ui.copy_link_btn, isFr);
+    applyText(document.getElementById("progress-copy-code"), ui.copy_code_btn, isFr);
+    applyText(document.getElementById("progress-paste-code"), ui.paste_code_btn, isFr);
     applyText(document.getElementById("progress-export"), ui.export_btn, isFr);
     applyText(document.getElementById("progress-import"), ui.import_btn, isFr);
     applyText(document.getElementById("progress-reset"), ui.reset_btn, isFr);
+    applyText(document.getElementById("privacy-note"), ui.privacy_note, isFr);
+    applyText(document.getElementById("import-confirm-title"), ui.import_confirm_title, isFr);
+    applyText(document.getElementById("import-confirm-sub"), ui.import_confirm_sub, isFr);
+    applyText(document.getElementById("import-btn-merge"), ui.import_btn_merge, isFr);
+    applyText(document.getElementById("import-btn-replace"), ui.import_btn_replace, isFr);
+    applyText(document.getElementById("msg-privacy-sub"), ui.msg_privacy_sub, isFr);
 
     // Profile modal
     applyText(document.querySelector("#modal-profile .modal-sub"), ui.profile_sub, isFr);

@@ -67,16 +67,25 @@ UI_FR = {
     "display_sub": "Personnalise l'apparence, les sons et le confort de HodderNet — sauvegardé automatiquement sur cet appareil.",
     "display_lbl_theme": "🎨 Thème de couleurs",
     "display_lbl_sound": "🔊 Sons et lecture",
-    "display_lbl_backup": "💾 Sauvegarde et données (Parent / transfert)",
+    "display_lbl_backup": "💾 Sauvegarde et transfert d'appareil (sans base de données !)",
     "theme_pastel": "🌈 Pastel",
     "theme_space": "🌌 Espace sombre",
     "theme_calm": "🌿 Calme doux",
     "sfx_on": "🔊 Sons : OUI",
     "sfx_off": "🔇 Sons : NON",
     "comfort_btn": "Aa+ Confort de lecture",
-    "export_btn": "💾 Exporter la sauvegarde",
-    "import_btn": "📂 Importer une sauvegarde",
+    "copy_link_btn": "🔗 Copier le lien magique",
+    "copy_code_btn": "🔑 Copier le code",
+    "paste_code_btn": "📥 Coller un code",
+    "export_btn": "💾 Exporter le fichier",
+    "import_btn": "📂 Importer un fichier",
     "reset_btn": "🗑️ Réinitialiser les progrès",
+    "privacy_note": "🔒 100 % privé — Aucun compte, aucun suivi, rien n'est envoyé sur Internet. Tout reste en sécurité sur ton appareil.",
+    "import_confirm_title": "📦 Restaurer la progression sauvegardée",
+    "import_confirm_sub": "Choisis Fusionner pour combiner les progrès des deux appareils sans rien perdre, ou Remplacer pour écraser cet appareil.",
+    "import_btn_merge": "🔀 Fusionner (tout garder)",
+    "import_btn_replace": "📥 Tout remplacer",
+    "msg_privacy_sub": "🔒 Privé sur cet appareil seulement — les messages ne sont jamais publiés sur Internet !",
     # Profile modal controls
     "profile_sub": "Suis ton rang d'explorateur et tes trophées, personnalise ton avatar et imprime ton certificat de réussite !",
     "prof_name_ph": "Ton prénom d'explorateur (ex. Alex)",
@@ -191,6 +200,12 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "magic-save-merge-multiprofile": {
+        "title": "Liens magiques de sauvegarde, Fusion intelligente et Profils multiples !",
+        "summary": "Transfère tes progrès entre ordinateur et iPad en 1 clic sans compte ni base de données, fusionne tes étoiles sans rien perdre et crée jusqu'à 4 profils locaux pour la famille !",
+        "link": "",
+        "link_label": "",
+    },
     "laser-optics-fr-trivia-mastery": {
         "title": "Labo d'optique laser, Défi quiz en français et Maîtrise par catégorie !",
         "summary": "Fais rebondir des lasers avec des miroirs et prismes sur 8 niveaux, joue aux 226 questions du Défi quiz et aux 10 indices de la Chasse au trésor en français canadien, suis ta Maîtrise par catégorie dans Profil et profite d'en-têtes épurés !",

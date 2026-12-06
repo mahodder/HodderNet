@@ -79,6 +79,16 @@ body {
   color: var(--ink);
   min-height: 100vh;
 }
+body[data-comfort="1"] {
+  font-size: 1.16rem;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+body[data-comfort="1"] .fact,
+body[data-comfort="1"] details.reveal p {
+  line-height: 1.8;
+}
 
 :focus-visible {
   outline: 4px solid var(--blue-dark);

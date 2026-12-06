@@ -5,6 +5,30 @@
   var PROGRESS_KEY = "hoddernet-progress";
   var SFX_KEY = "hoddernet-sfx";
   var FACTS_COUNT_KEY = "hoddernet-facts-seen";
+  var COMFORT_KEY = "hoddernet-comfort";
+  var HUNT_KEY = "hoddernet-hunt";
+
+  /* ---------- Register Offline PWA Service Worker (HTTP/HTTPS only) ---------- */
+  if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* ignore */ });
+  }
+
+  /* ---------- Reading Comfort Mode ---------- */
+  function applyComfort(on) {
+    if (on) document.body.setAttribute("data-comfort", "1");
+    else document.body.removeAttribute("data-comfort");
+    document.querySelectorAll("[data-read-comfort]").forEach(function (b) {
+      b.classList.toggle("active", !!on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { localStorage.setItem(COMFORT_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
+  }
+  try { applyComfort(localStorage.getItem(COMFORT_KEY) === "1"); } catch (e) { /* ignore */ }
+  document.querySelectorAll("[data-read-comfort]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      applyComfort(document.body.getAttribute("data-comfort") !== "1");
+    });
+  });
 
   /* ---------- Global SFX Toggle ---------- */
   var sfxOn = true;
@@ -183,13 +207,18 @@
       else if (stars >= 4 || visited >= 10) rank = "🔬 Junior Scientist";
       else if (stars >= 1 || visited >= 3) rank = "🧭 Trailblazer";
 
+      var huntSolved = {};
+      try { huntSolved = JSON.parse(localStorage.getItem(HUNT_KEY)) || {}; } catch (e) { huntSolved = {}; }
+      var huntDone = Object.keys(huntSolved).filter(function (k) { return huntSolved[k]; }).length >= 10;
+
       var trophies = [
         { label: "🧪 Chemist", ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1 },
         { label: "🔐 Codebreaker", ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
         { label: "🧱 Builder", ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
         { label: "🌌 Space Ace", ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
         { label: "🎲 Fact Hunter", ok: factsSeen >= 10 },
-        { label: "⭐ Star Collector", ok: stars >= 5 }
+        { label: "⭐ Star Collector", ok: stars >= 5 },
+        { label: "👑 Master Detective", ok: huntDone }
       ];
 
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
@@ -317,6 +346,8 @@
     ["tool-blocks", "modal-blocks"],
     ["tool-fact", "modal-fact"],
     ["tool-trivia", "modal-trivia"],
+    ["tool-hunt", "modal-hunt"],
+    ["tool-notebook", "modal-notebook"],
     ["tool-morse", "modal-morse"],
     ["tool-timer", "modal-timer"],
     ["tool-calc", "modal-calc"],
@@ -920,6 +951,134 @@
       nextQ();
     });
     nextQ();
+  })();
+
+  /* ---------- TOOL 3C: The Great HodderNet Scavenger Hunt (10 Clues) ---------- */
+  (function () {
+    var listEl = document.getElementById("hunt-list");
+    var progEl = document.getElementById("hunt-progress");
+    if (!listEl || !progEl) return;
+
+    var clues = [
+      { id: 1, clue: "Which metal melts right in the palm of your hand at 29.8°C? (Type its name or symbol!)", site: "sites/periodic-elements/index.html", siteLabel: "⚛️ Extreme Elements", accept: ["GALLIUM", "GA"] },
+      { id: 2, clue: "In Ancient Egypt's Deep Dive, which queen lived closer to the iPhone than to the Great Pyramid?", site: "sites/ancient-egypt/index.html", siteLabel: "🐫 Ancient Egypt", accept: ["CLEOPATRA"] },
+      { id: 3, clue: "Which NASA spacecraft carried three aluminium LEGO minifigures all the way to Jupiter?", site: "sites/lego-engineering/index.html", siteLabel: "🧱 LEGO & Engineering", accept: ["JUNO"] },
+      { id: 4, clue: "Which volcanic igneous rock is so packed with gas bubbles that it FLOATS on water?", site: "sites/rocks-minerals/index.html", siteLabel: "💎 Rocks & Minerals", accept: ["PUMICE"] },
+      { id: 5, clue: "What power of 2 is the max item stack size in Minecraft (2⁶)?", site: "sites/number-sequences/index.html", siteLabel: "🧩 Pattern Cracker", accept: ["64"] },
+      { id: 6, clue: "What is the name of the volcanic island that rose out of the sea near Iceland in 1963?", site: "sites/volcanoes/index.html", siteLabel: "🌋 Volcanoes", accept: ["SURTSEY"] },
+      { id: 7, clue: "Which amazing Australian bird on the 10-cent coin can mimic chainsaws and cameras?", site: "sites/australia/index.html", siteLabel: "🦘 Australia", accept: ["LYREBIRD", "SUPERB LYREBIRD"] },
+      { id: 8, clue: "Which Greek librarian measured Earth's circumference in 240 BCE using two sticks and shadows?", site: "sites/ancient-greece/index.html", siteLabel: "🏺 Ancient Greece", accept: ["ERATOSTHENES"] },
+      { id: 9, clue: "Which universal logic gate can be used alone to build EVERY other computer logic gate?", site: "sites/redstone-logic/index.html", siteLabel: "⚡ Logic Gates", accept: ["NAND", "NAND GATE"] },
+      { id: 10, clue: "What World War II cipher machine had over 158 quintillion settings?", site: "sites/world-war-codebreakers/index.html", siteLabel: "🔐 Secret Codes", accept: ["ENIGMA", "ENIGMA MACHINE"] }
+    ];
+
+    var solved = {};
+    try { solved = JSON.parse(localStorage.getItem(HUNT_KEY)) || {}; } catch (e) { solved = {}; }
+
+    function renderHunt() {
+      var cnt = clues.filter(function (c) { return solved[c.id]; }).length;
+      progEl.textContent = cnt === clues.length
+        ? "👑 MASTER DETECTIVE! All 10 / 10 Scavenger Hunt Clues Cracked!"
+        : "🔍 Clues Solved: " + cnt + " / " + clues.length;
+      listEl.innerHTML = "";
+      clues.forEach(function (c) {
+        var row = document.createElement("div");
+        row.className = "fact";
+        var isDone = !!solved[c.id];
+        row.innerHTML =
+          "<strong>Clue #" + c.id + (isDone ? " ✅ SOLVED!" : "") + "</strong> — " + c.clue +
+          ' <a href="' + c.site + '" style="font-weight:bold;color:var(--blue-dark)">(' + c.siteLabel + ')</a>';
+        if (!isDone) {
+          var form = document.createElement("form");
+          form.style.cssText = "display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
+          var inp = document.createElement("input");
+          inp.type = "text";
+          inp.placeholder = "Type answer...";
+          inp.className = "mini-select";
+          inp.style.flex = "1";
+          var btn = document.createElement("button");
+          btn.type = "submit";
+          btn.className = "mini-btn";
+          btn.textContent = "🔎 Check";
+          var msg = document.createElement("span");
+          msg.style.cssText = "font-size:0.85rem;font-weight:bold;align-self:center;color:var(--red)";
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var val = inp.value.trim().toUpperCase();
+            if (c.accept.indexOf(val) !== -1) {
+              solved[c.id] = true;
+              try { localStorage.setItem(HUNT_KEY, JSON.stringify(solved)); } catch (err) { /* ignore */ }
+              renderHunt();
+            } else {
+              msg.textContent = "Not quite — visit " + c.siteLabel + " to find the clue!";
+            }
+          });
+          form.appendChild(inp); form.appendChild(btn); form.appendChild(msg);
+          row.appendChild(form);
+        }
+        listEl.appendChild(row);
+      });
+    }
+    renderHunt();
+  })();
+
+  /* ---------- TOOL 3D: My Discovery Notebook (localStorage) ---------- */
+  (function () {
+    var NB_KEY = "hoddernet-notebook";
+    var form = document.getElementById("nb-form");
+    var list = document.getElementById("nb-list");
+    if (!form || !list) return;
+
+    function readNotes() {
+      try { return JSON.parse(localStorage.getItem(NB_KEY)) || []; } catch (e) { return []; }
+    }
+    function writeNotes(arr) {
+      try { localStorage.setItem(NB_KEY, JSON.stringify(arr)); } catch (e) { /* ignore */ }
+    }
+    function render() {
+      var notes = readNotes();
+      list.innerHTML = "";
+      if (!notes.length) {
+        list.innerHTML = '<div class="msg"><i>No discoveries logged yet — write your first science note or LEGO idea above! 📓</i></div>';
+        return;
+      }
+      notes.slice().reverse().forEach(function (n, rIdx) {
+        var origIdx = notes.length - 1 - rIdx;
+        var d = document.createElement("div");
+        d.className = "msg";
+        var head = document.createElement("div");
+        head.className = "msg-head";
+        var left = document.createElement("div");
+        var t = document.createElement("span"); t.className = "who"; t.textContent = n.title;
+        var w = document.createElement("span"); w.className = "when"; w.textContent = " · " + n.when;
+        left.appendChild(t); left.appendChild(w);
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "msg-del"; del.textContent = "🗑️";
+        del.setAttribute("aria-label", "Delete note");
+        del.addEventListener("click", function () {
+          var arr = readNotes(); arr.splice(origIdx, 1); writeNotes(arr); render();
+        });
+        head.appendChild(left); head.appendChild(del);
+        var body = document.createElement("div");
+        body.style.whiteSpace = "pre-wrap";
+        body.textContent = n.body;
+        d.appendChild(head); d.appendChild(body);
+        list.appendChild(d);
+      });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = document.getElementById("nb-title").value.trim();
+      var body = document.getElementById("nb-body").value.trim();
+      if (!title || !body) return;
+      var notes = readNotes();
+      notes.push({ title: title, body: body, when: new Date().toLocaleDateString() });
+      writeNotes(notes);
+      document.getElementById("nb-title").value = "";
+      document.getElementById("nb-body").value = "";
+      render();
+    });
+    render();
   })();
 
   /* ---------- TOOL 3B: Morse Code Translator & Beeper ---------- */

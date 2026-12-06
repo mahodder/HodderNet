@@ -1,0 +1,16 @@
+{
+  "name": "HodderNet — Offline Kid Portal",
+  "short_name": "HodderNet",
+  "description": "100% offline kid-friendly science, chemistry, history, LEGO, Minecraft, and coding portal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#a8e6ff",
+  "theme_color": "#ff8fab",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

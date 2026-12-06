@@ -4,6 +4,24 @@
   var THEME_KEY = "hoddernet-theme";
   var FAV_KEY = "hoddernet-favorites";
   var SFX_KEY = "hoddernet-sfx";
+  var COMFORT_KEY = "hoddernet-comfort";
+
+  /* ---------- Reading Comfort Mode (Large text & wide spacing) ---------- */
+  function applyComfort(on) {
+    if (on) document.body.setAttribute("data-comfort", "1");
+    else document.body.removeAttribute("data-comfort");
+    document.querySelectorAll("[data-read-comfort]").forEach(function (b) {
+      b.classList.toggle("active", !!on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { localStorage.setItem(COMFORT_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
+  }
+  try { applyComfort(localStorage.getItem(COMFORT_KEY) === "1"); } catch (e) { /* ignore */ }
+  document.querySelectorAll("[data-read-comfort]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      applyComfort(document.body.getAttribute("data-comfort") !== "1");
+    });
+  });
 
   /* ---------- Sound Effects (Web Audio API, 100% offline) ---------- */
   var sfxOn = true;

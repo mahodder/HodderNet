@@ -1,6 +1,7 @@
 """HodderNet Canadian French (fr-CA) localization bundle — Single Source of Truth."""
 
 from i18n_fr.elements_fr import ELEMENTS_FR
+from i18n_fr.lab_ui_fr import LAB_UI_FR
 from i18n_fr.ui_fr import CATS_FULL_FR, CATS_SHORT_FR, UI_FR, WHATS_NEW_FR
 
 SITES_FR = {}

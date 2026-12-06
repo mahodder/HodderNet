@@ -826,4 +826,47 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "ecosystem-food-web": {
+        "title": "Labo écosystème et chaîne alimentaire",
+        "intro_title": "Comment chaque plante, proie et prédateur garde la nature en équilibre !",
+        "facts": [
+            "🌱 Chaque chaîne alimentaire commence par les PRODUCTEURS (plantes et algues) qui captent la lumière du soleil pour fabriquer leur nourriture par photosynthèse — sans plantes, aucun animal ne pourrait survivre !",
+            "🐇 Les herbivores comme les lapins, les chevreuils et les chenilles sont des CONSOMMATEURS PRIMAIRES : ils transforment l'énergie des plantes en énergie animale et se reproduisent vite !",
+            "🦊 Les prédateurs comme les renards et les hiboux sont des CONSOMMATEURS SECONDAIRES qui empêchent les herbivores de manger chaque feuille de la forêt !",
+            "🐺 Les PRÉDATEURS AU SOMMET comme les loups et les aigles trônent au haut de la chaîne — même une petite meute de loups peut protéger toute une vallée !",
+            "🌊 En 1995, des scientifiques ont réintroduit des loups dans le parc Yellowstone. Moins de wapitis ont brouté les berges, les arbres ont repoussé, les castors sont revenus et les RIVIÈRES ont même changé de tracé — une vraie « cascade trophique » !",
+            "🍄 Les DÉCOMPOSEURS comme les champignons, les vers de terre et les bactéries sont l'équipe de recyclage de la nature : ils transforment les feuilles mortes en terre riche pour les nouvelles plantes !",
+            "📉 Seulement environ 10 % de l'énergie monte à chaque étage de la pyramide alimentaire — voilà pourquoi un écosystème compte toujours BEAUCOUP d'herbe, pas mal de lapins, moins de renards et juste quelques loups !",
+            "📈 Les populations de prédateurs et de proies montent et descendent naturellement en vagues : plus de lapins donnent plus de renards la saison suivante, ce qui fait baisser les lapins, puis baisser les renards !",
+        ],
+        "reveals": [
+            [
+                "Que se passe-t-il si tous les loups disparaissent d'une forêt ?",
+                "Sans prédateurs au sommet, les herbivores comme les lapins ou les chevreuils se multiplient trop vite et mangent presque toute l'herbe et les jeunes arbres — finissant par manquer de nourriture eux aussi !",
+            ],
+            [
+                "Pourquoi « réseau trophique » est-il un meilleur nom que « chaîne alimentaire » ?",
+                "Parce que la plupart des animaux mangent PLUS d'une chose ! Les renards mangent des lapins, des souris et des baies, et les loups chassent les lapins et les renards — reliant tout en une toile croisée !",
+            ],
+            [
+                "Qu'est-ce qu'une « espèce clé » ?",
+                "Une espèce qui maintient tout un écosystème ensemble — comme les loups à Yellowstone, les loutres de mer dans les forêts de varech ou les abeilles qui pollinisent les fleurs sauvages !",
+            ],
+            [
+                "Comment les sécheresses et les grands gels mettent-ils un écosystème à l'épreuve ?",
+                "Quand l'herbe cesse de pousser durant une sécheresse ou un gel profond, un écosystème avec trop d'herbivores s'effondre vite — alors qu'un réseau équilibré a assez de réserves pour rebondir !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "La règle énergétique du 10 % (pyramide trophique)",
+                "Quand un lapin mange 1 000 calories d'herbe, il en dépense environ 900 juste pour rester au chaud, bondir et respirer — seulement environ 100 calories (~10 %) deviennent de nouveaux tissus disponibles pour un renard. Cette limite physique explique pourquoi les chaînes alimentaires dépassent rarement 4 ou 5 niveaux !",
+            ],
+            [
+                "Les vagues de population de Lotka-Volterra",
+                "Les mathématiciens Alfred Lotka et Vito Volterra ont découvert des équations différentielles expliquant pourquoi le nombre de prédateurs et de proies oscille en vagues répétitives — exactement comme le graphique de population en direct juste sous notre prairie !",
+            ],
+        ],
+        "quiz": [],
+    },
 }

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem &amp; Food Web Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="ecosystem-food-web" data-emoji="🌿" data-title="Ecosystem &amp; Food Web Lab">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🌿 Ecosystem &amp; Food Web Lab</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🐺 How every plant, prey, and predator keeps nature in balance!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🌱 Every food web starts with PRODUCERS (plants &amp; algae) that capture sunlight to make food through photosynthesis — without plants, no animal could survive!</div>
+      <div class="fact">🐇 Herbivores like rabbits, deer, and caterpillars are PRIMARY CONSUMERS: they turn plant energy into animal energy, and they reproduce fast!</div>
+      <div class="fact">🦊 Predators like foxes and owls are SECONDARY CONSUMERS that keep herbivore populations from eating every leaf in the forest!</div>
+      <div class="fact">🐺 APEX PREDATORS like wolves and eagles sit at the top of the food web — even a small pack of wolves can protect an entire valley!</div>
+      <div class="fact">🌊 In 1995, scientists reintroduced wolves to Yellowstone National Park. Fewer elk overgrazed the riverbanks, trees regrew, beavers returned, and the RIVERS actually changed course — a real &#x27;trophic cascade&#x27;!</div>
+      <div class="fact">🍄 DECOMPOSERS like mushrooms, worms, and bacteria are nature&#x27;s recycling crew: they break down dead leaves and animals back into rich soil for new plants!</div>
+      <div class="fact">📉 Only about 10% of energy moves up each step of a food pyramid — that&#x27;s why an ecosystem always has LOTS of grass, medium rabbits, fewer foxes, and only a handful of wolves!</div>
+      <div class="fact">📈 Predator and prey populations naturally rise and fall in waves: more rabbits mean more foxes next season, which lowers rabbits, which then lowers foxes!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What happens if all the wolves disappear from a forest?</summary><p>Without apex predators, herbivores like rabbits or deer multiply out of control and eat almost all the grass and saplings — eventually starving themselves too!</p></details>
+    <details class="reveal"><summary>Why is a &#x27;food web&#x27; a better name than a &#x27;food chain&#x27;?</summary><p>Because most animals eat MORE than one thing! Foxes eat rabbits, mice, and berries, and wolves hunt both rabbits and foxes — linking everything into a criss-crossing web!</p></details>
+    <details class="reveal"><summary>What is a &#x27;keystone species&#x27;?</summary><p>A species that holds an entire ecosystem together — like wolves in Yellowstone, sea otters in kelp forests, or bees pollinating wildflowers!</p></details>
+    <details class="reveal"><summary>How do droughts and winter freezes test an ecosystem?</summary><p>When grass stops growing during a drought or deep freeze, an ecosystem with too many herbivores crashes fast — while a balanced food web has enough reserves to bounce back!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The 10% Energy Rule (Trophic Pyramid)</summary><p>When a rabbit eats 1,000 calories of grass, it uses about 900 calories just to stay warm, hop around, and breathe — only about 100 calories (~10%) becomes new rabbit tissue available to a fox. That physics limit explains why food webs rarely have more than 4 or 5 levels!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Lotka-Volterra Population Waves</summary><p>Mathematicians Alfred Lotka and Vito Volterra discovered differential equations showing why predator and prey numbers oscillate in repeating sine-like waves — exactly like the live population graph running right below our meadow simulator!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🌿 Interactive Ecosystem &amp; Food Web Simulator</h2>
+    <p style="text-align:center;margin-top:0">Balance Grass, Rabbits, Foxes &amp; Wolves to survive all <strong>4 Seasons (120 Days)</strong> — including a Summer Drought &amp; Winter Freeze! (Warning: the unbalanced starting meadow crashes if you don't fix it!)</p>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="eco-btn-run" type="button">▶️ Run 4-Season Challenge</button>
+      <button class="game-pill" id="eco-btn-reset" type="button">↺ Reset Unbalanced Start</button>
+      <button class="game-pill" id="eco-btn-rain" type="button">🌧️ Rain Boost</button>
+      <button class="game-pill" id="eco-btn-drought" type="button">☀️ Drought</button>
+      <button class="game-pill" id="eco-btn-freeze" type="button">❄️ Freeze</button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:800;margin-bottom:6px">
+      <span id="eco-stat-season">🌸 Spring</span>
+      <span id="eco-stat-day">Day 0/120</span>
+      <span id="eco-stat-biodiv">Biodiversity: 50%</span>
+    </div>
+    <div id="eco-banner" class="quiz-score" style="text-align:center;margin-bottom:8px;padding:8px 12px;border-radius:12px" aria-live="polite"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="eco-canvas" width="680" height="240" style="max-width:100%;border:3px solid var(--green);border-radius:16px"></canvas>
+    </div>
+    <div style="text-align:center;margin:4px 0 8px">
+      <canvas id="eco-chart" width="680" height="96" style="max-width:100%;border-radius:12px;border:2px solid #334155"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:0 auto 10px">
+      <label class="mastery-row"><span>🌿 Grass</span><input id="eco-sl-grass" type="range" min="0" max="100" value="45"><span id="eco-val-grass">45%</span></label>
+      <label class="mastery-row"><span>🐇 Rabbits</span><input id="eco-sl-rabbits" type="range" min="0" max="80" value="58"><span id="eco-val-rabbits">58</span></label>
+      <label class="mastery-row"><span>🦊 Foxes</span><input id="eco-sl-foxes" type="range" min="0" max="30" value="2"><span id="eco-val-foxes">2</span></label>
+      <label class="mastery-row"><span>🐺 Wolves</span><input id="eco-sl-wolves" type="range" min="0" max="15" value="1"><span id="eco-val-wolves">1</span></label>
+    </div>
+    <div class="game-controls" style="margin-bottom:6px">
+      <button class="game-pill" type="button" data-eco-role="grass">🌿 Producer</button>
+      <button class="game-pill" type="button" data-eco-role="rabbits">🐇 Herbivore</button>
+      <button class="game-pill" type="button" data-eco-role="foxes">🦊 Predator</button>
+      <button class="game-pill" type="button" data-eco-role="wolves">🐺 Apex</button>
+    </div>
+    <div id="eco-inspect" class="fact" style="text-align:center;font-size:0.9rem">🔍 Tap any species above to see its role in the Food Web!</div>
+    <script src="../../assets/ecosystem-sim.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../sea-monsters/index.html" data-nav-slug="sea-monsters" data-nav-dir="prev" data-nav-emoji="🦕">⬅️ 🦕 Prehistoric Sea Monsters</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="next" data-nav-emoji="🚂">🚂 Transport Machines ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Labo écosystème et chaîne alimentaire", "intro_title": "Comment chaque plante, proie et prédateur garde la nature en équilibre !", "facts": ["🌱 Chaque chaîne alimentaire commence par les PRODUCTEURS (plantes et algues) qui captent la lumière du soleil pour fabriquer leur nourriture par photosynthèse — sans plantes, aucun animal ne pourrait survivre !", "🐇 Les herbivores comme les lapins, les chevreuils et les chenilles sont des CONSOMMATEURS PRIMAIRES : ils transforment l'énergie des plantes en énergie animale et se reproduisent vite !", "🦊 Les prédateurs comme les renards et les hiboux sont des CONSOMMATEURS SECONDAIRES qui empêchent les herbivores de manger chaque feuille de la forêt !", "🐺 Les PRÉDATEURS AU SOMMET comme les loups et les aigles trônent au haut de la chaîne — même une petite meute de loups peut protéger toute une vallée !", "🌊 En 1995, des scientifiques ont réintroduit des loups dans le parc Yellowstone. Moins de wapitis ont brouté les berges, les arbres ont repoussé, les castors sont revenus et les RIVIÈRES ont même changé de tracé — une vraie « cascade trophique » !", "🍄 Les DÉCOMPOSEURS comme les champignons, les vers de terre et les bactéries sont l'équipe de recyclage de la nature : ils transforment les feuilles mortes en terre riche pour les nouvelles plantes !", "📉 Seulement environ 10 % de l'énergie monte à chaque étage de la pyramide alimentaire — voilà pourquoi un écosystème compte toujours BEAUCOUP d'herbe, pas mal de lapins, moins de renards et juste quelques loups !", "📈 Les populations de prédateurs et de proies montent et descendent naturellement en vagues : plus de lapins donnent plus de renards la saison suivante, ce qui fait baisser les lapins, puis baisser les renards !"], "reveals": [["Que se passe-t-il si tous les loups disparaissent d'une forêt ?", "Sans prédateurs au sommet, les herbivores comme les lapins ou les chevreuils se multiplient trop vite et mangent presque toute l'herbe et les jeunes arbres — finissant par manquer de nourriture eux aussi !"], ["Pourquoi « réseau trophique » est-il un meilleur nom que « chaîne alimentaire » ?", "Parce que la plupart des animaux mangent PLUS d'une chose ! Les renards mangent des lapins, des souris et des baies, et les loups chassent les lapins et les renards — reliant tout en une toile croisée !"], ["Qu'est-ce qu'une « espèce clé » ?", "Une espèce qui maintient tout un écosystème ensemble — comme les loups à Yellowstone, les loutres de mer dans les forêts de varech ou les abeilles qui pollinisent les fleurs sauvages !"], ["Comment les sécheresses et les grands gels mettent-ils un écosystème à l'épreuve ?", "Quand l'herbe cesse de pousser durant une sécheresse ou un gel profond, un écosystème avec trop d'herbivores s'effondre vite — alors qu'un réseau équilibré a assez de réserves pour rebondir !"]], "deep_dive": [["La règle énergétique du 10 % (pyramide trophique)", "Quand un lapin mange 1 000 calories d'herbe, il en dépense environ 900 juste pour rester au chaud, bondir et respirer — seulement environ 100 calories (~10 %) deviennent de nouveaux tissus disponibles pour un renard. Cette limite physique explique pourquoi les chaînes alimentaires dépassent rarement 4 ou 5 niveaux !"], ["Les vagues de population de Lotka-Volterra", "Les mathématiciens Alfred Lotka et Vito Volterra ont découvert des équations différentielles expliquant pourquoi le nombre de prédateurs et de proies oscille en vagues répétitives — exactement comme le graphique de population en direct juste sous notre prairie !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

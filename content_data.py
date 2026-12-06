@@ -232,75 +232,28 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🔭 Animated Solar System Orrery</h2>
-    <p style="margin-bottom:10px">Watch all 8 planets orbit the Sun at real relative speeds! Click any planet to highlight its orbit and inspect its stats (inspect 4 planets to earn a ⭐ star!).</p>
+    <h2>🔭 Interactive Solar System Orrery v2.0</h2>
+    <p style="text-align:center;margin:0 0 8px">Tap any planet on the canvas or bar to inspect it, calculate your <strong>Age &amp; Weight</strong> on other worlds, or play <strong>Planet Detective</strong> for a ⭐ star!</p>
     <div class="game-controls" id="orr-planets"></div>
+    <div id="orr-quiz-box" class="quiz-score" style="display:none;text-align:center;margin:6px 0" aria-live="polite"></div>
     <div style="text-align:center;margin:8px 0">
-      <canvas id="orr-canvas" width="460" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0b1026"></canvas>
+      <canvas id="orr-canvas" width="640" height="410" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#070b1d;cursor:pointer"></canvas>
     </div>
     <div class="game-controls">
-      <label style="font-weight:bold">⏱️ Speed: <input id="orr-speed" type="range" min="0" max="6" step="0.5" value="2"></label>
+      <label style="font-weight:bold"><span id="orr-speed-lbl">⏱️ Time Warp:</span> <input id="orr-speed" type="range" min="0" max="6" step="0.5" value="2"></label>
       <button class="mini-btn" type="button" id="orr-pause">⏸️ Pause</button>
+      <button class="game-pill" type="button" id="orr-quiz-btn">🔎 Planet Detective Challenge</button>
+      <span id="orr-years" style="font-weight:700;font-size:0.9rem"></span>
     </div>
-    <div class="fact" id="orr-info" style="text-align:center"></div>
+    <div class="fact" id="orr-info" style="text-align:center;margin:8px 0"></div>
+    <div class="game-controls" style="margin:6px 0">
+      <label style="font-weight:bold"><span id="orr-age-lbl">Your Earth Age:</span> <input id="orr-age" type="number" min="1" max="120" value="9" style="width:62px;padding:4px;border-radius:8px;border:2px solid var(--blue)"></label>
+      <label style="font-weight:bold"><span id="orr-wt-lbl">Your Weight (kg):</span> <input id="orr-wt" type="number" min="5" max="200" value="30" style="width:66px;padding:4px;border-radius:8px;border:2px solid var(--blue)"></label>
+    </div>
+    <div class="periodic-detail" id="orr-calc" style="text-align:center;font-weight:700"></div>
+    <script src="../../assets/solar-orrery-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var planets=[
-    {name:"Mercury",r:30,sz:4,col:"#cbd5e1",spd:4.15,info:"☿️ Mercury — Closest to the Sun! 1 year = 88 Earth days · 0 moons · Extreme swings from -180°C to +430°C."},
-    {name:"Venus",r:48,sz:6,col:"#fcd34d",spd:1.62,info:"♀️ Venus — Hottest planet (465°C) due to runaway greenhouse CO₂! Spins backwards · 0 moons."},
-    {name:"Earth",r:68,sz:6.5,col:"#38bdf8",spd:1.0,info:"🌍 Earth — Our home! 1 year = 365.25 days · 1 Moon · Only known world with liquid oceans & life."},
-    {name:"Mars",r:88,sz:5.5,col:"#f87171",spd:0.53,info:"🔴 Mars — The Red Planet (iron oxide rust)! 1 year = 687 Earth days · 2 tiny moons (Phobos & Deimos)."},
-    {name:"Jupiter",r:114,sz:11,col:"#fb923c",spd:0.22,info:"🪐 Jupiter — Biggest planet (1,300 Earths fit inside!) · 95+ moons · Famous Great Red Spot storm."},
-    {name:"Saturn",r:140,sz:9.5,col:"#fde68a",spd:0.14,info:"💍 Saturn — Spectacular ice-and-rock rings! Less dense than water · 146+ moons (including Titan!)."},
-    {name:"Uranus",r:160,sz:7.5,col:"#67e8f9",spd:0.09,info:"🧊 Uranus — Ice giant tilted 98° on its side (rolls around the Sun like a bowling ball!) · 28 moons."},
-    {name:"Neptune",r:174,sz:7.5,col:"#60a5fa",spd:0.06,info:"🌊 Neptune — Windiest planet (2,100 km/h supersonic winds!) · 1 year = 165 Earth years · 16 moons."}
-  ];
-  var cv=document.getElementById("orr-canvas"),ctx=cv.getContext("2d");
-  var bar=document.getElementById("orr-planets"),infoEl=document.getElementById("orr-info");
-  var spdEl=document.getElementById("orr-speed"),pauseBtn=document.getElementById("orr-pause");
-  var sel=2,t=0,paused=false,seen={2:true};
-
-  function selectPlanet(i){
-    sel=i;seen[i]=true;
-    infoEl.textContent=planets[i].info;
-    bar.querySelectorAll(".game-pill").forEach(function(b,bi){b.classList.toggle("active",bi===i);});
-    if(Object.keys(seen).length>=4&&window.HodderNet)window.HodderNet.markStar("solar-system");
-  }
-  planets.forEach(function(p,i){
-    var b=document.createElement("button");
-    b.type="button";b.className="game-pill"+(i===sel?" active":"");b.textContent=p.name;
-    b.addEventListener("click",function(){selectPlanet(i);});
-    bar.appendChild(b);
-  });
-  pauseBtn.addEventListener("click",function(){paused=!paused;pauseBtn.textContent=paused?"▶️ Play":"⏸️ Pause";});
-
-  function draw(){
-    ctx.fillStyle="#0b1026";ctx.fillRect(0,0,cv.width,cv.height);
-    var cx=cv.width/2,cy=cv.height/2;
-    /* Sun */
-    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.fill();
-    planets.forEach(function(p,i){
-      ctx.strokeStyle=i===sel?"rgba(250,204,21,0.75)":"rgba(148,163,184,0.22)";
-      ctx.lineWidth=i===sel?2:1;
-      ctx.beginPath();ctx.arc(cx,cy,p.r,0,Math.PI*2);ctx.stroke();
-      var ang=t*p.spd+i*1.1;
-      var px=cx+Math.cos(ang)*p.r,py=cy+Math.sin(ang)*p.r;
-      ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(px,py,p.sz,0,Math.PI*2);ctx.fill();
-      if(p.name==="Saturn"){
-        ctx.strokeStyle="#fde68a";ctx.lineWidth=2;
-        ctx.beginPath();ctx.ellipse(px,py,p.sz+6,p.sz*0.45,0.4,0,Math.PI*2);ctx.stroke();
-      }
-      if(i===sel){
-        ctx.strokeStyle="#fff";ctx.lineWidth=2;
-        ctx.beginPath();ctx.arc(px,py,p.sz+4,0,Math.PI*2);ctx.stroke();
-      }
-    });
-    if(!paused)t+=0.01*Number(spdEl.value);
-    requestAnimationFrame(draw);
-  }
-  selectPlanet(2);
-  draw();
-})();'''
+        js=""
     ),
     deep_dive=[
         ("Diamond Rain on Ice Giants", "Deep inside Uranus and Neptune, the pressure is so extreme that scientists think carbon atoms get crushed into literal diamonds that rain down toward the core!"),
@@ -1875,97 +1828,41 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚡ Redstone Logic Gate &amp; Binary Lab</h2>
-    <p style="margin-bottom:12px">Flip switches A &amp; B to test gates — or solve the <strong>Binary Challenge</strong> below to earn a ⭐ star!</p>
-    <div class="game-controls" id="gate-picker">
-      <button class="game-pill active" type="button" data-gate="AND">AND</button>
-      <button class="game-pill" type="button" data-gate="OR">OR</button>
-      <button class="game-pill" type="button" data-gate="XOR">XOR</button>
-      <button class="game-pill" type="button" data-gate="NAND">NAND</button>
+    <h2>⚡ Logic Gates &amp; CPU Circuit Lab v2.0</h2>
+    <div class="game-controls" style="margin-bottom:10px">
+      <button class="game-pill active" id="lg-tab-circuit" type="button">⚡ Circuit Puzzles (6 Levels)</button>
+      <button class="game-pill" id="lg-tab-binary" type="button">🧮 Binary &amp; Truth Table</button>
     </div>
-    <div class="logic-bench">
-      <button class="logic-switch" type="button" id="sw-a">Switch A: 0 (OFF)</button>
-      <span class="logic-badge" id="gate-label">AND</span>
-      <button class="logic-switch" type="button" id="sw-b">Switch B: 0 (OFF)</button>
-      <span class="logic-arrow">➡️</span>
-      <span class="logic-lamp" id="gate-out">⚫ OFF (0)</span>
+    <div id="lg-pane-circuit">
+      <div class="game-controls" id="lg-levels" style="margin-bottom:6px"></div>
+      <p id="lg-desc" style="text-align:center;margin:4px 0 8px"></p>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="lg-canvas" width="660" height="260" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
+      </div>
+      <p id="lg-tip" style="text-align:center;font-size:0.86rem;opacity:0.85;margin:4px 0 8px"></p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <strong id="lg-g1-lbl">Gate 1:</strong>
+        <div class="game-controls" id="lg-g1-row" style="margin:0"></div>
+      </div>
+      <div id="lg-g2-wrap" style="display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong id="lg-g2-lbl">Gate 2:</strong>
+        <div class="game-controls" id="lg-g2-row" style="margin:0"></div>
+      </div>
+      <div class="game-controls" style="margin-top:6px">
+        <button class="game-pill active" id="lg-btn-test" type="button">✅ Test All Inputs</button>
+        <button class="game-pill" id="lg-btn-next" type="button">Next Level ➡️</button>
+      </div>
+      <div class="quiz-score" id="lg-status" style="text-align:center" aria-live="polite"></div>
     </div>
-    <hr class="soft-hr">
-    <h3 style="color:#1971c2;margin:10px 0 8px">🧮 Binary Challenge: Make the target number!</h3>
-    <p id="bin-target" class="game-prompt" style="font-size:1.5rem;margin:8px 0"></p>
-    <div class="bin-bits" id="bin-bits"></div>
-    <div class="quiz-score" id="bin-score" aria-live="polite">Solved: 0 / 3 (Solve 3 for a ⭐ star!)</div>
+    <div id="lg-pane-binary" style="display:none">
+      <h3 id="lg-bin-title" style="color:#1971c2;margin:8px 0;text-align:center"></h3>
+      <p id="lg-bin-target" class="game-prompt" style="font-size:1.45rem;margin:8px 0;text-align:center"></p>
+      <div class="bin-bits" id="lg-bin-bits"></div>
+      <div class="quiz-score" id="lg-bin-score" style="text-align:center" aria-live="polite"></div>
+    </div>
+    <script src="../../assets/logic-gates-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var a=0,b=0,gate="AND";
-  var swA=document.getElementById("sw-a"),swB=document.getElementById("sw-b");
-  var gLabel=document.getElementById("gate-label"),gOut=document.getElementById("gate-out");
-  function evalGate(){
-    var out=0;
-    if(gate==="AND")out=(a&&b)?1:0;
-    else if(gate==="OR")out=(a||b)?1:0;
-    else if(gate==="XOR")out=(a!==b)?1:0;
-    else if(gate==="NAND")out=!(a&&b)?1:0;
-    swA.textContent="Switch A: "+a+(a?" (ON)":" (OFF)");
-    swB.textContent="Switch B: "+b+(b?" (ON)":" (OFF)");
-    swA.classList.toggle("on",!!a);
-    swB.classList.toggle("on",!!b);
-    gLabel.textContent=gate;
-    gOut.textContent=out?"💡 ON (1)":"⚫ OFF (0)";
-    gOut.classList.toggle("on",!!out);
-  }
-  swA.addEventListener("click",function(){a=a?0:1;evalGate();});
-  swB.addEventListener("click",function(){b=b?0:1;evalGate();});
-  document.getElementById("gate-picker").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-gate]");
-    if(!btn)return;
-    gate=btn.dataset.gate;
-    document.querySelectorAll("#gate-picker .game-pill").forEach(function(x){x.classList.remove("active");});
-    btn.classList.add("active");
-    evalGate();
-  });
-  evalGate();
-
-  /* Binary challenge (4 bits: 8, 4, 2, 1) */
-  var weights=[8,4,2,1],bits=[0,0,0,0],target=9,solved=0;
-  var tEl=document.getElementById("bin-target"),bWrap=document.getElementById("bin-bits"),sEl=document.getElementById("bin-score");
-  function newTarget(){
-    bits=[0,0,0,0];
-    var next=Math.floor(Math.random()*14)+2;
-    if(next===target)next=(next%14)+2;
-    target=next;
-    renderBits();
-  }
-  function renderBits(){
-    var sum=0;
-    for(var i=0;i<4;i++)sum+=bits[i]*weights[i];
-    tEl.textContent="Target: "+target+"  (Your binary = "+sum+")";
-    bWrap.innerHTML="";
-    weights.forEach(function(w,idx){
-      var btn=document.createElement("button");
-      btn.type="button";
-      btn.className="logic-switch"+(bits[idx]?" on":"");
-      btn.innerHTML="<strong>"+bits[idx]+"</strong><br><small>worth "+w+"</small>";
-      btn.addEventListener("click",function(){
-        bits[idx]=bits[idx]?0:1;
-        renderBits();
-      });
-      bWrap.appendChild(btn);
-    });
-    if(sum===target){
-      solved++;
-      var extra="";
-      if(solved===3&&window.HodderNet){
-        window.HodderNet.markStar("redstone-logic");
-        window.HodderNet.celebrate();
-        extra=" 🌟 Star earned!";
-      }
-      sEl.textContent="🎉 Exact match! "+target+" = "+bits.join("")+" in binary! Solved: "+solved+extra;
-      setTimeout(newTarget,1100);
-    }
-  }
-  renderBits();
-})();'''
+        js=""
     ),
 ))
 
@@ -3495,103 +3392,27 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🛰️ Mini Rocket Orbit Simulator</h2>
-    <p style="margin-bottom:10px">Adjust <strong>Launch Angle</strong> and <strong>Thrust</strong>, then hit <strong>🔥 Launch!</strong> Complete 1 full orbit around Earth (without crashing!) to earn a ⭐ star!</p>
-    <div style="text-align:center;margin:8px 0">
-      <canvas id="orb-canvas" width="460" height="320" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#090d1f"></canvas>
+    <h2>🛰️ Rocket Orbit &amp; Lunar Flyby Simulator v2.0</h2>
+    <div class="game-controls" id="orb-missions" style="margin-bottom:6px"></div>
+    <p id="orb-desc" style="text-align:center;margin:4px 0 8px"></p>
+    <div id="orb-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="orb-canvas" width="640" height="380" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#060b18"></canvas>
     </div>
     <div class="game-controls">
-      <label style="font-weight:bold">📐 Angle: <span id="orb-ang-v">0°</span> <input id="orb-ang" type="range" min="-40" max="40" value="0"></label>
-      <label style="font-weight:bold">🔥 Thrust: <span id="orb-spd-v">3.2</span> <input id="orb-spd" type="range" min="1.5" max="5.2" step="0.1" value="3.2"></label>
+      <label style="font-weight:bold"><span id="orb-ang-lbl">📐 Angle:</span> <span id="orb-ang-v">0°</span> <input id="orb-ang" type="range" min="-40" max="40" value="0"></label>
+      <label style="font-weight:bold"><span id="orb-spd-lbl">🔥 Launch Speed:</span> <span id="orb-spd-v">2.3</span> <input id="orb-spd" type="range" min="1.5" max="5.4" step="0.1" value="2.3"></label>
     </div>
     <div class="game-controls">
       <button class="surprise-btn" type="button" id="orb-launch">🔥 Launch Rocket!</button>
+      <button class="game-pill" type="button" id="orb-boost">⚡ +Prograde Boost</button>
+      <button class="game-pill" type="button" id="orb-retro">🛑 -Retro Brake</button>
       <button class="mini-btn" type="button" id="orb-reset">🔄 Reset Pad</button>
     </div>
-    <div class="quiz-score" id="orb-status" style="text-align:center" aria-live="polite">Hint: Try Angle 0° and Thrust around 3.2 to 3.6 for a clean orbit!</div>
+    <div class="quiz-score" id="orb-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/rocket-orbit-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var cv=document.getElementById("orb-canvas"),ctx=cv.getContext("2d");
-  var angIn=document.getElementById("orb-ang"),spdIn=document.getElementById("orb-spd");
-  var angV=document.getElementById("orb-ang-v"),spdV=document.getElementById("orb-spd-v");
-  var stEl=document.getElementById("orb-status");
-  var CX=230,CY=160,ER=36,GM=1050;
-  var flying=false,rx=CX,ry=CY-95,vx=0,vy=0,trail=[],totalAngle=0,lastAng=0,won=false;
-
-  function resetPad(){
-    flying=false;rx=CX;ry=CY-95;vx=0;vy=0;trail=[];totalAngle=0;won=false;
-    draw();
-  }
-  function draw(){
-    ctx.fillStyle="#090d1f";ctx.fillRect(0,0,cv.width,cv.height);
-    /* Earth */
-    ctx.fillStyle="#2563eb";ctx.beginPath();ctx.arc(CX,CY,ER,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#22c55e";ctx.beginPath();ctx.arc(CX-10,CY-8,12,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(CX+14,CY+10,9,0,Math.PI*2);ctx.fill();
-    /* Launch ring hint */
-    ctx.strokeStyle="rgba(148,163,184,0.2)";ctx.setLineDash([4,4]);
-    ctx.beginPath();ctx.arc(CX,CY,95,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    /* Trail */
-    if(trail.length>1){
-      ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;ctx.beginPath();
-      ctx.moveTo(trail[0][0],trail[0][1]);
-      for(var i=1;i<trail.length;i++)ctx.lineTo(trail[i][0],trail[i][1]);
-      ctx.stroke();
-    }
-    /* Rocket */
-    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(rx,ry,5.5,0,Math.PI*2);ctx.fill();
-  }
-
-  function step(){
-    if(!flying)return;
-    var dx=CX-rx,dy=CY-ry,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
-    if(r<=ER+4){
-      flying=false;
-      stEl.textContent="💥 Splashdown on Earth! Try a little MORE thrust so you curve around the planet!";
-      draw();return;
-    }
-    if(r>290){
-      flying=false;
-      stEl.textContent="🚀 ESCAPE VELOCITY! You escaped Earth into deep space! Try slightly LESS thrust to stay in orbit!";
-      draw();return;
-    }
-    var a=GM/r2;
-    vx+=(dx/r)*a;vy+=(dy/r)*a;
-    rx+=vx;ry+=vy;
-    trail.push([rx,ry]);if(trail.length>260)trail.shift();
-
-    var curAng=Math.atan2(ry-CY,rx-CX);
-    var dAng=curAng-lastAng;
-    if(dAng>Math.PI)dAng-=Math.PI*2;
-    if(dAng<-Math.PI)dAng+=Math.PI*2;
-    totalAngle+=Math.abs(dAng);
-    lastAng=curAng;
-
-    if(!won&&totalAngle>=Math.PI*2){
-      won=true;
-      stEl.textContent="🏆 STABLE ORBIT ACHIEVED! You orbited Earth using real gravity physics! 🌟 Star earned!";
-      if(window.HodderNet){window.HodderNet.markStar("rocket-launch-sim");window.HodderNet.celebrate();}
-    }
-    draw();
-    requestAnimationFrame(step);
-  }
-
-  function updateReadout(){angV.textContent=angIn.value+"°";spdV.textContent=spdIn.value;}
-  angIn.addEventListener("input",updateReadout);
-  spdIn.addEventListener("input",updateReadout);
-  document.getElementById("orb-reset").addEventListener("click",function(){resetPad();stEl.textContent="Ready on orbital launch rail!";});
-  document.getElementById("orb-launch").addEventListener("click",function(){
-    resetPad();
-    var rad=(Number(angIn.value)*Math.PI)/180;
-    var sp=Number(spdIn.value);
-    vx=Math.cos(rad)*sp;vy=Math.sin(rad)*sp;
-    lastAng=Math.atan2(ry-CY,rx-CX);
-    flying=true;
-    stEl.textContent="🚀 Liftoff! Tracking orbital trajectory...";
-    step();
-  });
-  updateReadout();resetPad();
-})();'''
+        js=""
     ),
 ))
 
@@ -3968,71 +3789,48 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌍 Clickable Offline World Continents Map</h2>
-    <p style="margin-bottom:10px">Click any continent on the map below to inspect its geography, wildlife, and history! Explore all <strong>7 continents</strong> to earn a ⭐ star!</p>
+    <h2>🗺️ Interactive World Atlas &amp; Landmarks Explorer v2.0</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="world-mode-explore" type="button">🗺️ Explore Atlas &amp; Landmarks</button>
+      <button class="game-pill" id="world-mode-quiz" type="button">🧭 Where in the World? Quiz</button>
+    </div>
     <div style="text-align:center">
       <svg id="world-svg" viewBox="0 0 760 390" style="width:100%;max-width:680px;border:3px solid var(--blue);border-radius:16px;background:#bfe6ff" role="img" aria-label="Clickable world continents map">
         <g id="cont-na" data-cont="na" style="cursor:pointer">
           <path d="M40,55 L185,40 L235,95 L195,155 L155,195 L130,190 L105,155 L55,120 Z" fill="#51cf66" stroke="#1e293b" stroke-width="3"/>
-          <text x="130" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
+          <text id="lbl-na" x="130" y="132" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
         </g>
         <g id="cont-sa" data-cont="sa" style="cursor:pointer">
           <path d="M165,205 L235,210 L265,260 L235,340 L195,355 L175,285 Z" fill="#94d82d" stroke="#1e293b" stroke-width="3"/>
-          <text x="212" y="278" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">South</text>
-          <text x="212" y="294" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">America</text>
+          <text id="lbl-sa" x="215" y="305" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">South America</text>
         </g>
         <g id="cont-eu" data-cont="eu" style="cursor:pointer">
           <path d="M335,55 L445,45 L465,105 L410,130 L345,120 L325,90 Z" fill="#ffd43b" stroke="#1e293b" stroke-width="3"/>
-          <text x="395" y="95" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
+          <text id="lbl-eu" x="405" y="114" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
         </g>
         <g id="cont-af" data-cont="af" style="cursor:pointer">
           <path d="M335,140 L445,140 L475,205 L435,315 L380,310 L355,225 L325,190 Z" fill="#ffa94d" stroke="#1e293b" stroke-width="3"/>
-          <text x="398" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
+          <text id="lbl-af" x="398" y="232" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
         </g>
         <g id="cont-as" data-cont="as" style="cursor:pointer">
           <path d="M455,45 L675,55 L700,145 L635,205 L545,215 L485,175 L465,115 Z" fill="#ff8787" stroke="#1e293b" stroke-width="3"/>
-          <text x="580" y="132" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
+          <text id="lbl-as" x="590" y="112" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
         </g>
         <g id="cont-oc" data-cont="oc" style="cursor:pointer">
           <path d="M585,250 L690,245 L715,310 L645,330 L580,305 Z" fill="#b197fc" stroke="#1e293b" stroke-width="3"/>
-          <text x="648" y="292" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
+          <text id="lbl-oc" x="635" y="302" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
         </g>
         <g id="cont-an" data-cont="an" style="cursor:pointer">
           <path d="M130,362 L630,362 L660,384 L100,384 Z" fill="#f8f9fa" stroke="#1e293b" stroke-width="3"/>
-          <text x="380" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
+          <text id="lbl-an" x="260" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
         </g>
+        <g id="world-pins"></g>
       </svg>
     </div>
-    <div class="fact" id="world-info" style="margin-top:10px;text-align:center">Click any continent above to explore! (0 / 7 explored)</div>
+    <div class="fact" id="world-info" style="margin-top:10px;text-align:center" aria-live="polite"></div>
+    <script src="../../assets/world-atlas-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var data={
-    na:"🌎 North America — 23 countries! Tallest peak: Denali (6,190 m). Home to the Grand Canyon, Great Lakes, giant redwoods, and NASA's Kennedy Space Center!",
-    sa:"🌎 South America — 12 countries! Home to the Amazon Rainforest, Andes Mountains, Inca city of Machu Picchu, and Angel Falls (world's tallest waterfall at 979 m)!",
-    eu:"🌍 Europe — ~44 countries! Home to Ancient Greece & Rome, Viking Scandinavia, Stonehenge, the Alps, and the CERN Large Hadron Collider!",
-    af:"🌍 Africa — 54 countries! Home to the Great Pyramids of Giza, the Sahara Desert, the Nile River, Serengeti wildlife, and the medieval Library of Timbuktu!",
-    as:"🌏 Asia — 48 countries! Tallest peak on Earth: Mount Everest (8,849 m). Birthplace of paper, the compass, printing, silk, and home to giant pandas & tigers!",
-    oc:"🦘 Oceania — Australia, New Zealand & Pacific Islands! Home to the Great Barrier Reef, kangaroos, koalas, lyrebirds, and the world's oldest continuous First Nations cultures (60,000+ years)!",
-    an:"🧊 Antarctica — 0 permanent residents, ~40+ scientific research stations! Coldest temperature ever recorded on Earth (−89.2°C) and home to emperor penguins!"
-  };
-  var seen={},infoEl=document.getElementById("world-info"),svg=document.getElementById("world-svg");
-  svg.addEventListener("click",function(e){
-    var g=e.target.closest("[data-cont]");
-    if(!g)return;
-    var k=g.dataset.cont;
-    seen[k]=true;
-    svg.querySelectorAll("[data-cont] path").forEach(function(p){p.setAttribute("stroke-width","3");});
-    var path=g.querySelector("path");
-    if(path)path.setAttribute("stroke-width","6");
-    var cnt=Object.keys(seen).length,extra="";
-    if(cnt===7&&window.HodderNet){
-      window.HodderNet.markStar("world-explorer");
-      window.HodderNet.celebrate();
-      extra=" 🏆 ALL 7 CONTINENTS EXPLORED! 🌟 Star earned!";
-    }
-    infoEl.textContent=data[k]+" ("+cnt+" / 7 explored)"+extra;
-  });
-})();'''
+        js=""
     ),
 ))
 
@@ -4886,6 +4684,82 @@ SITES.append(dict(
     </div>
     <div class="quiz-score" id="grid-status" style="text-align:center" aria-live="polite"></div>
     <script src="../../assets/power-grid-sim.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="ecosystem-food-web",
+    emoji="🌿",
+    title="Ecosystem & Food Web Lab",
+    category="animals",
+    tags="ecosystem food web animals nature wolves rabbits foxes grass seasons biology simulator",
+    intro_emoji="🐺",
+    intro_title="How every plant, prey, and predator keeps nature in balance!",
+    facts=[
+        "🌱 Every food web starts with PRODUCERS (plants & algae) that capture sunlight to make food through photosynthesis — without plants, no animal could survive!",
+        "🐇 Herbivores like rabbits, deer, and caterpillars are PRIMARY CONSUMERS: they turn plant energy into animal energy, and they reproduce fast!",
+        "🦊 Predators like foxes and owls are SECONDARY CONSUMERS that keep herbivore populations from eating every leaf in the forest!",
+        "🐺 APEX PREDATORS like wolves and eagles sit at the top of the food web — even a small pack of wolves can protect an entire valley!",
+        "🌊 In 1995, scientists reintroduced wolves to Yellowstone National Park. Fewer elk overgrazed the riverbanks, trees regrew, beavers returned, and the RIVERS actually changed course — a real 'trophic cascade'!",
+        "🍄 DECOMPOSERS like mushrooms, worms, and bacteria are nature's recycling crew: they break down dead leaves and animals back into rich soil for new plants!",
+        "📉 Only about 10% of energy moves up each step of a food pyramid — that's why an ecosystem always has LOTS of grass, medium rabbits, fewer foxes, and only a handful of wolves!",
+        "📈 Predator and prey populations naturally rise and fall in waves: more rabbits mean more foxes next season, which lowers rabbits, which then lowers foxes!",
+    ],
+    reveals=[
+        ("What happens if all the wolves disappear from a forest?",
+         "Without apex predators, herbivores like rabbits or deer multiply out of control and eat almost all the grass and saplings — eventually starving themselves too!"),
+        ("Why is a 'food web' a better name than a 'food chain'?",
+         "Because most animals eat MORE than one thing! Foxes eat rabbits, mice, and berries, and wolves hunt both rabbits and foxes — linking everything into a criss-crossing web!"),
+        ("What is a 'keystone species'?",
+         "A species that holds an entire ecosystem together — like wolves in Yellowstone, sea otters in kelp forests, or bees pollinating wildflowers!"),
+        ("How do droughts and winter freezes test an ecosystem?",
+         "When grass stops growing during a drought or deep freeze, an ecosystem with too many herbivores crashes fast — while a balanced food web has enough reserves to bounce back!"),
+    ],
+    deep_dive=[
+        ("The 10% Energy Rule (Trophic Pyramid)",
+         "When a rabbit eats 1,000 calories of grass, it uses about 900 calories just to stay warm, hop around, and breathe — only about 100 calories (~10%) becomes new rabbit tissue available to a fox. That physics limit explains why food webs rarely have more than 4 or 5 levels!"),
+        ("Lotka-Volterra Population Waves",
+         "Mathematicians Alfred Lotka and Vito Volterra discovered differential equations showing why predator and prey numbers oscillate in repeating sine-like waves — exactly like the live population graph running right below our meadow simulator!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌿 Interactive Ecosystem &amp; Food Web Simulator</h2>
+    <p style="text-align:center;margin-top:0">Balance Grass, Rabbits, Foxes &amp; Wolves to survive all <strong>4 Seasons (120 Days)</strong> — including a Summer Drought &amp; Winter Freeze! (Warning: the unbalanced starting meadow crashes if you don't fix it!)</p>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="eco-btn-run" type="button">▶️ Run 4-Season Challenge</button>
+      <button class="game-pill" id="eco-btn-reset" type="button">↺ Reset Unbalanced Start</button>
+      <button class="game-pill" id="eco-btn-rain" type="button">🌧️ Rain Boost</button>
+      <button class="game-pill" id="eco-btn-drought" type="button">☀️ Drought</button>
+      <button class="game-pill" id="eco-btn-freeze" type="button">❄️ Freeze</button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:800;margin-bottom:6px">
+      <span id="eco-stat-season">🌸 Spring</span>
+      <span id="eco-stat-day">Day 0/120</span>
+      <span id="eco-stat-biodiv">Biodiversity: 50%</span>
+    </div>
+    <div id="eco-banner" class="quiz-score" style="text-align:center;margin-bottom:8px;padding:8px 12px;border-radius:12px" aria-live="polite"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="eco-canvas" width="680" height="240" style="max-width:100%;border:3px solid var(--green);border-radius:16px"></canvas>
+    </div>
+    <div style="text-align:center;margin:4px 0 8px">
+      <canvas id="eco-chart" width="680" height="96" style="max-width:100%;border-radius:12px;border:2px solid #334155"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:0 auto 10px">
+      <label class="mastery-row"><span>🌿 Grass</span><input id="eco-sl-grass" type="range" min="0" max="100" value="45"><span id="eco-val-grass">45%</span></label>
+      <label class="mastery-row"><span>🐇 Rabbits</span><input id="eco-sl-rabbits" type="range" min="0" max="80" value="58"><span id="eco-val-rabbits">58</span></label>
+      <label class="mastery-row"><span>🦊 Foxes</span><input id="eco-sl-foxes" type="range" min="0" max="30" value="2"><span id="eco-val-foxes">2</span></label>
+      <label class="mastery-row"><span>🐺 Wolves</span><input id="eco-sl-wolves" type="range" min="0" max="15" value="1"><span id="eco-val-wolves">1</span></label>
+    </div>
+    <div class="game-controls" style="margin-bottom:6px">
+      <button class="game-pill" type="button" data-eco-role="grass">🌿 Producer</button>
+      <button class="game-pill" type="button" data-eco-role="rabbits">🐇 Herbivore</button>
+      <button class="game-pill" type="button" data-eco-role="foxes">🦊 Predator</button>
+      <button class="game-pill" type="button" data-eco-role="wolves">🐺 Apex</button>
+    </div>
+    <div id="eco-inspect" class="fact" style="text-align:center;font-size:0.9rem">🔍 Tap any species above to see its role in the Food Web!</div>
+    <script src="../../assets/ecosystem-sim.js"></script>
   </section>''',
         js=""
     ),

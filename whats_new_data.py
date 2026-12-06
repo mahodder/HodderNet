@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ecosystem-and-four-v2-labs",
+        date="2026-12-06",
+        emoji="🌿",
+        title="New Ecosystem Food Web Lab + 4 Big v2.0 Upgrades & Bilingual Labs!",
+        summary="Balance Grass, Rabbits, Foxes & Wolves across 4 seasons in Animals & Nature's first interactive lab! Plus upgraded v2.0 Logic Gates (CPU Half-Adder!), Rocket Lunar Flyby, Solar System Weight/Age Orrery, World Atlas Landmarks & FR-CA support across all legacy labs!",
+        link="sites/ecosystem-food-web/index.html",
+        link_label="Play Ecosystem Lab →",
+    ),
+    dict(
         id="power-grid-v2",
         date="2026-12-06",
         emoji="⚡",

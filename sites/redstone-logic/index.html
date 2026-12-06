@@ -72,26 +72,39 @@
     <details class="reveal deep-reveal"><summary>🧠 Hexadecimal: The Programmer&#x27;s Shortcut for Binary</summary><p>Writing 32 ones and zeros is exhausting, so programmers group 4 binary bits into one &#x27;nibble&#x27; using base-16 (0–9 then A–F). That&#x27;s why colour codes look like #FF8800 instead of 111111111000100000000000!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>⚡ Redstone Logic Gate &amp; Binary Lab</h2>
-    <p style="margin-bottom:12px">Flip switches A &amp; B to test gates — or solve the <strong>Binary Challenge</strong> below to earn a ⭐ star!</p>
-    <div class="game-controls" id="gate-picker">
-      <button class="game-pill active" type="button" data-gate="AND">AND</button>
-      <button class="game-pill" type="button" data-gate="OR">OR</button>
-      <button class="game-pill" type="button" data-gate="XOR">XOR</button>
-      <button class="game-pill" type="button" data-gate="NAND">NAND</button>
+    <h2>⚡ Logic Gates &amp; CPU Circuit Lab v2.0</h2>
+    <div class="game-controls" style="margin-bottom:10px">
+      <button class="game-pill active" id="lg-tab-circuit" type="button">⚡ Circuit Puzzles (6 Levels)</button>
+      <button class="game-pill" id="lg-tab-binary" type="button">🧮 Binary &amp; Truth Table</button>
     </div>
-    <div class="logic-bench">
-      <button class="logic-switch" type="button" id="sw-a">Switch A: 0 (OFF)</button>
-      <span class="logic-badge" id="gate-label">AND</span>
-      <button class="logic-switch" type="button" id="sw-b">Switch B: 0 (OFF)</button>
-      <span class="logic-arrow">➡️</span>
-      <span class="logic-lamp" id="gate-out">⚫ OFF (0)</span>
+    <div id="lg-pane-circuit">
+      <div class="game-controls" id="lg-levels" style="margin-bottom:6px"></div>
+      <p id="lg-desc" style="text-align:center;margin:4px 0 8px"></p>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="lg-canvas" width="660" height="260" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
+      </div>
+      <p id="lg-tip" style="text-align:center;font-size:0.86rem;opacity:0.85;margin:4px 0 8px"></p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <strong id="lg-g1-lbl">Gate 1:</strong>
+        <div class="game-controls" id="lg-g1-row" style="margin:0"></div>
+      </div>
+      <div id="lg-g2-wrap" style="display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong id="lg-g2-lbl">Gate 2:</strong>
+        <div class="game-controls" id="lg-g2-row" style="margin:0"></div>
+      </div>
+      <div class="game-controls" style="margin-top:6px">
+        <button class="game-pill active" id="lg-btn-test" type="button">✅ Test All Inputs</button>
+        <button class="game-pill" id="lg-btn-next" type="button">Next Level ➡️</button>
+      </div>
+      <div class="quiz-score" id="lg-status" style="text-align:center" aria-live="polite"></div>
     </div>
-    <hr class="soft-hr">
-    <h3 style="color:#1971c2;margin:10px 0 8px">🧮 Binary Challenge: Make the target number!</h3>
-    <p id="bin-target" class="game-prompt" style="font-size:1.5rem;margin:8px 0"></p>
-    <div class="bin-bits" id="bin-bits"></div>
-    <div class="quiz-score" id="bin-score" aria-live="polite">Solved: 0 / 3 (Solve 3 for a ⭐ star!)</div>
+    <div id="lg-pane-binary" style="display:none">
+      <h3 id="lg-bin-title" style="color:#1971c2;margin:8px 0;text-align:center"></h3>
+      <p id="lg-bin-target" class="game-prompt" style="font-size:1.45rem;margin:8px 0;text-align:center"></p>
+      <div class="bin-bits" id="lg-bin-bits"></div>
+      <div class="quiz-score" id="lg-bin-score" style="text-align:center" aria-live="polite"></div>
+    </div>
+    <script src="../../assets/logic-gates-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../lego-engineering/index.html" data-nav-slug="lego-engineering" data-nav-dir="prev" data-nav-emoji="🧱">⬅️ 🧱 LEGO &amp; Engineering</a>
@@ -104,77 +117,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Portes logiques et ordinateurs", "intro_title": "Comment les 1, les 0 et les portes de redstone réfléchissent !", "facts": ["0️⃣ Les ordinateurs ne parlent qu'en binaire — seulement deux chiffres : 0 (ÉTEINT) et 1 (ALLUMÉ). Chaque jeu vidéo, monde Minecraft, chanson et photo est secrètement fait de milliards de 0 et de 1 !", "🔌 Une « porte logique » est un minuscule décideur : une porte ET (AND) ne s'allume que si ses DEUX entrées sont allumées ; une porte OU (OR) s'allume si AU MOINS UNE entrée est allumée !", "🔄 Une porte NON (NOT, ou inverseur) inverse le signal : ALLUMÉ devient ÉTEINT, et ÉTEINT devient ALLUMÉ — exactement comme une torche de redstone collée sur le côté d'un bloc !", "🎯 Une porte OU exclusif (XOR) ne s'allume que lorsque ses deux entrées sont DIFFÉRENTES — c'est l'ingrédient secret qu'utilisent les ordinateurs pour additionner des nombres !", "🔬 Un processeur d'ordinateur moderne entasse plus de 10 MILLIARDS d'interrupteurs microscopiques appelés transistors sur une puce de silicium plus petite que ton ongle !", "🧮 En binaire, tu comptes par puissances de 2 (1, 2, 4, 8, 16...) au lieu de compter par 10. Donc le nombre binaire 1001 vaut 8 + 1 = 9 !", "🔁 Pour se souvenir d'un seul 1 ou 0 même après avoir relâché un bouton, les circuits utilisent une « bascule » (verrou SR) : deux portes croisées renvoient leur sortie dans l'entrée de l'autre pour garder le bit verrouillé en mémoire !", "⏱️ À l'intérieur de chaque processeur (CPU), une horloge à cristal bat des milliards de fois par seconde (3 GHz = 3 milliards de battements par seconde !) pour que des millions de portes logiques avancent au pas sans se marcher sur les pieds.", "🔤 Les ordinateurs stockent le texte grâce à des codes numériques comme ASCII et Unicode — en ASCII, le « A » majuscule vaut 65 (01000001 en binaire), le « B » vaut 66, et chaque émoji est simplement un plus grand nombre binaire !", "🎨 Chaque pixel de ton écran mélange de la lumière Rouge, Verte et Bleue (RVB) à l'aide de trois nombres de 8 bits (de 0 à 255 chacun) — ce qui donne 256 × 256 × 256 = 16 777 216 couleurs possibles à partir de pur binaire !", "➕ Un additionneur complet améliore le demi-additionneur en additionnant TROIS bits à la fois (A + B + un bit de retenue venant de la colonne de droite), permettant à des chaînes d'additionneurs de calculer d'énormes nombres de 64 bits en un seul battement d'horloge !"], "reveals": [["Pourquoi les ordinateurs ont-ils choisi le binaire plutôt que les chiffres de 0 à 9 ?", "Parce que l'électricité est super fiable quand elle n'a qu'à faire la différence entre ALLUMÉ (haute tension) et ÉTEINT (basse tension) — aucune confusion à cause du bruit électrique !"], ["Qu'est-ce qu'un « octet » (byte) ?", "8 chiffres binaires (bits) regroupés ensemble ! Un octet peut contenir 256 valeurs différentes (de 0 à 255) — assez pour représenter chaque lettre, chiffre et symbole de ton clavier."], ["Comment un ordinateur additionne-t-il 1 + 1 en binaire ?", "Avec un circuit « demi-additionneur » fait de seulement UNE porte XOR et UNE porte ET ! En binaire, 1 + 1 égale 10 (ce qui veut dire 2 en système décimal normal)."], ["Qu'est-ce que la loi de De Morgan, et pourquoi les bâtisseurs de redstone l'adorent-ils ?", "Le mathématicien Augustus De Morgan a prouvé que NON(A ET B) est égal à (NON A) OU (NON B) ! Dans Minecraft, ça veut dire que tu peux remplacer de grosses portes ET par de simples torches de redstone inversées reliées à un seul fil !"], ["Comment les ordinateurs représentent-ils des nombres négatifs avec seulement des 0 et des 1 ?", "Grâce au « complément à deux » ! Le bit tout à gauche porte une valeur négative (par exemple -128 sur 8 bits), ce qui permet au même circuit additionneur de faire aussi bien les additions que les soustractions sans effort !"]], "deep_dive": [["NON-ET (NAND) : la porte universelle", "Fait époustouflant d'informatique : on peut bâtir TOUTES les autres portes logiques (NON, ET, OU, XOR) — et donc un ordinateur complet — en n'utilisant RIEN d'autre que des portes NAND (« NON-ET ») !"], ["Le binaire sur une seule main", "En binaire, tu peux compter jusqu'à 31 sur UNE seule main (chaque doigt vaut 1, 2, 4, 8, 16) — et jusqu'à 1 023 sur deux mains !"], ["Machines à états finis : comment pensent les portes automatiques et les boss de jeux vidéo", "Une machine à états finis combine des bascules mémoire avec des portes logiques pour qu'un système choisisse quoi faire selon ses entrées actuelles ET son état passé — exactement comme une machine distributrice qui se souvient combien de pièces tu as déjà insérées !"], ["L'hexadécimal : le raccourci des programmeurs pour le binaire", "Écrire 32 zéros et uns est épuisant, alors les programmeurs regroupent 4 bits binaires ensemble en base 16 (de 0 à 9 puis de A à F). C'est pour ça que les codes de couleurs ressemblent à #FF8800 au lieu de 111111111000100000000000 !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var a=0,b=0,gate="AND";
-  var swA=document.getElementById("sw-a"),swB=document.getElementById("sw-b");
-  var gLabel=document.getElementById("gate-label"),gOut=document.getElementById("gate-out");
-  function evalGate(){
-    var out=0;
-    if(gate==="AND")out=(a&&b)?1:0;
-    else if(gate==="OR")out=(a||b)?1:0;
-    else if(gate==="XOR")out=(a!==b)?1:0;
-    else if(gate==="NAND")out=!(a&&b)?1:0;
-    swA.textContent="Switch A: "+a+(a?" (ON)":" (OFF)");
-    swB.textContent="Switch B: "+b+(b?" (ON)":" (OFF)");
-    swA.classList.toggle("on",!!a);
-    swB.classList.toggle("on",!!b);
-    gLabel.textContent=gate;
-    gOut.textContent=out?"💡 ON (1)":"⚫ OFF (0)";
-    gOut.classList.toggle("on",!!out);
-  }
-  swA.addEventListener("click",function(){a=a?0:1;evalGate();});
-  swB.addEventListener("click",function(){b=b?0:1;evalGate();});
-  document.getElementById("gate-picker").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-gate]");
-    if(!btn)return;
-    gate=btn.dataset.gate;
-    document.querySelectorAll("#gate-picker .game-pill").forEach(function(x){x.classList.remove("active");});
-    btn.classList.add("active");
-    evalGate();
-  });
-  evalGate();
-
-  /* Binary challenge (4 bits: 8, 4, 2, 1) */
-  var weights=[8,4,2,1],bits=[0,0,0,0],target=9,solved=0;
-  var tEl=document.getElementById("bin-target"),bWrap=document.getElementById("bin-bits"),sEl=document.getElementById("bin-score");
-  function newTarget(){
-    bits=[0,0,0,0];
-    var next=Math.floor(Math.random()*14)+2;
-    if(next===target)next=(next%14)+2;
-    target=next;
-    renderBits();
-  }
-  function renderBits(){
-    var sum=0;
-    for(var i=0;i<4;i++)sum+=bits[i]*weights[i];
-    tEl.textContent="Target: "+target+"  (Your binary = "+sum+")";
-    bWrap.innerHTML="";
-    weights.forEach(function(w,idx){
-      var btn=document.createElement("button");
-      btn.type="button";
-      btn.className="logic-switch"+(bits[idx]?" on":"");
-      btn.innerHTML="<strong>"+bits[idx]+"</strong><br><small>worth "+w+"</small>";
-      btn.addEventListener("click",function(){
-        bits[idx]=bits[idx]?0:1;
-        renderBits();
-      });
-      bWrap.appendChild(btn);
-    });
-    if(sum===target){
-      solved++;
-      var extra="";
-      if(solved===3&&window.HodderNet){
-        window.HodderNet.markStar("redstone-logic");
-        window.HodderNet.celebrate();
-        extra=" 🌟 Star earned!";
-      }
-      sEl.textContent="🎉 Exact match! "+target+" = "+bits.join("")+" in binary! Solved: "+solved+extra;
-      setTimeout(newTarget,1100);
-    }
-  }
-  renderBits();
-})();
-</script>
 </body>
 </html>

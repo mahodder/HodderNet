@@ -72,17 +72,26 @@
     <details class="reveal deep-reveal"><summary>🧠 Orbital Velocity (Why Satellites Don&#x27;t Fall Down)</summary><p>Satellites in orbit ARE actually falling toward Earth because of gravity! The trick is they move sideways so fast — around 28,000 km/h for the International Space Station — that as they fall, Earth&#x27;s curved surface drops away beneath them at the exact same rate.</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🔭 Animated Solar System Orrery</h2>
-    <p style="margin-bottom:10px">Watch all 8 planets orbit the Sun at real relative speeds! Click any planet to highlight its orbit and inspect its stats (inspect 4 planets to earn a ⭐ star!).</p>
+    <h2>🔭 Interactive Solar System Orrery v2.0</h2>
+    <p style="text-align:center;margin:0 0 8px">Tap any planet on the canvas or bar to inspect it, calculate your <strong>Age &amp; Weight</strong> on other worlds, or play <strong>Planet Detective</strong> for a ⭐ star!</p>
     <div class="game-controls" id="orr-planets"></div>
+    <div id="orr-quiz-box" class="quiz-score" style="display:none;text-align:center;margin:6px 0" aria-live="polite"></div>
     <div style="text-align:center;margin:8px 0">
-      <canvas id="orr-canvas" width="460" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0b1026"></canvas>
+      <canvas id="orr-canvas" width="640" height="410" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#070b1d;cursor:pointer"></canvas>
     </div>
     <div class="game-controls">
-      <label style="font-weight:bold">⏱️ Speed: <input id="orr-speed" type="range" min="0" max="6" step="0.5" value="2"></label>
+      <label style="font-weight:bold"><span id="orr-speed-lbl">⏱️ Time Warp:</span> <input id="orr-speed" type="range" min="0" max="6" step="0.5" value="2"></label>
       <button class="mini-btn" type="button" id="orr-pause">⏸️ Pause</button>
+      <button class="game-pill" type="button" id="orr-quiz-btn">🔎 Planet Detective Challenge</button>
+      <span id="orr-years" style="font-weight:700;font-size:0.9rem"></span>
     </div>
-    <div class="fact" id="orr-info" style="text-align:center"></div>
+    <div class="fact" id="orr-info" style="text-align:center;margin:8px 0"></div>
+    <div class="game-controls" style="margin:6px 0">
+      <label style="font-weight:bold"><span id="orr-age-lbl">Your Earth Age:</span> <input id="orr-age" type="number" min="1" max="120" value="9" style="width:62px;padding:4px;border-radius:8px;border:2px solid var(--blue)"></label>
+      <label style="font-weight:bold"><span id="orr-wt-lbl">Your Weight (kg):</span> <input id="orr-wt" type="number" min="5" max="200" value="30" style="width:66px;padding:4px;border-radius:8px;border:2px solid var(--blue)"></label>
+    </div>
+    <div class="periodic-detail" id="orr-calc" style="text-align:center;font-weight:700"></div>
+    <script src="../../assets/solar-orrery-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../ai-how-it-works/index.html" data-nav-slug="ai-how-it-works" data-nav-dir="prev" data-nav-emoji="🧠">⬅️ 🧠 AI</a>
@@ -95,64 +104,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Le Système solaire", "intro_title": "Notre voisinage dans l'espace", "facts": ["☀️ Le Soleil est si grand que 1,3 million de Terres pourraient entrer à l'intérieur !", "🪐 Jupiter est la plus grande planète — c'est une boule géante de gaz avec une tempête appelée la Grande Tache rouge qui fait rage depuis des centaines d'années.", "🌙 Une journée sur Vénus dure plus longtemps qu'une année sur Vénus — elle tourne très lentement et à l'envers !", "🚀 Les astronautes sur la Lune devaient rebondir en marchant parce que la gravité là-bas est beaucoup plus faible que sur Terre.", "❄️ Il existe une planète naine glacée appelée Pluton — et une autre planète naine appelée Éris qui est encore plus loin.", "🌟 La lumière du Soleil met 8 minutes pour atteindre la Terre — mais elle voyage à 300 000 kilomètres par seconde !", "🪐 Saturne est surtout faite de gaz légers d'hydrogène et d'hélium — sa densité moyenne est plus faible que celle de l'eau, ce qui veut dire que dans un océan assez géant, Saturne flotterait !", "☄️ La comète de Halley passe près de la Terre environ tous les 76 ans — les observateurs du ciel notent sa queue brillante depuis plus de deux mille ans !", "🌑 Mercure n'a presque pas d'atmosphère pour retenir la chaleur, donc son côté ensoleillé peut rôtir à 430 °C pendant que son côté plongé dans la nuit descend à -180 °C !", "🌋 Io, une des lunes de Jupiter, est le monde le plus volcaniquement actif du Système solaire — comprimé et réchauffé par l'immense gravité de Jupiter !", "🧊 Europe, une autre lune de Jupiter, cache un océan d'eau liquide salée sous sa croûte de glace fissurée, contenant plus de deux fois plus d'eau que tous les océans de la Terre !"], "reveals": [["Pourquoi Mars est-elle rouge ?", "Mars est recouverte de poussière rouillée — la rouille de fer donne à toute la planète sa couleur rougeâtre."], ["Qu'est-ce que la Voie lactée ?", "Notre galaxie ! Elle contient des centaines de milliards d'étoiles, et notre Soleil n'est que l'une d'entre elles."], ["Pèserais-tu moins lourd sur d'autres planètes ?", "Oui ! Sur Jupiter tu pèserais 2,5 fois plus lourd, mais sur la Lune seulement un sixième de ton poids sur Terre."], ["Pourquoi le Soleil continue-t-il de briller sans s'éteindre vite ?", "Le Soleil ne brûle pas comme du bois ! Tout au fond de son noyau, une gravité écrasante fusionne des atomes d'hydrogène en hélium lors d'une réaction appelée fusion nucléaire, libérant une énergie colossale pendant des milliards d'années."], ["De quoi sont vraiment faits les anneaux de Saturne ?", "Pas de cerceaux solides ! Ce sont des milliards de morceaux de glace d'eau et de poussière rocheuse — allant de minuscules grains de sable à des rochers grands comme des maisons — qui tournent tous ensemble autour de Saturne."]], "deep_dive": [["Pluie de diamants sur les géantes de glace", "Tout au fond d'Uranus et de Neptune, la pression est si extrême que les scientifiques pensent que les atomes de carbone sont écrasés en véritables diamants qui tombent en pluie vers le noyau !"], ["Pourquoi l'espace est complètement silencieux", "Le son a besoin d'air ou de matière pour voyager sous forme d'ondes de vibration. Comme l'espace est presque un vide total, même une étoile qui explose ne ferait aucun bruit si tu flottais juste à côté."], ["Le réchauffement par effet de marée sur les lunes de Jupiter", "Sur Terre, la gravité de la Lune tire nos océans pour créer les marées. Autour de Jupiter, une gravité gigantesque tire sur la roche solide d'Io et d'Europe, les déformant et les pétrissant le long d'orbites légèrement ovales — produisant assez de chaleur par friction pour alimenter les volcans d'Io et garder un océan liquide sous la glace d'Europe !"], ["Vitesse orbitale (pourquoi les satellites ne tombent pas)", "Les satellites en orbite SONT en train de tomber vers la Terre à cause de la gravité ! Le truc, c'est qu'ils avancent sur le côté si vite — environ 28 000 km/h pour la Station spatiale internationale — qu'à mesure qu'ils tombent, la surface courbe de la Terre s'abaisse sous eux exactement au même rythme."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var planets=[
-    {name:"Mercury",r:30,sz:4,col:"#cbd5e1",spd:4.15,info:"☿️ Mercury — Closest to the Sun! 1 year = 88 Earth days · 0 moons · Extreme swings from -180°C to +430°C."},
-    {name:"Venus",r:48,sz:6,col:"#fcd34d",spd:1.62,info:"♀️ Venus — Hottest planet (465°C) due to runaway greenhouse CO₂! Spins backwards · 0 moons."},
-    {name:"Earth",r:68,sz:6.5,col:"#38bdf8",spd:1.0,info:"🌍 Earth — Our home! 1 year = 365.25 days · 1 Moon · Only known world with liquid oceans & life."},
-    {name:"Mars",r:88,sz:5.5,col:"#f87171",spd:0.53,info:"🔴 Mars — The Red Planet (iron oxide rust)! 1 year = 687 Earth days · 2 tiny moons (Phobos & Deimos)."},
-    {name:"Jupiter",r:114,sz:11,col:"#fb923c",spd:0.22,info:"🪐 Jupiter — Biggest planet (1,300 Earths fit inside!) · 95+ moons · Famous Great Red Spot storm."},
-    {name:"Saturn",r:140,sz:9.5,col:"#fde68a",spd:0.14,info:"💍 Saturn — Spectacular ice-and-rock rings! Less dense than water · 146+ moons (including Titan!)."},
-    {name:"Uranus",r:160,sz:7.5,col:"#67e8f9",spd:0.09,info:"🧊 Uranus — Ice giant tilted 98° on its side (rolls around the Sun like a bowling ball!) · 28 moons."},
-    {name:"Neptune",r:174,sz:7.5,col:"#60a5fa",spd:0.06,info:"🌊 Neptune — Windiest planet (2,100 km/h supersonic winds!) · 1 year = 165 Earth years · 16 moons."}
-  ];
-  var cv=document.getElementById("orr-canvas"),ctx=cv.getContext("2d");
-  var bar=document.getElementById("orr-planets"),infoEl=document.getElementById("orr-info");
-  var spdEl=document.getElementById("orr-speed"),pauseBtn=document.getElementById("orr-pause");
-  var sel=2,t=0,paused=false,seen={2:true};
-
-  function selectPlanet(i){
-    sel=i;seen[i]=true;
-    infoEl.textContent=planets[i].info;
-    bar.querySelectorAll(".game-pill").forEach(function(b,bi){b.classList.toggle("active",bi===i);});
-    if(Object.keys(seen).length>=4&&window.HodderNet)window.HodderNet.markStar("solar-system");
-  }
-  planets.forEach(function(p,i){
-    var b=document.createElement("button");
-    b.type="button";b.className="game-pill"+(i===sel?" active":"");b.textContent=p.name;
-    b.addEventListener("click",function(){selectPlanet(i);});
-    bar.appendChild(b);
-  });
-  pauseBtn.addEventListener("click",function(){paused=!paused;pauseBtn.textContent=paused?"▶️ Play":"⏸️ Pause";});
-
-  function draw(){
-    ctx.fillStyle="#0b1026";ctx.fillRect(0,0,cv.width,cv.height);
-    var cx=cv.width/2,cy=cv.height/2;
-    /* Sun */
-    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.fill();
-    planets.forEach(function(p,i){
-      ctx.strokeStyle=i===sel?"rgba(250,204,21,0.75)":"rgba(148,163,184,0.22)";
-      ctx.lineWidth=i===sel?2:1;
-      ctx.beginPath();ctx.arc(cx,cy,p.r,0,Math.PI*2);ctx.stroke();
-      var ang=t*p.spd+i*1.1;
-      var px=cx+Math.cos(ang)*p.r,py=cy+Math.sin(ang)*p.r;
-      ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(px,py,p.sz,0,Math.PI*2);ctx.fill();
-      if(p.name==="Saturn"){
-        ctx.strokeStyle="#fde68a";ctx.lineWidth=2;
-        ctx.beginPath();ctx.ellipse(px,py,p.sz+6,p.sz*0.45,0.4,0,Math.PI*2);ctx.stroke();
-      }
-      if(i===sel){
-        ctx.strokeStyle="#fff";ctx.lineWidth=2;
-        ctx.beginPath();ctx.arc(px,py,p.sz+4,0,Math.PI*2);ctx.stroke();
-      }
-    });
-    if(!paused)t+=0.01*Number(spdEl.value);
-    requestAnimationFrame(draw);
-  }
-  selectPlanet(2);
-  draw();
-})();
-</script>
 </body>
 </html>

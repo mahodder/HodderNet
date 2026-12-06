@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ecosystem-and-four-v2-labs": {
+        "title": "Nouveau Labo Écosystème + 4 mises à jour v2.0 et labos bilingues !",
+        "summary": "Équilibre l'herbe, les lapins, les renards et les loups sur 4 saisons dans le premier labo d'Animaux et nature ! Plus les versions v2.0 des Portes logiques (demi-additionneur CPU !), Orbite lunaire, Planétarium solaire, Atlas mondial et le français sur tous les labos !",
+        "link_label": "Jouer au Labo Écosystème →",
+    },
     "power-grid-v2": {
         "title": "Labo Réseau électrique v2.0 (Cycle 24h, 120 V vs 230 kV et météo !)",
         "summary": "Compare 120 V (fils en surchauffe !) et 230 kV, lance un cycle 24h avec vraie batterie qui se recharge toute seule et événements météo, et touche chaque station pour l'inspecter !",

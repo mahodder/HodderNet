@@ -222,8 +222,9 @@
     var foot = document.querySelector("footer.portal-footer");
     if (foot && ui.footer) applyText(foot, ui.footer, isFr);
 
-    // Trigger custom event so portal.js can re-render dynamic widgets (trophies, quests, elements)
+    // Trigger custom event so portal.js and labs can re-render dynamic widgets
     document.dispatchEvent(new CustomEvent("hoddernet:langchange", { detail: { lang: lang } }));
+    window.dispatchEvent(new CustomEvent("hoddernet:langchange", { detail: { lang: lang } }));
   }
 
   function applySiteLang(lang) {
@@ -339,7 +340,28 @@
       }
     });
 
+    // Interactive Lab UI (legacy v1 + v2 headings/intro/buttons)
+    var slug = document.body && document.body.dataset.slug;
+    var labFr = slug && fr && fr.labUI && fr.labUI[slug];
+    if (labFr) {
+      var labSec = document.getElementById("sec-lab");
+      if (labSec) {
+        if (labFr.h2) applyText(labSec.querySelector("h2"), labFr.h2, isFr);
+        if (labFr.p) applyText(labSec.querySelector("section > p, p"), labFr.p, isFr);
+        if (labFr.btns) {
+          labSec.querySelectorAll("button").forEach(function (btn) {
+            rememberEl(btn);
+            var key = (btn.dataset.enText || "").trim();
+            if (labFr.btns[key]) {
+              btn.textContent = isFr ? labFr.btns[key] : btn.dataset.enText;
+            }
+          });
+        }
+      }
+    }
+
     document.dispatchEvent(new CustomEvent("hoddernet:langchange", { detail: { lang: lang } }));
+    window.dispatchEvent(new CustomEvent("hoddernet:langchange", { detail: { lang: lang } }));
   }
 
   function applyLang(lang) {

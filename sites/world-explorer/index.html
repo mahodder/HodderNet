@@ -72,42 +72,46 @@
     <details class="reveal deep-reveal"><summary>🧠 Plate Tectonics: Continents on the Move</summary><p>Earth&#x27;s crust rides atop about a dozen major tectonic plates drifting at roughly 2 to 10 centimetres a year — about as fast as your fingernails grow! Over millions of years, colliding plates push up the Himalayas while spreading ocean ridges slowly widen the Atlantic.</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🌍 Clickable Offline World Continents Map</h2>
-    <p style="margin-bottom:10px">Click any continent on the map below to inspect its geography, wildlife, and history! Explore all <strong>7 continents</strong> to earn a ⭐ star!</p>
+    <h2>🗺️ Interactive World Atlas &amp; Landmarks Explorer v2.0</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="world-mode-explore" type="button">🗺️ Explore Atlas &amp; Landmarks</button>
+      <button class="game-pill" id="world-mode-quiz" type="button">🧭 Where in the World? Quiz</button>
+    </div>
     <div style="text-align:center">
       <svg id="world-svg" viewBox="0 0 760 390" style="width:100%;max-width:680px;border:3px solid var(--blue);border-radius:16px;background:#bfe6ff" role="img" aria-label="Clickable world continents map">
         <g id="cont-na" data-cont="na" style="cursor:pointer">
           <path d="M40,55 L185,40 L235,95 L195,155 L155,195 L130,190 L105,155 L55,120 Z" fill="#51cf66" stroke="#1e293b" stroke-width="3"/>
-          <text x="130" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
+          <text id="lbl-na" x="130" y="132" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
         </g>
         <g id="cont-sa" data-cont="sa" style="cursor:pointer">
           <path d="M165,205 L235,210 L265,260 L235,340 L195,355 L175,285 Z" fill="#94d82d" stroke="#1e293b" stroke-width="3"/>
-          <text x="212" y="278" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">South</text>
-          <text x="212" y="294" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">America</text>
+          <text id="lbl-sa" x="215" y="305" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">South America</text>
         </g>
         <g id="cont-eu" data-cont="eu" style="cursor:pointer">
           <path d="M335,55 L445,45 L465,105 L410,130 L345,120 L325,90 Z" fill="#ffd43b" stroke="#1e293b" stroke-width="3"/>
-          <text x="395" y="95" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
+          <text id="lbl-eu" x="405" y="114" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
         </g>
         <g id="cont-af" data-cont="af" style="cursor:pointer">
           <path d="M335,140 L445,140 L475,205 L435,315 L380,310 L355,225 L325,190 Z" fill="#ffa94d" stroke="#1e293b" stroke-width="3"/>
-          <text x="398" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
+          <text id="lbl-af" x="398" y="232" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
         </g>
         <g id="cont-as" data-cont="as" style="cursor:pointer">
           <path d="M455,45 L675,55 L700,145 L635,205 L545,215 L485,175 L465,115 Z" fill="#ff8787" stroke="#1e293b" stroke-width="3"/>
-          <text x="580" y="132" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
+          <text id="lbl-as" x="590" y="112" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
         </g>
         <g id="cont-oc" data-cont="oc" style="cursor:pointer">
           <path d="M585,250 L690,245 L715,310 L645,330 L580,305 Z" fill="#b197fc" stroke="#1e293b" stroke-width="3"/>
-          <text x="648" y="292" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
+          <text id="lbl-oc" x="635" y="302" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
         </g>
         <g id="cont-an" data-cont="an" style="cursor:pointer">
           <path d="M130,362 L630,362 L660,384 L100,384 Z" fill="#f8f9fa" stroke="#1e293b" stroke-width="3"/>
-          <text x="380" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
+          <text id="lbl-an" x="260" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
         </g>
+        <g id="world-pins"></g>
       </svg>
     </div>
-    <div class="fact" id="world-info" style="margin-top:10px;text-align:center">Click any continent above to explore! (0 / 7 explored)</div>
+    <div class="fact" id="world-info" style="margin-top:10px;text-align:center" aria-live="polite"></div>
+    <script src="../../assets/world-atlas-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../ancient-wonders/index.html" data-nav-slug="ancient-wonders" data-nav-dir="prev" data-nav-emoji="🏛️">⬅️ 🏛️ Ancient Wonders &amp; Megastructures</a>
@@ -120,35 +124,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Carte du monde interactive", "intro_title": "Clique sur les 7 continents pour explorer notre planète!", "facts": ["🌏 L'Asie est le plus grand continent de la Terre à la fois par sa superficie ET sa population — elle abrite le mont Everest (8 849 m) et plus de la moitié de tous les humains sur Terre!", "🌍 L'Afrique est le deuxième plus grand continent, avec 54 pays, le désert du Sahara, le Nil (~6 650 km) et le berceau de l'évolution humaine!", "🌎 L'Amérique du Sud abrite la forêt amazonienne (qui génère d'immenses pluies et accueille ~10 % de toutes les espèces connues sur Terre) ainsi que la cordillère des Andes longue de 7 000 km!", "🧊 L'Antarctique est le continent le plus froid, le plus venteux et le plus SEC de la Terre — techniquement un immense désert glacé contenant ~70 % de l'eau douce de la planète!", "🦘 L'Océanie comprend l'Australie (le seul pays qui couvre tout un continent), la Nouvelle-Zélande et des milliers d'îles du Pacifique, dont la Grande Barrière de corail!", "🌊 Environ 71 % de la surface de la Terre est recouverte par UN seul océan mondial relié (divisé en océans Pacifique, Atlantique, Indien, Austral et Arctique)!", "🇪🇺 L'Europe est le deuxième plus petit continent par sa superficie, mais elle rassemble environ 44 pays et plus de 200 langues parlées sur une grande péninsule riche en côtes sinueuses et en fjords!", "🌎 L'Amérique du Nord s'étend de la toundra glacée de l'Arctique au Canada et en Alaska jusqu'aux vastes prairies et au Grand Canyon, puis aux forêts tropicales et récifs coralliens de l'Amérique centrale et des Caraïbes!", "🌋 Plus de 75 % des volcans actifs et ~90 % des grands tremblements de terre se produisent le long de la « ceinture de feu » — un fer à cheval de 40 000 km autour de l'océan Pacifique où les plaques tectoniques entrent en collision!", "⛰️ Mesuré depuis sa base tout au fond de l'océan jusqu'à son sommet enneigé à Hawaï, le Mauna Kea dépasse 10 200 mètres de hauteur — ce qui le rend plus grand de la base au sommet que le mont Everest!", "🌊 Tout au fond de l'ouest du Pacifique se trouve la fosse des Mariannes et l'abîme Challenger — presque 11 000 mètres sous les vagues, assez profond pour y engloutir le mont Everest avec encore plus de 2 kilomètres d'eau au-dessus!", "🧭 L'équateur (0° de latitude) traverse 13 pays et connaît presque toute l'année des jours de 12 heures et des nuits de 12 heures, tandis que le méridien d'origine (0° de longitude) passe par Greenwich, à Londres!"], "reveals": [["Qu'était la Pangée?", "Il y a environ 250 millions d'années, TOUS les sept continents étaient soudés en un seul supercontinent géant appelé la Pangée — et ils dérivent lentement sur les plaques tectoniques depuis ce temps!"], ["Quel océan est le plus grand?", "L'océan Pacifique! Il est si gigantesque que TOUS les sept continents de la Terre pourraient entrer à l'intérieur avec encore de la place libre!"], ["Quel pays s'étend sur le plus grand nombre de fuseaux horaires (en comptant ses territoires d'outre-mer)?", "La France! Grâce à ses îles et territoires d'outre-mer répartis dans les océans Atlantique, Indien et Pacifique, la France couvre 12 fuseaux horaires — plus que les 11 fuseaux contigus de la Russie!"], ["Où l'équateur et le méridien d'origine se croisent-ils?", "En plein océan Atlantique, dans le golfe de Guinée au large de l'Afrique de l'Ouest — un endroit maritime surnommé avec humour « Null Island » (0° N, 0° E) par les cartographes!"], ["Pourquoi les sommets de montagnes près de l'équateur gardent-ils quand même de la neige?", "Parce que l'air devient plus mince et plus froid à mesure qu'on monte en altitude — il baisse d'environ 6,5 °C tous les 1 000 mètres, si bien que des sommets comme le mont Kilimandjaro (5 895 m) restent glacés même près de l'équateur!"]], "deep_dive": [["Pourquoi les cartes du monde plates déforment-elles les tailles (projection de Mercator)", "Aplatir un globe rond sur un rectangle plat étire les régions près des pôles Nord et Sud — faisant paraître le Groenland aussi grand que l'Afrique sur bien des cartes, alors que l'Afrique est en réalité 14 FOIS plus grande que le Groenland!"], ["Latitude, longitude et trajets aériens en grand cercle", "Pourquoi les avions qui volent de New York à Tokyo font-ils une grande courbe au nord au-dessus de l'Alaska au lieu d'aller « tout droit » sur une carte plate? Parce que sur une sphère 3D courbée, le chemin le plus court entre deux villes est toujours un arc de « grand cercle » — qui semble courbé lorsqu'on l'aplatit sur papier!"], ["La tectonique des plaques : des continents en mouvement", "La croûte terrestre flotte sur environ une douzaine de grandes plaques tectoniques qui dérivent d'environ 2 à 10 centimètres par an — à peu près à la vitesse où poussent tes ongles! Sur des millions d'années, les plaques qui entrent en collision soulèvent l'Himalaya tandis que les dorsales océaniques élargissent lentement l'Atlantique."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var data={
-    na:"🌎 North America — 23 countries! Tallest peak: Denali (6,190 m). Home to the Grand Canyon, Great Lakes, giant redwoods, and NASA's Kennedy Space Center!",
-    sa:"🌎 South America — 12 countries! Home to the Amazon Rainforest, Andes Mountains, Inca city of Machu Picchu, and Angel Falls (world's tallest waterfall at 979 m)!",
-    eu:"🌍 Europe — ~44 countries! Home to Ancient Greece & Rome, Viking Scandinavia, Stonehenge, the Alps, and the CERN Large Hadron Collider!",
-    af:"🌍 Africa — 54 countries! Home to the Great Pyramids of Giza, the Sahara Desert, the Nile River, Serengeti wildlife, and the medieval Library of Timbuktu!",
-    as:"🌏 Asia — 48 countries! Tallest peak on Earth: Mount Everest (8,849 m). Birthplace of paper, the compass, printing, silk, and home to giant pandas & tigers!",
-    oc:"🦘 Oceania — Australia, New Zealand & Pacific Islands! Home to the Great Barrier Reef, kangaroos, koalas, lyrebirds, and the world's oldest continuous First Nations cultures (60,000+ years)!",
-    an:"🧊 Antarctica — 0 permanent residents, ~40+ scientific research stations! Coldest temperature ever recorded on Earth (−89.2°C) and home to emperor penguins!"
-  };
-  var seen={},infoEl=document.getElementById("world-info"),svg=document.getElementById("world-svg");
-  svg.addEventListener("click",function(e){
-    var g=e.target.closest("[data-cont]");
-    if(!g)return;
-    var k=g.dataset.cont;
-    seen[k]=true;
-    svg.querySelectorAll("[data-cont] path").forEach(function(p){p.setAttribute("stroke-width","3");});
-    var path=g.querySelector("path");
-    if(path)path.setAttribute("stroke-width","6");
-    var cnt=Object.keys(seen).length,extra="";
-    if(cnt===7&&window.HodderNet){
-      window.HodderNet.markStar("world-explorer");
-      window.HodderNet.celebrate();
-      extra=" 🏆 ALL 7 CONTINENTS EXPLORED! 🌟 Star earned!";
-    }
-    infoEl.textContent=data[k]+" ("+cnt+" / 7 explored)"+extra;
-  });
-})();
-</script>
 </body>
 </html>

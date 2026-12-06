@@ -45,38 +45,27 @@
     <details class="reveal"><summary>Why do leaves change colour in autumn?</summary><p>In spring and summer, green chlorophyll hides other colours. When days get shorter, the green fades away and the yellows and oranges show through!</p></details>
     <details class="reveal"><summary>Can you see sound?</summary><p>No — but you can feel it! Big bass speakers make your chest vibrate, and some people &#x27;see&#x27; music when they hear it — a treat called synaesthesia.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Additive Light (RGB) vs. Subtractive Paint (RYB/CMY)</summary><p>Paint absorbs light, so mixing all paints turns muddy brown. Screens EMIT light (Red, Green, Blue) — mixing 100% Red + 100% Green + 100% Blue light creates pure blinding WHITE!</p></details>
+  </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What do you get mixing red and yellow paint?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Green</button>
-          <button class="quiz-opt" type="button" data-correct>Orange</button>
-          <button class="quiz-opt" type="button">Purple</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is white light made of?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>All the colours mixed</button>
-          <button class="quiz-opt" type="button">Just air</button>
-          <button class="quiz-opt" type="button">Paint</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why is the ocean blue?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>It reflects blue light</button>
-          <button class="quiz-opt" type="button">It is full of blue fish</button>
-          <button class="quiz-opt" type="button">It is painted</button>
-          </div>
-        </div>
+    <h2>🌈 RGB Light Mixer &amp; Target Matcher</h2>
+    <p style="margin-bottom:10px">Slide Red, Green, and Blue light (0–255) like a computer screen — match <strong>3 Target Colours</strong> to earn a ⭐ star!</p>
+    <div class="rgb-swatches">
+      <div class="rgb-box"><div id="rgb-target-swatch" class="rgb-color"></div><strong id="rgb-target-label">Target</strong></div>
+      <div class="rgb-box"><div id="rgb-user-swatch" class="rgb-color"></div><strong id="rgb-user-label">#808080</strong></div>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    <div class="rgb-sliders">
+      <label>🔴 Red: <span id="r-val">128</span><input id="sl-r" type="range" min="0" max="255" value="128"></label>
+      <label>🟢 Green: <span id="g-val">128</span><input id="sl-g" type="range" min="0" max="255" value="128"></label>
+      <label>🔵 Blue: <span id="b-val">128</span><input id="sl-b" type="range" min="0" max="255" value="128"></label>
     </div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="surprise-btn" type="button" id="rgb-check">🎯 Check Match!</button>
+      <button class="mini-btn" type="button" id="rgb-next">🎲 New Target</button>
+    </div>
+    <div class="quiz-score" id="rgb-score" aria-live="polite">Matched: 0 / 3 (Match 3 for a ⭐ star!)</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../volcanoes/index.html">⬅️ 🌋 Volcanoes &amp; Earthquakes</a>
@@ -86,5 +75,52 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var targets=[
+    {name:"☀️ Pure Yellow (Red + Green!)",r:255,g:230,b:20},
+    {name:"💎 Diamond Cyan (Green + Blue!)",r:30,g:220,b:235},
+    {name:"🔮 Neon Magenta (Red + Blue!)",r:235,g:40,b:220},
+    {name:"🍊 Bright Orange",r:250,g:130,b:20},
+    {name:"🌿 Emerald Green",r:40,g:200,b:90},
+    {name:"⬜ Pure White Light",r:250,g:250,b:250}
+  ];
+  var tIdx=0,matched=0;
+  var rIn=document.getElementById("sl-r"),gIn=document.getElementById("sl-g"),bIn=document.getElementById("sl-b");
+  var rV=document.getElementById("r-val"),gV=document.getElementById("g-val"),bV=document.getElementById("b-val");
+  var tSw=document.getElementById("rgb-target-swatch"),uSw=document.getElementById("rgb-user-swatch");
+  var tLb=document.getElementById("rgb-target-label"),uLb=document.getElementById("rgb-user-label"),sc=document.getElementById("rgb-score");
+
+  function hex(n){return ("0"+Number(n).toString(16)).slice(-2).toUpperCase();}
+  function renderTarget(){
+    var t=targets[tIdx%targets.length];
+    tSw.style.background="rgb("+t.r+","+t.g+","+t.b+")";
+    tLb.textContent="Target: "+t.name;
+  }
+  function renderUser(){
+    var r=rIn.value,g=gIn.value,b=bIn.value;
+    rV.textContent=r;gV.textContent=g;bV.textContent=b;
+    uSw.style.background="rgb("+r+","+g+","+b+")";
+    uLb.textContent="Your Light: #"+hex(r)+hex(g)+hex(b);
+  }
+  [rIn,gIn,bIn].forEach(function(el){el.addEventListener("input",renderUser);});
+  document.getElementById("rgb-next").addEventListener("click",function(){tIdx++;renderTarget();});
+  document.getElementById("rgb-check").addEventListener("click",function(){
+    var t=targets[tIdx%targets.length];
+    var diff=Math.abs(rIn.value-t.r)+Math.abs(gIn.value-t.g)+Math.abs(bIn.value-t.b);
+    var acc=Math.max(0,Math.round(100-(diff/765)*100));
+    if(acc>=82){
+      matched++;
+      var extra="";
+      if(matched===3&&window.HodderNet){window.HodderNet.markStar("colors-light");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      sc.textContent="🎉 "+acc+"% match! Nailed "+t.name+"! Matched: "+matched+extra;
+      tIdx++;renderTarget();
+    }else{
+      sc.textContent="🎨 "+acc+"% close! Hint: try tweaking Red ("+(rIn.value<t.r?"more":"less")+"), Green ("+(gIn.value<t.g?"more":"less")+"), or Blue ("+(bIn.value<t.b?"more":"less")+")!";
+    }
+  });
+  renderTarget();renderUser();
+})();
+</script>
 </body>
 </html>

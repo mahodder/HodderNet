@@ -348,11 +348,74 @@ SITES.append(dict(
         ("Why do leaves change colour in autumn?", "In spring and summer, green chlorophyll hides other colours. When days get shorter, the green fades away and the yellows and oranges show through!"),
         ("Can you see sound?", "No — but you can feel it! Big bass speakers make your chest vibrate, and some people 'see' music when they hear it — a treat called synaesthesia."),
     ],
-    quiz=[
-        ("What do you get mixing red and yellow paint?", ["Green", "Orange", "Purple"], 1),
-        ("What is white light made of?", ["All the colours mixed", "Just air", "Paint"], 0),
-        ("Why is the ocean blue?", ["It reflects blue light", "It is full of blue fish", "It is painted"], 0),
+    deep_dive=[
+        ("Additive Light (RGB) vs. Subtractive Paint (RYB/CMY)", "Paint absorbs light, so mixing all paints turns muddy brown. Screens EMIT light (Red, Green, Blue) — mixing 100% Red + 100% Green + 100% Blue light creates pure blinding WHITE!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌈 RGB Light Mixer &amp; Target Matcher</h2>
+    <p style="margin-bottom:10px">Slide Red, Green, and Blue light (0–255) like a computer screen — match <strong>3 Target Colours</strong> to earn a ⭐ star!</p>
+    <div class="rgb-swatches">
+      <div class="rgb-box"><div id="rgb-target-swatch" class="rgb-color"></div><strong id="rgb-target-label">Target</strong></div>
+      <div class="rgb-box"><div id="rgb-user-swatch" class="rgb-color"></div><strong id="rgb-user-label">#808080</strong></div>
+    </div>
+    <div class="rgb-sliders">
+      <label>🔴 Red: <span id="r-val">128</span><input id="sl-r" type="range" min="0" max="255" value="128"></label>
+      <label>🟢 Green: <span id="g-val">128</span><input id="sl-g" type="range" min="0" max="255" value="128"></label>
+      <label>🔵 Blue: <span id="b-val">128</span><input id="sl-b" type="range" min="0" max="255" value="128"></label>
+    </div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="surprise-btn" type="button" id="rgb-check">🎯 Check Match!</button>
+      <button class="mini-btn" type="button" id="rgb-next">🎲 New Target</button>
+    </div>
+    <div class="quiz-score" id="rgb-score" aria-live="polite">Matched: 0 / 3 (Match 3 for a ⭐ star!)</div>
+  </section>''',
+        js='''(function(){
+  var targets=[
+    {name:"☀️ Pure Yellow (Red + Green!)",r:255,g:230,b:20},
+    {name:"💎 Diamond Cyan (Green + Blue!)",r:30,g:220,b:235},
+    {name:"🔮 Neon Magenta (Red + Blue!)",r:235,g:40,b:220},
+    {name:"🍊 Bright Orange",r:250,g:130,b:20},
+    {name:"🌿 Emerald Green",r:40,g:200,b:90},
+    {name:"⬜ Pure White Light",r:250,g:250,b:250}
+  ];
+  var tIdx=0,matched=0;
+  var rIn=document.getElementById("sl-r"),gIn=document.getElementById("sl-g"),bIn=document.getElementById("sl-b");
+  var rV=document.getElementById("r-val"),gV=document.getElementById("g-val"),bV=document.getElementById("b-val");
+  var tSw=document.getElementById("rgb-target-swatch"),uSw=document.getElementById("rgb-user-swatch");
+  var tLb=document.getElementById("rgb-target-label"),uLb=document.getElementById("rgb-user-label"),sc=document.getElementById("rgb-score");
+
+  function hex(n){return ("0"+Number(n).toString(16)).slice(-2).toUpperCase();}
+  function renderTarget(){
+    var t=targets[tIdx%targets.length];
+    tSw.style.background="rgb("+t.r+","+t.g+","+t.b+")";
+    tLb.textContent="Target: "+t.name;
+  }
+  function renderUser(){
+    var r=rIn.value,g=gIn.value,b=bIn.value;
+    rV.textContent=r;gV.textContent=g;bV.textContent=b;
+    uSw.style.background="rgb("+r+","+g+","+b+")";
+    uLb.textContent="Your Light: #"+hex(r)+hex(g)+hex(b);
+  }
+  [rIn,gIn,bIn].forEach(function(el){el.addEventListener("input",renderUser);});
+  document.getElementById("rgb-next").addEventListener("click",function(){tIdx++;renderTarget();});
+  document.getElementById("rgb-check").addEventListener("click",function(){
+    var t=targets[tIdx%targets.length];
+    var diff=Math.abs(rIn.value-t.r)+Math.abs(gIn.value-t.g)+Math.abs(bIn.value-t.b);
+    var acc=Math.max(0,Math.round(100-(diff/765)*100));
+    if(acc>=82){
+      matched++;
+      var extra="";
+      if(matched===3&&window.HodderNet){window.HodderNet.markStar("colors-light");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      sc.textContent="🎉 "+acc+"% match! Nailed "+t.name+"! Matched: "+matched+extra;
+      tIdx++;renderTarget();
+    }else{
+      sc.textContent="🎨 "+acc+"% close! Hint: try tweaking Red ("+(rIn.value<t.r?"more":"less")+"), Green ("+(gIn.value<t.g?"more":"less")+"), or Blue ("+(bIn.value<t.b?"more":"less")+")!";
+    }
+  });
+  renderTarget();renderUser();
+})();'''
+    ),
 ))
 
 SITES.append(dict(
@@ -1389,12 +1452,94 @@ SITES.append(dict(
         ("The 915 Million Brick Proof", "For decades people guessed 6 2×4 bricks had 102,981,500 combinations (counting only towers of height 6). Mathematician Søren Eilers wrote a computer program in 2004 that checked all shapes and proved the true number is 915,103,765!"),
         ("Why Triangles Beat Squares in Bridges", "A square made of 4 Technic beams can shear into a diamond when pushed from the side. Adding one diagonal beam splits it into two triangles, locking the angles completely rigid — that's called a truss!"),
     ],
-    quiz=[
-        ("How many ways can you combine six 2×4 LEGO bricks?", ["915,103,765", "About 1,000", "About 50,000"], 0),
-        ("What do the Danish words 'leg godt' mean?", ["Play well", "Build tall", "Snap tight"], 0),
-        ("Which NASA spacecraft carried three aluminium LEGO minifigures to Jupiter?", ["Juno", "Voyager 1", "Apollo 11"], 0),
-        ("When a small gear drives a larger gear, what increases?", ["Turning force (torque)", "Speed", "Weight"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚙️ LEGO Technic Gear Ratio &amp; Torque Lab</h2>
+    <p style="margin-bottom:10px">Pick a <strong>Driver Gear</strong> (powered by motor) and a <strong>Driven Gear</strong> (turns the wheels) — watch real gear ratios in action and solve the 3 engineering missions for a ⭐ star!</p>
+    <div class="game-controls">
+      <label style="font-weight:bold">Driver (Motor):
+        <select id="gear-a" class="mini-select"><option value="8" selected>8 teeth</option><option value="16">16 teeth</option><option value="24">24 teeth</option><option value="40">40 teeth</option></select>
+      </label>
+      <label style="font-weight:bold">Driven (Wheel):
+        <select id="gear-b" class="mini-select"><option value="8">8 teeth</option><option value="16">16 teeth</option><option value="24" selected>24 teeth</option><option value="40">40 teeth</option></select>
+      </label>
+    </div>
+    <div style="text-align:center;margin:10px 0"><canvas id="gear-canvas" width="440" height="200" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:var(--surface-alt)"></canvas></div>
+    <div class="fact" id="gear-readout" style="text-align:center;font-weight:bold"></div>
+    <div class="fact" id="gear-mission" style="text-align:center;margin-top:8px"></div>
+    <div class="game-controls" style="margin-top:8px">
+      <button class="surprise-btn" type="button" id="gear-test">🔧 Test Mission Build!</button>
+    </div>
+    <div class="quiz-score" id="gear-score" aria-live="polite">Missions passed: 0 / 3</div>
+  </section>''',
+        js=r'''(function(){
+  var cv=document.getElementById("gear-canvas"),ctx=cv.getContext("2d");
+  var selA=document.getElementById("gear-a"),selB=document.getElementById("gear-b");
+  var readEl=document.getElementById("gear-readout"),misEl=document.getElementById("gear-mission"),scEl=document.getElementById("gear-score");
+  var missions=[
+    {desc:"🏔️ Mission 1 (Monster Truck): Make the output wheel spin 3× SLOWER with 3× MORE torque!",check:function(a,b){return Math.abs(b/a-3)<0.01;}},
+    {desc:"🏎️ Mission 2 (Drag Racer): Make the output wheel spin 5× FASTER for top speed!",check:function(a,b){return Math.abs(a/b-5)<0.01;}},
+    {desc:"⚖️ Mission 3 (Direct Drive): Make both gears spin at the EXACT same speed (1:1) in opposite directions!",check:function(a,b){return a===b;}}
+  ];
+  var mIdx=0,passed=0,angle=0;
+
+  function drawGear(cx,cy,teeth,r,ang,col){
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);
+    ctx.fillStyle=col;ctx.strokeStyle="#2b2b2b";ctx.lineWidth=2;
+    ctx.beginPath();
+    var step=Math.PI*2/teeth;
+    for(var i=0;i<teeth;i++){
+      var a1=i*step,a2=a1+step*0.45;
+      ctx.lineTo(Math.cos(a1)*(r+7),Math.sin(a1)*(r+7));
+      ctx.lineTo(Math.cos(a2)*(r+7),Math.sin(a2)*(r+7));
+      ctx.lineTo(Math.cos(a2+step*0.1)*r,Math.sin(a2+step*0.1)*r);
+      ctx.lineTo(Math.cos(a1+step)*r,Math.sin(a1+step)*r);
+    }
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(0,0,r*0.28,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#2b2b2b";ctx.fillRect(-3,-r*0.24,6,r*0.48);ctx.fillRect(-r*0.24,-3,r*0.48,6);
+    ctx.restore();
+  }
+
+  function updateText(){
+    var a=Number(selA.value),b=Number(selB.value);
+    var ratio=(b/a).toFixed(2).replace(/\.00$/,"");
+    var speed=(a/b).toFixed(2).replace(/\.00$/,"");
+    readEl.textContent="Gear Ratio: "+ratio+":1 · Wheel Speed: "+speed+"× · Torque (Power): "+ratio+"× (opposite direction!)";
+    misEl.textContent=missions[mIdx%missions.length].desc;
+  }
+
+  function loop(){
+    var a=Number(selA.value),b=Number(selB.value);
+    var rA=16+a*1.3,rB=16+b*1.3;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var cx1=cv.width/2-(rA+rB)/2+rA-4;
+    var cx2=cx1+rA+rB+6;
+    drawGear(cx1,100,a,rA,angle,"#f59f00");
+    drawGear(cx2,100,b,rB,-angle*(a/b)+Math.PI/b,"#339af0");
+    angle+=0.025;
+    requestAnimationFrame(loop);
+  }
+
+  selA.addEventListener("change",updateText);
+  selB.addEventListener("change",updateText);
+  document.getElementById("gear-test").addEventListener("click",function(){
+    var a=Number(selA.value),b=Number(selB.value);
+    var m=missions[mIdx%missions.length];
+    if(m.check(a,b)){
+      passed++;mIdx++;
+      var extra="";
+      if(passed>=3&&window.HodderNet){window.HodderNet.markStar("lego-engineering");window.HodderNet.celebrate();extra=" 🌟 Master Technic Engineer!";}
+      scEl.textContent="🎉 Mission Passed! ("+a+"T → "+b+"T) · Passed: "+passed+" / 3"+extra;
+      updateText();
+    }else{
+      scEl.textContent="🔧 Not quite! Look at the Gear Ratio & Speed readout above and try a different pair of gears!";
+    }
+  });
+  updateText();
+  loop();
+})();'''
+    ),
 ))
 
 SITES.append(dict(
@@ -2569,6 +2714,250 @@ SITES.append(dict(
     statusEl.textContent="💡 Pro Tip: Try to leave TWO equal piles (like 3 & 3, or 2 & 2) and 0 in the third — then mirror whatever the AI does!";
   });
   render();
+})();'''
+    ),
+))
+
+
+SITES.append(dict(
+    slug="ph-reaction-lab", emoji="🧫", title="Acid, Base & pH Simulator",
+    category="science", tags="chemistry ph acid base indicator neutralization baking soda vinegar lemon lab",
+    intro_emoji="🧫", intro_title="Test real liquids on the 0–14 pH rainbow scale!",
+    facts=[
+        "🌈 The pH scale runs from 0 (super strong acid) to 14 (super strong base/alkali), with pure water sitting right in the middle at neutral pH 7!",
+        "🍋 Acids (pH below 7) release hydrogen ions (H⁺) and taste sour — like lemon juice (pH 2) and vinegar (pH 3). Your own stomach acid is around pH 1.5–2!",
+        "🧼 Bases (pH above 7) feel slippery and include baking soda (pH 8.5) and soapy water (pH 10)!",
+        "🌋 Mix an acid (vinegar) with a base (baking soda) and they NEUTRALIZE each other — shifting pH back toward 7 while erupting with fizzy carbon dioxide (CO₂) bubbles!",
+        "🥬 Red cabbage juice is a real natural pH indicator! It turns bright pink in acids, purple in neutral water, and teal-green or yellow in bases!",
+        "📈 The pH scale is logarithmic: each single step is TEN TIMES stronger! So pH 2 is 10 times more acidic than pH 3 — and 100 times more acidic than pH 4!",
+    ],
+    reveals=[
+        ("What does 'pH' actually stand for?", "'Power of Hydrogen' (or potential of hydrogen) — it measures how many free hydrogen ions are swimming in a liquid!"),
+        ("Why do antacid tablets calm a sour tummy?", "They're mild bases (like calcium carbonate) that chemically neutralize extra stomach acid into harmless water and salt!"),
+        ("Can bases be just as dangerous as acids?", "YES! Super strong bases (like pH 13 drain cleaner) are just as corrosive as strong battery acid — chemists treat BOTH ends of the pH scale with goggles and respect!"),
+    ],
+    deep_dive=[
+        ("Ocean Acidification", "Earth's oceans are naturally slightly basic (~pH 8.1). As seawater absorbs extra CO₂ from the atmosphere, it forms weak carbonic acid, slowly nudging ocean pH down — making it harder for corals and shellfish to build calcium carbonate shells!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧫 Interactive pH &amp; Neutralization Beaker</h2>
+    <p style="margin-bottom:10px">Add real liquids to your beaker to watch the pH strip change — mix an acid + base to neutralize it! Complete the 3 Lab Challenges for a ⭐ star!</p>
+    <div class="game-controls" id="ph-drops">
+      <button class="game-pill" type="button" data-ph="1.0" data-name="🔋 Battery Acid">🔋 Battery Acid (1)</button>
+      <button class="game-pill" type="button" data-ph="2.2" data-name="🍋 Lemon Juice">🍋 Lemon (2.2)</button>
+      <button class="game-pill" type="button" data-ph="3.0" data-name="🍶 Vinegar">🍶 Vinegar (3)</button>
+      <button class="game-pill" type="button" data-ph="7.0" data-name="💧 Pure Water">💧 Water (7)</button>
+      <button class="game-pill" type="button" data-ph="8.5" data-name="🧁 Baking Soda">🧁 Baking Soda (8.5)</button>
+      <button class="game-pill" type="button" data-ph="10.5" data-name="🧼 Soap">🧼 Soap (10.5)</button>
+      <button class="game-pill" type="button" data-ph="13.0" data-name="🧪 Strong Alkali">🧪 Alkali (13)</button>
+      <button class="mini-btn" type="button" id="ph-empty">🧹 Empty</button>
+    </div>
+    <div id="ph-strip" class="ph-strip">pH 7.0 — Neutral (Pure Water)</div>
+    <div class="fact" id="ph-log" style="text-align:center;margin-top:8px">Beaker holds: Pure Water (pH 7.0)</div>
+    <div class="quiz-score" id="ph-score" aria-live="polite" style="margin-top:10px">Goal 1: Make a strong ACID (pH under 3.5)!</div>
+  </section>''',
+        js='''(function(){
+  var drops=[],goalsDone=0;
+  var strip=document.getElementById("ph-strip"),logEl=document.getElementById("ph-log"),scEl=document.getElementById("ph-score");
+
+  function phColor(ph){
+    if(ph<3)return "#e03131";
+    if(ph<5)return "#f76707";
+    if(ph<6.5)return "#fab005";
+    if(ph<=7.5)return "#40c057";
+    if(ph<9.5)return "#15aabf";
+    if(ph<11.5)return "#228be6";
+    return "#7048e8";
+  }
+  function label(ph){
+    if(ph<3.5)return "Strong Acid!";
+    if(ph<6.5)return "Mild Acid";
+    if(ph<=7.5)return "Neutral!";
+    if(ph<10.5)return "Mild Base";
+    return "Strong Base!";
+  }
+
+  function render(){
+    var ph=7.0;
+    if(drops.length){
+      var sum=0;
+      drops.forEach(function(d){sum+=d.ph;});
+      ph=sum/drops.length;
+    }
+    var hasAcid=drops.some(function(d){return d.ph<6;});
+    var hasBase=drops.some(function(d){return d.ph>8;});
+    strip.style.background=phColor(ph);
+    strip.textContent="pH "+ph.toFixed(1)+" — "+label(ph)+(hasAcid&&hasBase?" 🫧 FIZZ! Neutralizing!":"");
+    logEl.textContent=drops.length?"Beaker mix: "+drops.map(function(d){return d.name;}).join(" + "):"Beaker holds: Pure Water (pH 7.0)";
+
+    if(goalsDone===0&&ph<3.5){
+      goalsDone=1;
+      scEl.textContent="✅ Goal 1 Done! Now Goal 2: Make a strong BASE (pH above 10.5)!";
+    }else if(goalsDone===1&&ph>10.5){
+      goalsDone=2;
+      scEl.textContent="✅ Goal 2 Done! Final Goal 3: Mix an ACID + a BASE so the beaker neutralizes back between pH 6.5 and 7.5!";
+    }else if(goalsDone===2&&hasAcid&&hasBase&&ph>=6.5&&ph<=7.5){
+      goalsDone=3;
+      scEl.textContent="🏆 ALL 3 CHEMISTRY LAB GOALS COMPLETE! Neutralization mastered! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("ph-reaction-lab");window.HodderNet.celebrate();}
+    }
+  }
+
+  document.getElementById("ph-drops").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-ph]");
+    if(!btn)return;
+    if(drops.length>=8)drops.shift();
+    drops.push({ph:Number(btn.dataset.ph),name:btn.dataset.name});
+    render();
+  });
+  document.getElementById("ph-empty").addEventListener("click",function(){drops=[];render();});
+  render();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="robot-maze", emoji="🤖", title="Robot Maze Coding Lab",
+    category="builders", tags="coding robot maze algorithms loops programming logic minecraft lava diamond game",
+    intro_emoji="🤖", intro_title="Program a robot with algorithms to grab the diamond!",
+    facts=[
+        "🤖 An 'algorithm' is just a step-by-step recipe of clear instructions that a computer or robot follows in exact order!",
+        "🔁 Programmers use 'loops' to repeat actions without writing the same command 100 times — computers LOVE repeating tasks at lightning speed!",
+        "🐛 When a robot bumps into a wall or turns the wrong way, finding and fixing the mistake is called 'debugging' — every real software engineer debugs every single day!",
+        "🚀 NASA's Perseverance rover on Mars can't be steered with a live joystick because radio signals take up to 22 minutes — instead, engineers upload whole sequences of coded commands!",
+        "🧱 LEGO Mindstorms and Spike robots use the exact same coding blocks (Move, Turn, Repeat, Sense) to navigate real-world obstacle courses!",
+        "🧭 Breaking a big maze into tiny single-step moves is called 'decomposition' — one of the superpowers of computational thinking!",
+    ],
+    reveals=[
+        ("Why do computers need super exact instructions?", "Because computers take everything 100% literally — if you forget one 'Turn Right' command, the robot happily marches straight into a wall!"),
+        ("What is pathfinding?", "Algorithms like A* ('A-star') that video games (including Minecraft mobs!) use to calculate the shortest safe route around obstacles!"),
+        ("How do real warehouse robots navigate?", "They read tiny QR-code stickers on the floor and follow coded grid coordinates — just like the grid maze below!"),
+    ],
+    deep_dive=[
+        ("The Left-Hand Maze Rule", "In any simple maze whose walls are all connected to the outer boundary, keeping your left hand continuously touching the wall is a guaranteed algorithm that will ALWAYS lead you to the exit!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🤖 Robot Maze Coder (5 Levels!)</h2>
+    <p style="margin-bottom:10px">Queue up commands to guide 🤖 to the 💎 diamond while avoiding 🌋 lava and 🧱 walls! Clear Level 3 for a ⭐ star or beat all 5!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="maze-lvl-title" style="color:var(--pink-dark);margin:0">Level 1 / 5</h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="maze-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="maze-next">Next ➡️</button>
+      </div>
+    </div>
+    <div id="maze-grid" class="maze-grid"></div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="game-pill" type="button" data-cmd="F">⬆️ Forward</button>
+      <button class="game-pill" type="button" data-cmd="L">↩️ Turn Left</button>
+      <button class="game-pill" type="button" data-cmd="R">↪️ Turn Right</button>
+      <button class="mini-btn" type="button" id="maze-pop">⌫ Undo</button>
+      <button class="mini-btn" type="button" id="maze-clear">🧹 Clear</button>
+    </div>
+    <div class="fact" id="maze-prog" style="font-family:monospace;text-align:center;min-height:2.4em">Program: (tap commands above!)</div>
+    <div class="game-controls" style="margin-top:8px">
+      <button class="surprise-btn" type="button" id="maze-run">▶️ Run Program!</button>
+    </div>
+    <div class="quiz-score" id="maze-status" aria-live="polite">Cleared: 0 / 5 levels</div>
+  </section>''',
+        js='''(function(){
+  /* Grid: .=open, #=wall, L=lava, D=diamond, start=[r,c,dir(0=N,1=E,2=S,3=W)] */
+  var levels=[
+    {name:"Level 1: Straight Ahead",start:[2,0,1],map:[".....",".....","....D",".....","....."]},
+    {name:"Level 2: Corner Turn",start:[4,0,0],map:["..#.D","..#..","..#..",".....","....."]},
+    {name:"Level 3: Lava Bridge",start:[2,0,1],map:["LLLLL","L...L","..L.D","LLLLL","LLLLL"]},
+    {name:"Level 4: Zig-Zag",start:[4,0,1],map:["###.D","....#",".####","....#","....#"]},
+    {name:"Level 5: Diamond Vault",start:[4,0,0],map:["L...D","L.#L#","..#..",".##.#","....L"]}
+  ];
+  var dr=[-1,0,1,0],dc=[0,1,0,-1],arrows=["⬆️","➡️","⬇️","⬅️"],cmdIcons={F:"⬆️",L:"↩️",R:"↪️"};
+  var lvl=0,prog=[],cleared={},running=false,bot={r:0,c:0,d:1};
+  var gridEl=document.getElementById("maze-grid"),progEl=document.getElementById("maze-prog");
+  var statusEl=document.getElementById("maze-status"),titleEl=document.getElementById("maze-lvl-title");
+
+  function resetBot(){
+    var s=levels[lvl].start;
+    bot={r:s[0],c:s[1],d:s[2]};
+  }
+  function renderProg(){
+    progEl.textContent=prog.length?"Program ("+prog.length+"): "+prog.map(function(c){return cmdIcons[c];}).join(" "):"Program: (tap commands above!)";
+  }
+  function renderGrid(){
+    var m=levels[lvl].map;
+    titleEl.textContent=levels[lvl].name+(cleared[lvl]?" ✅":"");
+    gridEl.innerHTML="";
+    for(var r=0;r<5;r++){
+      for(var c=0;c<5;c++){
+        var cell=document.createElement("div");
+        var ch=m[r][c];
+        cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
+        if(bot.r===r&&bot.c===c)cell.textContent="🤖"+arrows[bot.d];
+        else if(ch==="#")cell.textContent="🧱";
+        else if(ch==="L")cell.textContent="🌋";
+        else if(ch==="D")cell.textContent="💎";
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function loadLevel(n){
+    running=false;lvl=(n+levels.length)%levels.length;prog=[];
+    resetBot();renderProg();renderGrid();
+    statusEl.textContent="Cleared: "+Object.keys(cleared).length+" / "+levels.length;
+  }
+
+  document.querySelectorAll("[data-cmd]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(running||prog.length>=22)return;
+      prog.push(b.dataset.cmd);renderProg();
+    });
+  });
+  document.getElementById("maze-pop").addEventListener("click",function(){if(!running){prog.pop();renderProg();}});
+  document.getElementById("maze-clear").addEventListener("click",function(){if(!running){prog=[];resetBot();renderProg();renderGrid();}});
+  document.getElementById("maze-prev").addEventListener("click",function(){loadLevel(lvl-1);});
+  document.getElementById("maze-next").addEventListener("click",function(){loadLevel(lvl+1);});
+
+  document.getElementById("maze-run").addEventListener("click",function(){
+    if(running||!prog.length)return;
+    running=true;resetBot();renderGrid();
+    var step=0,m=levels[lvl].map;
+    function tick(){
+      if(step>=prog.length){
+        running=false;
+        statusEl.textContent="🤔 Program ended before reaching 💎! Debug and add more steps!";
+        return;
+      }
+      var cmd=prog[step++];
+      if(cmd==="L")bot.d=(bot.d+3)%4;
+      else if(cmd==="R")bot.d=(bot.d+1)%4;
+      else{
+        var nr=bot.r+dr[bot.d],nc=bot.c+dc[bot.d];
+        if(nr<0||nr>=5||nc<0||nc>=5||m[nr][nc]==="#"){
+          running=false;renderGrid();
+          statusEl.textContent="💥 Bonk! Robot hit a wall on step "+step+" — debug your code!";
+          return;
+        }
+        bot.r=nr;bot.c=nc;
+        if(m[nr][nc]==="L"){
+          running=false;renderGrid();
+          statusEl.textContent="🌋 Sizzle! Robot stepped in lava on step "+step+" — tweak your path!";
+          return;
+        }
+        if(m[nr][nc]==="D"){
+          running=false;cleared[lvl]=true;renderGrid();
+          var cnt=Object.keys(cleared).length,extra="";
+          if(cnt>=3&&window.HodderNet){window.HodderNet.markStar("robot-maze");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          statusEl.textContent="🎉 DIAMOND COLLECTED in "+step+" steps! Cleared: "+cnt+" / "+levels.length+extra;
+          return;
+        }
+      }
+      renderGrid();
+      setTimeout(tick,340);
+    }
+    setTimeout(tick,220);
+  });
+  loadLevel(0);
 })();'''
     ),
 ))

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Maze Coding Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="robot-maze">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🤖 Robot Maze Coding Lab</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🤖 Program a robot with algorithms to grab the diamond!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🤖 An &#x27;algorithm&#x27; is just a step-by-step recipe of clear instructions that a computer or robot follows in exact order!</div>
+      <div class="fact">🔁 Programmers use &#x27;loops&#x27; to repeat actions without writing the same command 100 times — computers LOVE repeating tasks at lightning speed!</div>
+      <div class="fact">🐛 When a robot bumps into a wall or turns the wrong way, finding and fixing the mistake is called &#x27;debugging&#x27; — every real software engineer debugs every single day!</div>
+      <div class="fact">🚀 NASA&#x27;s Perseverance rover on Mars can&#x27;t be steered with a live joystick because radio signals take up to 22 minutes — instead, engineers upload whole sequences of coded commands!</div>
+      <div class="fact">🧱 LEGO Mindstorms and Spike robots use the exact same coding blocks (Move, Turn, Repeat, Sense) to navigate real-world obstacle courses!</div>
+      <div class="fact">🧭 Breaking a big maze into tiny single-step moves is called &#x27;decomposition&#x27; — one of the superpowers of computational thinking!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why do computers need super exact instructions?</summary><p>Because computers take everything 100% literally — if you forget one &#x27;Turn Right&#x27; command, the robot happily marches straight into a wall!</p></details>
+    <details class="reveal"><summary>What is pathfinding?</summary><p>Algorithms like A* (&#x27;A-star&#x27;) that video games (including Minecraft mobs!) use to calculate the shortest safe route around obstacles!</p></details>
+    <details class="reveal"><summary>How do real warehouse robots navigate?</summary><p>They read tiny QR-code stickers on the floor and follow coded grid coordinates — just like the grid maze below!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The Left-Hand Maze Rule</summary><p>In any simple maze whose walls are all connected to the outer boundary, keeping your left hand continuously touching the wall is a guaranteed algorithm that will ALWAYS lead you to the exit!</p></details>
+  </section>
+  <section class="card">
+    <h2>🤖 Robot Maze Coder (5 Levels!)</h2>
+    <p style="margin-bottom:10px">Queue up commands to guide 🤖 to the 💎 diamond while avoiding 🌋 lava and 🧱 walls! Clear Level 3 for a ⭐ star or beat all 5!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="maze-lvl-title" style="color:var(--pink-dark);margin:0">Level 1 / 5</h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="maze-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="maze-next">Next ➡️</button>
+      </div>
+    </div>
+    <div id="maze-grid" class="maze-grid"></div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="game-pill" type="button" data-cmd="F">⬆️ Forward</button>
+      <button class="game-pill" type="button" data-cmd="L">↩️ Turn Left</button>
+      <button class="game-pill" type="button" data-cmd="R">↪️ Turn Right</button>
+      <button class="mini-btn" type="button" id="maze-pop">⌫ Undo</button>
+      <button class="mini-btn" type="button" id="maze-clear">🧹 Clear</button>
+    </div>
+    <div class="fact" id="maze-prog" style="font-family:monospace;text-align:center;min-height:2.4em">Program: (tap commands above!)</div>
+    <div class="game-controls" style="margin-top:8px">
+      <button class="surprise-btn" type="button" id="maze-run">▶️ Run Program!</button>
+    </div>
+    <div class="quiz-score" id="maze-status" aria-live="polite">Cleared: 0 / 5 levels</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../minecraft-crafting/index.html">⬅️ ⚒️ Crafting &amp; Materials Lab</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  /* Grid: .=open, #=wall, L=lava, D=diamond, start=[r,c,dir(0=N,1=E,2=S,3=W)] */
+  var levels=[
+    {name:"Level 1: Straight Ahead",start:[2,0,1],map:[".....",".....","....D",".....","....."]},
+    {name:"Level 2: Corner Turn",start:[4,0,0],map:["..#.D","..#..","..#..",".....","....."]},
+    {name:"Level 3: Lava Bridge",start:[2,0,1],map:["LLLLL","L...L","..L.D","LLLLL","LLLLL"]},
+    {name:"Level 4: Zig-Zag",start:[4,0,1],map:["###.D","....#",".####","....#","....#"]},
+    {name:"Level 5: Diamond Vault",start:[4,0,0],map:["L...D","L.#L#","..#..",".##.#","....L"]}
+  ];
+  var dr=[-1,0,1,0],dc=[0,1,0,-1],arrows=["⬆️","➡️","⬇️","⬅️"],cmdIcons={F:"⬆️",L:"↩️",R:"↪️"};
+  var lvl=0,prog=[],cleared={},running=false,bot={r:0,c:0,d:1};
+  var gridEl=document.getElementById("maze-grid"),progEl=document.getElementById("maze-prog");
+  var statusEl=document.getElementById("maze-status"),titleEl=document.getElementById("maze-lvl-title");
+
+  function resetBot(){
+    var s=levels[lvl].start;
+    bot={r:s[0],c:s[1],d:s[2]};
+  }
+  function renderProg(){
+    progEl.textContent=prog.length?"Program ("+prog.length+"): "+prog.map(function(c){return cmdIcons[c];}).join(" "):"Program: (tap commands above!)";
+  }
+  function renderGrid(){
+    var m=levels[lvl].map;
+    titleEl.textContent=levels[lvl].name+(cleared[lvl]?" ✅":"");
+    gridEl.innerHTML="";
+    for(var r=0;r<5;r++){
+      for(var c=0;c<5;c++){
+        var cell=document.createElement("div");
+        var ch=m[r][c];
+        cell.className="maze-cell"+(ch==="#"?" wall":ch==="L"?" lava":ch==="D"?" goal":"");
+        if(bot.r===r&&bot.c===c)cell.textContent="🤖"+arrows[bot.d];
+        else if(ch==="#")cell.textContent="🧱";
+        else if(ch==="L")cell.textContent="🌋";
+        else if(ch==="D")cell.textContent="💎";
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function loadLevel(n){
+    running=false;lvl=(n+levels.length)%levels.length;prog=[];
+    resetBot();renderProg();renderGrid();
+    statusEl.textContent="Cleared: "+Object.keys(cleared).length+" / "+levels.length;
+  }
+
+  document.querySelectorAll("[data-cmd]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(running||prog.length>=22)return;
+      prog.push(b.dataset.cmd);renderProg();
+    });
+  });
+  document.getElementById("maze-pop").addEventListener("click",function(){if(!running){prog.pop();renderProg();}});
+  document.getElementById("maze-clear").addEventListener("click",function(){if(!running){prog=[];resetBot();renderProg();renderGrid();}});
+  document.getElementById("maze-prev").addEventListener("click",function(){loadLevel(lvl-1);});
+  document.getElementById("maze-next").addEventListener("click",function(){loadLevel(lvl+1);});
+
+  document.getElementById("maze-run").addEventListener("click",function(){
+    if(running||!prog.length)return;
+    running=true;resetBot();renderGrid();
+    var step=0,m=levels[lvl].map;
+    function tick(){
+      if(step>=prog.length){
+        running=false;
+        statusEl.textContent="🤔 Program ended before reaching 💎! Debug and add more steps!";
+        return;
+      }
+      var cmd=prog[step++];
+      if(cmd==="L")bot.d=(bot.d+3)%4;
+      else if(cmd==="R")bot.d=(bot.d+1)%4;
+      else{
+        var nr=bot.r+dr[bot.d],nc=bot.c+dc[bot.d];
+        if(nr<0||nr>=5||nc<0||nc>=5||m[nr][nc]==="#"){
+          running=false;renderGrid();
+          statusEl.textContent="💥 Bonk! Robot hit a wall on step "+step+" — debug your code!";
+          return;
+        }
+        bot.r=nr;bot.c=nc;
+        if(m[nr][nc]==="L"){
+          running=false;renderGrid();
+          statusEl.textContent="🌋 Sizzle! Robot stepped in lava on step "+step+" — tweak your path!";
+          return;
+        }
+        if(m[nr][nc]==="D"){
+          running=false;cleared[lvl]=true;renderGrid();
+          var cnt=Object.keys(cleared).length,extra="";
+          if(cnt>=3&&window.HodderNet){window.HodderNet.markStar("robot-maze");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          statusEl.textContent="🎉 DIAMOND COLLECTED in "+step+" steps! Cleared: "+cnt+" / "+levels.length+extra;
+          return;
+        }
+      }
+      renderGrid();
+      setTimeout(tick,340);
+    }
+    setTimeout(tick,220);
+  });
+  loadLevel(0);
+})();
+</script>
+</body>
+</html>

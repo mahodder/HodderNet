@@ -104,19 +104,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 {filter_buttons}
 </div>
 
-<div class="searchbar">
-  <div class="search-wrap">
-    <input id="searchbox" type="search" placeholder="🔎 Search {site_count} fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
-    <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
-  </div>
-  <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
-</div>
-
-<div id="empty-state" class="empty-state" hidden>
-  <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
-  <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
-</div>
-
 <div class="toolgrid" id="toolgrid" role="region" aria-label="Fun Tools and Sandboxes">
   <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
@@ -131,6 +118,19 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
   <button class="toolbtn tool-extra" type="button" id="tool-creator" hidden>📝 Site Creator</button>
   <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
+</div>
+
+<div class="searchbar">
+  <div class="search-wrap">
+    <input id="searchbox" type="search" placeholder="🔎 Search {site_count} fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
+    <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
+  </div>
+  <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
+</div>
+
+<div id="empty-state" class="empty-state" hidden>
+  <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
+  <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
 
 {sections}

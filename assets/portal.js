@@ -232,8 +232,8 @@
       }).join("");
 
       banner.innerHTML =
-        '<button type="button" class="status-pill" id="open-trophies-btn" title="View all trophies, rank &amp; certificate">' +
-          rank + ' · ' + visited + '/' + total + ' · ⭐ ' + stars + ' · 🏆 ' + unlockedCount + '/' + trophies.length +
+        '<button type="button" class="status-pill" id="open-trophies-btn" title="' + rank + ' — View Trophy Wall &amp; Progress">' +
+          '🏆 Trophies ' + unlockedCount + '/' + trophies.length + ' · ⭐ ' + stars + ' · ' + visited + '/' + total +
         '</button>';
       var openTrophiesBtn = document.getElementById("open-trophies-btn");
       if (openTrophiesBtn) {

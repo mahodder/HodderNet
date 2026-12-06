@@ -88,15 +88,13 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <div class="hero-top-bar">
     <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
+    <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
+    <span class="daily-quest-card" id="daily-quest-card"></span>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
+  <div class="quest-drawer" id="quest-drawer" hidden></div>
   <h1>🌈 HodderNet</h1>
   <div id="profile-greeting" class="profile-greeting"></div>
-  <div class="hero-status-row">
-    <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
-    <div class="daily-quest-card" id="daily-quest-card"></div>
-  </div>
-  <div class="quest-drawer" id="quest-drawer" hidden></div>
 </header>
 
 <div class="searchbar">

@@ -469,27 +469,17 @@ body[data-theme="calm"] .portal-hero h1 {
 }
 .portal-hero p.tagline { margin-top: 6px; font-size: 1rem; color: var(--ink); font-weight: bold; }
 
-.hero-status-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 8px auto 0;
-  max-width: 780px;
-}
 .progress-banner:empty, .daily-quest-card:empty { display: none; }
 .status-pill {
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: bold;
   background: var(--surface);
   color: var(--green-dark);
   border: 2px solid var(--green-dark);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 4px 11px;
   cursor: pointer;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
   transition: transform 0.08s ease;
 }
 .status-pill:hover { transform: translateY(-1px); }
@@ -500,7 +490,7 @@ body[data-theme="calm"] .portal-hero h1 {
 }
 .quest-drawer {
   max-width: 680px;
-  margin: 8px auto 0;
+  margin: 4px auto 8px;
   background: var(--surface);
   border: 2px solid var(--pink);
   border-radius: 16px;

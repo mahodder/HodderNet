@@ -3693,3 +3693,354 @@ SITES.append(dict(
 })();'''
     ),
 ))
+
+
+# ==================== V2.0 WAVE: LOGIC & MATH ARCADE ====================
+
+SITES.append(dict(
+    slug="logic-minesweeper", emoji="💣", title="Logic Minesweeper",
+    category="math", tags="minesweeper logic deduction puzzle math grid strategy brain game",
+    intro_emoji="💣", intro_title="Pure deductive logic — no guessing required!",
+    facts=[
+        "🧠 Every number revealed in Minesweeper tells you the EXACT count of hidden mines touching that square (including diagonals — up to 8 neighbours)!",
+        "🚩 Placing a flag on a square you've logically proved is a mine lets you safely clear every other neighbour around a satisfied number!",
+        "💻 Minesweeper was famously bundled with Windows in 1990 partly to help people practise fast, accurate left- and right-clicking with a computer mouse!",
+        "🔢 Mathematician Richard Kaye proved in 2000 that solving arbitrary giant Minesweeper boards is 'NP-complete' — connected to one of the million-dollar Millennium Prize math problems!",
+        "🔍 Corner squares only have 3 neighbours, edge squares have 5, and middle squares have 8 — spotting corners and '1-2-1' wall patterns is a pro-level superpower!",
+        "🎯 If a square shows '0' (blank), it has ZERO mines around it — so the game automatically flood-fills all safe neighbours in one chain reaction!",
+    ],
+    reveals=[
+        ("What is the famous '1-2-1' pattern?", "When three squares in a row along a flat edge read 1-2-1, the two mines MUST be directly in front of the two '1's — and the square in front of the '2' is guaranteed 100% SAFE!"),
+        ("Can you lose on your very first click?", "Not in HodderNet Minesweeper! Mines are placed AFTER your first click so your opening move is always safe!"),
+    ],
+    deep_dive=[
+        ("Satisfiability & Boolean Constraints", "Every numbered tile in Minesweeper is actually a Boolean algebra equation! Computer scientists use Minesweeper to teach 'constraint satisfaction' — the exact same math used to schedule airline flights and solve Sudoku!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>💣 Logic Minesweeper</h2>
+    <p style="margin-bottom:10px">Reveal every safe square without hitting a mine! Toggle <strong>🚩 Flag Mode</strong> (or right-click) to mark mines — win any board to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" id="ms-easy">🌱 6×6 (5 mines)</button>
+      <button class="game-pill" type="button" id="ms-med">🚀 8×8 (10 mines)</button>
+      <button class="mini-btn" type="button" id="ms-flag-mode">⛏️ Mode: Reveal</button>
+      <button class="mini-btn" type="button" id="ms-reset">🔄 New Board</button>
+    </div>
+    <div id="ms-grid" class="ms-grid"></div>
+    <div class="quiz-score" id="ms-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+  </section>''',
+        js='''(function(){
+  var N=6,MINES=5,flagMode=false,firstClick=true,over=false,board=[];
+  var gridEl=document.getElementById("ms-grid"),stEl=document.getElementById("ms-status");
+  var flagBtn=document.getElementById("ms-flag-mode");
+
+  function init(){
+    firstClick=true;over=false;board=[];
+    for(var r=0;r<N;r++){
+      board[r]=[];
+      for(var c=0;c<N;c++)board[r][c]={m:false,rev:false,f:false,n:0};
+    }
+    stEl.textContent="Tap any square to start! Mines hidden: "+MINES;
+    render();
+  }
+  function placeMines(safeR,safeC){
+    var placed=0;
+    while(placed<MINES){
+      var r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);
+      if((r===safeR&&c===safeC)||board[r][c].m)continue;
+      board[r][c].m=true;placed++;
+    }
+    for(var r2=0;r2<N;r2++){
+      for(var c2=0;c2<N;c2++){
+        var cnt=0;
+        for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+          var nr=r2+dr,nc=c2+dc;
+          if(nr>=0&&nr<N&&nc>=0&&nc<N&&board[nr][nc].m)cnt++;
+        }
+        board[r2][c2].n=cnt;
+      }
+    }
+  }
+  function reveal(r,c){
+    if(r<0||r>=N||c<0||c>=N)return;
+    var cell=board[r][c];
+    if(cell.rev||cell.f)return;
+    cell.rev=true;
+    if(cell.n===0&&!cell.m){
+      for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)reveal(r+dr,c+dc);
+    }
+  }
+  function checkWin(){
+    var safeLeft=0;
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!board[r][c].m&&!board[r][c].rev)safeLeft++;
+    if(safeLeft===0){
+      over=true;
+      stEl.textContent="🏆 BOARD CLEARED! Pure logical deduction! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("logic-minesweeper");window.HodderNet.celebrate();}
+    }
+  }
+  function render(){
+    gridEl.style.gridTemplateColumns="repeat("+N+", 44px)";
+    gridEl.innerHTML="";
+    var flags=0;
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(board[r][c].f)flags++;
+    if(!over&&!firstClick)stEl.textContent="🚩 Flags placed: "+flags+" / "+MINES;
+    for(var r2=0;r2<N;r2++){
+      for(var c2=0;c2<N;c2++){
+        (function(rr,cc){
+          var cell=board[rr][cc];
+          var b=document.createElement("button");
+          b.type="button";
+          b.className="ms-cell"+(cell.rev?" open":"")+(cell.rev&&cell.m?" boom":"");
+          if(cell.rev)b.textContent=cell.m?"💣":(cell.n?String(cell.n):"");
+          else if(cell.f)b.textContent="🚩";
+          b.addEventListener("contextmenu",function(e){
+            e.preventDefault();
+            if(over||cell.rev)return;
+            cell.f=!cell.f;render();
+          });
+          b.addEventListener("click",function(){
+            if(over||cell.rev)return;
+            if(flagMode){cell.f=!cell.f;render();return;}
+            if(cell.f)return;
+            if(firstClick){placeMines(rr,cc);firstClick=false;}
+            if(cell.m){
+              over=true;
+              for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(board[i][j].m)board[i][j].rev=true;
+              stEl.textContent="💥 Boom! Hit a mine — hit 🔄 New Board to try again!";
+              render();return;
+            }
+            reveal(rr,cc);
+            checkWin();
+            render();
+          });
+          gridEl.appendChild(b);
+        })(r2,c2);
+      }
+    }
+  }
+  flagBtn.addEventListener("click",function(){
+    flagMode=!flagMode;
+    flagBtn.textContent=flagMode?"🚩 Mode: Flag":"⛏️ Mode: Reveal";
+  });
+  document.getElementById("ms-easy").addEventListener("click",function(){
+    N=6;MINES=5;
+    document.getElementById("ms-easy").classList.add("active");
+    document.getElementById("ms-med").classList.remove("active");
+    init();
+  });
+  document.getElementById("ms-med").addEventListener("click",function(){
+    N=8;MINES=10;
+    document.getElementById("ms-med").classList.add("active");
+    document.getElementById("ms-easy").classList.remove("active");
+    init();
+  });
+  document.getElementById("ms-reset").addEventListener("click",init);
+  init();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="game-2048", emoji="🔢", title="2048 Powers of 2",
+    category="math", tags="2048 powers of two binary math puzzle tiles game strategy numbers",
+    intro_emoji="🔢", intro_title="Merge binary powers of 2 all the way to 2048!",
+    facts=[
+        "⚡ Every tile in 2048 is a pure power of 2: 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64 (a Minecraft stack!), 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1024, 2¹¹=2048!",
+        "🧠 The winning pro strategy in 2048 is the 'Corner Snake': keep your biggest tile locked in ONE corner and line up smaller tiles in descending order beside it!",
+        "💻 19-year-old Italian developer Gabriele Cirulli coded the original 2048 in a single weekend in 2014 — and millions of people played it within days!",
+        "📈 Because each merge doubles the value, reaching 2048 takes at least 1,024 base '2' tiles combined in a giant binary tree!",
+    ],
+    reveals=[
+        ("What is the highest tile mathematically possible on a 4×4 board?", "131,072 (2¹⁷)! That would fill all 16 squares with 2, 4, 8, 16 ... all the way up to 65,536 merging into 131,072!"),
+        ("Why does 1,024 matter in computers?", "1,024 = 2¹⁰ is 1 Kibibyte (roughly 1 kilobyte) — computers love powers of 2 because memory addresses are counted in binary!"),
+    ],
+    deep_dive=[
+        ("Exponential Scaling in Binary", "Going from 2 to 64 takes 6 doublings. Going from 64 to 2048 takes only 5 MORE doublings — yet 2048 is 32 TIMES larger than 64!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔢 2048 Powers-of-2 Arcade</h2>
+    <p style="margin-bottom:10px">Use <strong>Arrow keys / WASD</strong> or tap the directional buttons below to slide &amp; merge matching tiles! Reach <strong>256</strong> for a ⭐ star (or <strong>2048</strong> for glory!).</p>
+    <div id="g2048-hud" class="quiz-score" style="text-align:center;margin-bottom:8px">Score: 0</div>
+    <div id="g2048-grid" class="g2048-grid"></div>
+    <div class="game-controls" style="margin-top:12px">
+      <button class="mini-btn" type="button" data-dir="left">⬅️</button>
+      <button class="mini-btn" type="button" data-dir="up">⬆️</button>
+      <button class="mini-btn" type="button" data-dir="down">⬇️</button>
+      <button class="mini-btn" type="button" data-dir="right">➡️</button>
+      <button class="mini-btn" type="button" id="g2048-reset">🔄 New Game</button>
+    </div>
+  </section>''',
+        js='''(function(){
+  var g=[],score=0,best=0,starred=false;
+  var BEST_K="hoddernet-2048-best";
+  try{best=Number(localStorage.getItem(BEST_K)||"0");}catch(e){}
+  var gridEl=document.getElementById("g2048-grid"),hudEl=document.getElementById("g2048-hud");
+  var colors={0:"#e9ecef",2:"#fff9db",4:"#ffe066",8:"#ffa94d",16:"#ff8787",32:"#fa5252",64:"#e03131",128:"#74c0fc",256:"#339af0",512:"#b197fc",1024:"#7950f2",2048:"#40c057"};
+
+  function spawn(){
+    var empty=[];
+    for(var r=0;r<4;r++)for(var c=0;c<4;c++)if(g[r][c]===0)empty.push([r,c]);
+    if(!empty.length)return;
+    var p=empty[Math.floor(Math.random()*empty.length)];
+    g[p[0]][p[1]]=Math.random()<0.9?2:4;
+  }
+  function reset(){
+    g=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];score=0;
+    spawn();spawn();render();
+  }
+  function slideRow(row){
+    var arr=row.filter(function(x){return x!==0;});
+    for(var i=0;i<arr.length-1;i++){
+      if(arr[i]===arr[i+1]){
+        arr[i]*=2;score+=arr[i];
+        if(arr[i]>=256&&!starred){
+          starred=true;
+          if(window.HodderNet){window.HodderNet.markStar("game-2048");window.HodderNet.celebrate();}
+        }
+        arr.splice(i+1,1);
+      }
+    }
+    while(arr.length<4)arr.push(0);
+    return arr;
+  }
+  function move(dir){
+    var before=JSON.stringify(g);
+    if(dir==="left"){for(var r=0;r<4;r++)g[r]=slideRow(g[r]);}
+    else if(dir==="right"){for(var r2=0;r2<4;r2++)g[r2]=slideRow(g[r2].slice().reverse()).reverse();}
+    else if(dir==="up"){
+      for(var c=0;c<4;c++){
+        var col=slideRow([g[0][c],g[1][c],g[2][c],g[3][c]]);
+        for(var r3=0;r3<4;r3++)g[r3][c]=col[r3];
+      }
+    }else if(dir==="down"){
+      for(var c2=0;c2<4;c2++){
+        var col2=slideRow([g[3][c2],g[2][c2],g[1][c2],g[0][c2]]).reverse();
+        for(var r4=0;r4<4;r4++)g[r4][c2]=col2[r4];
+      }
+    }
+    if(JSON.stringify(g)!==before){
+      if(score>best){best=score;try{localStorage.setItem(BEST_K,String(best));}catch(e){}}
+      spawn();render();
+    }
+  }
+  function render(){
+    hudEl.textContent="Score: "+score+"  ·  🏆 Best: "+best+(starred?"  ·  ⭐ Star earned!":"");
+    gridEl.innerHTML="";
+    for(var r=0;r<4;r++){
+      for(var c=0;c<4;c++){
+        var v=g[r][c],d=document.createElement("div");
+        d.className="g2048-cell";
+        d.style.background=colors[v]||"#2b8a3e";
+        d.style.color=v>=16?"#ffffff":"#2b2b2b";
+        d.textContent=v?String(v):"";
+        gridEl.appendChild(d);
+      }
+    }
+  }
+  document.querySelectorAll("[data-dir]").forEach(function(b){
+    b.addEventListener("click",function(){move(b.dataset.dir);});
+  });
+  document.getElementById("g2048-reset").addEventListener("click",reset);
+  document.addEventListener("keydown",function(e){
+    var map={ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right",ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down"};
+    if(map[e.key]){e.preventDefault();move(map[e.key]);}
+  });
+  reset();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="tower-of-hanoi", emoji="🗼", title="Tower of Hanoi",
+    category="math", tags="tower of hanoi recursion math puzzle discs algorithms logic powers of two",
+    intro_emoji="🗼", intro_title="The legendary recursive math puzzle!",
+    facts=[
+        "🗼 Invented by French mathematician Édouard Lucas in 1883, the Tower of Hanoi has just 3 simple rules: move 1 disc at a time, only move a top disc, and NEVER place a bigger disc on top of a smaller disc!",
+        "⚡ The minimum number of moves for N discs is ALWAYS 2ⁿ − 1: 3 discs = 7 moves, 4 discs = 15 moves, 5 discs = 31 moves!",
+        "🤯 A legend says monks in a temple move a 64-disc golden tower at 1 move per second — how long would 2⁶⁴ − 1 moves take? Over 584 BILLION YEARS (42 times the age of the universe)!",
+        "💻 Computer scientists use Tower of Hanoi to teach 'recursion' — solving a giant problem by solving a slightly smaller copy of the exact same problem inside itself!",
+    ],
+    reveals=[
+        ("What is the secret trick to solving Tower of Hanoi?", "Move the smallest disc every OTHER turn in the exact same direction (A→C→B→A for odd discs, or A→B→C→A for even discs), then make the only other legal move!"),
+        ("Why is it always 2ⁿ − 1 moves?", "To move N discs, you must move the top (N−1) discs out of the way, move the bottom disc (1 move), then move the (N−1) discs back on top — doubling plus 1 every time!"),
+    ],
+    deep_dive=[
+        ("Binary Counting Solves Tower of Hanoi!", "Count in binary: 001, 010, 011, 100, 101... Each time you add 1, look at WHICH binary bit flips from 0 to 1 — that tells you the EXACT disc to move next!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🗼 Interactive Tower of Hanoi</h2>
+    <p style="margin-bottom:10px">Move the entire stack from <strong>Peg A</strong> to <strong>Peg C</strong> without EVER putting a larger disc on top of a smaller one! Click a peg to pick up, then click a peg to drop!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-discs="3">3 Discs (Min 7)</button>
+      <button class="game-pill" type="button" data-discs="4">4 Discs (Min 15)</button>
+      <button class="game-pill" type="button" data-discs="5">5 Discs (Min 31)</button>
+      <button class="mini-btn" type="button" id="han-reset">🔄 Reset</button>
+    </div>
+    <div id="han-pegs" class="han-pegs"></div>
+    <div class="quiz-score" id="han-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+  </section>''',
+        js='''(function(){
+  var count=3,pegs=[[],[],[]],picked=null,moves=0;
+  var wrap=document.getElementById("han-pegs"),stEl=document.getElementById("han-status");
+  var colors=["#e03131","#f59f00","#40c057","#339af0","#7950f2"];
+
+  function reset(){
+    pegs=[[],[],[]];picked=null;moves=0;
+    for(var i=count;i>=1;i--)pegs[0].push(i);
+    stEl.textContent="Moves: 0 (Optimal: "+(Math.pow(2,count)-1)+") — Click Peg A to pick up top disc!";
+    render();
+  }
+  function clickPeg(i){
+    if(picked===null){
+      if(!pegs[i].length)return;
+      picked=i;render();return;
+    }
+    if(picked===i){picked=null;render();return;}
+    var src=pegs[picked],dst=pegs[i];
+    var disc=src[src.length-1];
+    if(dst.length&&dst[dst.length-1]<disc){
+      stEl.textContent="🚫 Illegal move! Can't put a bigger disc on a smaller disc! (Moves: "+moves+")";
+      picked=null;render();return;
+    }
+    dst.push(src.pop());picked=null;moves++;
+    var opt=Math.pow(2,count)-1;
+    if(pegs[2].length===count){
+      stEl.textContent="🏆 SOLVED in "+moves+" moves! "+(moves===opt?"⚡ MATHEMATICALLY PERFECT ("+opt+")! ":"(Optimal is "+opt+") ")+"🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("tower-of-hanoi");window.HodderNet.celebrate();}
+    }else{
+      stEl.textContent="Moves: "+moves+" (Optimal: "+opt+")";
+    }
+    render();
+  }
+  function render(){
+    wrap.innerHTML="";
+    ["Peg A","Peg B","Peg C"].forEach(function(lbl,i){
+      var col=document.createElement("button");
+      col.type="button";
+      col.className="han-peg"+(picked===i?" selected":"");
+      var stack="";
+      pegs[i].slice().reverse().forEach(function(d){
+        var w=36+d*22;
+        stack+='<div class="han-disc" style="width:'+w+'px;background:'+colors[(d-1)%colors.length]+'">'+d+'</div>';
+      });
+      col.innerHTML='<div class="han-stack">'+stack+'</div><div class="han-base">'+lbl+'</div>';
+      col.addEventListener("click",function(){clickPeg(i);});
+      wrap.appendChild(col);
+    });
+  }
+  document.querySelectorAll("[data-discs]").forEach(function(b){
+    b.addEventListener("click",function(){
+      count=Number(b.dataset.discs);
+      document.querySelectorAll("[data-discs]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      reset();
+    });
+  });
+  document.getElementById("han-reset").addEventListener("click",reset);
+  reset();
+})();'''
+    ),
+))

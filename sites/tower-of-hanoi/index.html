@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower of Hanoi — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="tower-of-hanoi">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🗼 Tower of Hanoi</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🗼 The legendary recursive math puzzle!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🗼 Invented by French mathematician Édouard Lucas in 1883, the Tower of Hanoi has just 3 simple rules: move 1 disc at a time, only move a top disc, and NEVER place a bigger disc on top of a smaller disc!</div>
+      <div class="fact">⚡ The minimum number of moves for N discs is ALWAYS 2ⁿ − 1: 3 discs = 7 moves, 4 discs = 15 moves, 5 discs = 31 moves!</div>
+      <div class="fact">🤯 A legend says monks in a temple move a 64-disc golden tower at 1 move per second — how long would 2⁶⁴ − 1 moves take? Over 584 BILLION YEARS (42 times the age of the universe)!</div>
+      <div class="fact">💻 Computer scientists use Tower of Hanoi to teach &#x27;recursion&#x27; — solving a giant problem by solving a slightly smaller copy of the exact same problem inside itself!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is the secret trick to solving Tower of Hanoi?</summary><p>Move the smallest disc every OTHER turn in the exact same direction (A→C→B→A for odd discs, or A→B→C→A for even discs), then make the only other legal move!</p></details>
+    <details class="reveal"><summary>Why is it always 2ⁿ − 1 moves?</summary><p>To move N discs, you must move the top (N−1) discs out of the way, move the bottom disc (1 move), then move the (N−1) discs back on top — doubling plus 1 every time!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Binary Counting Solves Tower of Hanoi!</summary><p>Count in binary: 001, 010, 011, 100, 101... Each time you add 1, look at WHICH binary bit flips from 0 to 1 — that tells you the EXACT disc to move next!</p></details>
+  </section>
+  <section class="card">
+    <h2>🗼 Interactive Tower of Hanoi</h2>
+    <p style="margin-bottom:10px">Move the entire stack from <strong>Peg A</strong> to <strong>Peg C</strong> without EVER putting a larger disc on top of a smaller one! Click a peg to pick up, then click a peg to drop!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-discs="3">3 Discs (Min 7)</button>
+      <button class="game-pill" type="button" data-discs="4">4 Discs (Min 15)</button>
+      <button class="game-pill" type="button" data-discs="5">5 Discs (Min 31)</button>
+      <button class="mini-btn" type="button" id="han-reset">🔄 Reset</button>
+    </div>
+    <div id="han-pegs" class="han-pegs"></div>
+    <div class="quiz-score" id="han-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../game-2048/index.html">⬅️ 🔢 2048 Powers of 2</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../farm-animals/index.html">🚜 Farm Animals ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var count=3,pegs=[[],[],[]],picked=null,moves=0;
+  var wrap=document.getElementById("han-pegs"),stEl=document.getElementById("han-status");
+  var colors=["#e03131","#f59f00","#40c057","#339af0","#7950f2"];
+
+  function reset(){
+    pegs=[[],[],[]];picked=null;moves=0;
+    for(var i=count;i>=1;i--)pegs[0].push(i);
+    stEl.textContent="Moves: 0 (Optimal: "+(Math.pow(2,count)-1)+") — Click Peg A to pick up top disc!";
+    render();
+  }
+  function clickPeg(i){
+    if(picked===null){
+      if(!pegs[i].length)return;
+      picked=i;render();return;
+    }
+    if(picked===i){picked=null;render();return;}
+    var src=pegs[picked],dst=pegs[i];
+    var disc=src[src.length-1];
+    if(dst.length&&dst[dst.length-1]<disc){
+      stEl.textContent="🚫 Illegal move! Can't put a bigger disc on a smaller disc! (Moves: "+moves+")";
+      picked=null;render();return;
+    }
+    dst.push(src.pop());picked=null;moves++;
+    var opt=Math.pow(2,count)-1;
+    if(pegs[2].length===count){
+      stEl.textContent="🏆 SOLVED in "+moves+" moves! "+(moves===opt?"⚡ MATHEMATICALLY PERFECT ("+opt+")! ":"(Optimal is "+opt+") ")+"🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("tower-of-hanoi");window.HodderNet.celebrate();}
+    }else{
+      stEl.textContent="Moves: "+moves+" (Optimal: "+opt+")";
+    }
+    render();
+  }
+  function render(){
+    wrap.innerHTML="";
+    ["Peg A","Peg B","Peg C"].forEach(function(lbl,i){
+      var col=document.createElement("button");
+      col.type="button";
+      col.className="han-peg"+(picked===i?" selected":"");
+      var stack="";
+      pegs[i].slice().reverse().forEach(function(d){
+        var w=36+d*22;
+        stack+='<div class="han-disc" style="width:'+w+'px;background:'+colors[(d-1)%colors.length]+'">'+d+'</div>';
+      });
+      col.innerHTML='<div class="han-stack">'+stack+'</div><div class="han-base">'+lbl+'</div>';
+      col.addEventListener("click",function(){clickPeg(i);});
+      wrap.appendChild(col);
+    });
+  }
+  document.querySelectorAll("[data-discs]").forEach(function(b){
+    b.addEventListener("click",function(){
+      count=Number(b.dataset.discs);
+      document.querySelectorAll("[data-discs]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      reset();
+    });
+  });
+  document.getElementById("han-reset").addEventListener("click",reset);
+  reset();
+})();
+</script>
+</body>
+</html>

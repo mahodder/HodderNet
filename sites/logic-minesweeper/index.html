@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Minesweeper — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="logic-minesweeper">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>💣 Logic Minesweeper</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>💣 Pure deductive logic — no guessing required!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🧠 Every number revealed in Minesweeper tells you the EXACT count of hidden mines touching that square (including diagonals — up to 8 neighbours)!</div>
+      <div class="fact">🚩 Placing a flag on a square you&#x27;ve logically proved is a mine lets you safely clear every other neighbour around a satisfied number!</div>
+      <div class="fact">💻 Minesweeper was famously bundled with Windows in 1990 partly to help people practise fast, accurate left- and right-clicking with a computer mouse!</div>
+      <div class="fact">🔢 Mathematician Richard Kaye proved in 2000 that solving arbitrary giant Minesweeper boards is &#x27;NP-complete&#x27; — connected to one of the million-dollar Millennium Prize math problems!</div>
+      <div class="fact">🔍 Corner squares only have 3 neighbours, edge squares have 5, and middle squares have 8 — spotting corners and &#x27;1-2-1&#x27; wall patterns is a pro-level superpower!</div>
+      <div class="fact">🎯 If a square shows &#x27;0&#x27; (blank), it has ZERO mines around it — so the game automatically flood-fills all safe neighbours in one chain reaction!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is the famous &#x27;1-2-1&#x27; pattern?</summary><p>When three squares in a row along a flat edge read 1-2-1, the two mines MUST be directly in front of the two &#x27;1&#x27;s — and the square in front of the &#x27;2&#x27; is guaranteed 100% SAFE!</p></details>
+    <details class="reveal"><summary>Can you lose on your very first click?</summary><p>Not in HodderNet Minesweeper! Mines are placed AFTER your first click so your opening move is always safe!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Satisfiability &amp; Boolean Constraints</summary><p>Every numbered tile in Minesweeper is actually a Boolean algebra equation! Computer scientists use Minesweeper to teach &#x27;constraint satisfaction&#x27; — the exact same math used to schedule airline flights and solve Sudoku!</p></details>
+  </section>
+  <section class="card">
+    <h2>💣 Logic Minesweeper</h2>
+    <p style="margin-bottom:10px">Reveal every safe square without hitting a mine! Toggle <strong>🚩 Flag Mode</strong> (or right-click) to mark mines — win any board to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" id="ms-easy">🌱 6×6 (5 mines)</button>
+      <button class="game-pill" type="button" id="ms-med">🚀 8×8 (10 mines)</button>
+      <button class="mini-btn" type="button" id="ms-flag-mode">⛏️ Mode: Reveal</button>
+      <button class="mini-btn" type="button" id="ms-reset">🔄 New Board</button>
+    </div>
+    <div id="ms-grid" class="ms-grid"></div>
+    <div class="quiz-score" id="ms-status" style="text-align:center;margin-top:10px" aria-live="polite"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../strategy-nim/index.html">⬅️ ♟️ Strategy, Chess &amp; Game Theory</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../game-2048/index.html">🔢 2048 Powers of 2 ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var N=6,MINES=5,flagMode=false,firstClick=true,over=false,board=[];
+  var gridEl=document.getElementById("ms-grid"),stEl=document.getElementById("ms-status");
+  var flagBtn=document.getElementById("ms-flag-mode");
+
+  function init(){
+    firstClick=true;over=false;board=[];
+    for(var r=0;r<N;r++){
+      board[r]=[];
+      for(var c=0;c<N;c++)board[r][c]={m:false,rev:false,f:false,n:0};
+    }
+    stEl.textContent="Tap any square to start! Mines hidden: "+MINES;
+    render();
+  }
+  function placeMines(safeR,safeC){
+    var placed=0;
+    while(placed<MINES){
+      var r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);
+      if((r===safeR&&c===safeC)||board[r][c].m)continue;
+      board[r][c].m=true;placed++;
+    }
+    for(var r2=0;r2<N;r2++){
+      for(var c2=0;c2<N;c2++){
+        var cnt=0;
+        for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+          var nr=r2+dr,nc=c2+dc;
+          if(nr>=0&&nr<N&&nc>=0&&nc<N&&board[nr][nc].m)cnt++;
+        }
+        board[r2][c2].n=cnt;
+      }
+    }
+  }
+  function reveal(r,c){
+    if(r<0||r>=N||c<0||c>=N)return;
+    var cell=board[r][c];
+    if(cell.rev||cell.f)return;
+    cell.rev=true;
+    if(cell.n===0&&!cell.m){
+      for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)reveal(r+dr,c+dc);
+    }
+  }
+  function checkWin(){
+    var safeLeft=0;
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!board[r][c].m&&!board[r][c].rev)safeLeft++;
+    if(safeLeft===0){
+      over=true;
+      stEl.textContent="🏆 BOARD CLEARED! Pure logical deduction! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("logic-minesweeper");window.HodderNet.celebrate();}
+    }
+  }
+  function render(){
+    gridEl.style.gridTemplateColumns="repeat("+N+", 44px)";
+    gridEl.innerHTML="";
+    var flags=0;
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(board[r][c].f)flags++;
+    if(!over&&!firstClick)stEl.textContent="🚩 Flags placed: "+flags+" / "+MINES;
+    for(var r2=0;r2<N;r2++){
+      for(var c2=0;c2<N;c2++){
+        (function(rr,cc){
+          var cell=board[rr][cc];
+          var b=document.createElement("button");
+          b.type="button";
+          b.className="ms-cell"+(cell.rev?" open":"")+(cell.rev&&cell.m?" boom":"");
+          if(cell.rev)b.textContent=cell.m?"💣":(cell.n?String(cell.n):"");
+          else if(cell.f)b.textContent="🚩";
+          b.addEventListener("contextmenu",function(e){
+            e.preventDefault();
+            if(over||cell.rev)return;
+            cell.f=!cell.f;render();
+          });
+          b.addEventListener("click",function(){
+            if(over||cell.rev)return;
+            if(flagMode){cell.f=!cell.f;render();return;}
+            if(cell.f)return;
+            if(firstClick){placeMines(rr,cc);firstClick=false;}
+            if(cell.m){
+              over=true;
+              for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(board[i][j].m)board[i][j].rev=true;
+              stEl.textContent="💥 Boom! Hit a mine — hit 🔄 New Board to try again!";
+              render();return;
+            }
+            reveal(rr,cc);
+            checkWin();
+            render();
+          });
+          gridEl.appendChild(b);
+        })(r2,c2);
+      }
+    }
+  }
+  flagBtn.addEventListener("click",function(){
+    flagMode=!flagMode;
+    flagBtn.textContent=flagMode?"🚩 Mode: Flag":"⛏️ Mode: Reveal";
+  });
+  document.getElementById("ms-easy").addEventListener("click",function(){
+    N=6;MINES=5;
+    document.getElementById("ms-easy").classList.add("active");
+    document.getElementById("ms-med").classList.remove("active");
+    init();
+  });
+  document.getElementById("ms-med").addEventListener("click",function(){
+    N=8;MINES=10;
+    document.getElementById("ms-med").classList.add("active");
+    document.getElementById("ms-easy").classList.remove("active");
+    init();
+  });
+  document.getElementById("ms-reset").addEventListener("click",init);
+  init();
+})();
+</script>
+</body>
+</html>

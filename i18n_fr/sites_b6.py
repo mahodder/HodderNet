@@ -729,7 +729,7 @@ SITES_FR = {
         "quiz": [],
     },
     "ai-how-it-works": {
-        "title": "Comment fonctionne l'IA et son histoire",
+        "title": "IA",
         "intro_title": "Des décrypteurs des années 1950 aux réseaux de neurones modernes !",
         "facts": [
             "🕰️ En 1950, le mathématicien britannique Alan Turing s'est demandé « Les machines peuvent-elles penser ? » et a inventé le célèbre test de Turing pour voir si un ordinateur pouvait tenir une conversation convaincante !",

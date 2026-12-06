@@ -4731,7 +4731,7 @@ SITES.append(dict(
 SITES.append(dict(
     slug="ai-how-it-works",
     emoji="🧠",
-    title="How AI Works & History of AI",
+    title="AI",
     category="builders",
     tags="ai artificial intelligence machine learning neural networks history turing llm chatbot coding tech",
     intro_emoji="🤖",

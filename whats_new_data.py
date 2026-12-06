@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ai-and-energy-grid-labs",
+        date="2026-12-06",
+        emoji="🧠",
+        title="2 New Interactive Labs: How AI Works & Energy Power Grid!",
+        summary="Explore the history of AI & train your own mini neural network + next-word predictor, AND balance Solar, Wind, Hydro, Nuclear, Batteries & Fossil Fuels across a live 230 kV City Power Grid!",
+        link="sites/ai-how-it-works/index.html",
+        link_label="Explore AI Lab →",
+    ),
+    dict(
         id="synth-piano-v2",
         date="2026-12-06",
         emoji="🎹",

@@ -160,6 +160,8 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "lego-gears.js"),
             os.path.join(ROOT, "assets", "laser-optics.js"),
             os.path.join(ROOT, "assets", "synth-piano.js"),
+            os.path.join(ROOT, "assets", "ai-trainer-lab.js"),
+            os.path.join(ROOT, "assets", "power-grid-sim.js"),
             os.path.join(ROOT, "assets", "i18n.js"),
             os.path.join(ROOT, "assets", "i18n-fr.js"),
         ]

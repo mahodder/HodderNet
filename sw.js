@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v22";
+var CACHE_NAME = "hoddernet-offline-v23";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +20,9 @@ var CORE_ASSETS = [
   "./assets/bridge-builder.js",
   "./assets/lego-gears.js",
   "./assets/laser-optics.js",
-  "./assets/synth-piano.js"
+  "./assets/synth-piano.js",
+  "./assets/ai-trainer-lab.js",
+  "./assets/power-grid-sim.js"
 ];
 
 self.addEventListener("install", function (event) {

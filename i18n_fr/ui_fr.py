@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ai-and-energy-grid-labs": {
+        "title": "2 nouveaux labos : Comment fonctionne l'IA et Réseau électrique !",
+        "summary": "Découvre l'histoire de l'IA et entraîne ton propre mini réseau de neurones + prédicteur de mots, ET équilibre solaire, éolien, hydro, batteries et combustibles fossiles sur un réseau 230 kV en direct !",
+        "link_label": "Explorer le labo IA →",
+    },
     "synth-piano-v2": {
         "title": "Piano synthé et Défi mélodie v2.0 (Plus lent, 4 sons et chansons guidées !)",
         "summary": "Défi mélodie ralenti avec vitesses Lent/Moyen/Rapide, 4 sons de synthé, visualiseur d'ondes en direct, 4 chansons guidées (Brille petite étoile, Hymne à la joie…) et enregistreur de mélodie !",

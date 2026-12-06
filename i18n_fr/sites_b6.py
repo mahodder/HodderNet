@@ -728,4 +728,102 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "ai-how-it-works": {
+        "title": "Comment fonctionne l'IA et son histoire",
+        "intro_title": "Des décrypteurs des années 1950 aux réseaux de neurones modernes !",
+        "facts": [
+            "🕰️ En 1950, le mathématicien britannique Alan Turing s'est demandé « Les machines peuvent-elles penser ? » et a inventé le célèbre test de Turing pour voir si un ordinateur pouvait tenir une conversation convaincante !",
+            "🎓 Le nom « Intelligence artificielle » (IA) a été officiellement inventé en 1956 lors d'un atelier d'été au Dartmouth College, où des scientifiques rêvaient d'apprendre aux ordinateurs à résoudre des énigmes !",
+            "♟️ En 1997, le superordinateur Deep Blue d'IBM est devenu la première IA à battre un champion du monde d'échecs (Garry Kasparov) en évaluant 200 millions de positions par seconde !",
+            "⚫⚪ En 2016, AlphaGo de Google DeepMind a stupéfié la planète en battant le champion de Go Lee Sedol — le jeu de Go compte plus de positions possibles qu'il n'y a d'atomes dans l'univers observable !",
+            "⚡ En 2017, des chercheurs ont inventé l'architecture « Transformer » (le « T » de GPT !), qui permet à l'IA d'analyser tous les mots d'une phrase en même temps grâce à une astuce mathématique appelée Attention !",
+            "🔢 L'IA moderne ne lit pas les mots comme les humains : elle découpe le texte en petits morceaux appelés JETONS (tokens) et transforme chaque jeton en une liste de nombres !",
+            "🧠 À l'intérieur d'une IA se trouve un « réseau de neurones » composé de milliards de cadrans numériques ajustables appelés POIDS — pendant l'entraînement, l'IA ajuste ces cadrans des millions de fois pour mieux repérer les motifs !",
+            "🎲 Quand un robot conversationnel répond à une question, il prédit en réalité le PROCHAIN JETON le plus probable un morceau à la fois — ultra rapidement, d'après les motifs de ses données d'entraînement !",
+            "🤔 Comme l'IA prédit des motifs probables plutôt que de vraiment « savoir » des faits comme un humain, elle peut parfois inventer des erreurs très convaincantes appelées HALLUCINATIONS — vérifie toujours les faits importants !",
+            "🤝 L'IA n'a ni émotions, ni conscience, ni objectifs personnels : c'est un outil mathématique puissant créé par les humains pour aider en sciences, en médecine, en programmation, en traduction et en créativité !",
+        ],
+        "reveals": [
+            [
+                "Est-ce que l'IA « pense » vraiment ou ressent des émotions comme un humain ?",
+                "Non ! Même si l'IA moderne peut écrire des histoires et répondre à des questions complexes, en dessous elle fait des multiplications de matrices et des probabilités à toute vitesse — elle n'a aucune émotion ni conscience.",
+            ],
+            [
+                "Comment une IA apprend-elle pendant son « entraînement » ?",
+                "Un peu comme pratiquer des lancers au basketball ! L'IA fait une prédiction, compare avec la bonne réponse, mesure son erreur et ajuste légèrement ses poids numériques pour faire mieux la fois suivante — des milliards de fois !",
+            ],
+            [
+                "Qu'est-ce que la « Température » dans un modèle de langage IA ?",
+                "La température contrôle à quel point l'IA choisit des mots audacieux : une température basse choisit toujours le mot suivant le plus sûr et prévisible ; une température élevée laisse des mots plus rares, créatifs ou loufoques gagner !",
+            ],
+            [
+                "Pourquoi les premières IA des années 1960–1980 avaient-elles du mal à reconnaître un chat sur une photo ?",
+                "Parce que les anciennes IA tentaient d'écrire des règles à la main comme « oreilles pointues + moustaches = chat ». L'apprentissage automatique moderne montre plutôt des milliers de photos de chats à un réseau de neurones pour qu'il découvre lui-même les motifs visuels !",
+            ],
+            [
+                "Comment l'IA aide-t-elle de vrais scientifiques aujourd'hui ?",
+                "Des modèles d'IA comme AlphaFold ont prédit la forme 3D de plus de 200 millions de protéines en une seule année — un casse-tête qui prenait autrefois des mois ou des années aux biologistes pour UNE seule protéine !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "La descente de gradient : descendre une montagne dans un milliard de dimensions",
+                "Imagine être les yeux bandés sur une montagne brumeuse et vouloir atteindre la vallée la plus basse (l'erreur minimale). Tu sens dans quel sens le sol penche sous tes pieds et tu fais un pas vers le bas. Les réseaux de neurones font exactement cette astuce mathématique — appelée rétropropagation et descente de gradient — sur des milliards de poids à la fois !",
+            ],
+            [
+                "Attention et Transformers : pourquoi le contexte change tout",
+                "Dans « Il a vu une souris grise » par rapport à « Il a cliqué avec sa souris d'ordinateur », le mot « souris » veut dire deux choses complètement différentes ! Le mécanisme d'auto-attention d'un Transformer calcule des liens mathématiques entre « souris » et les mots voisins (« grise » vs « cliqué » / « ordinateur ») pour comprendre le sens exact en contexte.",
+            ],
+        ],
+        "quiz": [],
+    },
+    "energy-power-grid": {
+        "title": "Sources d'énergie et réseau électrique",
+        "intro_title": "Du soleil, du vent et des barrages jusqu'à ta prise murale !",
+        "facts": [
+            "⚡ Presque toutes les centrales électriques sur Terre — éoliennes, hydroélectriques, nucléaires, au charbon ou au gaz naturel — produisent l'électricité de la MÊME façon : en faisant tourner un aimant dans une bobine de fil de cuivre (une génératrice) !",
+            "☀️ Les panneaux solaires sont l'exception géniale ! Ils n'ont AUCUNE pièce mobile : des cellules photovoltaïques en silicium libèrent directement des électrons quand les photons du soleil les frappent !",
+            "💧 Les barrages hydroélectriques utilisent la gravité et l'eau vive des rivières pour faire tourner d'immenses turbines sous-marines — le Canada produit environ 60 % de TOUTE son électricité grâce à l'hydroélectricité propre !",
+            "💨 Les éoliennes sont comme d'immenses ailes d'avion sur une tour : l'air en mouvement pousse les pales pour faire tourner une boîte d'engrenages et une génératrice, créant de l'électricité sans émissions !",
+            "⚛️ Les centrales nucléaires divisent des atomes d'uranium (fission) pour faire bouillir de l'eau en vapeur qui fait tourner des turbines — produisant une énorme électricité sans carbone 24 h/24 (les gros nuages blancs sont de la pure vapeur d'eau) !",
+            "🪨 Les combustibles fossiles traditionnels (charbon, pétrole et gaz naturel) sont de l'énergie solaire ancienne stockée dans des plantes et du plancton enfouis et comprimés sous terre pendant 100 à 300 millions d'années !",
+            "🌍 Brûler des combustibles fossiles libère du dioxyde de carbone (CO₂) piégé dans l'atmosphère, qui retient plus de chaleur comme une couverture autour de la Terre — c'est pourquoi les ingénieurs bâtissent rapidement des réseaux plus verts !",
+            "🔌 À la sortie de la centrale, un transformateur élévateur monte la tension à plus de 230 000 volts pour que l'électricité voyage sur des centaines de kilomètres dans les grands pylônes d'acier avec très peu de perte !",
+            "🏘️ Près de ton quartier, une sous-station abaisse cette immense tension à des niveaux sécuritaires (puis un transformateur sur poteau ou boîte verte la ramène à 120 volts pour tes prises de maison) !",
+            "🔋 Comme le soleil se couche et que le vent faiblit, les réseaux modernes utilisent d'immenses batteries géantes et des barrages à pompage-turbinage pour stocker l'énergie verte du jour pour le soir et la nuit !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi les lignes de transport utilisent-elles des centaines de milliers de volts ?",
+                "Parce qu'une tension plus élevée permet de transporter la même puissance électrique avec MOINS de courant (ampères) — et moins de courant empêche les longs fils de chauffer et de gaspiller de l'énergie !",
+            ],
+            [
+                "Quelle est la différence entre l'énergie « de base » et l'énergie « intermittente » ?",
+                "L'énergie de base (hydroélectricité, nucléaire, géothermie) fonctionne en continu 24 h/24 beau temps mauvais temps ; l'énergie intermittente (solaire, éolien) varie selon la météo et l'heure, donc les réseaux la jumellent avec des batteries !",
+            ],
+            [
+                "Pourquoi l'électricité doit-elle être équilibrée à chaque seconde ?",
+                "Parce que les fils du réseau électrique ne stockent presque aucune énergie : si une ville allume un million de bouilloires et de climatiseurs à 18 h, les centrales doivent immédiatement fournir exactement cette demande sinon les lumières vacillent !",
+            ],
+            [
+                "Le gaz naturel est-il plus propre que le charbon ?",
+                "Brûler du gaz naturel émet environ moitié moins de CO₂ que le charbon pour la même quantité d'électricité et démarre très vite en soirée, mais c'est tout de même un combustible fossile qui libère des gaz à effet de serre.",
+            ],
+            [
+                "Comment les oiseaux se posent-ils sur les fils à haute tension sans recevoir de choc ?",
+                "L'électricité ne circule que s'il y a une DIFFÉRENCE de tension entre deux points ! Comme les deux pattes de l'oiseau touchent exactement le même fil, aucun courant ne traverse son corps.",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Pourquoi la haute tension économise l'énergie : la loi P = I²R",
+                "La puissance électrique vaut Tension × Courant (P = V × I), alors que la chaleur perdue dans un fil vaut Courant² × Résistance (P_perte = I²R). Si un transformateur élévateur multiplie la tension par 10, le courant diminue par 10 — ce qui réduit la chaleur gaspillée par 10² = 100 ! C'est pourquoi le courant alternatif (CA) de Nikola Tesla a gagné la « guerre des courants ».",
+            ],
+            [
+                "La « courbe du canard » et le stockage sur réseau",
+                "Dans les régions très ensoleillées équipées de panneaux solaires, la demande aux centrales classiques baisse le midi (le ventre du canard), puis grimpe en flèche au coucher du soleil (le cou du canard) quand tout le monde rentre cuisiner et que le solaire tombe à zéro ! Les batteries géantes et l'hydro-stockage aplatissent proprement ce pic.",
+            ],
+        ],
+        "quiz": [],
+    },
 }

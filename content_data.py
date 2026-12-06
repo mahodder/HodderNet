@@ -4726,3 +4726,133 @@ SITES.append(dict(
         js=""
     ),
 ))
+
+# 80. How AI Works & History of Artificial Intelligence
+SITES.append(dict(
+    slug="ai-how-it-works",
+    emoji="🧠",
+    title="How AI Works & History of AI",
+    category="builders",
+    tags="ai artificial intelligence machine learning neural networks history turing llm chatbot coding tech",
+    intro_emoji="🤖",
+    intro_title="From 1950s Codebreakers to Modern Neural Networks!",
+    facts=[
+        "🕰️ In 1950, British mathematician Alan Turing asked 'Can machines think?' and invented the famous Turing Test to see if a computer could hold a convincing conversation!",
+        "🎓 The name 'Artificial Intelligence' was officially invented in 1956 at a summer workshop at Dartmouth College where scientists dreamed of teaching computers to solve puzzles and learn!",
+        "♟️ In 1997, IBM's supercomputer Deep Blue became the first AI to beat a reigning world chess champion (Garry Kasparov) by evaluating 200 million board positions every second!",
+        "⚫⚪ In 2016, Google DeepMind's AlphaGo shocked the world by defeating Go champion Lee Sedol — Go has more possible board positions than there are atoms in the observable universe!",
+        "⚡ In 2017, researchers invented the 'Transformer' architecture (the 'T' in GPT!), which lets AI look at all the words in a sentence at once using a math trick called Attention!",
+        "🔢 Modern AI doesn't read words like humans do — it chops text into tiny chunks called TOKENS and converts every token into a list of numbers!",
+        "🧠 Inside an AI is a 'Neural Network' made of billions of adjustable number dials called WEIGHTS — during training, the AI tweaks those dials millions of times to get better at spotting patterns!",
+        "🎲 When a chatbot answers a question, it is actually predicting the most likely NEXT TOKEN one piece at a time — super fast, based on patterns from its training data!",
+        "🤔 Because AI predicts likely patterns rather than truly 'knowing' facts like a human, it can sometimes invent confident-sounding mistakes called HALLUCINATIONS — always double-check important facts!",
+        "🤝 AI has no feelings, consciousness, or personal goals — it is a powerful math tool built by humans to help with science, medicine, coding, translation, and creativity!",
+    ],
+    reveals=[
+        ("Does AI actually 'think' or have feelings like a human?", "No! Even though modern AI can write stories and answer tricky questions, underneath it is doing lightning-fast matrix multiplication and probability math — it has zero feelings or awareness."),
+        ("How does an AI learn during 'training'?", "Just like practicing free throws! The AI makes a guess, compares its guess to the right answer, measures the error, and nudges its internal number weights slightly so it does better next time — billions of times!"),
+        ("What is 'Temperature' in an AI language model?", "Temperature controls how adventurous the AI's word choices are: low temperature always picks the safest, most predictable next word; high temperature lets rarer, wilder, more creative words win!"),
+        ("Why did early 1960s–1980s AI struggle with recognizing a cat in a photo?", "Because early 'rule-based' AI tried to hand-code rules like 'pointy ears + whiskers = cat'. Modern Machine Learning instead shows a neural network thousands of cat photos and lets it discover the visual patterns itself!"),
+        ("How is AI helping real scientists today?", "AI models like AlphaFold predicted the 3D shapes of over 200 million proteins in a single year — a puzzle that used to take biologists months or years for just ONE protein!"),
+    ],
+    deep_dive=[
+        ("Gradient Descent: Walking Downhill in a Billion Dimensions", "Imagine being blindfolded on a foggy mountain and wanting to reach the lowest valley (the lowest error). You feel which way the ground slopes under your feet and take a step downhill. Neural networks do the exact same calculus trick — called Backpropagation & Gradient Descent — across billions of weights at once!"),
+        ("Attention & Transformers: Why Context Matters", "In the sentence 'The bat flew out of the cave' vs. 'He swung the baseball bat', the word 'bat' means two totally different things! A Transformer's Self-Attention mechanism calculates math links between 'bat' and surrounding words ('flew'/'cave' vs. 'swung'/'baseball') so the AI understands the exact meaning in context."),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧠 Interactive AI Trainer &amp; Next-Word Predictor Lab</h2>
+    <p style="margin-bottom:10px">Switch between <strong>🎯 Train a Mini AI</strong> (adjust real neural weights!) and <strong>💬 Next-Word Predictor</strong> (see how chatbots pick words with probability &amp; Temperature)! Train 3 examples for a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-ai-tab="train">🎯 Train Mini Classifier</button>
+      <button class="game-pill" type="button" data-ai-tab="llm">💬 Next-Word Predictor</button>
+    </div>
+    <div id="ai-tab-train">
+      <div class="game-controls" id="ai-feat-btns"></div>
+      <div class="fact" id="ai-train-out" style="text-align:center;font-weight:bold"></div>
+      <div id="ai-train-bars" class="mastery-grid" style="max-width:440px;margin:10px auto"></div>
+      <div class="game-controls">
+        <button class="surprise-btn" type="button" id="ai-train-rocket">🚀 Train as Rocket!</button>
+        <button class="surprise-btn" type="button" id="ai-train-dino">🦖 Train as Dinosaur!</button>
+        <button class="mini-btn" type="button" id="ai-train-reset">🧹 Reset AI</button>
+      </div>
+    </div>
+    <div id="ai-tab-llm" hidden>
+      <div class="game-controls">
+        <select id="ai-llm-prompt" class="mini-select" aria-label="Prompt">
+          <option value="space">🚀 Space Sentence</option>
+          <option value="minecraft">⛏️ Minecraft Sentence</option>
+          <option value="science">🌉 Bridge Science</option>
+        </select>
+        <label style="font-weight:bold;font-size:0.9rem">🌡️ Temp: <span id="ai-llm-temp-out">Predictable (0.2)</span>
+          <input id="ai-llm-temp" type="range" min="1" max="3" step="1" value="1" style="width:85px">
+        </label>
+      </div>
+      <div class="fact" id="ai-llm-sentence" style="text-align:center;font-size:1.15rem"></div>
+      <div class="game-controls" id="ai-llm-choices" style="margin-top:8px"></div>
+    </div>
+    <div class="quiz-score" id="ai-status" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/ai-trainer-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+# 81. Energy Sources & How the Power Grid Works
+SITES.append(dict(
+    slug="energy-power-grid",
+    emoji="⚡",
+    title="Energy Sources & Power Grid",
+    category="science",
+    tags="energy electricity solar wind hydro nuclear fossil fuels coal natural gas power grid transformers green renewable",
+    intro_emoji="🔋",
+    intro_title="From Sunlight, Wind & Dams Straight to Your Wall Outlet!",
+    facts=[
+        "⚡ Almost every power plant on Earth — whether wind, hydro, nuclear, coal, or natural gas — makes electricity the SAME way: by spinning a magnet inside a coil of copper wire (a generator)!",
+        "☀️ Solar panels are the cool exception! They have NO moving parts — instead, silicon photovoltaic cells knock electrons loose directly when sunlight photons hit them!",
+        "💧 Hydroelectric dams use gravity and rushing river water to spin giant underwater turbines — Canada generates about 60% of ALL its electricity from clean hydro power!",
+        "💨 Wind turbines are giant airplane wings on a tower: moving air pushes the blades to spin a gearbox and generator, creating zero-emission electricity!",
+        "⚛️ Nuclear power plants split uranium atoms (fission) to boil water into steam that spins turbines — producing huge 24/7 zero-carbon electricity with zero smoke (those big clouds are pure water vapour)!",
+        "🪨 Traditional fossil fuels (coal, oil, and natural gas) are stored ancient sunlight from plants and ocean plankton buried and compressed underground for 100–300 million years!",
+        "🌍 Burning fossil fuels releases trapped carbon dioxide (CO₂) into the atmosphere, which traps extra heat like a blanket around Earth — that's why engineers are rapidly building greener grids!",
+        "🔌 After electricity leaves a power plant, a Step-Up Transformer boosts its voltage to 230,000+ Volts so it can travel hundreds of kilometres across tall steel transmission towers with minimal energy loss!",
+        "🏘️ Near your neighbourhood, a Substation Transformer steps that huge voltage back down to safe levels (and a pole or green box transformer steps it down again to 120 Volts for your wall outlets)!",
+        "🔋 Because the sun sets and wind calms down, modern power grids use giant Grid-Scale Batteries and Pumped-Hydro dams to store extra daytime green energy for evening and nighttime!",
+    ],
+    reveals=[
+        ("Why do transmission lines carry hundreds of thousands of Volts?", "Because higher voltage lets the grid push the same electrical power using LESS current (Amps) — and less current means the long wires don't heat up and waste electricity!"),
+        ("What is 'Baseload Power' vs. 'Intermittent Power'?", "Baseload power (like hydro, nuclear, or geothermal) runs steadily 24/7 rain or shine; intermittent power (like solar and wind) changes with the weather and time of day, so grids pair them with batteries!"),
+        ("Why does electricity have to be balanced every single second?", "Because the electrical grid has almost no built-in storage in the wires themselves — if a city turns on a million kettles and air conditioners at 6 PM, power plants must instantly match that exact demand or lights flicker!"),
+        ("Is natural gas cleaner than coal?", "Burning natural gas releases about half as much CO₂ as burning coal for the same electricity and can ramp up fast during evening rushes, though it is still a fossil fuel that emits greenhouse gases."),
+        ("How do birds sit on high-voltage power lines without getting shocked?", "Electricity only flows when there is a voltage DIFFERENCE between two points! Since both of the bird's feet touch the same single wire, no current flows through its body."),
+    ],
+    deep_dive=[
+        ("Why High Voltage Saves Power: The P = I²R Law", "Electrical power equals Voltage × Current (P = V × I), while heat wasted in a transmission wire equals Current² × Resistance (P_loss = I²R). If a Step-Up Transformer multiplies Voltage by 10×, the Current drops by 10× — which slashes wasted heat by 10² = 100×! That's why Nikola Tesla's Alternating Current (AC) won the 'War of the Currents'."),
+        ("The 'Duck Curve' & Grid-Scale Storage", "In sunny places with lots of solar panels, daytime electricity demand from traditional plants dips down like a duck's belly — then spikes steeply like a duck's neck at sunset right when everyone gets home, cooks dinner, and solar drops to zero! Giant lithium-iron-phosphate (LFP) batteries and pumped-hydro reservoirs flatten that spike cleanly."),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚡ Interactive City Power Grid &amp; Transmission Simulator</h2>
+    <p style="margin-bottom:10px">Balance <strong>Green Energy</strong>, <strong>Batteries</strong>, and <strong>Fossil Backup</strong> to keep the city's lights on across <strong>Sunny Noon</strong>, <strong>Evening Rush</strong>, and <strong>Calm Night</strong> with <strong>CO₂ ≤ 25%</strong> to earn a ⭐ star!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-grid-time="noon">☀️ Sunny Noon</button>
+      <button class="game-pill" type="button" data-grid-time="evening">🌅 Evening Rush</button>
+      <button class="game-pill" type="button" data-grid-time="night">🌙 Calm Night</button>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="grid-canvas" width="600" height="255" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
+    </div>
+    <div id="grid-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
+    <div class="mastery-grid" style="max-width:520px;margin:0 auto 10px">
+      <label class="mastery-row"><span>☀️ Solar</span><input id="gr-solar" type="range" min="0" max="90" value="60"><span id="gr-solar-v">60 MW</span></label>
+      <label class="mastery-row"><span>💨 Wind</span><input id="gr-wind" type="range" min="0" max="90" value="40"><span id="gr-wind-v">26 MW</span></label>
+      <label class="mastery-row"><span>💧 Hydro / ⚛️</span><input id="gr-hydro" type="range" min="0" max="90" value="45"><span id="gr-hydro-v">45 MW</span></label>
+      <label class="mastery-row"><span>🔋 Battery</span><input id="gr-batt" type="range" min="0" max="60" value="0"><span id="gr-batt-v">0 MW</span></label>
+      <label class="mastery-row"><span>🔥 Fossil Fuel</span><input id="gr-fossil" type="range" min="0" max="120" value="20"><span id="gr-fossil-v">20 MW</span></label>
+    </div>
+    <div class="quiz-score" id="grid-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/power-grid-sim.js"></script>
+  </section>''',
+        js=""
+    ),
+))

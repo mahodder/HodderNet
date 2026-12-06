@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farm Animals — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="farm-animals">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🚜 Farm Animals</h1>
 </header>
 <main class="container">
@@ -17,54 +26,61 @@
     <div class="factgrid">
       <div class="fact">🐄 Cows are very friendly — they have best friends and get grumpy when they are separated!</div>
       <div class="fact">🐖 Pigs are super smart — smarter than most dogs — and they are very clean animals.</div>
-      <div class="fact">🐑 A group of sheep is called a 'flock', and a baby sheep is called a lamb.</div>
+      <div class="fact">🐑 A group of sheep is called a &#x27;flock&#x27;, and a baby sheep is called a lamb.</div>
       <div class="fact">🐓 Hens can recognise more than 100 different faces, including their own kids!</div>
       <div class="fact">🐎 Horses can sleep standing up because their legs have a special locking mechanism.</div>
       <div class="fact">🐐 Goats have rectangular pupils that give them almost 360-degree eyesight!</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Why do chickens peck the ground?</summary><p>Chickens peck to explore the world — their beaks are like fingers! They swallow small stones to help grind up their food.</p></details>
     <details class="reveal"><summary>How do cows say hello?</summary><p>Cows have regional &#x27;accents&#x27; in their moos! Cows in different countries actually sound a little bit different.</p></details>
     <details class="reveal"><summary>Do farm animals have feelings?</summary><p>Yes! Sheep feel scared or happy, pigs laugh and play, and cows enjoy being brushed like a giant hairbrush.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What do cows say?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Moo</button>
-        <button class="quiz-opt">Meow</button>
-        <button class="quiz-opt">Quack</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What do cows say?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Moo</button>
+          <button class="quiz-opt" type="button">Meow</button>
+          <button class="quiz-opt" type="button">Quack</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is a baby sheep called?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">A calf</button>
-        <button class="quiz-opt data-correct">A lamb</button>
-        <button class="quiz-opt">A foal</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What is a baby sheep called?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">A calf</button>
+          <button class="quiz-opt" type="button" data-correct>A lamb</button>
+          <button class="quiz-opt" type="button">A foal</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Which animal has rectangular pupils?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Horse</button>
-        <button class="quiz-opt">Pig</button>
-        <button class="quiz-opt data-correct">Goat</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Which animal has rectangular pupils?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Horse</button>
+          <button class="quiz-opt" type="button">Pig</button>
+          <button class="quiz-opt" type="button" data-correct>Goat</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../measuring/index.html">⬅️ 📏 Measuring Basics</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../ocean-creatures/index.html">🐋 Ocean Creatures ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

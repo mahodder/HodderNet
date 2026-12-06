@@ -1,0 +1,185 @@
+"""Automated verification suite for HodderNet.
+
+Runs with Python's standard library only (zero external dependencies):
+    python3 -m unittest discover -s tests -v
+"""
+
+import os
+import re
+import unittest
+from html.parser import HTMLParser
+
+import build
+import content_data
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class LinkAndQuizParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.scripts = []
+        self.quiz_items = 0
+        self.correct_buttons = 0
+        self.bad_class_correct = 0
+        self.card_depth = 0
+        self.max_card_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        cls = (attr_map.get("class") or "").split()
+        if tag in ("a", "link") and attr_map.get("href"):
+            self.links.append(attr_map["href"])
+        if tag == "script" and attr_map.get("src"):
+            self.scripts.append(attr_map["src"])
+        if tag == "section" and "card" in cls:
+            self.card_depth += 1
+            self.max_card_depth = max(self.max_card_depth, self.card_depth)
+        if tag == "div" and "quiz-item" in cls:
+            self.quiz_items += 1
+        if tag == "button" and "quiz-opt" in cls:
+            if "data-correct" in attr_map:
+                self.correct_buttons += 1
+            if "data-correct" in cls:
+                self.bad_class_correct += 1
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self.card_depth > 0:
+            self.card_depth -= 1
+
+
+class TestHodderNet(unittest.TestCase):
+    def test_content_data_validates(self):
+        errors = build.validate_data(content_data.CATEGORIES, content_data.SITES)
+        self.assertEqual(errors, [], f"Validation errors: {errors}")
+
+    def test_no_duplicate_site_content(self):
+        seen_fact_sets = {}
+        for s in content_data.SITES:
+            key = tuple(s["facts"])
+            self.assertNotIn(
+                key,
+                seen_fact_sets,
+                f"Sites '{seen_fact_sets.get(key)}' and '{s['slug']}' have identical facts",
+            )
+            seen_fact_sets[key] = s["slug"]
+
+    def test_portal_links_and_site_count(self):
+        portal_path = os.path.join(ROOT, "index.html")
+        self.assertTrue(os.path.isfile(portal_path), "index.html missing")
+        with open(portal_path, encoding="utf-8") as fh:
+            html_text = fh.read()
+
+        self.assertIn(f"{len(content_data.SITES)} fun places", html_text)
+
+        parser = LinkAndQuizParser()
+        parser.feed(html_text)
+        for rel in parser.links + parser.scripts:
+            if rel.startswith(("http://", "https://", "#")):
+                continue
+            target = os.path.normpath(os.path.join(ROOT, rel))
+            self.assertTrue(os.path.exists(target), f"Broken portal reference: {rel}")
+
+        slugs_in_portal = set(re.findall(r'sites/([^/]+)/index\.html', html_text))
+        expected_slugs = {s["slug"] for s in content_data.SITES}
+        self.assertEqual(slugs_in_portal, expected_slugs)
+
+    def test_all_sites_built_with_valid_paths_and_quizzes(self):
+        for site in content_data.SITES:
+            slug = site["slug"]
+            site_dir = os.path.join(ROOT, "sites", slug)
+            page_path = os.path.join(site_dir, "index.html")
+            self.assertTrue(os.path.isfile(page_path), f"Missing built site: {slug}")
+
+            with open(page_path, encoding="utf-8") as fh:
+                html_text = fh.read()
+
+            parser = LinkAndQuizParser()
+            parser.feed(html_text)
+
+            # No nested <section class="card">
+            self.assertLessEqual(
+                parser.max_card_depth,
+                1,
+                f"{slug}: nested <section class='card'> detected",
+            )
+
+            # All relative href/src resolve on disk
+            for rel in parser.links + parser.scripts:
+                if rel.startswith(("http://", "https://", "#")):
+                    continue
+                target = os.path.normpath(os.path.join(site_dir, rel))
+                self.assertTrue(os.path.exists(target), f"{slug}: broken link/script {rel}")
+
+            # Quiz correctness
+            self.assertEqual(
+                parser.bad_class_correct,
+                0,
+                f"{slug}: data-correct was placed in class attribute instead of HTML attribute",
+            )
+            if not site.get("custom_game"):
+                self.assertEqual(
+                    parser.quiz_items,
+                    len(site["quiz"]),
+                    f"{slug}: quiz item count mismatch",
+                )
+                self.assertEqual(
+                    parser.correct_buttons,
+                    len(site["quiz"]),
+                    f"{slug}: each quiz question must have exactly one data-correct button",
+                )
+
+    def test_no_orphan_site_directories(self):
+        sites_root = os.path.join(ROOT, "sites")
+        dir_slugs = {
+            d for d in os.listdir(sites_root) if os.path.isdir(os.path.join(sites_root, d))
+        }
+        expected_slugs = {s["slug"] for s in content_data.SITES}
+        self.assertEqual(dir_slugs, expected_slugs)
+
+    def test_zero_external_network_dependencies(self):
+        """HodderNet must work 100% offline with zero external CDN URLs."""
+        files_to_check = [
+            os.path.join(ROOT, "index.html"),
+            os.path.join(ROOT, "assets", "kidnet.css"),
+            os.path.join(ROOT, "assets", "kidnet.js"),
+            os.path.join(ROOT, "assets", "portal.js"),
+        ]
+        for path in files_to_check:
+            with open(path, encoding="utf-8") as fh:
+                content = fh.read()
+            self.assertNotRegex(
+                content,
+                r"https?://",
+                f"External URL found in {os.path.basename(path)} — HodderNet must stay 100% offline",
+            )
+
+    def test_portal_tools_and_themes_present(self):
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
+            portal = fh.read()
+        for tool_id in (
+            "tool-periodic",
+            "tool-blocks",
+            "tool-fact",
+            "tool-timer",
+            "tool-calc",
+            "tool-draw",
+            "tool-msg",
+        ):
+            self.assertIn(f'id="{tool_id}"', portal, f"Missing portal tool button: {tool_id}")
+        for theme in ("pastel", "space", "calm"):
+            self.assertIn(f'data-theme-set="{theme}"', portal, f"Missing theme button: {theme}")
+
+    def test_deep_dive_cards_render(self):
+        deep_sites = [s for s in content_data.SITES if s.get("deep_dive")]
+        self.assertGreaterEqual(len(deep_sites), 10)
+        for s in deep_sites:
+            path = os.path.join(ROOT, "sites", s["slug"], "index.html")
+            with open(path, encoding="utf-8") as fh:
+                html_text = fh.read()
+            self.assertIn("Genius Deep Dive", html_text, f"{s['slug']} missing Genius Deep Dive section")
+
+
+if __name__ == "__main__":
+    unittest.main()

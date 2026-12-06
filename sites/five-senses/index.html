@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Five Senses — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="five-senses">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>👁️ The Five Senses</h1>
 </header>
 <main class="container">
@@ -16,55 +25,62 @@
     <h2>✨ How your body explores the world</h2>
     <div class="factgrid">
       <div class="fact">👁️ Your eyes can tell apart millions of different colours!</div>
-      <div class="fact">👂 Your inner ear controls your balance — that's why spinning around makes you dizzy and wobbly afterwards.</div>
+      <div class="fact">👂 Your inner ear controls your balance — that&#x27;s why spinning around makes you dizzy and wobbly afterwards.</div>
       <div class="fact">👃 Smell is strongly linked to memory — a certain scent can instantly transport you back to years ago.</div>
       <div class="fact">👅 Your tongue has taste zones, but actually you can taste all flavours anywhere on your tongue.</div>
       <div class="fact">✋ Your skin is the biggest organ — it covers your whole body and can feel a single butterfly landing on you!</div>
-      <div class="fact">🧠 Your brain stitches all five senses together into one picture of the world — try closing your eyes and you'll rely more on the others!</div>
+      <div class="fact">🧠 Your brain stitches all five senses together into one picture of the world — try closing your eyes and you&#x27;ll rely more on the others!</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Which sense is strongest?</summary><p>It differs for everyone! Some people are &#x27;super-tasters&#x27;, and some dogs have 300 million smell receptors — humans only have about 6 million.</p></details>
     <details class="reveal"><summary>Why do you get goosebumps?</summary><p>Tiny muscles pull each hair upright — an old reflex from when our furry ancestors fluffed up to look bigger and stay warm.</p></details>
     <details class="reveal"><summary>What is synaesthesia?</summary><p>A rare treat where one sense triggers another — like hearing colours or tasting words! About 4% of people have it.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">Which sense is linked most strongly to memory?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Sight</button>
-        <button class="quiz-opt data-correct">Smell</button>
-        <button class="quiz-opt">Hearing</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Which sense is linked most strongly to memory?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Sight</button>
+          <button class="quiz-opt" type="button" data-correct>Smell</button>
+          <button class="quiz-opt" type="button">Hearing</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is the biggest organ of your body?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Your heart</button>
-        <button class="quiz-opt data-correct">Your skin</button>
-        <button class="quiz-opt">Your brain</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What is the biggest organ of your body?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Your heart</button>
+          <button class="quiz-opt" type="button" data-correct>Your skin</button>
+          <button class="quiz-opt" type="button">Your brain</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What does your inner ear help with?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Balance</button>
-        <button class="quiz-opt">Taste</button>
-        <button class="quiz-opt">Colour</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What does your inner ear help with?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Balance</button>
+          <button class="quiz-opt" type="button">Taste</button>
+          <button class="quiz-opt" type="button">Colour</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../colors-light/index.html">⬅️ 🌈 Colors &amp; Light</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../chemistry-lab/index.html">🧪 Chemistry &amp; Atoms ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

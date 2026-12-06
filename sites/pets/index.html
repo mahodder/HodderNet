@@ -4,67 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pets &amp; How They Think — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="pets">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🐶 Pets &amp; How They Think</h1>
 </header>
 <main class="container">
   <section class="card">
     <h2>✨ Our fluffy housemate friends</h2>
     <div class="factgrid">
-      <div class="fact">🐶 A dog's nose is like a fingerprint — every nose has a different pattern of bumps!</div>
-      <div class="fact">🐱 Cats sleep for 16–18 hours a day. That's why they're so good at napping!</div>
-      <div class="fact">🐹 A hamster's cheeks are called 'cache pouches' — it stashes food there to carry home.</div>
-      <div class="fact">🐰 Rabbits show happiness by 'binkying' — leaping and twisting in the air!</div>
-      <div class="fact">🐕 Dogs wag their tails when they're excited — and they wag more to the RIGHT when they're happy.</div>
-      <div class="fact">🐈 A cat's purr can even help heal bones — it vibrates at a special healing frequency.</div>
+      <div class="fact">🐶 A dog&#x27;s nose is like a fingerprint — every nose has a different pattern of bumps!</div>
+      <div class="fact">🐱 Cats sleep for 16–18 hours a day. That&#x27;s why they&#x27;re so good at napping!</div>
+      <div class="fact">🐹 A hamster&#x27;s cheeks are called &#x27;cache pouches&#x27; — it stashes food there to carry home.</div>
+      <div class="fact">🐰 Rabbits show happiness by &#x27;binkying&#x27; — leaping and twisting in the air!</div>
+      <div class="fact">🐕 Dogs wag their tails when they&#x27;re excited — and they wag more to the RIGHT when they&#x27;re happy.</div>
+      <div class="fact">🐈 A cat&#x27;s purr can even help heal bones — it vibrates at a special healing frequency.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Can dogs see in colour?</summary><p>Not like we do — dogs see mostly blues and yellows, so their world is less colourful than yours!</p></details>
     <details class="reveal"><summary>Why does a dog curl up in a ball?</summary><p>It&#x27;s an old instinct — ancestors slept curled up to keep warm and protect their tummies.</p></details>
     <details class="reveal"><summary>Why do goldfish keep eating?</summary><p>Goldfish have no stomachs, so they nibble tiny bits almost constantly — they feel hungry often.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What is like a fingerprint for a dog?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Its ear</button>
-        <button class="quiz-opt data-correct">Its nose</button>
-        <button class="quiz-opt">Its paw</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What is like a fingerprint for a dog?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Its ear</button>
+          <button class="quiz-opt" type="button" data-correct>Its nose</button>
+          <button class="quiz-opt" type="button">Its paw</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">How do rabbits show happiness?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">By binky-leaping</button>
-        <button class="quiz-opt">By sleeping</button>
-        <button class="quiz-opt">By growling</button>
+        <div class="quiz-item">
+          <p class="quiz-q">How do rabbits show happiness?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>By binky-leaping</button>
+          <button class="quiz-opt" type="button">By sleeping</button>
+          <button class="quiz-opt" type="button">By growling</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What helps a cat&#x27;s bones heal?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Its whiskers</button>
-        <button class="quiz-opt data-correct">Its purr</button>
-        <button class="quiz-opt">Its tail</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What helps a cat&#x27;s bones heal?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Its whiskers</button>
+          <button class="quiz-opt" type="button" data-correct>Its purr</button>
+          <button class="quiz-opt" type="button">Its tail</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../birds/index.html">⬅️ 🦅 Amazing Birds</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../endangered/index.html">🐼 Endangered Animals ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

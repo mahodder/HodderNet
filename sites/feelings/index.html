@@ -4,67 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Feelings — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="feelings">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
-  <h1>😊 Big Feelings</h1>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">💛 People &amp; Feelings</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>💗 Big Feelings</h1>
 </header>
 <main class="container">
   <section class="card">
-    <h2>✨ Understanding emotions</h2>
+    <h2>✨ Tools for when feelings feel HUGE</h2>
     <div class="factgrid">
-      <div class="fact">😢 Crying releases 'stress tears' that are chemically different from regular tears — they can actually calm you down!</div>
-      <div class="fact">😊 Laughter is social glue — babies start laughing at around 3-4 months, before they even talk.</div>
-      <div class="fact">😤 Anger is a signal, not a flaw — it tells you something important matters to you.</div>
-      <div class="fact">🤗 Hugging releases oxytocin, the 'cuddle chemical' that makes you feel safe and connected.</div>
-      <div class="fact">😴 Sleep helps feelings — a good night's sleep makes big emotions feel more manageable the next day.</div>
-      <div class="fact">🗣️ Naming your feelings makes them smaller — scientists call it 'name it to tame it'.</div>
+      <div class="fact">🌬️ Slow &#x27;box breathing&#x27; — breathe in for 4, hold for 4, breathe out for 4, hold for 4 — tells your body it is safe to calm down!</div>
+      <div class="fact">🌊 Big feelings are like ocean waves: they rise up high, crest, and then always roll back down again.</div>
+      <div class="fact">🦁 Being brave doesn&#x27;t mean you never feel scared — it means doing something kind or important even when your tummy feels wobbly!</div>
+      <div class="fact">🎨 Drawing, dancing, or squeezing a cushion are great ways to let big energy out safely.</div>
+      <div class="fact">🫂 Talking to a trusted grown-up or friend cuts a worry in half — you never have to carry a big feeling all by yourself.</div>
+      <div class="fact">🌱 Feeling proud of trying hard (even when you make a mistake!) helps your brain grow stronger.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
-    <details class="reveal"><summary>Why do we get butterflies in our tummy when nervous?</summary><p>Your brain and gut are connected by a superhighway called the vagus nerve — nervous feelings travel straight to your stomach!</p></details>
-    <details class="reveal"><summary>What are the &#x27;five basic feelings&#x27;?</summary><p>Scientists often list happy, sad, angry, scared and surprised — though feelings mix together in lots of ways!</p></details>
-    <details class="reveal"><summary>Can you catch yawns and feelings?</summary><p>Sort of! Mirror neurons in your brain make you feel what you see — that&#x27;s why watching someone yawn makes you want to yawn too.</p></details>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What can I do when I feel really angry?</summary><p>Try pressing &#x27;pause&#x27;! Take three slow dragon breaths, step into a quiet corner, or count backwards from 10 before you speak.</p></details>
+    <details class="reveal"><summary>Is it okay to feel shy or worried?</summary><p>Totally! Almost everyone feels shy in new places. Starting with one tiny step — like a wave or a smile — gets easier every time.</p></details>
+    <details class="reveal"><summary>Why do mistakes feel so frustrating?</summary><p>Because you care about doing well! Every scientist, athlete and artist makes hundreds of mistakes on the way to learning something new.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What does a hug release?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Oxytocin</button>
-        <button class="quiz-opt">Adrenaline</button>
-        <button class="quiz-opt">Melatonin</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What are big feelings a bit like?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Ocean waves that rise and calm down</button>
+          <button class="quiz-opt" type="button">Rocks that never move</button>
+          <button class="quiz-opt" type="button">Bricks</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is it called to name your feelings?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Name it to tame it</button>
-        <button class="quiz-opt">Feel it to feel it</button>
-        <button class="quiz-opt">Say it to slay it</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What does being brave really mean?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Trying even when you feel a bit scared</button>
+          <button class="quiz-opt" type="button">Never feeling scared at all</button>
+          <button class="quiz-opt" type="button">Always shouting loudly</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Why do we get butterflies when nervous?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Brain-gut connection</button>
-        <button class="quiz-opt">Eating too much</button>
-        <button class="quiz-opt">Being cold</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Which breathing trick helps calm your body?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Box breathing (count to 4)</button>
+          <button class="quiz-opt" type="button">Holding your breath as long as possible</button>
+          <button class="quiz-opt" type="button">Breathing super fast</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../wild-random-facts/index.html">⬅️ 🤯 Wild &amp; Weird Facts</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../empathy/index.html">🤝 Empathy &amp; Understanding ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather &amp; Storms — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="weather">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>⛈️ Weather &amp; Storms</h1>
 </header>
 <main class="container">
@@ -19,52 +28,59 @@
       <div class="fact">🌈 A rainbow is actually a circle — we usually only see the top half because of where we stand.</div>
       <div class="fact">❄️ Snowflakes always have six sides, and no two are ever exactly the same.</div>
       <div class="fact">🌪️ A tornado can pick up a house and put it somewhere else entirely — scientists have followed one with radar!</div>
-      <div class="fact">☁️ A cloud looks fluffy but it's actually made of billions of tiny water droplets packed together.</div>
+      <div class="fact">☁️ A cloud looks fluffy but it&#x27;s actually made of billions of tiny water droplets packed together.</div>
       <div class="fact">⚡ Lightning is five times hotter than the surface of the Sun!</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>How does rain happen?</summary><p>Water evaporates from lakes and oceans, rises, cools and forms clouds. When droplets bump together and get heavy, they fall as rain!</p></details>
     <details class="reveal"><summary>Why does thunder rumble?</summary><p>Thunder is the sound of air rapidly heated by lightning. It rumbles because the sound bounces off clouds and hills.</p></details>
     <details class="reveal"><summary>What is the eye of a storm?</summary><p>A big hurricane has a calm, often clear centre called the eye — the wildest weather is in the ring around it.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">How hot is lightning compared to the Sun?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Five times hotter</button>
-        <button class="quiz-opt">The same</button>
-        <button class="quiz-opt">Cold</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How hot is lightning compared to the Sun?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Five times hotter</button>
+          <button class="quiz-opt" type="button">The same</button>
+          <button class="quiz-opt" type="button">Cold</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">How many sides does a snowflake have?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Six</button>
-        <button class="quiz-opt">Four</button>
-        <button class="quiz-opt">Eight</button>
+        <div class="quiz-item">
+          <p class="quiz-q">How many sides does a snowflake have?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Six</button>
+          <button class="quiz-opt" type="button">Four</button>
+          <button class="quiz-opt" type="button">Eight</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is a cloud made of?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Tiny water droplets</button>
-        <button class="quiz-opt">Cotton wool</button>
-        <button class="quiz-opt">Smoke</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What is a cloud made of?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Tiny water droplets</button>
+          <button class="quiz-opt" type="button">Cotton wool</button>
+          <button class="quiz-opt" type="button">Smoke</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../solar-system/index.html">⬅️ 🪐 The Solar System</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../human-body/index.html">🫀 The Human Body ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

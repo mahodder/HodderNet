@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riddles &amp; Puzzles — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="riddles">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🤔 Riddles &amp; Puzzles</h1>
 </header>
 <main class="container">
@@ -16,14 +25,17 @@
     <h2>✨ Brain ticklers and giggle-makers</h2>
     <div class="factgrid">
       <div class="fact">🧠 Riddles make your brain work in a special way — you have to think about words in a sneaky new way!</div>
-      <div class="fact">😂 The best riddle-smellers laugh at their own jokes — laughing is part of solving!</div>
-      <div class="fact">🔍 Puzzle-solving builds 'lateral thinking' — finding sideways answers that don't come straight.</div>
+      <div class="fact">😂 The best riddle-tellers laugh at their own jokes — laughing is part of solving!</div>
+      <div class="fact">🔍 Puzzle-solving builds &#x27;lateral thinking&#x27; — finding sideways answers that don&#x27;t come straight.</div>
       <div class="fact">📚 Riddles are VERY old — some written riddles are older than 3,000 years!</div>
       <div class="fact">🎩 A riddle has two parts: the setup and the twist. The twist is the fun bit.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What has keys but can&#x27;t open locks?</summary><p>A piano! It has 88 keys — but no door in sight.</p></details>
     <details class="reveal"><summary>I speak without a mouth and hear without ears. What am I?</summary><p>An echo! Shout in a big cave and it answers you back.</p></details>
     <details class="reveal"><summary>What building has the most stories?</summary><p>A library! Full of stories — and it never needs a lift.</p></details>
@@ -31,40 +43,44 @@
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What has keys but no locks?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A piano</button>
-        <button class="quiz-opt">A keychain</button>
-        <button class="quiz-opt">A map</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What has keys but no locks?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A piano</button>
+          <button class="quiz-opt" type="button">A keychain</button>
+          <button class="quiz-opt" type="button">A map</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What has 88 keys?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A piano</button>
-        <button class="quiz-opt">A bicycle</button>
-        <button class="quiz-opt">A castle</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What building has the most stories?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A library</button>
+          <button class="quiz-opt" type="button">A skyscraper</button>
+          <button class="quiz-opt" type="button">A castle</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What gets wetter the more it dries?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A towel</button>
-        <button class="quiz-opt">A sponge</button>
-        <button class="quiz-opt">A fish</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What gets wetter the more it dries?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A towel</button>
+          <button class="quiz-opt" type="button">A sponge</button>
+          <button class="quiz-opt" type="button">A fish</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../shapes-patterns/index.html">⬅️ 🔷 Shapes &amp; Patterns</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../measuring/index.html">📏 Measuring Basics ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

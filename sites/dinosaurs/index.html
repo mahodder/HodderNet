@@ -4,67 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinosaurs — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="dinosaurs">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🦖 Dinosaurs</h1>
 </header>
 <main class="container">
   <section class="card">
     <h2>✨ Stomping through time</h2>
     <div class="factgrid">
-      <div class="fact">🦖 The word 'dinosaur' means 'fearfully great lizard' — it was named in 1842.</div>
+      <div class="fact">🦖 The word &#x27;dinosaur&#x27; means &#x27;fearfully great lizard&#x27; — it was named in 1842.</div>
       <div class="fact">🦕 Brachiosaurus had a long neck and could eat leaves from trees taller than a house!</div>
       <div class="fact">🦴 Most dinosaurs laid eggs — some egg fossils were found with baby dinosaurs inside!</div>
       <div class="fact">🌋 Dinosaurs roamed Earth for about 165 million years — humans have only been here a tiny fraction of that time.</div>
-      <div class="fact">🐦 Modern birds ARE dinosaurs! Scientists believe small feathered dinosaurs and today's birds are family.</div>
+      <div class="fact">🐦 Modern birds ARE dinosaurs! Scientists believe small feathered dinosaurs and today&#x27;s birds are family.</div>
       <div class="fact">🔍 The first dinosaur fossil ever recognised was Iguanodon, found way back in 1822.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What did Triceratops eat?</summary><p>Triceratops was a plant-muncher! Its parrot-like beak was perfect for snipping ferns and tough plants.</p></details>
     <details class="reveal"><summary>How big was a dinosaur?</summary><p>Some were longer than three tennis courts. Others, like Microraptor, were only the size of a crow!</p></details>
     <details class="reveal"><summary>Why did the dinosaurs die out?</summary><p>About 66 million years ago a giant asteroid hit Earth. Dust in the sky made it cold and dark, and most dinosaurs vanished — but birds survived.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Stegosaurus vs. T. rex Time Gap</summary><p>Stegosaurus lived about 150 million years ago, and T. rex lived about 66 million years ago — which means T. rex lived closer in time to US than to Stegosaurus!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Iridium Clues in the Rock</summary><p>Scientists proved an asteroid ended the dinosaur era by finding a thin worldwide layer of iridium — a rare metal that is super common in asteroids!</p></details>
+  </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What does &#x27;dinosaur&#x27; mean?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Fearfully great lizard</button>
-        <button class="quiz-opt">Giant bird</button>
-        <button class="quiz-opt">Old dragon</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What does &#x27;dinosaur&#x27; mean?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Fearfully great lizard</button>
+          <button class="quiz-opt" type="button">Giant bird</button>
+          <button class="quiz-opt" type="button">Old dragon</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What did Triceratops eat?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Meat</button>
-        <button class="quiz-opt data-correct">Plants</button>
-        <button class="quiz-opt">Rocks</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What did Triceratops eat?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Meat</button>
+          <button class="quiz-opt" type="button" data-correct>Plants</button>
+          <button class="quiz-opt" type="button">Rocks</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Which modern animal is a dinosaur&#x27;s relative?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Frog</button>
-        <button class="quiz-opt">Snake</button>
-        <button class="quiz-opt data-correct">Bird</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Which modern animal is a dinosaur&#x27;s relative?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Frog</button>
+          <button class="quiz-opt" type="button">Snake</button>
+          <button class="quiz-opt" type="button" data-correct>Bird</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+        <div class="quiz-item">
+          <p class="quiz-q">How long ago did the Chicxulub asteroid hit Earth?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>About 66 million years ago</button>
+          <button class="quiz-opt" type="button">About 1 million years ago</button>
+          <button class="quiz-opt" type="button">About 10,000 years ago</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ocean-creatures/index.html">⬅️ 🐋 Ocean Creatures</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../bugs/index.html">🐞 Bugs &amp; Insects ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

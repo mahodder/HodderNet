@@ -1,32 +1,182 @@
-/* ============ HodderNet shared quiz engine ============ */
+/* ============ HodderNet shared site engine (themes, favorites, quizzes, progress, nav) ============ */
 (function () {
+  var PROGRESS_KEY = "hoddernet-progress";
+  var THEME_KEY = "hoddernet-theme";
+  var FAV_KEY = "hoddernet-favorites";
+
+  /* ---------- Theme persistence ---------- */
+  function applyTheme(name) {
+    var theme = (name === "space" || name === "calm") ? name : "pastel";
+    if (theme === "pastel") document.body.removeAttribute("data-theme");
+    else document.body.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.themeSet === theme);
+    });
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+  }
+  try { applyTheme(localStorage.getItem(THEME_KEY) || "pastel"); } catch (e) { applyTheme("pastel"); }
+  document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyTheme(btn.dataset.themeSet); });
+  });
+
+  /* ---------- Progress helpers ---------- */
+  function loadProgress() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (raw && typeof raw === "object") {
+        return {
+          visited: Array.isArray(raw.visited) ? raw.visited : [],
+          stars: Array.isArray(raw.stars) ? raw.stars : []
+        };
+      }
+    } catch (e) { /* ignore */ }
+    return { visited: [], stars: [] };
+  }
+
+  function saveProgress(data) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  }
+
+  function markVisited(slug) {
+    if (!slug) return;
+    var p = loadProgress();
+    if (p.visited.indexOf(slug) === -1) {
+      p.visited.push(slug);
+      saveProgress(p);
+    }
+  }
+
+  function markStar(slug) {
+    if (!slug) return;
+    var p = loadProgress();
+    if (p.visited.indexOf(slug) === -1) p.visited.push(slug);
+    if (p.stars.indexOf(slug) === -1) p.stars.push(slug);
+    saveProgress(p);
+  }
+
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#ff8fab", "#ffd43b", "#74c0fc", "#8ce99a", "#b197fc", "#ffa94d"];
+    for (var i = 0; i < 28; i++) {
+      var el = document.createElement("span");
+      el.className = "confetti-piece";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = (Math.random() * 0.45) + "s";
+      document.body.appendChild(el);
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 2100);
+      })(el);
+    }
+  }
+
+  window.HodderNet = {
+    loadProgress: loadProgress,
+    markVisited: markVisited,
+    markStar: markStar,
+    celebrate: celebrate
+  };
+
+  var slug = document.body.dataset.slug || "";
+  if (slug) markVisited(slug);
+
+  /* ---------- Favorites toggle ---------- */
+  function loadFavs() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(FAV_KEY));
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+  function saveFavs(list) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+  }
+  document.querySelectorAll("[data-fav-toggle]").forEach(function (btn) {
+    function renderFav() {
+      var isFav = loadFavs().indexOf(slug) !== -1;
+      btn.classList.toggle("active", isFav);
+      btn.setAttribute("aria-pressed", isFav ? "true" : "false");
+      btn.textContent = isFav ? "❤️ Favorited" : "🤍 Favorite";
+    }
+    btn.addEventListener("click", function () {
+      if (!slug) return;
+      var favs = loadFavs();
+      var i = favs.indexOf(slug);
+      if (i === -1) favs.push(slug);
+      else favs.splice(i, 1);
+      saveFavs(favs);
+      renderFav();
+    });
+    renderFav();
+  });
+
+  /* ---------- Shuffle helper ---------- */
+  function shuffleChildren(parent) {
+    var nodes = Array.prototype.slice.call(parent.children);
+    for (var i = nodes.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = nodes[i];
+      nodes[i] = nodes[j];
+      nodes[j] = tmp;
+    }
+    nodes.forEach(function (n) { parent.appendChild(n); });
+  }
+
+  /* ---------- Quiz engine ---------- */
   document.querySelectorAll("[data-quiz]").forEach(function (quiz) {
-    var scoreEl = quiz.parentElement.querySelector("[data-score]");
-    var items = quiz.querySelectorAll(".quiz-item");
+    var card = quiz.closest(".card") || quiz.parentElement;
+    var scoreEl = card.querySelector("[data-score]");
+    var retryBtn = card.querySelector("[data-retry]");
+    var items = Array.prototype.slice.call(quiz.querySelectorAll(".quiz-item"));
     var total = items.length;
     var answered = 0;
     var correct = 0;
 
     function updateScore() {
       if (!scoreEl) return;
-      if (answered === total) {
+      if (answered === total && total > 0) {
         var msg = "You got " + correct + " out of " + total + "! ";
-        if (correct === total) msg += "🌟 Perfect score! 🌟";
-        else if (correct >= total - 1) msg += "Great job!";
-        else msg += "Have another go — try again!";
+        if (correct === total) {
+          msg += "🌟 Perfect score! 🌟";
+          markStar(slug);
+          celebrate();
+        } else if (correct >= total - 1) {
+          msg += "Great job! 🎉";
+        } else {
+          msg += "Have another go — try again!";
+        }
         scoreEl.textContent = msg;
+        if (retryBtn) retryBtn.hidden = false;
       } else {
         scoreEl.textContent = "Score so far: " + correct + " / " + total;
       }
     }
 
-    quiz.querySelectorAll(".quiz-item").forEach(function (item) {
+    function resetQuiz() {
+      answered = 0;
+      correct = 0;
+      if (retryBtn) retryBtn.hidden = true;
+      items.forEach(function (item) {
+        delete item.dataset.done;
+        var optsWrap = item.querySelector(".quiz-opts");
+        if (optsWrap) shuffleChildren(optsWrap);
+        item.querySelectorAll(".quiz-opt").forEach(function (btn) {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong");
+        });
+      });
+      updateScore();
+    }
+
+    items.forEach(function (item) {
+      var optsWrap = item.querySelector(".quiz-opts");
+      if (optsWrap) shuffleChildren(optsWrap);
       var opts = item.querySelectorAll(".quiz-opt");
       opts.forEach(function (btn) {
         btn.addEventListener("click", function () {
           if (item.dataset.done === "1") return;
           item.dataset.done = "1";
           answered++;
+          opts.forEach(function (o) { o.disabled = true; });
           if (btn.hasAttribute("data-correct")) {
             btn.classList.add("correct");
             correct++;
@@ -40,6 +190,32 @@
         });
       });
     });
+
+    if (retryBtn) retryBtn.addEventListener("click", resetQuiz);
     updateScore();
+  });
+
+  /* ---------- Reveal All / Hide All ---------- */
+  document.querySelectorAll("[data-toggle-reveals]").forEach(function (btn) {
+    var card = btn.closest(".card");
+    if (!card) return;
+    btn.addEventListener("click", function () {
+      var list = card.querySelectorAll("details.reveal");
+      var allOpen = true;
+      list.forEach(function (d) { if (!d.open) allOpen = false; });
+      list.forEach(function (d) { d.open = !allOpen; });
+      btn.textContent = allOpen ? "👀 Reveal All" : "🙈 Hide All";
+    });
+  });
+
+  /* ---------- Random Site button ---------- */
+  document.querySelectorAll("[data-random-site]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sites = window.HODDERNET_SITES || [];
+      var choices = sites.filter(function (s) { return s.slug !== slug; });
+      if (!choices.length) return;
+      var pick = choices[Math.floor(Math.random() * choices.length)];
+      window.location.href = "../" + pick.slug + "/index.html";
+    });
   });
 })();

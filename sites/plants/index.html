@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plants &amp; Growing — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="plants">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🌱 Plants &amp; Growing</h1>
 </header>
 <main class="container">
@@ -17,54 +26,61 @@
     <div class="factgrid">
       <div class="fact">🌻 Young sunflowers follow the Sun across the sky — a behaviour called heliotropism.</div>
       <div class="fact">🌳 The oldest living tree is a bristlecone pine over 4,800 years old — alive when the pyramids were being built!</div>
-      <div class="fact">🥜 Peanuts don't grow on trees — they grow UNDERGROUND!</div>
+      <div class="fact">🥜 Peanuts don&#x27;t grow on trees — they grow UNDERGROUND!</div>
       <div class="fact">🎋 Bamboo grows nearly a metre in a single day — the fastest grower on Earth.</div>
       <div class="fact">🌱 A seed has been found that can still sprout after 30,000 years!</div>
       <div class="fact">🍎 Apples are relatives of roses, pears and almonds.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>How do plants &#x27;eat&#x27;?</summary><p>Plants make their own food from sunlight, water and air — photosynthesis! They breathe out the oxygen we breathe in.</p></details>
     <details class="reveal"><summary>Why do plants bend towards light?</summary><p>A hormone called auxin makes the shaded side of the stem grow faster, so the plant bends towards the light.</p></details>
     <details class="reveal"><summary>What is a seed?</summary><p>A seed is like a lunchbox with a baby plant inside and packed food for the journey up to the sun.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">Where do peanuts grow?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Underground</button>
-        <button class="quiz-opt">On trees</button>
-        <button class="quiz-opt">In the sea</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Where do peanuts grow?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Underground</button>
+          <button class="quiz-opt" type="button">On trees</button>
+          <button class="quiz-opt" type="button">In the sea</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is the fastest growing plant?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Bamboo</button>
-        <button class="quiz-opt">Sunflower</button>
-        <button class="quiz-opt">Rose</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What is the fastest growing plant?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Bamboo</button>
+          <button class="quiz-opt" type="button">Sunflower</button>
+          <button class="quiz-opt" type="button">Rose</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What do plants breathe out that we need?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Oxygen</button>
-        <button class="quiz-opt">Carbon dioxide</button>
-        <button class="quiz-opt">Nitrogen</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What do plants breathe out that we need?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Oxygen</button>
+          <button class="quiz-opt" type="button">Carbon dioxide</button>
+          <button class="quiz-opt" type="button">Nitrogen</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../human-body/index.html">⬅️ 🫀 The Human Body</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../volcanoes/index.html">🌋 Volcanoes &amp; Earthquakes ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volcanoes &amp; Earthquakes — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="volcanoes">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🌋 Volcanoes &amp; Earthquakes</h1>
 </header>
 <main class="container">
@@ -17,54 +26,66 @@
     <div class="factgrid">
       <div class="fact">🌋 There are about 1,350 potentially active volcanoes on Earth, and around 50 erupt each year.</div>
       <div class="fact">🔥 Lava can be nearly 1,200°C — far hotter than any oven.</div>
-      <div class="fact">🏝️ A new volcanic island appeared from the sea near Sicily in 1963 and kept growing!</div>
+      <div class="fact">🏝️ A new volcanic island called Surtsey rose out of the sea near Iceland in 1963 and kept growing!</div>
       <div class="fact">🌍 Earthquakes happen when giant slabs of rock underground grind past each other.</div>
       <div class="fact">⛰️ Mount Everest was once under the sea — its rocks contain sea-creature fossils!</div>
       <div class="fact">🌫️ Volcanic ash makes soil so rich that farmers love it.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What is inside a volcano?</summary><p>A magma chamber! Hot melted rock is pushed up through a pipe — once it erupts, we call it lava.</p></details>
     <details class="reveal"><summary>Can you predict an earthquake?</summary><p>Not exactly — scientists can measure where stress builds up, but the exact moment is still a surprise.</p></details>
     <details class="reveal"><summary>Do volcanoes ever help?</summary><p>Yes! Ash makes farming soil rich, and old volcanoes leave behind cosy hot springs.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Real-Life Obsidian!</summary><p>When silica-rich lava cools super fast — too fast for mineral crystals to form — it turns into real volcanic glass called obsidian. Unlike in Minecraft, real obsidian is super sharp (sharper than surgical steel!) and brittle, not blast-proof!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Olympus Mons on Mars</summary><p>The biggest volcano in our Solar System isn&#x27;t on Earth — it&#x27;s Olympus Mons on Mars, nearly 3 times taller than Mount Everest!</p></details>
+  </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What is melted rock underground called?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Lava</button>
-        <button class="quiz-opt data-correct">Magma</button>
-        <button class="quiz-opt">Marble</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What is melted rock underground called?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Lava</button>
+          <button class="quiz-opt" type="button" data-correct>Magma</button>
+          <button class="quiz-opt" type="button">Marble</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What causes an earthquake?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Rock slabs grinding underground</button>
-        <button class="quiz-opt">Rain</button>
-        <button class="quiz-opt">The Moon</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What causes an earthquake?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Rock slabs grinding underground</button>
+          <button class="quiz-opt" type="button">Rain</button>
+          <button class="quiz-opt" type="button">The Moon</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What does volcanic ash make super-rich?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Sand</button>
-        <button class="quiz-opt data-correct">Farming soil</button>
-        <button class="quiz-opt">Glass</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What does volcanic ash make super-rich?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Sand</button>
+          <button class="quiz-opt" type="button" data-correct>Farming soil</button>
+          <button class="quiz-opt" type="button">Glass</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../plants/index.html">⬅️ 🌱 Plants &amp; Growing</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../colors-light/index.html">🌈 Colors &amp; Light ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

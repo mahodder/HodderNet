@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bugs &amp; Insects — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="bugs">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🐞 Bugs &amp; Insects</h1>
 </header>
 <main class="container">
@@ -20,51 +29,58 @@
       <div class="fact">🐝 A honeybee visits up to 5,000 flowers in one day — it even does a waggle dance to share directions!</div>
       <div class="fact">🪲 Beetles are the biggest animal group on Earth — there are more kinds of beetles than anything else.</div>
       <div class="fact">🦗 Grasshoppers taste food with their FEET!</div>
-      <div class="fact">🕷️ Spiders aren't insects — they have eight legs, and insects only have six.</div>
+      <div class="fact">🕷️ Spiders aren&#x27;t insects — they have eight legs, and insects only have six.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Do insects sleep?</summary><p>Yes! Fireflies actually flash their lights when they are dozing off.</p></details>
     <details class="reveal"><summary>Why are ladybirds red and black?</summary><p>Bright colours are a &#x27;keep away&#x27; sign — bugs think red and black means I might taste yucky!</p></details>
     <details class="reveal"><summary>What is a dragonfly&#x27;s superpower?</summary><p>Dragonflies fly backwards, upside down and hover — and they spot movement from every direction!</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">How many legs does an insect have?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Six</button>
-        <button class="quiz-opt">Eight</button>
-        <button class="quiz-opt">Four</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How many legs does an insect have?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Six</button>
+          <button class="quiz-opt" type="button">Eight</button>
+          <button class="quiz-opt" type="button">Four</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Who can carry 50 times its body weight?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Spider</button>
-        <button class="quiz-opt data-correct">Ant</button>
-        <button class="quiz-opt">Butterfly</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Who can carry 50 times its body weight?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Spider</button>
+          <button class="quiz-opt" type="button" data-correct>Ant</button>
+          <button class="quiz-opt" type="button">Butterfly</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Who tastes with its feet?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Beetle</button>
-        <button class="quiz-opt">Bee</button>
-        <button class="quiz-opt data-correct">Grasshopper</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Who tastes with its feet?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Beetle</button>
+          <button class="quiz-opt" type="button">Bee</button>
+          <button class="quiz-opt" type="button" data-correct>Grasshopper</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../dinosaurs/index.html">⬅️ 🦖 Dinosaurs</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../birds/index.html">🦅 Amazing Birds ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colors &amp; Light — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="colors-light">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🌈 Colors &amp; Light</h1>
 </header>
 <main class="container">
@@ -17,54 +26,61 @@
     <div class="factgrid">
       <div class="fact">🌈 White light is secretly made of ALL the colours mixed together — a prism splits it back apart!</div>
       <div class="fact">🎨 When you mix red and yellow paint you get orange. Mix blue and yellow and you get green.</div>
-      <div class="fact">👀 Our eyes have two kinds of colour cells: cones for colour and rods for low light — that's why we see better in dim rooms after a while.</div>
+      <div class="fact">👀 Our eyes have two kinds of colour cells: cones for colour and rods for low light — that&#x27;s why we see better in dim rooms after a while.</div>
       <div class="fact">🔦 Sound travels slow — light travels FAST. Light zooms at 300,000 km every second.</div>
-      <div class="fact">🖤 Black is not a colour — it's what happens when almost no light bounces back to your eyes.</div>
+      <div class="fact">🖤 Black is not a colour — it&#x27;s what happens when almost no light bounces back to your eyes.</div>
       <div class="fact">🌊 The ocean looks blue because water absorbs the red part of sunlight and reflects the blue back at us.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What is a rainbow&#x27;s real shape?</summary><p>A full circle! We only see the top half because the ground gets in the way.</p></details>
     <details class="reveal"><summary>Why do leaves change colour in autumn?</summary><p>In spring and summer, green chlorophyll hides other colours. When days get shorter, the green fades away and the yellows and oranges show through!</p></details>
     <details class="reveal"><summary>Can you see sound?</summary><p>No — but you can feel it! Big bass speakers make your chest vibrate, and some people &#x27;see&#x27; music when they hear it — a treat called synaesthesia.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What do you get mixing red and yellow paint?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Green</button>
-        <button class="quiz-opt data-correct">Orange</button>
-        <button class="quiz-opt">Purple</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What do you get mixing red and yellow paint?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Green</button>
+          <button class="quiz-opt" type="button" data-correct>Orange</button>
+          <button class="quiz-opt" type="button">Purple</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What is white light made of?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">All the colours mixed</button>
-        <button class="quiz-opt">Just air</button>
-        <button class="quiz-opt">Paint</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What is white light made of?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>All the colours mixed</button>
+          <button class="quiz-opt" type="button">Just air</button>
+          <button class="quiz-opt" type="button">Paint</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Why is the ocean blue?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">It reflects blue light</button>
-        <button class="quiz-opt">It is full of blue fish</button>
-        <button class="quiz-opt">It is painted</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Why is the ocean blue?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>It reflects blue light</button>
+          <button class="quiz-opt" type="button">It is full of blue fish</button>
+          <button class="quiz-opt" type="button">It is painted</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../volcanoes/index.html">⬅️ 🌋 Volcanoes &amp; Earthquakes</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../five-senses/index.html">👁️ The Five Senses ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

@@ -4,67 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knights &amp; Castles — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="knights-castles">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🏰 Knights &amp; Castles</h1>
 </header>
 <main class="container">
   <section class="card">
     <h2>✨ Stone walls and shining armour</h2>
     <div class="factgrid">
-      <div class="fact">🛡️ A knight's armour was so heavy that helping him up onto his horse took two servants and a pulley!</div>
-      <div class="fact">🏰 Castles had moats — but moats weren't always full of water. A dry, deep ditch worked just as well.</div>
+      <div class="fact">🛡️ A knight&#x27;s armour was so heavy that helping him up onto his horse took two servants and a pulley!</div>
+      <div class="fact">🏰 Castles had moats — but moats weren&#x27;t always full of water. A dry, deep ditch worked just as well.</div>
       <div class="fact">🗝️ The drawbridge let defenders raise a bridge to cross the moat — and drop it to trap enemies outside.</div>
-      <div class="fact">👑 Knights had to train from age 7: as a page, then a squire, and finally they were 'knighted' in a ceremony.</div>
+      <div class="fact">👑 Knights had to train from age 7: as a page, then a squire, and finally they were &#x27;knighted&#x27; in a ceremony.</div>
       <div class="fact">🏹 The longbow could fire arrows over 200 metres — further than most knights could throw a spear!</div>
-      <div class="fact">🔔 A castle's strongest room was the keep — the tower in the middle where the lord and lady lived.</div>
+      <div class="fact">🔔 A castle&#x27;s strongest room was the keep — the tower in the middle where the lord and lady lived.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What did people do for fun at a castle?</summary><p>Jousting tournaments, feasts with plenty of music, and chess! Rich ladies also enjoyed board games and embroidery.</p></details>
     <details class="reveal"><summary>Why were castles built on hills?</summary><p>Being high up made them hard to attack — attackers had to climb uphill while defenders rained arrows down on them.</p></details>
     <details class="reveal"><summary>What is a siege?</summary><p>An army surrounds a castle and waits it out, cutting off food until the people inside give up. Smart generals knew patience won sieges!</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">How old did boys start knight training?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Age 7</button>
-        <button class="quiz-opt">Age 30</button>
-        <button class="quiz-opt">Age 16</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How old did boys start knight training?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Age 7</button>
+          <button class="quiz-opt" type="button">Age 30</button>
+          <button class="quiz-opt" type="button">Age 16</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What was the strongest room in a castle?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">The keep</button>
-        <button class="quiz-opt">The kitchen</button>
-        <button class="quiz-opt">The dungeon</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What was the strongest room in a castle?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>The keep</button>
+          <button class="quiz-opt" type="button">The kitchen</button>
+          <button class="quiz-opt" type="button">The dungeon</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What was a dry ditch around a castle called?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A moat</button>
-        <button class="quiz-opt">A drawbridge</button>
-        <button class="quiz-opt">A tunnel</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What was a dry ditch around a castle called?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A moat</button>
+          <button class="quiz-opt" type="button">A drawbridge</button>
+          <button class="quiz-opt" type="button">A tunnel</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ancient-rome/index.html">⬅️ 🏛️ Ancient Rome</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../vikings/index.html">⚔️ The Viking Age ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Codes &amp; History — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="world-war-codebreakers">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🔐 Secret Codes &amp; History</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>🔐 How secret ciphers and math changed history!</h2>
+    <div class="factgrid">
+      <div class="fact">🏛️ Over 2,000 years ago, Julius Caesar sent secret military messages by shifting every letter in the alphabet 3 places forward — A became D, B became E!</div>
+      <div class="fact">📡 Morse code turns letters into short dots (·) and long dashes (−). The most common English letter &#x27;E&#x27; is just a single dot so telegraph operators could tap faster!</div>
+      <div class="fact">🧠 During World War II, mathematician Alan Turing and thousands of codebreakers at Bletchley Park built electromechanical machines called Bombes to crack the Enigma cipher!</div>
+      <div class="fact">🗣️ The Navajo Code Talkers created an unbroken spoken code in World War II using the Navajo language — for example, &#x27;iron fish&#x27; meant submarine and &#x27;hummingbird&#x27; meant fighter plane!</div>
+      <div class="fact">🔍 Frequency analysis is a codebreaker&#x27;s secret weapon: in English, the letters E, T, A, O, I, N show up most often, giving away simple letter-swap ciphers!</div>
+      <div class="fact">🔒 Today, every secure website uses modern cryptography based on multiplying giant prime numbers that would take regular computers billions of years to factor!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>How many settings did the Enigma machine have?</summary><p>Over 158 quintillion (158,000,000,000,000,000,000) possible settings — and the settings changed every single midnight!</p></details>
+    <details class="reveal"><summary>What was the most famous Morse code distress signal?</summary><p>SOS (··· −−− ···)! It doesn&#x27;t actually stand for &#x27;Save Our Ship&#x27; — it was chosen simply because three dots, three dashes, three dots is super easy to recognise in static!</p></details>
+    <details class="reveal"><summary>What is the difference between a code and a cipher?</summary><p>A code replaces whole words or phrases (like &#x27;hummingbird&#x27; = fighter plane), while a cipher scrambles individual letters (like shifting A → D).</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The First Electronic Programmable Computer</summary><p>To crack an even harder cipher called Lorenz, engineer Tommy Flowers at Bletchley Park built Colossus in 1943 — the world&#x27;s first programmable electronic digital computer!</p></details>
+  </section>
+  <section class="card">
+    <h2>🔐 Caesar Cipher Lab</h2>
+    <p style="margin-bottom:12px">Try shifting letters to encode your own secret message — or crack the <strong>Secret Mission</strong> below for a ⭐ star!</p>
+    <div class="cipher-box">
+      <input id="cipher-in" type="text" maxlength="60" value="HELLO HODDERNET" aria-label="Message to encode">
+      <div class="game-controls" style="margin:10px 0">
+        <label for="cipher-shift" style="font-weight:bold;color:#1971c2">Shift: <span id="shift-val">3</span></label>
+        <input id="cipher-shift" type="range" min="1" max="25" value="3">
+      </div>
+      <div class="fact" id="cipher-out" style="font-family:monospace;font-size:1.2rem;letter-spacing:2px;text-align:center"></div>
+    </div>
+    <hr class="soft-hr">
+    <h3 style="color:#d6336c;margin:10px 0 6px">🕵️ Mission: Crack this Caesar Cipher (Shift -3)!</h3>
+    <p id="mission-code" style="font-family:monospace;font-size:1.35rem;font-weight:bold;text-align:center;margin:10px 0;color:#1971c2"></p>
+    <div class="quiz-opts" id="mission-opts" style="justify-content:center"></div>
+    <div class="quiz-score" id="mission-score" aria-live="polite">Crack 2 secret codes to earn a ⭐ star!</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ancient-greece/index.html">⬅️ 🏺 Ancient Greece &amp; Thinkers</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../medieval-inventions/index.html">⚙️ History&#x27;s Wild Inventions ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  function shiftText(str,n){
+    var out="";
+    for(var i=0;i<str.length;i++){
+      var c=str.charCodeAt(i);
+      if(c>=65&&c<=90)out+=String.fromCharCode(((c-65+n+26)%26)+65);
+      else if(c>=97&&c<=122)out+=String.fromCharCode(((c-97+n+26)%26)+97);
+      else out+=str[i];
+    }
+    return out;
+  }
+  var inp=document.getElementById("cipher-in"),rng=document.getElementById("cipher-shift");
+  var sval=document.getElementById("shift-val"),outEl=document.getElementById("cipher-out");
+  function updateCipher(){
+    var s=Number(rng.value);
+    sval.textContent=s;
+    outEl.textContent=shiftText(inp.value.toUpperCase(),s);
+  }
+  inp.addEventListener("input",updateCipher);
+  rng.addEventListener("input",updateCipher);
+  updateCipher();
+
+  var missions=[
+    {plain:"DIAMOND",choices:["DIAMOND","EMERALD","REDSTONE"]},
+    {plain:"ATOMS",choices:["ATOMS","WATER","LASER"]},
+    {plain:"EUREKA",choices:["EUREKA","ENIGMA","VIKING"]}
+  ];
+  var idx=0,cracked=0;
+  var codeEl=document.getElementById("mission-code"),optsEl=document.getElementById("mission-opts"),scoreEl=document.getElementById("mission-score");
+  function loadMission(){
+    var m=missions[idx%missions.length];
+    codeEl.textContent=shiftText(m.plain,3);
+    optsEl.innerHTML="";
+    var list=m.choices.slice().sort(function(){return Math.random()-0.5;});
+    list.forEach(function(word){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="quiz-opt";
+      b.textContent=word;
+      b.addEventListener("click",function(){
+        if(word===m.plain){
+          cracked++;
+          b.classList.add("correct");
+          var extra="";
+          if(cracked===2&&window.HodderNet){
+            window.HodderNet.markStar("world-war-codebreakers");
+            window.HodderNet.celebrate();
+            extra=" 🌟 Star earned!";
+          }
+          scoreEl.textContent="🔓 Cracked! '"+shiftText(m.plain,3)+"' = "+m.plain+" ("+cracked+" cracked)"+extra;
+          idx++;
+          setTimeout(loadMission,1000);
+        }else{
+          b.classList.add("wrong");
+          scoreEl.textContent="🤔 Hint: shift each letter BACK 3 places in the alphabet!";
+        }
+      });
+      optsEl.appendChild(b);
+    });
+  }
+  loadMission();
+})();
+</script>
+</body>
+</html>

@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ancient Rome — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="ancient-rome">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🏛️ Ancient Rome</h1>
 </header>
 <main class="container">
@@ -16,55 +25,67 @@
     <h2>✨ Gladiators, emperors and a city of marble</h2>
     <div class="factgrid">
       <div class="fact">🏟️ The Colosseum could hold around 50,000 spectators — and the fights happened in the morning so people could go home by lunchtime!</div>
-      <div class="fact">🛣️ The Romans built roads that lasted centuries — many of Britain's roads still follow the old Roman ones.</div>
-      <div class="fact">🍕 Romans even had fast food! They ate food from street stalls and 'thermopolia' — like ancient takeaways.</div>
+      <div class="fact">🛣️ The Romans built roads that lasted centuries — many of Britain&#x27;s roads still follow the old Roman ones.</div>
+      <div class="fact">🍕 Romans even had fast food! They ate food from street stalls and &#x27;thermopolia&#x27; — like ancient takeaways.</div>
       <div class="fact">🏗️ Roman concrete is so good that parts of Roman harbours are still hard after 2,000 years underwater.</div>
-      <div class="fact">⚔️ Gladiators weren't always fighters — some were slaves, some were prisoners, and some actually CHOSE to fight because they were famous stars!</div>
-      <div class="fact">🧄 Roman soldiers were sometimes paid in salt — that's where the phrase 'not worth salt' comes from... well, nearly!</div>
+      <div class="fact">⚔️ Gladiators weren&#x27;t always fighters — some were slaves, some were prisoners, and some actually CHOSE to fight because they were famous stars!</div>
+      <div class="fact">🧄 Roman soldiers were sometimes paid in salt — that&#x27;s where the phrase &#x27;not worth salt&#x27; comes from... well, nearly!</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Why did the Roman Empire fall?</summary><p>It got too big to govern, had lots of emperors arguing, and invasions came from all sides. It faded away slowly over hundreds of years.</p></details>
     <details class="reveal"><summary>What did Romans wash with?</summary><p>Bath houses! Public baths were the social hub — like a gym, cinema and lounge all in one building.</p></details>
     <details class="reveal"><summary>Did Romans use numbers we recognise?</summary><p>They used our numbers — but no zero! They managed fine with I, V, X and L: XIV is 14 in Roman numerals.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Self-Healing Roman Concrete</summary><p>Scientists recently discovered why Roman concrete lasts 2,000 years: Romans mixed hot quicklime with volcanic ash, leaving tiny white &#x27;lime clasts&#x27; that dissolve in rainwater and automatically seal cracks!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Gravity-Powered Aqueducts</summary><p>Roman aqueducts carried fresh water up to 90 km into cities using ZERO electric pumps — just a super precise gentle downward slope of a few centimetres per hundred metres.</p></details>
+  </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">How many people could the Colosseum hold?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">About 50,000</button>
-        <button class="quiz-opt">About 10</button>
-        <button class="quiz-opt">About 5 million</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How many people could the Colosseum hold?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>About 50,000</button>
+          <button class="quiz-opt" type="button">About 10</button>
+          <button class="quiz-opt" type="button">About 5 million</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What number is XIV?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">14</button>
-        <button class="quiz-opt">41</button>
-        <button class="quiz-opt">24</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What number is XIV?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>14</button>
+          <button class="quiz-opt" type="button">41</button>
+          <button class="quiz-opt" type="button">24</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Where did Romans eat takeaway food?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">At thermopolia stalls</button>
-        <button class="quiz-opt">At home</button>
-        <button class="quiz-opt">In the Colosseum</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Where did Romans eat takeaway food?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>At thermopolia stalls</button>
+          <button class="quiz-opt" type="button">At home</button>
+          <button class="quiz-opt" type="button">In the Colosseum</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ancient-egypt/index.html">⬅️ 🐫 Ancient Egypt</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../knights-castles/index.html">🏰 Knights &amp; Castles ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

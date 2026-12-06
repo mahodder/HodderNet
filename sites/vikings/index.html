@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Viking Age — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="vikings">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>⚔️ The Viking Age</h1>
 </header>
 <main class="container">
@@ -16,7 +25,7 @@
     <h2>✨ Seafarers from the north</h2>
     <div class="factgrid">
       <div class="fact">⛵ Viking longships were so fast and shallow that they could sail UP rivers and land right on a beach.</div>
-      <div class="fact">🧢 Vikings probably didn't wear horned helmets — that image came from 19th-century opera costumes!</div>
+      <div class="fact">🧢 Vikings probably didn&#x27;t wear horned helmets — that image came from 19th-century opera costumes!</div>
       <div class="fact">🗺️ Vikings reached America nearly 500 years before Christopher Columbus — their sagas tell of a land called Vinland.</div>
       <div class="fact">✍️ Vikings wrote runestones — stone monuments with messages carved in secret-looking runes.</div>
       <div class="fact">🏔️ Viking homes were often built with turf roofs, which kept families warm through icy winters.</div>
@@ -24,47 +33,59 @@
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
-    <details class="reveal"><summary>Where does the word &#x27;ketchup&#x27; come from?</summary><p>From a fermented fish sauce the Vikings called &#x27;kechap&#x27; — it sailed the world and became tomato ketchup!</p></details>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Which English words come from the Vikings?</summary><p>Lots of everyday words! &#x27;Sky&#x27;, &#x27;window&#x27;, &#x27;egg&#x27;, &#x27;cake&#x27;, and even &#x27;Thursday&#x27; (named after Thor, the Norse god of thunder) all come from Old Norse!</p></details>
     <details class="reveal"><summary>How did Vikings navigate without maps?</summary><p>They watched the sun, stars, waves and even the behaviour of birds — and they told each other stories called sagas to remember the routes.</p></details>
     <details class="reveal"><summary>Were all Vikings raiders?</summary><p>No! Many were farmers, traders and explorers who sailed the frozen northern seas looking for new land and goods.</p></details>
   </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Sunstones &amp; Polarized Light</summary><p>Viking sagas mention a magical &#x27;sunstone&#x27; for finding the Sun on cloudy days. Scientists think it was real Iceland spar (calcite crystal), which splits polarized sunlight so sailors could locate the Sun even through fog!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Bluetooth Is Named After a Viking King</summary><p>The Bluetooth wireless logo is actually a combination of two Norse runes (ᚼ + ᛒ) — the initials of King Harald &#x27;Bluetooth&#x27; Gormsson, who united Denmark and Norway!</p></details>
+  </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">Did Vikings wear horned helmets?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">No, that came from opera!</button>
-        <button class="quiz-opt">Yes, always</button>
-        <button class="quiz-opt">Only kings</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Did Vikings wear horned helmets?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>No, that came from opera!</button>
+          <button class="quiz-opt" type="button">Yes, always</button>
+          <button class="quiz-opt" type="button">Only kings</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What were Viking stories called?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Sagas</button>
-        <button class="quiz-opt">Fables</button>
-        <button class="quiz-opt">Myths</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What were Viking stories called?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Sagas</button>
+          <button class="quiz-opt" type="button">Fables</button>
+          <button class="quiz-opt" type="button">Myths</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Which land did Vikings reach first?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">America (Vinland)</button>
-        <button class="quiz-opt">Australia</button>
-        <button class="quiz-opt">Japan</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Which land did Vikings reach first?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>America (Vinland)</button>
+          <button class="quiz-opt" type="button">Australia</button>
+          <button class="quiz-opt" type="button">Japan</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../knights-castles/index.html">⬅️ 🏰 Knights &amp; Castles</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../world-flags/index.html">🚩 World Flags Quiz ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

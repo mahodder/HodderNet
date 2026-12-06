@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Gates &amp; Computers — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="redstone-logic">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>⚡ Logic Gates &amp; Computers</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>⚡ How 1s, 0s, and Redstone gates think!</h2>
+    <div class="factgrid">
+      <div class="fact">0️⃣ Computers only speak binary — just two digits: 0 (OFF) and 1 (ON). Every video game, Minecraft world, song, and photo is secretly billions of 0s and 1s!</div>
+      <div class="fact">🔌 A &#x27;logic gate&#x27; is a tiny decision-maker: an AND gate only turns ON if BOTH inputs are ON; an OR gate turns ON if AT LEAST ONE input is ON!</div>
+      <div class="fact">🔄 A NOT gate (inverter) flips the signal: ON becomes OFF, and OFF becomes ON — just like a Redstone torch stuck to the side of a block!</div>
+      <div class="fact">🎯 An XOR (&#x27;exclusive OR&#x27;) gate turns ON only when its two inputs are DIFFERENT — it&#x27;s the secret ingredient computers use to add numbers together!</div>
+      <div class="fact">🔬 A modern computer processor packs over 10 BILLION microscopic switches called transistors onto a silicon chip smaller than your fingernail!</div>
+      <div class="fact">🧮 In binary, you count by powers of 2 (1, 2, 4, 8, 16...) instead of 10s. So the binary number 1001 equals 8 + 1 = 9!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why did computers choose binary instead of 0–9?</summary><p>Because electricity is super reliable when it only has to tell the difference between ON (high voltage) and OFF (low voltage) — no confusion from electrical noise!</p></details>
+    <details class="reveal"><summary>What is a &#x27;byte&#x27;?</summary><p>8 binary digits (bits) grouped together! One byte can hold 256 different values (0 to 255) — enough to represent every letter, number, and symbol on your keyboard.</p></details>
+    <details class="reveal"><summary>How does a computer add 1 + 1 in binary?</summary><p>With a &#x27;Half Adder&#x27; circuit made of just ONE XOR gate and ONE AND gate! 1 + 1 in binary equals 10 (which means 2 in regular decimal).</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 NAND: The Universal Gate</summary><p>Mind-blowing computer science fact: you can build EVERY other logic gate (NOT, AND, OR, XOR) — and therefore an entire computer — using NOTHING except NAND (&#x27;NOT-AND&#x27;) gates!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Binary on One Hand</summary><p>Using binary, you can count up to 31 on just ONE hand (each finger is 1, 2, 4, 8, 16) — and up to 1,023 on two hands!</p></details>
+  </section>
+  <section class="card">
+    <h2>⚡ Redstone Logic Gate &amp; Binary Lab</h2>
+    <p style="margin-bottom:12px">Flip switches A &amp; B to test gates — or solve the <strong>Binary Challenge</strong> below to earn a ⭐ star!</p>
+    <div class="game-controls" id="gate-picker">
+      <button class="game-pill active" type="button" data-gate="AND">AND</button>
+      <button class="game-pill" type="button" data-gate="OR">OR</button>
+      <button class="game-pill" type="button" data-gate="XOR">XOR</button>
+      <button class="game-pill" type="button" data-gate="NAND">NAND</button>
+    </div>
+    <div class="logic-bench">
+      <button class="logic-switch" type="button" id="sw-a">Switch A: 0 (OFF)</button>
+      <span class="logic-badge" id="gate-label">AND</span>
+      <button class="logic-switch" type="button" id="sw-b">Switch B: 0 (OFF)</button>
+      <span class="logic-arrow">➡️</span>
+      <span class="logic-lamp" id="gate-out">⚫ OFF (0)</span>
+    </div>
+    <hr class="soft-hr">
+    <h3 style="color:#1971c2;margin:10px 0 8px">🧮 Binary Challenge: Make the target number!</h3>
+    <p id="bin-target" class="game-prompt" style="font-size:1.5rem;margin:8px 0"></p>
+    <div class="bin-bits" id="bin-bits"></div>
+    <div class="quiz-score" id="bin-score" aria-live="polite">Solved: 0 / 3 (Solve 3 for a ⭐ star!)</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../lego-engineering/index.html">⬅️ 🧱 LEGO &amp; Engineering</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../solar-system/index.html">🪐 The Solar System ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var a=0,b=0,gate="AND";
+  var swA=document.getElementById("sw-a"),swB=document.getElementById("sw-b");
+  var gLabel=document.getElementById("gate-label"),gOut=document.getElementById("gate-out");
+  function evalGate(){
+    var out=0;
+    if(gate==="AND")out=(a&&b)?1:0;
+    else if(gate==="OR")out=(a||b)?1:0;
+    else if(gate==="XOR")out=(a!==b)?1:0;
+    else if(gate==="NAND")out=!(a&&b)?1:0;
+    swA.textContent="Switch A: "+a+(a?" (ON)":" (OFF)");
+    swB.textContent="Switch B: "+b+(b?" (ON)":" (OFF)");
+    swA.classList.toggle("on",!!a);
+    swB.classList.toggle("on",!!b);
+    gLabel.textContent=gate;
+    gOut.textContent=out?"💡 ON (1)":"⚫ OFF (0)";
+    gOut.classList.toggle("on",!!out);
+  }
+  swA.addEventListener("click",function(){a=a?0:1;evalGate();});
+  swB.addEventListener("click",function(){b=b?0:1;evalGate();});
+  document.getElementById("gate-picker").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-gate]");
+    if(!btn)return;
+    gate=btn.dataset.gate;
+    document.querySelectorAll("#gate-picker .game-pill").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+    evalGate();
+  });
+  evalGate();
+
+  /* Binary challenge (4 bits: 8, 4, 2, 1) */
+  var weights=[8,4,2,1],bits=[0,0,0,0],target=9,solved=0;
+  var tEl=document.getElementById("bin-target"),bWrap=document.getElementById("bin-bits"),sEl=document.getElementById("bin-score");
+  function newTarget(){
+    bits=[0,0,0,0];
+    var next=Math.floor(Math.random()*14)+2;
+    if(next===target)next=(next%14)+2;
+    target=next;
+    renderBits();
+  }
+  function renderBits(){
+    var sum=0;
+    for(var i=0;i<4;i++)sum+=bits[i]*weights[i];
+    tEl.textContent="Target: "+target+"  (Your binary = "+sum+")";
+    bWrap.innerHTML="";
+    weights.forEach(function(w,idx){
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.className="logic-switch"+(bits[idx]?" on":"");
+      btn.innerHTML="<strong>"+bits[idx]+"</strong><br><small>worth "+w+"</small>";
+      btn.addEventListener("click",function(){
+        bits[idx]=bits[idx]?0:1;
+        renderBits();
+      });
+      bWrap.appendChild(btn);
+    });
+    if(sum===target){
+      solved++;
+      var extra="";
+      if(solved===3&&window.HodderNet){
+        window.HodderNet.markStar("redstone-logic");
+        window.HodderNet.celebrate();
+        extra=" 🌟 Star earned!";
+      }
+      sEl.textContent="🎉 Exact match! "+target+" = "+bits.join("")+" in binary! Solved: "+solved+extra;
+      setTimeout(newTarget,1100);
+    }
+  }
+  renderBits();
+})();
+</script>
+</body>
+</html>

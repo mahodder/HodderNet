@@ -1,18 +1,44 @@
 #!/usr/bin/env python3
-# HodderNet site generator — builds sites/<slug>/index.html from content data.
-import os, html
+"""HodderNet static site generator.
 
-TEMPLATE = """<!DOCTYPE html>
+Single source of truth: content_data.py -> builds:
+  - index.html (portal home page)
+  - assets/sites-index.js (lightweight offline index for Random Site button)
+  - sites/<slug>/index.html (all mini-sites)
+
+Usage:
+  python3 build.py          # validate data and build all files
+  python3 build.py --check  # validate content_data.py without writing files
+"""
+
+import argparse
+import html
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+SITE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="{slug}">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">{cat_emoji} {cat_label}</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>{emoji} {title}</h1>
 </header>
 <main class="container">
@@ -23,85 +49,423 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
 {reveals}
   </section>
-  <section class="card">
-    <h2>🎮 Quiz time!</h2>
-{quiz}
-    <div class="quiz-score" data-score></div>
-  </section>
-{custom}
+{deep_dive}{activity}
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../{prev_slug}/index.html">⬅️ {prev_emoji} {prev_title}</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../{next_slug}/index.html">{next_emoji} {next_title} ➡️</a>
+  </nav>
 </main>
-{script}
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>{custom_script}
 </body>
 </html>
 """
 
-def esc(s):
-    return html.escape(s, quote=True)
+PORTAL_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HodderNet — Your Friendly Offline Corner of the Internet</title>
+<link rel="stylesheet" href="assets/kidnet.css">
+</head>
+<body>
+<header class="portal-hero">
+  <div class="hero-top-bar">
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
+      <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+    </div>
+  </div>
+  <h1>🌈 HodderNet 🌈</h1>
+  <p class="tagline">Your friendly offline corner of the internet — {site_count} fun places to explore, learn and play! 🎉</p>
+  <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
+</header>
 
-def build_quiz(site):
+<div class="searchbar">
+  <div class="search-wrap">
+    <input id="searchbox" type="search" placeholder="🔎 Search topics... (try 'minecraft', 'atoms', 'lego', 'dinosaur')" aria-label="Search sites">
+    <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
+  </div>
+  <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
+</div>
+
+<div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ Everything ({site_count})</button>
+  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false">❤️ Favorites (0)</button>
+{filter_buttons}
+</div>
+
+<div id="empty-state" class="empty-state" hidden>
+  <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
+  <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
+</div>
+
+<h2 class="section-label">🛠️ Fun Tools &amp; Sandboxes</h2>
+<div class="toolgrid">
+  <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
+  <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
+  <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
+  <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
+  <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
+  <button class="toolbtn" type="button" id="tool-draw">🎨 Draw Pad</button>
+  <button class="toolbtn" type="button" id="tool-msg">💌 Message Box</button>
+</div>
+
+{sections}
+
+<!-- Periodic Table Modal -->
+<div class="modal" id="modal-periodic" role="dialog" aria-modal="true" aria-labelledby="periodic-title">
+  <div class="modal-panel modal-panel-xl">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="periodic-title">⚛️ Mini Periodic Table Explorer</h2>
+    <div class="periodic-controls">
+      <input id="periodic-search" type="search" placeholder="🔎 Filter elements (e.g. gold, gas, Fe, #6)..." aria-label="Filter elements">
+      <button class="mini-btn" type="button" id="periodic-quiz-btn">🎯 Mystery Element Quiz</button>
+    </div>
+    <div id="periodic-detail" class="periodic-detail">Click any element below to inspect its atomic number, family, and wild chemistry fact!</div>
+    <div id="periodic-grid" class="periodic-grid"></div>
+  </div>
+</div>
+
+<!-- Brick & Pixel Builder Modal -->
+<div class="modal" id="modal-blocks" role="dialog" aria-modal="true" aria-labelledby="blocks-title">
+  <div class="modal-panel modal-panel-xl">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="blocks-title">🧱 Brick &amp; Block Builder</h2>
+    <p class="modal-sub">Click or drag to place Minecraft &amp; LEGO-style blocks! Right-click (or use Eraser) to remove.</p>
+    <div class="block-palette" id="block-palette"></div>
+    <div class="block-actions">
+      <button class="mini-btn" type="button" id="blocks-grid-toggle">📐 Toggle Grid</button>
+      <button class="mini-btn" type="button" id="blocks-clear">🗑️ Clear Board</button>
+      <button class="mini-btn" type="button" id="blocks-save">💾 Save Blueprint PNG</button>
+    </div>
+    <div class="block-board-wrap">
+      <canvas id="blockcanvas" width="640" height="440"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Random Fact Machine Modal -->
+<div class="modal" id="modal-fact" role="dialog" aria-modal="true" aria-labelledby="fact-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="fact-title">🎲 Wild Fact Machine</h2>
+    <div class="game-controls" id="fact-cat-bar"></div>
+    <div class="fact-machine-box" id="fact-machine-box" aria-live="polite"></div>
+    <div class="game-controls" style="margin-top:14px">
+      <button class="surprise-btn" type="button" id="fact-next-btn">⚡ Hit Me With Another Fact!</button>
+      <span class="fact-counter" id="fact-counter"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Focus Timer Modal -->
+<div class="modal" id="modal-timer" role="dialog" aria-modal="true" aria-labelledby="timer-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="timer-title">⏱️ Quest Focus Timer</h2>
+    <input class="timer-quest" id="timer-quest" type="text" maxlength="50" placeholder="Current quest (e.g. Build LEGO spaceship, Read 10 min)..." aria-label="Current quest name">
+    <div class="game-controls" id="timer-presets">
+      <button class="game-pill" type="button" data-mins="5">5 min</button>
+      <button class="game-pill active" type="button" data-mins="10">10 min</button>
+      <button class="game-pill" type="button" data-mins="15">15 min</button>
+      <button class="game-pill" type="button" data-mins="25">25 min</button>
+    </div>
+    <div class="timer-readout" id="timer-readout">10:00</div>
+    <div class="progress-track" style="height:14px;margin:12px 0"><div class="progress-fill" id="timer-bar" style="width:100%"></div></div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="timer-start">▶️ Start Quest</button>
+      <button class="mini-btn" type="button" id="timer-reset">🔄 Reset</button>
+      <button class="mini-btn" type="button" id="timer-sound" aria-pressed="true">🔔 Chime: ON</button>
+    </div>
+    <p class="timer-status" id="timer-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- Calculator Modal -->
+<div class="modal" id="modal-calc" role="dialog" aria-modal="true" aria-labelledby="calc-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="calc-title">🧮 Calculator</h2>
+    <input class="calc-display" id="calc-display" value="0" readonly aria-label="Calculator display">
+    <div class="calc-grid" id="calc-grid"></div>
+  </div>
+</div>
+
+<!-- Message Box Modal -->
+<div class="modal" id="modal-msg" role="dialog" aria-modal="true" aria-labelledby="msg-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="msg-title">💌 HodderNet Message Box</h2>
+    <form class="msgform" id="msgform">
+      <input id="msg-name" type="text" maxlength="30" placeholder="Your first name (optional)">
+      <textarea id="msg-text" maxlength="300" rows="3" placeholder="Say something nice or tell us what to add next!" required></textarea>
+      <button type="submit">📨 Leave a Message</button>
+    </form>
+    <div class="msglist" id="msglist"></div>
+  </div>
+</div>
+
+<!-- Draw Pad Modal -->
+<div class="modal" id="modal-draw" role="dialog" aria-modal="true" aria-labelledby="draw-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="draw-title">🎨 Draw Pad</h2>
+    <div class="drawtools" id="drawtools"></div>
+    <canvas id="drawcanvas" width="600" height="400"></canvas>
+  </div>
+</div>
+
+<footer class="portal-footer">Made with ❤️ for curious kids · HodderNet works 100% offline — no internet needed!</footer>
+
+<script src="assets/sites-index.js"></script>
+<script src="assets/portal.js"></script>
+</body>
+</html>
+"""
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def validate_data(categories, sites):
+    """Validate content_data.py structure and return a list of error strings."""
+    errors = []
+    cat_ids = [c["id"] for c in categories]
+    if len(cat_ids) != len(set(cat_ids)):
+        errors.append("Duplicate category IDs in CATEGORIES")
+
+    seen_slugs = set()
+    for idx, site in enumerate(sites):
+        slug = site.get("slug", "")
+        if not slug:
+            errors.append(f"Site #{idx} is missing a slug")
+            continue
+        if slug in seen_slugs:
+            errors.append(f"Duplicate slug: {slug}")
+        seen_slugs.add(slug)
+
+        for field in ("emoji", "title", "category", "tags", "facts", "reveals"):
+            if not site.get(field):
+                errors.append(f"{slug}: missing or empty '{field}'")
+
+        if site.get("category") not in cat_ids:
+            errors.append(f"{slug}: unknown category '{site.get('category')}'")
+
+        has_quiz = bool(site.get("quiz"))
+        has_game = bool(site.get("custom_game"))
+        if not has_quiz and not has_game:
+            errors.append(f"{slug}: must define either 'quiz' or 'custom_game'")
+
+        if has_quiz:
+            for qi, item in enumerate(site["quiz"]):
+                if len(item) != 3:
+                    errors.append(f"{slug}: quiz #{qi} must be (question, options, correct_index)")
+                    continue
+                q, opts, correct = item
+                if not q or len(opts) < 2:
+                    errors.append(f"{slug}: quiz #{qi} needs a question and >=2 options")
+                if not (0 <= correct < len(opts)):
+                    errors.append(f"{slug}: quiz #{qi} correct_index {correct} out of range")
+
+        if has_game:
+            game = site["custom_game"]
+            if not game.get("html"):
+                errors.append(f"{slug}: custom_game missing 'html'")
+
+        if site.get("deep_dive"):
+            for di, item in enumerate(site["deep_dive"]):
+                if len(item) != 2 or not item[0] or not item[1]:
+                    errors.append(f"{slug}: deep_dive #{di} must be (heading, text)")
+
+    return errors
+
+
+def build_quiz_card(site):
     quiz_items = []
     for q, opts, correct in site.get("quiz", []):
         btns = []
         for i, o in enumerate(opts):
-            cls = "quiz-opt" + (" data-correct" if i == correct else "")
-            btns.append('        <button class="%s">%s</button>' % (cls, esc(o)))
+            attr = " data-correct" if i == correct else ""
+            btns.append(f'          <button class="quiz-opt" type="button"{attr}>{esc(o)}</button>')
         quiz_items.append(
-            '      <div class="quiz-item">\n        <p class="quiz-q">%s</p>\n        <div class="quiz-opts">\n%s\n        </div>\n      </div>'
-            % (esc(q), "\n".join(btns))
+            '        <div class="quiz-item">\n'
+            f'          <p class="quiz-q">{esc(q)}</p>\n'
+            '          <div class="quiz-opts">\n'
+            f'{"\n".join(btns)}\n'
+            '          </div>\n'
+            '        </div>'
         )
-    return '<div data-quiz>\n%s\n</div>' % "\n".join(quiz_items)
-
-def build(site):
-    facts = "\n".join(
-        '      <div class="fact">%s</div>' % f for f in site["facts"]
+    quiz_title = esc(site.get("quiz_title", "🎮 Quiz time!"))
+    return (
+        '  <section class="card">\n'
+        f'    <h2>{quiz_title}</h2>\n'
+        '    <div data-quiz>\n'
+        f'{"\n".join(quiz_items)}\n'
+        '    </div>\n'
+        '    <div class="quiz-footer">\n'
+        '      <div class="quiz-score" data-score aria-live="polite"></div>\n'
+        '      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>\n'
+        '    </div>\n'
+        '  </section>'
     )
+
+
+def build_deep_dive_card(site):
+    items = site.get("deep_dive")
+    if not items:
+        return ""
+    blocks = "\n".join(
+        f'    <details class="reveal deep-reveal"><summary>🧠 {esc(title)}</summary><p>{esc(body)}</p></details>'
+        for title, body in items
+    )
+    return (
+        '  <section class="card card-deep">\n'
+        '    <h2>🚀 Genius Deep Dive</h2>\n'
+        f'{blocks}\n'
+        '  </section>\n'
+    )
+
+
+def build_site(site, prev_site, next_site, cat_map):
+    facts = "\n".join(f'      <div class="fact">{esc(f)}</div>' for f in site["facts"])
     reveals = "\n".join(
-        '    <details class="reveal"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a))
+        f'    <details class="reveal"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
         for q, a in site["reveals"]
     )
-    script = '<script src="../assets/kidnet.js"></script>'
-    custom = ""
+    deep_dive = build_deep_dive_card(site)
     if site.get("custom_game"):
         game = site["custom_game"]
-        # replace the quiz section with a custom game card
-        quiz_block = game.get("quiz_html") or build_quiz(site)
-        script = '<script src="../assets/kidnet.js"></script>\n<script>\n' + game.get("js", "") + '\n</script>'
-        custom = game.get("html", "")
-        out_custom = custom
+        activity = "  " + game["html"].strip()
+        js = game.get("js", "").strip()
+        custom_script = f"\n<script>\n{js}\n</script>" if js else ""
     else:
-        quiz_block = build_quiz(site)
-        out_custom = ""
-    # assemble quiz section
-    quiz_section = (
-        '  <section class="card">\n    <h2>%s</h2>\n%s\n    <div class="quiz-score" data-score></div>\n  </section>'
-        % (esc(site.get("quiz_title", "Quiz time!")), quiz_block)
-    )
-    if site.get("custom_game"):
-        quiz_section = ""
-        out_custom = custom
-    else:
-        out_custom = ""
-    out = TEMPLATE.format(
+        activity = build_quiz_card(site)
+        custom_script = ""
+
+    cat = cat_map[site["category"]]
+    out = SITE_TEMPLATE.format(
+        slug=esc(site["slug"]),
         title=esc(site["title"]),
         emoji=site["emoji"],
+        cat_emoji=cat["emoji"],
+        cat_label=esc(cat["label"]),
         intro_emoji=site.get("intro_emoji", "✨"),
         intro_title=esc(site.get("intro_title", "Fun facts")),
         facts=facts,
         reveals=reveals,
-        quiz=quiz_section,
-        custom=out_custom,
-        script=script,
+        deep_dive=deep_dive,
+        activity=activity,
+        custom_script=custom_script,
+        prev_slug=esc(prev_site["slug"]),
+        prev_emoji=prev_site["emoji"],
+        prev_title=esc(prev_site["title"]),
+        next_slug=esc(next_site["slug"]),
+        next_emoji=next_site["emoji"],
+        next_title=esc(next_site["title"]),
     )
-    path = os.path.join(os.path.dirname(__file__), "sites", site["slug"], "index.html")
+    path = os.path.join(ROOT, "sites", site["slug"], "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(out)
-    print("built", site["slug"])
+
+
+def build_portal(categories, sites):
+    by_cat = {c["id"]: [] for c in categories}
+    for s in sites:
+        by_cat[s["category"]].append(s)
+
+    filter_buttons = "\n".join(
+        f'  <button class="filterbtn" type="button" data-cat="{esc(c["id"])}" aria-pressed="false">'
+        f'{c["emoji"]} {esc(c["label"])} ({len(by_cat[c["id"]])})</button>'
+        for c in categories
+    )
+
+    sections = []
+    for c in categories:
+        cat_sites = by_cat[c["id"]]
+        if not cat_sites:
+            continue
+        tiles = "\n".join(
+            f'  <a class="tile" href="sites/{esc(s["slug"])}/index.html" '
+            f'data-slug="{esc(s["slug"])}" data-cat="{esc(s["category"])}" '
+            f'data-tags="{esc(s["tags"].lower())}">'
+            f'<span class="tile-fav" aria-hidden="true"></span>'
+            f'<span class="tile-badge" aria-hidden="true"></span>'
+            f'<span class="emoji">{s["emoji"]}</span>'
+            f'<span class="name">{esc(s["title"])}</span></a>'
+            for s in cat_sites
+        )
+        sections.append(
+            f'<h2 class="section-label" data-catlabel="{esc(c["id"])}">{c["emoji"]} {esc(c["label"])}</h2>\n'
+            f'<div class="tilegrid">\n{tiles}\n</div>'
+        )
+
+    out = PORTAL_TEMPLATE.format(
+        site_count=len(sites),
+        filter_buttons=filter_buttons,
+        sections="\n\n".join(sections),
+    )
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+
+
+def build_sites_index(sites):
+    payload = [
+        {"slug": s["slug"], "title": s["title"], "emoji": s["emoji"], "cat": s["category"]}
+        for s in sites
+    ]
+    js = (
+        "/* Auto-generated by build.py — do not edit by hand */\n"
+        "window.HODDERNET_SITES = " + json.dumps(payload, ensure_ascii=False) + ";\n"
+    )
+    with open(os.path.join(ROOT, "assets", "sites-index.js"), "w", encoding="utf-8") as fh:
+        fh.write(js)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build HodderNet static sites.")
+    parser.add_argument("--check", action="store_true", help="Validate content_data.py without writing files")
+    args = parser.parse_args()
+
+    import content_data
+
+    errors = validate_data(content_data.CATEGORIES, content_data.SITES)
+    if errors:
+        print("Validation failed:", file=sys.stderr)
+        for err in errors:
+            print("  -", err, file=sys.stderr)
+        return 1
+
+    if args.check:
+        print(f"OK: {len(content_data.SITES)} sites across {len(content_data.CATEGORIES)} categories validated.")
+        return 0
+
+    cat_map = {c["id"]: c for c in content_data.CATEGORIES}
+    ordered = []
+    for c in content_data.CATEGORIES:
+        ordered.extend(s for s in content_data.SITES if s["category"] == c["id"])
+
+    build_portal(content_data.CATEGORIES, ordered)
+    build_sites_index(ordered)
+    for i, site in enumerate(ordered):
+        prev_site = ordered[(i - 1) % len(ordered)]
+        next_site = ordered[(i + 1) % len(ordered)]
+        build_site(site, prev_site, next_site, cat_map)
+
+    print(f"Built index.html, assets/sites-index.js, and {len(ordered)} sites.")
+    return 0
+
 
 if __name__ == "__main__":
-    import content_data
-    for site in content_data.SITES:
-        build(site)
+    sys.exit(main())

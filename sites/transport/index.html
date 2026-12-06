@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Machines — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="transport">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🚂 Transport Machines</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>✨ From steam engines to super-fast trains — how we get around!</h2>
+    <div class="factgrid">
+      <div class="fact">🚄 The fastest train in the world reached 603 km/h — it floats on a cushion of air using magnetic levitation!</div>
+      <div class="fact">🚗 The first &#x27;horseless carriage&#x27; was slower than a horse — but it had a real advantage: no poopy breaks.</div>
+      <div class="fact">✈️ A plane is made of about 3 million parts — and every single one had to be designed to work together perfectly.</div>
+      <div class="fact">🚀 The Saturn V Moon rocket burned about 20 tonnes of fuel every single SECOND during liftoff!</div>
+      <div class="fact">🚢 The biggest ship ever built was almost 400 metres long — bigger than 4 football pitches lined up end to end!</div>
+      <div class="fact">🚲 The bicycle is the most efficient machine humans have ever invented — you can travel 100 km on the calories in one snack bar!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why don&#x27;t trains have steering wheels?</summary><p>Because trains don&#x27;t steer — their wheels follow the rails! The rails guide every turn, so the driver just presses buttons. That&#x27;s why you can see the train coming: it can&#x27;t swerve out of the way!</p></details>
+    <details class="reveal"><summary>How do planes stay up?</summary><p>Wings are shaped so air moves faster over the top than the bottom — that creates lift. It&#x27;s the same trick as holding your hand out of a car window and feeling it push up!</p></details>
+    <details class="reveal"><summary>When was the first petrol-powered car built?</summary><p>Karl Benz built the first practical petrol car in 1886 — and it had only 3 wheels and a top speed of about 16 km/h!</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How fast can the fastest train go?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>603 km/h</button>
+          <button class="quiz-opt" type="button">300 km/h</button>
+          <button class="quiz-opt" type="button">1,000 km/h</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">What is the most efficient machine ever invented?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>The bicycle</button>
+          <button class="quiz-opt" type="button">The car</button>
+          <button class="quiz-opt" type="button">The plane</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Why don&#x27;t trains have steering wheels?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>The rails guide every turn</button>
+          <button class="quiz-opt" type="button">The driver steers with a button</button>
+          <button class="quiz-opt" type="button">They don&#x27;t need to</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../sea-monsters/index.html">⬅️ 🦕 Prehistoric Sea Monsters</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../australia/index.html">🦘 Australia &amp; the Outback ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

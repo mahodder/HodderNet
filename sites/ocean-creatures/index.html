@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ocean Creatures — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="ocean-creatures">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🐋 Ocean Creatures</h1>
 </header>
 <main class="container">
@@ -20,51 +29,58 @@
       <div class="fact">🐙 An octopus has three hearts and blue blood!</div>
       <div class="fact">🐢 Sea turtles can live longer than 100 years and remember where they were born.</div>
       <div class="fact">🦈 Sharks existed before trees! They have swum the oceans for about 450 million years.</div>
-      <div class="fact">🪼 A group of fish is called a 'school' — they swim in groups for protection.</div>
+      <div class="fact">🪼 A group of fish is called a &#x27;school&#x27; — they swim in groups for protection.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What do whales eat?</summary><p>Baleen whales eat tiny animals called krill — they gulp huge mouthfuls of water and strain out the food with plates in their mouths.</p></details>
     <details class="reveal"><summary>Why do fish not get wet?</summary><p>Fish are covered in slimy scales that keep water off their skin and help them swim smoothly.</p></details>
     <details class="reveal"><summary>How deep is the ocean?</summary><p>The deepest part, the Mariana Trench, is deeper than Mount Everest is tall. A submarine could sit at the bottom and Everest&#x27;s peak would still be far away above!</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What is the biggest animal in the world?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Elephant</button>
-        <button class="quiz-opt data-correct">Blue whale</button>
-        <button class="quiz-opt">Giraffe</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What is the biggest animal in the world?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Elephant</button>
+          <button class="quiz-opt" type="button" data-correct>Blue whale</button>
+          <button class="quiz-opt" type="button">Giraffe</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">How many hearts does an octopus have?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">One</button>
-        <button class="quiz-opt">Two</button>
-        <button class="quiz-opt data-correct">Three</button>
+        <div class="quiz-item">
+          <p class="quiz-q">How many hearts does an octopus have?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">One</button>
+          <button class="quiz-opt" type="button">Two</button>
+          <button class="quiz-opt" type="button" data-correct>Three</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What do we call a group of fish?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A school</button>
-        <button class="quiz-opt">A herd</button>
-        <button class="quiz-opt">A flock</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What do we call a group of fish?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A school</button>
+          <button class="quiz-opt" type="button">A herd</button>
+          <button class="quiz-opt" type="button">A flock</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../farm-animals/index.html">⬅️ 🚜 Farm Animals</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../dinosaurs/index.html">🦖 Dinosaurs ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

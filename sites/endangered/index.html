@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Endangered Animals — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="endangered">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🐼 Endangered Animals</h1>
 </header>
 <main class="container">
@@ -20,51 +29,58 @@
       <div class="fact">🐯 Only about 4,000 tigers remain in the wild — every one has its own stripes, like a fingerprint.</div>
       <div class="fact">🦧 Orangutans share 97% of our DNA — we are close cousins!</div>
       <div class="fact">🐘 African elephants live in family groups called herds, led by the oldest and wisest female.</div>
-      <div class="fact">🌍 An animal becomes 'endangered' when there are so few left that they might disappear forever.</div>
+      <div class="fact">🌍 An animal becomes &#x27;endangered&#x27; when there are so few left that they might disappear forever.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What does &#x27;extinct&#x27; mean?</summary><p>Extinct means the last one of its kind has died. The dodo bird went extinct in the 1600s — we only know it from pictures and bones.</p></details>
     <details class="reveal"><summary>How can kids help endangered animals?</summary><p>By protecting habitats, not littering, and spreading the word — just like you&#x27;re doing right now!</p></details>
     <details class="reveal"><summary>Why are panda babies so tiny?</summary><p>A newborn panda is about the size of a stick of butter — roughly 1/900th of its mum&#x27;s size!</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">Which animal is about the size of a stick of butter at birth?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt">Tiger</button>
-        <button class="quiz-opt data-correct">Panda</button>
-        <button class="quiz-opt">Elephant</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Which animal is about the size of a stick of butter at birth?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button">Tiger</button>
+          <button class="quiz-opt" type="button" data-correct>Panda</button>
+          <button class="quiz-opt" type="button">Elephant</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">How much DNA do orangutans share with us?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">97%</button>
-        <button class="quiz-opt">50%</button>
-        <button class="quiz-opt">10%</button>
+        <div class="quiz-item">
+          <p class="quiz-q">How much DNA do orangutans share with us?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>97%</button>
+          <button class="quiz-opt" type="button">50%</button>
+          <button class="quiz-opt" type="button">10%</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What does &#x27;endangered&#x27; mean?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Very rare and needing protection</button>
-        <button class="quiz-opt">Very fast</button>
-        <button class="quiz-opt">Very hungry</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What does &#x27;endangered&#x27; mean?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Very rare and needing protection</button>
+          <button class="quiz-opt" type="button">Very fast</button>
+          <button class="quiz-opt" type="button">Very hungry</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../pets/index.html">⬅️ 🐶 Pets &amp; How They Think</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../sea-monsters/index.html">🦕 Prehistoric Sea Monsters ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

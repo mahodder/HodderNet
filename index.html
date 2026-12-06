@@ -8,109 +8,219 @@
 </head>
 <body>
 <header class="portal-hero">
+  <div class="hero-top-bar">
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
+      <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+    </div>
+  </div>
   <h1>🌈 HodderNet 🌈</h1>
-  <p class="tagline">Your friendly offline corner of the internet — 40 fun places to explore, learn and play! 🎉</p>
+  <p class="tagline">Your friendly offline corner of the internet — 53 fun places to explore, learn and play! 🎉</p>
+  <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
 </header>
 
 <div class="searchbar">
-  <input id="searchbox" type="text" placeholder="🔎 Search for something fun... (try 'dinosaur')" aria-label="Search sites">
+  <div class="search-wrap">
+    <input id="searchbox" type="search" placeholder="🔎 Search topics... (try 'minecraft', 'atoms', 'lego', 'dinosaur')" aria-label="Search sites">
+    <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
+  </div>
+  <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
 </div>
 
-<div class="filterbar" id="filterbar">
-  <button class="filterbtn active" data-cat="all">✨ Everything</button>
-  <button class="filterbtn" data-cat="animals">🦁 Animals &amp; Nature</button>
-  <button class="filterbtn" data-cat="science">🔬 Science &amp; Space</button>
-  <button class="filterbtn" data-cat="history">🏛️ History &amp; World</button>
-  <button class="filterbtn" data-cat="math">🔢 Math &amp; Logic Games</button>
-  <button class="filterbtn" data-cat="people">💛 People &amp; Feelings</button>
-  <button class="filterbtn" data-cat="fun">🎨 Fun &amp; Culture</button>
+<div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ Everything (53)</button>
+  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false">❤️ Favorites (0)</button>
+  <button class="filterbtn" type="button" data-cat="builders" aria-pressed="false">🧱 Building, Coding &amp; Tech (3)</button>
+  <button class="filterbtn" type="button" data-cat="science" aria-pressed="false">🔬 Science, Space &amp; Chemistry (10)</button>
+  <button class="filterbtn" type="button" data-cat="history" aria-pressed="false">🏛️ History &amp; World (10)</button>
+  <button class="filterbtn" type="button" data-cat="math" aria-pressed="false">🔢 Math &amp; Logic Games (5)</button>
+  <button class="filterbtn" type="button" data-cat="animals" aria-pressed="false">🦁 Animals &amp; Nature (8)</button>
+  <button class="filterbtn" type="button" data-cat="fun" aria-pressed="false">🎨 Fun, Facts &amp; Culture (9)</button>
+  <button class="filterbtn" type="button" data-cat="people" aria-pressed="false">💛 People &amp; Feelings (8)</button>
 </div>
 
-<h2 class="section-label" data-catlabel="animals">🦁 Animals &amp; Nature</h2>
-<div class="tilegrid">
-  <a class="tile" href="sites/farm-animals/index.html" data-cat="animals" data-tags="farm cow pig sheep chicken horse tractor barn"><span class="emoji">🚜</span><span class="name">Farm Animals</span></a>
-  <a class="tile" href="sites/ocean-creatures/index.html" data-cat="animals" data-tags="sea ocean whale dolphin shark fish turtle"><span class="emoji">🐋</span><span class="name">Ocean Creatures</span></a>
-  <a class="tile" href="sites/dinosaurs/index.html" data-cat="animals" data-tags="dino trex fossil jurassic stegosaurus triceratops"><span class="emoji">🦖</span><span class="name">Dinosaurs</span></a>
-  <a class="tile" href="sites/bugs/index.html" data-cat="animals" data-tags="insects bug beetle butterfly bee ant spider"><span class="emoji">🐞</span><span class="name">Bugs &amp; Insects</span></a>
-  <a class="tile" href="sites/birds/index.html" data-cat="animals" data-tags="birds eagle owl penguin falcon feathers flight"><span class="emoji">🦅</span><span class="name">Amazing Birds</span></a>
-  <a class="tile" href="sites/pets/index.html" data-cat="animals" data-tags="pets dog cat hamster rabbit guinea pig care"><span class="emoji">🐶</span><span class="name">Pets &amp; How They Think</span></a>
-  <a class="tile" href="sites/endangered/index.html" data-cat="animals" data-tags="endangered pandas tigers rhinos conservation save habitat"><span class="emoji">🐼</span><span class="name">Endangered Animals</span></a>
-  <a class="tile" href="sites/sea-monsters/index.html" data-cat="animals" data-tags="prehistoric sea monsters mosasaur plesiosaur pliosaur ancient ocean"><span class="emoji">🦕</span><span class="name">Prehistoric Sea Monsters</span></a>
+<div id="empty-state" class="empty-state" hidden>
+  <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
+  <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
-<h2 class="section-label" data-catlabel="science">🔬 Science &amp; Space</h2>
+
+<h2 class="section-label">🛠️ Fun Tools &amp; Sandboxes</h2>
+<div class="toolgrid">
+  <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
+  <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
+  <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
+  <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
+  <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
+  <button class="toolbtn" type="button" id="tool-draw">🎨 Draw Pad</button>
+  <button class="toolbtn" type="button" id="tool-msg">💌 Message Box</button>
+</div>
+
+<h2 class="section-label" data-catlabel="builders">🧱 Building, Coding &amp; Tech</h2>
 <div class="tilegrid">
-  <a class="tile" href="sites/solar-system/index.html" data-cat="science" data-tags="space planets sun moon mars jupiter rocket stars"><span class="emoji">🪐</span><span class="name">The Solar System</span></a>
-  <a class="tile" href="sites/weather/index.html" data-cat="science" data-tags="weather rain storm clouds snow rainbow tornado"><span class="emoji">⛈️</span><span class="name">Weather &amp; Storms</span></a>
-  <a class="tile" href="sites/human-body/index.html" data-cat="science" data-tags="body bones brain heart senses health five"><span class="emoji">🫀</span><span class="name">The Human Body</span></a>
-  <a class="tile" href="sites/plants/index.html" data-cat="science" data-tags="plants seeds growing flowers roots photosynthesis garden"><span class="emoji">🌱</span><span class="name">Plants &amp; Growing</span></a>
-  <a class="tile" href="sites/volcanoes/index.html" data-cat="science" data-tags="volcano lava earthquake magma eruption rocks"><span class="emoji">🌋</span><span class="name">Volcanoes &amp; Earthquakes</span></a>
-  <a class="tile" href="sites/colors-light/index.html" data-cat="science" data-tags="colors rainbow light prism red blue yellow"><span class="emoji">🌈</span><span class="name">Colors &amp; Light</span></a>
-  <a class="tile" href="sites/five-senses/index.html" data-cat="science" data-tags="senses sight hearing taste smell touch brain"><span class="emoji">👁️</span><span class="name">The Five Senses</span></a>
+  <a class="tile" href="sites/minecraft-science/index.html" data-slug="minecraft-science" data-cat="builders" data-tags="minecraft blocks obsidian redstone diamond creeper netherite physics biomes geology"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⛏️</span><span class="name">Minecraft &amp; Real Science</span></a>
+  <a class="tile" href="sites/lego-engineering/index.html" data-slug="lego-engineering" data-cat="builders" data-tags="lego bricks engineering gears technic plastic math combinations space juno"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧱</span><span class="name">LEGO &amp; Engineering</span></a>
+  <a class="tile" href="sites/redstone-logic/index.html" data-slug="redstone-logic" data-cat="builders" data-tags="logic gates binary redstone computers coding boolean circuits transistors cpu math"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⚡</span><span class="name">Logic Gates &amp; Computers</span></a>
+</div>
+
+<h2 class="section-label" data-catlabel="science">🔬 Science, Space &amp; Chemistry</h2>
+<div class="tilegrid">
+  <a class="tile" href="sites/solar-system/index.html" data-slug="solar-system" data-cat="science" data-tags="space planets sun moon mars jupiter rocket stars"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🪐</span><span class="name">The Solar System</span></a>
+  <a class="tile" href="sites/weather/index.html" data-slug="weather" data-cat="science" data-tags="weather rain storm clouds snow rainbow tornado"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⛈️</span><span class="name">Weather &amp; Storms</span></a>
+  <a class="tile" href="sites/human-body/index.html" data-slug="human-body" data-cat="science" data-tags="body bones brain heart senses health five"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🫀</span><span class="name">The Human Body</span></a>
+  <a class="tile" href="sites/plants/index.html" data-slug="plants" data-cat="science" data-tags="plants seeds growing flowers roots photosynthesis garden"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🌱</span><span class="name">Plants &amp; Growing</span></a>
+  <a class="tile" href="sites/volcanoes/index.html" data-slug="volcanoes" data-cat="science" data-tags="volcano lava earthquake magma eruption rocks"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🌋</span><span class="name">Volcanoes &amp; Earthquakes</span></a>
+  <a class="tile" href="sites/colors-light/index.html" data-slug="colors-light" data-cat="science" data-tags="colors rainbow light prism red blue yellow"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🌈</span><span class="name">Colors &amp; Light</span></a>
+  <a class="tile" href="sites/five-senses/index.html" data-slug="five-senses" data-cat="science" data-tags="senses sight hearing taste smell touch brain"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">👁️</span><span class="name">The Five Senses</span></a>
+  <a class="tile" href="sites/chemistry-lab/index.html" data-slug="chemistry-lab" data-cat="science" data-tags="chemistry atoms molecules reactions periodic table protons electrons water salt lab"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧪</span><span class="name">Chemistry &amp; Atoms</span></a>
+  <a class="tile" href="sites/periodic-elements/index.html" data-slug="periodic-elements" data-cat="science" data-tags="periodic table elements gallium tungsten bismuth helium carbon mercury uranium chemistry"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⚛️</span><span class="name">Extreme Elements</span></a>
+  <a class="tile" href="sites/black-holes-quantum/index.html" data-slug="black-holes-quantum" data-cat="science" data-tags="black holes quantum physics gravity relativity einstein neutron star space time dilation"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🕳️</span><span class="name">Black Holes &amp; Quantum</span></a>
 </div>
 
 <h2 class="section-label" data-catlabel="history">🏛️ History &amp; World</h2>
 <div class="tilegrid">
-  <a class="tile" href="sites/ancient-egypt/index.html" data-cat="history" data-tags="egypt pharaoh pyramids mummy nile hieroglyphs"><span class="emoji">🐫</span><span class="name">Ancient Egypt</span></a>
-  <a class="tile" href="sites/ancient-rome/index.html" data-cat="history" data-tags="rome gladiators colosseum emperor roman aqueduct"><span class="emoji">🏛️</span><span class="name">Ancient Rome</span></a>
-  <a class="tile" href="sites/knights-castles/index.html" data-cat="history" data-tags="knights castles medieval queens kings armour"><span class="emoji">🏰</span><span class="name">Knights &amp; Castles</span></a>
-  <a class="tile" href="sites/vikings/index.html" data-cat="history" data-tags="vikings ships norse raiders legends horns"><span class="emoji">⚔️</span><span class="name">The Viking Age</span></a>
-  <a class="tile" href="sites/world-flags/index.html" data-cat="history" data-tags="flags countries geography match game world"><span class="emoji">🚩</span><span class="name">World Flags Quiz</span></a>
-  <a class="tile" href="sites/inventors/index.html" data-cat="history" data-tags="inventors invention lightbulb telephone steam engine"><span class="emoji">💡</span><span class="name">Famous Inventors</span></a>
-  <a class="tile" href="sites/explorers/index.html" data-cat="history" data-tags="explorers ships sailing discovery maps voyage"><span class="emoji">🧭</span><span class="name">Early Explorers</span></a>
+  <a class="tile" href="sites/ancient-egypt/index.html" data-slug="ancient-egypt" data-cat="history" data-tags="egypt pharaoh pyramids mummy nile hieroglyphs"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐫</span><span class="name">Ancient Egypt</span></a>
+  <a class="tile" href="sites/ancient-rome/index.html" data-slug="ancient-rome" data-cat="history" data-tags="rome gladiators colosseum emperor roman aqueduct"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🏛️</span><span class="name">Ancient Rome</span></a>
+  <a class="tile" href="sites/knights-castles/index.html" data-slug="knights-castles" data-cat="history" data-tags="knights castles medieval queens kings armour"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🏰</span><span class="name">Knights &amp; Castles</span></a>
+  <a class="tile" href="sites/vikings/index.html" data-slug="vikings" data-cat="history" data-tags="vikings ships norse raiders legends horns"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⚔️</span><span class="name">The Viking Age</span></a>
+  <a class="tile" href="sites/world-flags/index.html" data-slug="world-flags" data-cat="history" data-tags="flags countries geography match game world"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🚩</span><span class="name">World Flags Quiz</span></a>
+  <a class="tile" href="sites/inventors/index.html" data-slug="inventors" data-cat="history" data-tags="inventors invention lightbulb telephone steam engine"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">💡</span><span class="name">Famous Inventors</span></a>
+  <a class="tile" href="sites/explorers/index.html" data-slug="explorers" data-cat="history" data-tags="explorers ships sailing discovery maps voyage"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Early Explorers</span></a>
+  <a class="tile" href="sites/ancient-greece/index.html" data-slug="ancient-greece" data-cat="history" data-tags="greece archimedes eratosthenes antikythera athens sparta olympics philosophy history"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🏺</span><span class="name">Ancient Greece &amp; Thinkers</span></a>
+  <a class="tile" href="sites/world-war-codebreakers/index.html" data-slug="world-war-codebreakers" data-cat="history" data-tags="codes ciphers cryptography enigma alan turing caesar cipher morse code bletchley history"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🔐</span><span class="name">Secret Codes &amp; History</span></a>
+  <a class="tile" href="sites/medieval-inventions/index.html" data-slug="medieval-inventions" data-cat="history" data-tags="inventions printing press compass gunpowder trebuchet medieval history science engineering"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">⚙️</span><span class="name">History&#x27;s Wild Inventions</span></a>
 </div>
 
 <h2 class="section-label" data-catlabel="math">🔢 Math &amp; Logic Games</h2>
 <div class="tilegrid">
-  <a class="tile" href="sites/math-games/index.html" data-cat="math" data-tags="maths addition subtraction multiplication numbers quiz game"><span class="emoji">🧮</span><span class="name">Math Games Playground</span></a>
-  <a class="tile" href="sites/memory-match/index.html" data-cat="math" data-tags="memory matching pairs cards brain game"><span class="emoji">🃏</span><span class="name">Memory Matching Game</span></a>
-  <a class="tile" href="sites/shapes-patterns/index.html" data-cat="math" data-tags="shapes geometry patterns triangles circles squares logic"><span class="emoji">🔷</span><span class="name">Shapes &amp; Patterns</span></a>
-  <a class="tile" href="sites/riddles/index.html" data-cat="math" data-tags="riddles puzzles brain teasers funny thinking game"><span class="emoji">🤔</span><span class="name">Riddles &amp; Puzzles</span></a>
-  <a class="tile" href="sites/measuring/index.html" data-cat="math" data-tags="measuring lengths weight time money numbers units"><span class="emoji">📏</span><span class="name">Measuring Basics</span></a>
+  <a class="tile" href="sites/math-games/index.html" data-slug="math-games" data-cat="math" data-tags="maths addition subtraction multiplication numbers quiz game"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧮</span><span class="name">Math Games Playground</span></a>
+  <a class="tile" href="sites/memory-match/index.html" data-slug="memory-match" data-cat="math" data-tags="memory matching pairs cards brain game"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🃏</span><span class="name">Memory Matching Game</span></a>
+  <a class="tile" href="sites/shapes-patterns/index.html" data-slug="shapes-patterns" data-cat="math" data-tags="shapes geometry patterns triangles circles squares logic"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🔷</span><span class="name">Shapes &amp; Patterns</span></a>
+  <a class="tile" href="sites/riddles/index.html" data-slug="riddles" data-cat="math" data-tags="riddles puzzles brain teasers funny thinking game"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤔</span><span class="name">Riddles &amp; Puzzles</span></a>
+  <a class="tile" href="sites/measuring/index.html" data-slug="measuring" data-cat="math" data-tags="measuring lengths weight time money numbers units"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">📏</span><span class="name">Measuring Basics</span></a>
+</div>
+
+<h2 class="section-label" data-catlabel="animals">🦁 Animals &amp; Nature</h2>
+<div class="tilegrid">
+  <a class="tile" href="sites/farm-animals/index.html" data-slug="farm-animals" data-cat="animals" data-tags="farm cow pig sheep chicken horse tractor barn"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🚜</span><span class="name">Farm Animals</span></a>
+  <a class="tile" href="sites/ocean-creatures/index.html" data-slug="ocean-creatures" data-cat="animals" data-tags="sea ocean whale dolphin shark fish turtle"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐋</span><span class="name">Ocean Creatures</span></a>
+  <a class="tile" href="sites/dinosaurs/index.html" data-slug="dinosaurs" data-cat="animals" data-tags="dino trex fossil jurassic stegosaurus triceratops"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🦖</span><span class="name">Dinosaurs</span></a>
+  <a class="tile" href="sites/bugs/index.html" data-slug="bugs" data-cat="animals" data-tags="insects bug beetle butterfly bee ant spider"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐞</span><span class="name">Bugs &amp; Insects</span></a>
+  <a class="tile" href="sites/birds/index.html" data-slug="birds" data-cat="animals" data-tags="birds eagle owl penguin falcon feathers flight"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🦅</span><span class="name">Amazing Birds</span></a>
+  <a class="tile" href="sites/pets/index.html" data-slug="pets" data-cat="animals" data-tags="pets dog cat hamster rabbit guinea pig care"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐶</span><span class="name">Pets &amp; How They Think</span></a>
+  <a class="tile" href="sites/endangered/index.html" data-slug="endangered" data-cat="animals" data-tags="endangered pandas tigers rhinos conservation save habitat"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐼</span><span class="name">Endangered Animals</span></a>
+  <a class="tile" href="sites/sea-monsters/index.html" data-slug="sea-monsters" data-cat="animals" data-tags="prehistoric sea monsters mosasaur plesiosaur pliosaur ancient ocean"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🦕</span><span class="name">Prehistoric Sea Monsters</span></a>
+</div>
+
+<h2 class="section-label" data-catlabel="fun">🎨 Fun, Facts &amp; Culture</h2>
+<div class="tilegrid">
+  <a class="tile" href="sites/transport/index.html" data-slug="transport" data-cat="fun" data-tags="transport machines trucks trains planes cars engines"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🚂</span><span class="name">Transport Machines</span></a>
+  <a class="tile" href="sites/australia/index.html" data-slug="australia" data-cat="fun" data-tags="australia outback kangaroos places maps"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🦘</span><span class="name">Australia &amp; the Outback</span></a>
+  <a class="tile" href="sites/art/index.html" data-slug="art" data-cat="fun" data-tags="art painting famous artists colours creativity"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🎨</span><span class="name">Art for Kids</span></a>
+  <a class="tile" href="sites/music/index.html" data-slug="music" data-cat="fun" data-tags="music instruments rhythm sounds notes"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🎵</span><span class="name">Music Basics</span></a>
+  <a class="tile" href="sites/legends/index.html" data-slug="legends" data-cat="fun" data-tags="mythical legends dragons unicorns stories myths"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🐉</span><span class="name">Mythical Creatures</span></a>
+  <a class="tile" href="sites/wordplay/index.html" data-slug="wordplay" data-cat="fun" data-tags="words rhymes puns language funny silly"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🗣️</span><span class="name">Silly Wordplay</span></a>
+  <a class="tile" href="sites/how-things-made/index.html" data-slug="how-things-made" data-cat="fun" data-tags="how things are made chocolate paper factories making"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🏭</span><span class="name">How Things Are Made</span></a>
+  <a class="tile" href="sites/time-calendars/index.html" data-slug="time-calendars" data-cat="fun" data-tags="time calendars days months history of clocks"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🕰️</span><span class="name">Time &amp; Calendars</span></a>
+  <a class="tile" href="sites/wild-random-facts/index.html" data-slug="wild-random-facts" data-cat="fun" data-tags="random facts trivia weird surprising mind blowing science history fun"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤯</span><span class="name">Wild &amp; Weird Facts</span></a>
 </div>
 
 <h2 class="section-label" data-catlabel="people">💛 People &amp; Feelings</h2>
 <div class="tilegrid">
-  <a class="tile" href="sites/jobs/index.html" data-cat="people" data-tags="jobs jobs helpers firefighters doctors teachers community"><span class="emoji">👩‍🚒</span><span class="name">Jobs &amp; Helpers</span></a>
-  <a class="tile" href="sites/kindness/index.html" data-cat="people" data-tags="kindness being kind friends sharing helping"><span class="emoji">💝</span><span class="name">Kindness Corner</span></a>
-  <a class="tile" href="sites/emotions/index.html" data-cat="people" data-tags="emotions feelings happy sad angry calm vocabulary"><span class="emoji">😊</span><span class="name">Feelings &amp; Emotions</span></a>
-  <a class="tile" href="sites/recycling/index.html" data-cat="people" data-tags="recycle planet earth nature helpers green environment"><span class="emoji">♻️</span><span class="name">Recycle &amp; Our Planet</span></a>
-  <a class="tile" href="sites/holidays/index.html" data-cat="people" data-tags="holidays festivals around world celebrations Christmas Diwali"><span class="emoji">🎊</span><span class="name">Holidays Around the World</span></a>
+  <a class="tile" href="sites/feelings/index.html" data-slug="feelings" data-cat="people" data-tags="feelings big emotions happy sad angry calm brave"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">💗</span><span class="name">Big Feelings</span></a>
+  <a class="tile" href="sites/empathy/index.html" data-slug="empathy" data-cat="people" data-tags="empathy kindness understanding others feelings care"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤝</span><span class="name">Empathy &amp; Understanding</span></a>
+  <a class="tile" href="sites/teamwork/index.html" data-slug="teamwork" data-cat="people" data-tags="teamwork cooperation friends together sharing helping"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🤝</span><span class="name">Teamwork &amp; Cooperation</span></a>
+  <a class="tile" href="sites/jobs/index.html" data-slug="jobs" data-cat="people" data-tags="jobs helpers firefighters doctors teachers community"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">👩‍🚒</span><span class="name">Jobs &amp; Helpers</span></a>
+  <a class="tile" href="sites/kindness/index.html" data-slug="kindness" data-cat="people" data-tags="kindness being kind friends sharing helping"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">💝</span><span class="name">Kindness Corner</span></a>
+  <a class="tile" href="sites/emotions/index.html" data-slug="emotions" data-cat="people" data-tags="emotions feelings happy sad angry calm vocabulary"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">😊</span><span class="name">Feelings &amp; Emotions</span></a>
+  <a class="tile" href="sites/recycling/index.html" data-slug="recycling" data-cat="people" data-tags="recycle planet earth nature helpers green environment"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">♻️</span><span class="name">Recycle &amp; Our Planet</span></a>
+  <a class="tile" href="sites/holidays/index.html" data-slug="holidays" data-cat="people" data-tags="holidays festivals around world celebrations christmas diwali"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🎊</span><span class="name">Holidays Around the World</span></a>
 </div>
 
-<h2 class="section-label" data-catlabel="fun">🎨 Fun &amp; Culture</h2>
-<div class="tilegrid">
-  <a class="tile" href="sites/art/index.html" data-cat="fun" data-tags="art painting famous artists colours creativity"><span class="emoji">🎨</span><span class="name">Art for Kids</span></a>
-  <a class="tile" href="sites/music/index.html" data-cat="fun" data-tags="music instruments rhythm sounds notes"><span class="emoji">🎵</span><span class="name">Music Basics</span></a>
-  <a class="tile" href="sites/legends/index.html" data-cat="fun" data-tags="mythical legends dragons unicorns stories myths"><span class="emoji">🐉</span><span class="name">Mythical Creatures</span></a>
-  <a class="tile" href="sites/wordplay/index.html" data-cat="fun" data-tags="words rhymes puns language funny silly"><span class="emoji">🗣️</span><span class="name">Silly Wordplay</span></a>
-  <a class="tile" href="sites/how-things-made/index.html" data-cat="fun" data-tags="how things are made chocolate paper factories making"><span class="emoji">🏭</span><span class="name">How Things Are Made</span></a>
-  <a class="tile" href="sites/transport/index.html" data-cat="fun" data-tags="transport machines trucks trains planes cars engines"><span class="emoji">🚂</span><span class="name">Transport Machines</span></a>
-  <a class="tile" href="sites/australia/index.html" data-cat="fun" data-tags="australia outback kangaroos places maps"><span class="emoji">🦘</span><span class="name">Australia &amp; the Outback</span></a>
-  <a class="tile" href="sites/time-calendars/index.html" data-cat="fun" data-tags="time calendars days months history of time clocks"><span class="emoji">🕰️</span><span class="name">Time &amp; Calendars</span></a>
+<!-- Periodic Table Modal -->
+<div class="modal" id="modal-periodic" role="dialog" aria-modal="true" aria-labelledby="periodic-title">
+  <div class="modal-panel modal-panel-xl">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="periodic-title">⚛️ Mini Periodic Table Explorer</h2>
+    <div class="periodic-controls">
+      <input id="periodic-search" type="search" placeholder="🔎 Filter elements (e.g. gold, gas, Fe, #6)..." aria-label="Filter elements">
+      <button class="mini-btn" type="button" id="periodic-quiz-btn">🎯 Mystery Element Quiz</button>
+    </div>
+    <div id="periodic-detail" class="periodic-detail">Click any element below to inspect its atomic number, family, and wild chemistry fact!</div>
+    <div id="periodic-grid" class="periodic-grid"></div>
+  </div>
 </div>
 
-<h2 class="section-label">🛠️ Fun Tools</h2>
-<div class="toolgrid">
-  <button class="toolbtn" id="tool-calc">🧮 Calculator</button>
-  <button class="toolbtn" id="tool-msg">💌 Message Box</button>
-  <button class="toolbtn" id="tool-draw">🎨 Draw Pad</button>
+<!-- Brick & Pixel Builder Modal -->
+<div class="modal" id="modal-blocks" role="dialog" aria-modal="true" aria-labelledby="blocks-title">
+  <div class="modal-panel modal-panel-xl">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="blocks-title">🧱 Brick &amp; Block Builder</h2>
+    <p class="modal-sub">Click or drag to place Minecraft &amp; LEGO-style blocks! Right-click (or use Eraser) to remove.</p>
+    <div class="block-palette" id="block-palette"></div>
+    <div class="block-actions">
+      <button class="mini-btn" type="button" id="blocks-grid-toggle">📐 Toggle Grid</button>
+      <button class="mini-btn" type="button" id="blocks-clear">🗑️ Clear Board</button>
+      <button class="mini-btn" type="button" id="blocks-save">💾 Save Blueprint PNG</button>
+    </div>
+    <div class="block-board-wrap">
+      <canvas id="blockcanvas" width="640" height="440"></canvas>
+    </div>
+  </div>
 </div>
 
-<div class="modal" id="modal-calc">
+<!-- Random Fact Machine Modal -->
+<div class="modal" id="modal-fact" role="dialog" aria-modal="true" aria-labelledby="fact-title">
   <div class="modal-panel">
-    <button class="modal-close" aria-label="Close">✖</button>
-    <h2>🧮 Calculator</h2>
-    <input class="calc-display" id="calc-display" value="0" readonly>
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="fact-title">🎲 Wild Fact Machine</h2>
+    <div class="fact-machine-box" id="fact-machine-box" aria-live="polite"></div>
+    <div class="game-controls" style="margin-top:14px">
+      <button class="surprise-btn" type="button" id="fact-next-btn">⚡ Hit Me With Another Fact!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Focus Timer Modal -->
+<div class="modal" id="modal-timer" role="dialog" aria-modal="true" aria-labelledby="timer-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="timer-title">⏱️ Quest Focus Timer</h2>
+    <input class="timer-quest" id="timer-quest" type="text" maxlength="50" placeholder="Current quest (e.g. Build LEGO spaceship, Read 10 min)..." aria-label="Current quest name">
+    <div class="game-controls" id="timer-presets">
+      <button class="game-pill" type="button" data-mins="5">5 min</button>
+      <button class="game-pill active" type="button" data-mins="10">10 min</button>
+      <button class="game-pill" type="button" data-mins="15">15 min</button>
+      <button class="game-pill" type="button" data-mins="25">25 min</button>
+    </div>
+    <div class="timer-readout" id="timer-readout">10:00</div>
+    <div class="progress-track" style="height:14px;margin:12px 0"><div class="progress-fill" id="timer-bar" style="width:100%"></div></div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="timer-start">▶️ Start Quest</button>
+      <button class="mini-btn" type="button" id="timer-reset">🔄 Reset</button>
+      <button class="mini-btn" type="button" id="timer-sound" aria-pressed="true">🔔 Chime: ON</button>
+    </div>
+    <p class="timer-status" id="timer-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- Calculator Modal -->
+<div class="modal" id="modal-calc" role="dialog" aria-modal="true" aria-labelledby="calc-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="calc-title">🧮 Calculator</h2>
+    <input class="calc-display" id="calc-display" value="0" readonly aria-label="Calculator display">
     <div class="calc-grid" id="calc-grid"></div>
   </div>
 </div>
 
-<div class="modal" id="modal-msg">
+<!-- Message Box Modal -->
+<div class="modal" id="modal-msg" role="dialog" aria-modal="true" aria-labelledby="msg-title">
   <div class="modal-panel">
-    <button class="modal-close" aria-label="Close">✖</button>
-    <h2>💌 HodderNet Message Box</h2>
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="msg-title">💌 HodderNet Message Box</h2>
     <form class="msgform" id="msgform">
-      <input id="msg-name" type="text" maxlength="30" placeholder="Your first name (optional)" required>
+      <input id="msg-name" type="text" maxlength="30" placeholder="Your first name (optional)">
       <textarea id="msg-text" maxlength="300" rows="3" placeholder="Say something nice or tell us what to add next!" required></textarea>
       <button type="submit">📨 Leave a Message</button>
     </form>
@@ -118,17 +228,19 @@
   </div>
 </div>
 
-<div class="modal" id="modal-draw">
-  <div class="modal-panel">
-    <button class="modal-close" aria-label="Close">✖</button>
-    <h2>🎨 Draw Pad</h2>
+<!-- Draw Pad Modal -->
+<div class="modal" id="modal-draw" role="dialog" aria-modal="true" aria-labelledby="draw-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="draw-title">🎨 Draw Pad</h2>
     <div class="drawtools" id="drawtools"></div>
-    <canvas id="drawcanvas" width="560" height="380"></canvas>
+    <canvas id="drawcanvas" width="600" height="400"></canvas>
   </div>
 </div>
 
 <footer class="portal-footer">Made with ❤️ for curious kids · HodderNet works 100% offline — no internet needed!</footer>
 
+<script src="assets/sites-index.js"></script>
 <script src="assets/portal.js"></script>
 </body>
 </html>

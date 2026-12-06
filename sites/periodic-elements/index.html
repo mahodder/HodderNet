@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extreme Elements — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="periodic-elements">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>⚛️ Extreme Elements</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>⚛️ Meet the wildest elements on the Periodic Table!</h2>
+    <div class="factgrid">
+      <div class="fact">💧 Gallium (Ga, #31) is a solid shiny metal on your desk — until you hold it in your hand! It melts at 29.8°C, turning into a silvery puddle from your body heat.</div>
+      <div class="fact">🌈 Bismuth (Bi, #83) is a heavy metal that grows jaw-dropping rainbow &#x27;hopper crystals&#x27; shaped like tiny Mayan pyramids when melted and cooled slowly!</div>
+      <div class="fact">🔥 Tungsten (W, #74) has the highest melting point of any pure metal: 3,422°C — hotter than lava! Its symbol &#x27;W&#x27; comes from its old name, Wolfram.</div>
+      <div class="fact">🎈 Liquid Helium (He, #2) cooled near absolute zero (-271°C) turns into a &#x27;superfluid&#x27; with zero friction — it literally climbs up and out of glass cups on its own!</div>
+      <div class="fact">✏️ Carbon (C, #6) is a shape-shifter: depending on how its atoms connect, the exact same element forms soft grey pencil graphite, ultra-hard sparkling diamonds, OR football-shaped buckyballs!</div>
+      <div class="fact">💥 Alkali metals like Sodium (Na), Potassium (K), and Caesium (Cs) are so soft you can slice them with a butter knife — and they fizz or explode on contact with water!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why are some element symbols totally different from their English names?</summary><p>Many come from Latin! Gold is Au (aurum), Silver is Ag (argentum), Iron is Fe (ferrum), Sodium is Na (natrium), and Lead is Pb (plumbum — where &#x27;plumber&#x27; comes from!).</p></details>
+    <details class="reveal"><summary>Who invented the Periodic Table?</summary><p>Russian chemist Dmitri Mendeleev in 1869! He even left blank spaces for undiscovered elements and accurately predicted their properties before anyone found them!</p></details>
+    <details class="reveal"><summary>Which two elements are liquid at room temperature?</summary><p>Only Mercury (Hg, a shiny heavy metal) and Bromine (Br, a smelly reddish-brown nonmetal) are liquids at normal room temperature!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Island of Stability</summary><p>Scientists have created synthetic elements all the way up to #118 (Oganesson), though most decay in milliseconds. Nuclear physicists predict an &#x27;Island of Stability&#x27; around elements 120–126 where superheavy atoms might last much longer!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Check the Portal Tool!</summary><p>Head back to the HodderNet Home page and click &#x27;⚛️ Periodic Table&#x27; under Fun Tools to click and explore 45 elements interactively!</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Which shiny metal melts right in the palm of your hand?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Gallium</button>
+          <button class="quiz-opt" type="button">Tungsten</button>
+          <button class="quiz-opt" type="button">Iron</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Why is Gold&#x27;s chemical symbol &#x27;Au&#x27;?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>From the Latin word &#x27;aurum&#x27;</button>
+          <button class="quiz-opt" type="button">Because it was found in Australia</button>
+          <button class="quiz-opt" type="button">From the word &#x27;autumn&#x27;</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Which element grows rainbow staircase-shaped crystals?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Bismuth</button>
+          <button class="quiz-opt" type="button">Helium</button>
+          <button class="quiz-opt" type="button">Carbon</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Which pure metal has the highest melting point (3,422°C)?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Tungsten</button>
+          <button class="quiz-opt" type="button">Gallium</button>
+          <button class="quiz-opt" type="button">Sodium</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../chemistry-lab/index.html">⬅️ 🧪 Chemistry &amp; Atoms</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../black-holes-quantum/index.html">🕳️ Black Holes &amp; Quantum ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

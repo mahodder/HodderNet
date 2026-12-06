@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silly Wordplay — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="wordplay">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🗣️ Silly Wordplay</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>✨ Words are playful — and puns are serious fun</h2>
+    <div class="factgrid">
+      <div class="fact">🤣 The longest known English pun is over 200 words long — it&#x27;s a riddle about a riddle, and it goes on and on and on!</div>
+      <div class="fact">🔤 A &#x27;palindrome&#x27; reads the same backwards — like &#x27;racecar&#x27; and &#x27;level&#x27;. People have even written whole palindrome poems thousands of words long!</div>
+      <div class="fact">🗣️ English has over 170,000 words — and about 10 new ones are added every day. You&#x27;re speaking a living, breathing language!</div>
+      <div class="fact">🎭 A &#x27;portmanteau&#x27; is when two words smash together — like &#x27;smog&#x27; (smoke + fog) or &#x27;brunch&#x27; (breakfast + lunch).</div>
+      <div class="fact">😂 The Oxford Dictionary says the most punny English word is &#x27;pun&#x27; itself — because a pun is a word that plays on words!</div>
+      <div class="fact">🐝 The word &#x27;wordplay&#x27; was first used in print in the 1500s — people have been making up silly puns for 500 years.</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What&#x27;s the difference between a pun and a joke?</summary><p>A pun plays with words — a joke plays with situations. A good pun makes you groan AND smile at the same time.</p></details>
+    <details class="reveal"><summary>Why do people love dad jokes?</summary><p>Because they&#x27;re the most predictable kind of humour — and that&#x27;s exactly why they&#x27;re so good. You know the punchline is coming, and you laugh anyway!</p></details>
+    <details class="reveal"><summary>Can you invent your own word?</summary><p>Yes! Linguists call it a &#x27;neologism&#x27;. In fact, &#x27;podcast&#x27;, &#x27;blog&#x27; and &#x27;meme&#x27; all started as someone&#x27;s silly invention.</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What is a palindrome?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A word that reads the same backwards</button>
+          <button class="quiz-opt" type="button">A type of poem</button>
+          <button class="quiz-opt" type="button">A silly name</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">What is a portmanteau?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Two words smashed into one</button>
+          <button class="quiz-opt" type="button">A type of pun</button>
+          <button class="quiz-opt" type="button">A long word</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">How many new words are added to English every day?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>About 10</button>
+          <button class="quiz-opt" type="button">About 100</button>
+          <button class="quiz-opt" type="button">About 1,000</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../legends/index.html">⬅️ 🐉 Mythical Creatures</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../how-things-made/index.html">🏭 How Things Are Made ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

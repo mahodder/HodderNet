@@ -4,70 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math Games Playground — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="math-games">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🧮 Math Games Playground</h1>
 </header>
 <main class="container">
   <section class="card">
     <h2>✨ Numbers are fun — play and practise!</h2>
     <div class="factgrid">
-      <div class="fact">➕ The '+' sign was first used in 1489 — before that, people wrote 'et' (Latin for 'and')!</div>
+      <div class="fact">➕ The &#x27;+&#x27; sign was first used in 1489 — before that, people wrote &#x27;et&#x27; (Latin for &#x27;and&#x27;)!</div>
       <div class="fact">🔢 The number zero travelled to Europe from India about 1,000 years ago and changed maths forever.</div>
       <div class="fact">🎲 Dice were invented about 3,000 years ago, and loading dice with uneven sides was already a thing back then.</div>
       <div class="fact">🧮 An abacus can be FASTER than a calculator for simple addition — experts have raced them and the abacus sometimes wins!</div>
-      <div class="fact">🔍 A 'perfect number' is one where adding up all its divisors gives the number itself — 6 is the first one (1+2+3=6).</div>
+      <div class="fact">🔍 A &#x27;perfect number&#x27; is one where adding up all its divisors gives the number itself — 6 is the first one (1+2+3=6).</div>
       <div class="fact">🎯 Roman numerals had no zero — try counting to 10 in Roman without one!</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What is the maths of a smile?</summary><p>Fibonacci! The spiral patterns in seashells, pinecones and sunflowers follow a number sequence where each number is the sum of the two before it.</p></details>
     <details class="reveal"><summary>Why is 6 interesting?</summary><p>6 is a &#x27;perfect number&#x27; because its divisors 1, 2 and 3 add up to 6. Mathematicians have loved this ever since ancient Greece.</p></details>
     <details class="reveal"><summary>How did people count without numbers?</summary><p>On their fingers, with tally sticks, with knots in string, and with pebbles — counting starts with the body!</p></details>
   </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-
-    <div class="quiz-score" data-score></div>
-  </section>
-<section class="card">
-    <h2>🎮 Addition Machine</h2>
-    <p style="margin-bottom:12px">Tap the right answer — the machine gives you endless maths sums!</p>
-    <p id="sumq" style="font-size:2rem;font-weight:bold;text-align:center;margin:18px 0"></p>
+    <h2>🎮 Math Challenge Machine</h2>
+    <p style="margin-bottom:12px">Pick a mode and tap the right answer — get 5 in a row to earn a ⭐ star!</p>
+    <div class="game-controls" id="math-modes">
+      <button class="game-pill active" data-mode="add">➕ Add</button>
+      <button class="game-pill" data-mode="sub">➖ Subtract</button>
+      <button class="game-pill" data-mode="mul">✖️ Multiply</button>
+      <button class="game-pill" data-mode="mix">🎲 Mix</button>
+      <button class="game-pill" id="math-diff" data-diff="easy">🌱 Easy</button>
+    </div>
+    <p id="sumq" class="game-prompt"></p>
     <div class="quiz-opts" id="sumopts" style="justify-content:center"></div>
-    <div class="quiz-score" data-score id="sumscore"></div>
+    <div class="quiz-score" id="sumscore">Ready? Tap an answer!</div>
   </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../medieval-inventions/index.html">⬅️ ⚙️ History&#x27;s Wild Inventions</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../memory-match/index.html">🃏 Memory Matching Game ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 <script>
 (function(){
   var q=document.getElementById("sumq"),opts=document.getElementById("sumopts"),score=document.getElementById("sumscore");
-  var correct=0,wrong=0;
+  var modeBar=document.getElementById("math-modes"),diffBtn=document.getElementById("math-diff");
+  var mode="add",diff="easy",correct=0,streak=0,bestStreak=0,busy=false;
+  function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+  function pickOp(){
+    if(mode!=="mix")return mode;
+    var list=["add","sub","mul"];
+    return list[rand(0,2)];
+  }
   function next(){
-    var a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;
-    q.textContent=a+" + "+b+" = ?";
+    busy=false;
+    var op=pickOp(),a,b,ans,sym;
+    var big=diff==="medium";
+    if(op==="add"){a=rand(1,big?40:15);b=rand(1,big?40:15);ans=a+b;sym="+";}
+    else if(op==="sub"){a=rand(2,big?50:20);b=rand(1,a);ans=a-b;sym="−";}
+    else{a=rand(1,big?12:6);b=rand(1,big?10:6);ans=a*b;sym="×";}
+    q.textContent=a+" "+sym+" "+b+" = ?";
     opts.innerHTML="";
-    var ans=a+b,seen=[ans];
-    while(seen.length<3){var d=ans+Math.floor(Math.random()*11)-5;if(d>=0&&seen.indexOf(d)===-1)seen.push(d);}
+    var seen=[ans],guard=0;
+    while(seen.length<4&&guard<60){
+      guard++;
+      var spread=op==="mul"?Math.max(4,a):6;
+      var d=ans+rand(-spread,spread);
+      if(d>=0&&seen.indexOf(d)===-1)seen.push(d);
+    }
     seen.sort(function(){return Math.random()-0.5;});
     seen.forEach(function(v){
       var b2=document.createElement("button");
-      b2.className="quiz-opt"+(v===ans?" data-correct":"");
+      b2.className="quiz-opt";
+      b2.type="button";
       b2.textContent=v;
       b2.addEventListener("click",function(){
+        if(busy)return;
+        busy=true;
         var btns=opts.querySelectorAll(".quiz-opt");
-        btns.forEach(function(x){x.disabled=true;x.style.opacity=.6;});
-        b2.style.opacity=1;
-        if(v===ans){correct++;score.textContent="⭐ Correct! "+correct+" right";next();}
-        else{wrong++;score.textContent="😅 It was "+ans+" — you've got the next one! ("+correct+" right)";next();}
+        btns.forEach(function(x){
+          x.disabled=true;
+          if(Number(x.textContent)===ans)x.classList.add("correct");
+        });
+        if(v===ans){
+          correct++;streak++;
+          if(streak>bestStreak)bestStreak=streak;
+          var extra="";
+          if(streak===5&&window.HodderNet&&window.HodderNet.markStar){
+            window.HodderNet.markStar("math-games");
+            extra=" 🌟 Star earned!";
+          }
+          score.textContent="⭐ Correct! "+correct+" right · Streak: "+streak+extra;
+        }else{
+          b2.classList.add("wrong");
+          streak=0;
+          score.textContent="😅 It was "+ans+" — try the next one! ("+correct+" right)";
+        }
+        setTimeout(next,700);
       });
       opts.appendChild(b2);
     });
   }
+  modeBar.addEventListener("click",function(e){
+    var btn=e.target.closest(".game-pill");
+    if(!btn)return;
+    if(btn===diffBtn){
+      diff=diff==="easy"?"medium":"easy";
+      diffBtn.textContent=diff==="easy"?"🌱 Easy":"🚀 Medium";
+      next();
+      return;
+    }
+    if(!btn.dataset.mode)return;
+    mode=btn.dataset.mode;
+    modeBar.querySelectorAll("[data-mode]").forEach(function(x){x.classList.remove("active");});
+    btn.classList.add("active");
+    next();
+  });
   next();
 })();
 </script>

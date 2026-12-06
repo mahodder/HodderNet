@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art for Kids — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="art">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🎨 Fun, Facts &amp; Culture</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🎨 Art for Kids</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>✨ Everyone&#x27;s an artist — even you</h2>
+    <div class="factgrid">
+      <div class="fact">🖌️ Van Gogh only sold ONE painting while he was alive — now his paintings sell for millions!</div>
+      <div class="fact">🎨 Blue has been the hardest colour to make — before the 1800s, blue paint was rare and expensive.</div>
+      <div class="fact">🖼️ The Sistine Chapel ceiling took 4 years to paint — Michelangelo stood on scaffolding and craned his neck for every single day.</div>
+      <div class="fact">✋ Your handprint is unique — nobody in the world has ever made the exact same handprint you would make.</div>
+      <div class="fact">🌈 Picasso could draw like a master by age 9 — but he spent the rest of his life trying to draw like a child.</div>
+      <div class="fact">🏛️ The earliest cave paintings are over 40,000 years old — made with charcoal, ochre and spit!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is abstract art?</summary><p>Art that doesn&#x27;t try to look exactly like real life — it uses shapes and colours to express feelings. Does it make you feel something? Then it&#x27;s working!</p></details>
+    <details class="reveal"><summary>Why did Michelangelo paint the ceiling upside down?</summary><p>Actually, he stood and bent his neck back — he painted looking UP at the ceiling. His neck still hurts from the memory of it!</p></details>
+    <details class="reveal"><summary>Is art supposed to be &#x27;good&#x27;?</summary><p>Art is supposed to be honest. The best art isn&#x27;t the most perfect — it&#x27;s the most brave. So grab a pencil and make something only you could make.</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">How many paintings did Van Gogh sell in his lifetime?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>One</button>
+          <button class="quiz-opt" type="button">Ten</button>
+          <button class="quiz-opt" type="button">A hundred</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">What is abstract art?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Art that expresses feelings with shapes and colours</button>
+          <button class="quiz-opt" type="button">A type of painting</button>
+          <button class="quiz-opt" type="button">A famous artist</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">How old are the earliest cave paintings?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Over 40,000 years</button>
+          <button class="quiz-opt" type="button">1,000 years</button>
+          <button class="quiz-opt" type="button">100 years</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../australia/index.html">⬅️ 🦘 Australia &amp; the Outback</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../music/index.html">🎵 Music Basics ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Early Explorers — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="explorers">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🧭 Early Explorers</h1>
 </header>
 <main class="container">
@@ -19,52 +28,59 @@
       <div class="fact">🧭 An astrolabe helped sailors measure the angle of the sun and stars to figure out where they were.</div>
       <div class="fact">🗺️ Explorers often hired the best mapmakers — a good map was worth a fortune and sometimes kept secret for decades.</div>
       <div class="fact">🍋 Sailors carried sauerkraut and citrus to fight scurvy — a disease from lacking vitamin C on long voyages.</div>
-      <div class="fact">⚓ Magellan's expedition was the first to sail all the way around the world, though Magellan himself didn't finish the journey.</div>
+      <div class="fact">⚓ Magellan&#x27;s expedition was the first to sail all the way around the world, though Magellan himself didn&#x27;t finish the journey.</div>
       <div class="fact">🏔️ When explorers returned with tales of new lands, kings and queens would often fund the next voyage straight away.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>What was a ship&#x27;s log?</summary><p>A daily record written by the ship&#x27;s officers: weather, distances, and anything unusual — like sea monsters (which were often just giant squid!).</p></details>
     <details class="reveal"><summary>Why were ships packed with salt meat?</summary><p>Fresh food rotted quickly, so sailors lived on salted beef, hard biscuits called ship&#x27;s biscuit, and beer — which was safer than water!</p></details>
     <details class="reveal"><summary>How did sailors know which way was south?</summary><p>In the northern hemisphere, the night sky&#x27;s North Star stays still while everything else moves — it was a natural compass.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What helped sailors find their position?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">The astrolabe</button>
-        <button class="quiz-opt">A GPS</button>
-        <button class="quiz-opt">A map of the sea floor</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What helped sailors find their position?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>The astrolabe</button>
+          <button class="quiz-opt" type="button">A GPS</button>
+          <button class="quiz-opt" type="button">A map of the sea floor</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What disease did citrus fruit protect against?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Scurvy</button>
-        <button class="quiz-opt">Coldaches</button>
-        <button class="quiz-opt">Sea sickness</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What disease did citrus fruit protect against?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Scurvy</button>
+          <button class="quiz-opt" type="button">Colds</button>
+          <button class="quiz-opt" type="button">Sea sickness</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">Who led the first voyage around the world?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">Magellan&#x27;s expedition</button>
-        <button class="quiz-opt">Cook</button>
-        <button class="quiz-opt">The Vikings</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Who led the first voyage around the world?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Magellan&#x27;s expedition</button>
+          <button class="quiz-opt" type="button">Cook</button>
+          <button class="quiz-opt" type="button">The Vikings</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../inventors/index.html">⬅️ 💡 Famous Inventors</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../ancient-greece/index.html">🏺 Ancient Greece &amp; Thinkers ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

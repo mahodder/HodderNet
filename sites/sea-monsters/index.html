@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prehistoric Sea Monsters — HodderNet</title>
-<link rel="stylesheet" href="../assets/kidnet.css">
+<link rel="stylesheet" href="../../assets/kidnet.css">
 </head>
-<body>
+<body data-slug="sea-monsters">
 <header class="site-header">
-  <a class="back-home" href="../index.html">🏠 HodderNet Home</a>
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
   <h1>🦕 Prehistoric Sea Monsters</h1>
 </header>
 <main class="container">
@@ -19,52 +28,59 @@
       <div class="fact">🐚 Ammonites were spiral-shelled animals related to modern squid, swimming the seas for 300 million years.</div>
       <div class="fact">🦈 Megalodon was a giant shark with teeth as big as your hand.</div>
       <div class="fact">🌊 Plesiosaurs had long necks and four flippers — like the Loch Ness Monster in real life!</div>
-      <div class="fact">💎 These sea reptiles' fossils are now found on mountainsides, left behind by ancient shallow seas.</div>
+      <div class="fact">💎 These sea reptiles&#x27; fossils are now found on mountainsides, left behind by ancient shallow seas.</div>
       <div class="fact">🫧 Mosasaurs breathed air like dolphins and had to surface to breathe.</div>
     </div>
   </section>
   <section class="card">
-    <h2>🤔 Click to reveal a fun fact!</h2>
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
     <details class="reveal"><summary>Was the Loch Ness Monster real?</summary><p>Probably a seal! But the famous 1933 photo showed something long and humped — scientists still debate it.</p></details>
-    <details class="reveal"><summary>What did mosasaurs eat?</summary><p>Almost anything! Fossil fossils show them munching fish, smaller reptiles and even other mosasaurs.</p></details>
+    <details class="reveal"><summary>What did mosasaurs eat?</summary><p>Almost anything! Fossils show them munching fish, smaller reptiles and even other mosasaurs.</p></details>
     <details class="reveal"><summary>What happened to the sea monsters?</summary><p>About 66 million years ago, the same asteroid disaster that ended the dinosaurs wiped out the big sea reptiles too.</p></details>
   </section>
   <section class="card">
     <h2>🎮 Quiz time!</h2>
-  <section class="card">
-    <h2>Quiz time!</h2>
-<div data-quiz>
-      <div class="quiz-item">
-        <p class="quiz-q">What kind of animal was a mosasaur?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">A giant sea lizard</button>
-        <button class="quiz-opt">A whale</button>
-        <button class="quiz-opt">A shark</button>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">What kind of animal was a mosasaur?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>A giant sea lizard</button>
+          <button class="quiz-opt" type="button">A whale</button>
+          <button class="quiz-opt" type="button">A shark</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">How big were megalodon&#x27;s teeth?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">About the size of your hand</button>
-        <button class="quiz-opt">Tiny</button>
-        <button class="quiz-opt">Bigger than a car</button>
+        <div class="quiz-item">
+          <p class="quiz-q">How big were megalodon&#x27;s teeth?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>About the size of your hand</button>
+          <button class="quiz-opt" type="button">Tiny</button>
+          <button class="quiz-opt" type="button">Bigger than a car</button>
+          </div>
         </div>
-      </div>
-      <div class="quiz-item">
-        <p class="quiz-q">What do plesiosaur fossils remind people of?</p>
-        <div class="quiz-opts">
-        <button class="quiz-opt data-correct">The Loch Ness Monster</button>
-        <button class="quiz-opt">Dragons</button>
-        <button class="quiz-opt">Cats</button>
+        <div class="quiz-item">
+          <p class="quiz-q">What do plesiosaur fossils remind people of?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>The Loch Ness Monster</button>
+          <button class="quiz-opt" type="button">Dragons</button>
+          <button class="quiz-opt" type="button">Cats</button>
+          </div>
         </div>
-      </div>
-</div>
-    <div class="quiz-score" data-score></div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
   </section>
-    <div class="quiz-score" data-score></div>
-  </section>
-
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../endangered/index.html">⬅️ 🐼 Endangered Animals</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../transport/index.html">🚂 Transport Machines ➡️</a>
+  </nav>
 </main>
-<script src="../assets/kidnet.js"></script>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
 </body>
 </html>

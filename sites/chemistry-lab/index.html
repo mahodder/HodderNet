@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry &amp; Atoms — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="chemistry-lab">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🧪 Chemistry &amp; Atoms</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>🧪 Mix atoms, build molecules, unlock matter!</h2>
+    <div class="factgrid">
+      <div class="fact">⚛️ Everything you can touch — your desk, air, stars, and YOU — is made of tiny atoms. A single drop of water holds more than a sextillion (1,000,000,000,000,000,000,000) water molecules!</div>
+      <div class="fact">🎈 Atoms are over 99.9999999% empty space! If an atom&#x27;s nucleus were the size of a marble in the middle of a football stadium, its electrons would be specks zipping around the outer seats.</div>
+      <div class="fact">🧂 Pure sodium metal explodes in water and chlorine is a toxic yellow gas — yet chemically bonded together (NaCl), they make ordinary table salt you sprinkle on chips!</div>
+      <div class="fact">🔥 Exothermic reactions release heat (like a campfire or hand warmers), while endothermic reactions absorb heat and feel cold (like instant ice packs!).</div>
+      <div class="fact">🍋 Acids (like lemon juice and vinegar) have a pH below 7 and taste sour; bases (like baking soda and soap) have a pH above 7 and feel slippery. Mixing them makes fizzy CO₂ gas!</div>
+      <div class="fact">🌟 Every heavy element on Earth — including the iron in your blood and gold in jewellery — was forged inside ancient exploding stars (supernovas) and colliding neutron stars!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What decides which element an atom is?</summary><p>Its number of protons (the atomic number)! Every atom with 1 proton is Hydrogen, 6 protons is Carbon, and 79 protons is Gold.</p></details>
+    <details class="reveal"><summary>Why does ice float on liquid water?</summary><p>When water freezes, its H₂O molecules lock into a hexagonal crystal lattice with extra space between them — making solid ice about 9% less dense than liquid water!</p></details>
+    <details class="reveal"><summary>What is a noble gas?</summary><p>Elements in the far-right column of the Periodic Table (like Helium and Neon). Their outer electron shells are completely full, so they almost never react with other elements!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Covalent vs. Ionic Bonds</summary><p>Atoms bond to fill their outer electron shells. In ionic bonds (like NaCl salt), one atom transfers an electron to another so opposite charges attract. In covalent bonds (like H₂O water), atoms share electrons!</p></details>
+    <details class="reveal deep-reveal"><summary>🧠 Conservation of Mass</summary><p>In any chemical reaction, atoms are never created or destroyed — they just rearrange into new partners, like taking apart a LEGO model and rebuilding the exact same bricks into something new!</p></details>
+  </section>
+  <section class="card">
+    <h2>🧪 Molecule Maker Lab</h2>
+    <p style="margin-bottom:12px">Click atoms to add them to the beaker, then hit <strong>⚗️ React!</strong> Discover 5 real molecules to earn a ⭐ star!</p>
+    <div class="game-controls" id="chem-atoms">
+      <button class="game-pill" type="button" data-el="H">H (Hydrogen)</button>
+      <button class="game-pill" type="button" data-el="O">O (Oxygen)</button>
+      <button class="game-pill" type="button" data-el="C">C (Carbon)</button>
+      <button class="game-pill" type="button" data-el="Na">Na (Sodium)</button>
+      <button class="game-pill" type="button" data-el="Cl">Cl (Chlorine)</button>
+      <button class="game-pill" type="button" data-el="N">N (Nitrogen)</button>
+      <button class="game-pill" type="button" data-el="Fe">Fe (Iron)</button>
+    </div>
+    <div class="chem-beaker" id="chem-beaker">Beaker is empty — tap atoms above!</div>
+    <div class="game-controls">
+      <button class="mini-btn" type="button" id="chem-react">⚗️ React!</button>
+      <button class="mini-btn" type="button" id="chem-clear">🧹 Clear Beaker</button>
+    </div>
+    <div class="quiz-score" id="chem-result" aria-live="polite">Discovered: 0 / 8 molecules</div>
+    <div class="chem-log" id="chem-log"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../five-senses/index.html">⬅️ 👁️ The Five Senses</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../periodic-elements/index.html">⚛️ Extreme Elements ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var recipes={
+    "H2O":{name:"Water (H₂O)",desc:"Essential for all life on Earth — and ice floats!"},
+    "CO2":{name:"Carbon Dioxide (CO₂)",desc:"The fizzy gas in soda bubbles and what plants breathe in!"},
+    "ClNa":{name:"Table Salt (NaCl)",desc:"Explosive metal + toxic gas = tasty crunchy salt crystals!"},
+    "CH4":{name:"Methane (CH₄)",desc:"Natural gas — also found in huge lakes on Saturn's moon Titan!"},
+    "H2O2":{name:"Hydrogen Peroxide (H₂O₂)",desc:"Used to clean scrapes and make giant 'elephant toothpaste' foam!"},
+    "H3N":{name:"Ammonia (NH₃)",desc:"A sharp-smelling molecule found in clouds on Jupiter!"},
+    "O2":{name:"Oxygen Gas (O₂)",desc:"Makes up 21% of Earth's air — what your lungs breathe right now!"},
+    "Fe2O3":{name:"Iron Oxide / Rust (Fe₂O₃)",desc:"Reddish rust — the exact chemical that makes planet Mars look red!"}
+  };
+  var beaker=[];
+  var found={};
+  var beakerEl=document.getElementById("chem-beaker");
+  var resEl=document.getElementById("chem-result");
+  var logEl=document.getElementById("chem-log");
+
+  function formulaKey(list){
+    var counts={};
+    list.forEach(function(el){counts[el]=(counts[el]||0)+1;});
+    return Object.keys(counts).sort().map(function(k){return k+(counts[k]>1?counts[k]:"");}).join("");
+  }
+  function renderBeaker(){
+    beakerEl.textContent=beaker.length ? "In beaker: "+beaker.join(" + ") : "Beaker is empty — tap atoms above!";
+  }
+  function renderLog(){
+    var keys=Object.keys(found);
+    logEl.innerHTML=keys.map(function(k){
+      return '<div class="fact">✅ <strong>'+found[k].name+'</strong> — '+found[k].desc+'</div>';
+    }).join("");
+  }
+  document.getElementById("chem-atoms").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-el]");
+    if(!btn||beaker.length>=7)return;
+    beaker.push(btn.dataset.el);
+    renderBeaker();
+  });
+  document.getElementById("chem-clear").addEventListener("click",function(){
+    beaker=[];
+    renderBeaker();
+  });
+  document.getElementById("chem-react").addEventListener("click",function(){
+    if(!beaker.length){resEl.textContent="Add some atoms first! Hint: try H + H + O";return;}
+    var key=formulaKey(beaker);
+    var hit=recipes[key];
+    if(hit){
+      var isNew=!found[key];
+      found[key]=hit;
+      var count=Object.keys(found).length;
+      resEl.textContent=(isNew?"🎉 NEW MOLECULE: ":"✨ Made again: ")+hit.name+" ("+count+" / 8 discovered)";
+      renderLog();
+      if(count===5&&isNew&&window.HodderNet){
+        window.HodderNet.markStar("chemistry-lab");
+        window.HodderNet.celebrate();
+        resEl.textContent+=" 🌟 Star earned!";
+      }
+      beaker=[];
+      renderBeaker();
+    }else{
+      resEl.textContent="💨 Poof! No stable match yet. Hints: H+H+O, Na+Cl, C+O+O, C+H+H+H+H, O+O, Fe+Fe+O+O+O";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -199,10 +199,57 @@
       banner.innerHTML =
         '<div class="progress-top">' +
           '<span>' + rank + ' · Explored ' + visited + ' / ' + total + ' · ⭐ ' + stars + ' stars</span>' +
-          '<button type="button" class="progress-reset" id="progress-reset">Reset</button>' +
+          '<span style="display:inline-flex;gap:8px;align-items:center">' +
+            '<button type="button" class="progress-reset" id="progress-export" title="Download backup JSON">💾 Export</button>' +
+            '<button type="button" class="progress-reset" id="progress-import" title="Restore backup JSON">📂 Import</button>' +
+            '<button type="button" class="progress-reset" id="progress-reset">Reset</button>' +
+          '</span>' +
         '</div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
         '<div class="trophy-shelf">' + shelf + '</div>';
+      var exportBtn = document.getElementById("progress-export");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", function () {
+          var dump = {};
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf("hoddernet-") === 0) dump[k] = localStorage.getItem(k);
+            }
+          } catch (e) { /* ignore */ }
+          var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "hoddernet-save.json";
+          a.click();
+        });
+      }
+      var importBtn = document.getElementById("progress-import");
+      if (importBtn) {
+        importBtn.addEventListener("click", function () {
+          var inp = document.createElement("input");
+          inp.type = "file";
+          inp.accept = "application/json,.json";
+          inp.addEventListener("change", function () {
+            var file = inp.files && inp.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(reader.result || "{}"));
+                Object.keys(parsed).forEach(function (k) {
+                  if (k.indexOf("hoddernet-") === 0) localStorage.setItem(k, parsed[k]);
+                });
+                window.location.reload();
+              } catch (err) {
+                window.alert("Could not read that save file — make sure it's a valid hoddernet-save.json!");
+              }
+            };
+            reader.readAsText(file);
+          });
+          inp.click();
+        });
+      }
       var resetBtn = document.getElementById("progress-reset");
       if (resetBtn) {
         resetBtn.addEventListener("click", function () {
@@ -269,6 +316,7 @@
     ["tool-periodic", "modal-periodic"],
     ["tool-blocks", "modal-blocks"],
     ["tool-fact", "modal-fact"],
+    ["tool-trivia", "modal-trivia"],
     ["tool-morse", "modal-morse"],
     ["tool-timer", "modal-timer"],
     ["tool-calc", "modal-calc"],
@@ -427,9 +475,21 @@
     var current = blocks[0];
     var painting = false;
     var erasing = false;
+    var undoStack = [];
+    var skies = [
+      { label: "☀️ Sky: Day", bg: "#dff4ff" },
+      { label: "🌌 Sky: Night", bg: "#1e1b4b" },
+      { label: "🔥 Sky: Nether", bg: "#450a0a" }
+    ];
+    var skyIdx = 0;
+
+    function snapshotBoard() {
+      undoStack.push(board.map(function (row) { return row.slice(); }));
+      if (undoStack.length > 20) undoStack.shift();
+    }
 
     function drawBoard() {
-      ctx.fillStyle = "#dff4ff";
+      ctx.fillStyle = skies[skyIdx].bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       for (var r = 0; r < ROWS; r++) {
         for (var c = 0; c < COLS; c++) {
@@ -505,18 +565,64 @@
 
     canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     canvas.addEventListener("mousedown", function (e) {
+      snapshotBoard();
       painting = true;
       erasing = e.button === 2;
       paintAt(e, erasing);
     });
     canvas.addEventListener("mousemove", function (e) { if (painting) paintAt(e, erasing); });
     window.addEventListener("mouseup", function () { painting = false; erasing = false; });
-    canvas.addEventListener("touchstart", function (e) { painting = true; paintAt(e, false); if (e.cancelable) e.preventDefault(); }, { passive: false });
+    canvas.addEventListener("touchstart", function (e) { snapshotBoard(); painting = true; paintAt(e, false); if (e.cancelable) e.preventDefault(); }, { passive: false });
     canvas.addEventListener("touchmove", function (e) { if (painting) paintAt(e, false); if (e.cancelable) e.preventDefault(); }, { passive: false });
     canvas.addEventListener("touchend", function () { painting = false; });
 
+    var undoBtnB = document.getElementById("blocks-undo");
+    if (undoBtnB) {
+      undoBtnB.addEventListener("click", function () {
+        if (!undoStack.length) return;
+        board = undoStack.pop();
+        drawBoard();
+      });
+    }
+    var skyBtnB = document.getElementById("blocks-sky");
+    if (skyBtnB) {
+      skyBtnB.addEventListener("click", function () {
+        skyIdx = (skyIdx + 1) % skies.length;
+        skyBtnB.textContent = skies[skyIdx].label;
+        drawBoard();
+      });
+    }
+    function setBlock(r, c, id) {
+      if (r >= 0 && r < ROWS && c >= 0 && c < COLS && blockById[id]) board[r][c] = blockById[id];
+    }
+    var treeBtn = document.getElementById("blocks-stamp-tree");
+    if (treeBtn) {
+      treeBtn.addEventListener("click", function () {
+        snapshotBoard();
+        var col = Math.floor(Math.random() * 12) + 2;
+        setBlock(10, col, "grass"); setBlock(9, col, "wood"); setBlock(8, col, "wood"); setBlock(7, col, "wood");
+        setBlock(6, col - 1, "grass"); setBlock(6, col, "grass"); setBlock(6, col + 1, "grass");
+        setBlock(5, col, "grass");
+        drawBoard();
+      });
+    }
+    var houseBtn = document.getElementById("blocks-stamp-house");
+    if (houseBtn) {
+      houseBtn.addEventListener("click", function () {
+        snapshotBoard();
+        var col = 5;
+        for (var c = col; c < col + 6; c++) setBlock(10, c, "stone");
+        for (var r = 7; r <= 9; r++) { setBlock(r, col, "wood"); setBlock(r, col + 5, "wood"); }
+        for (var c2 = col - 1; c2 <= col + 6; c2++) setBlock(6, c2, "lego-red");
+        for (var c3 = col; c3 <= col + 5; c3++) setBlock(5, c3, "lego-red");
+        setBlock(8, col + 2, "water"); setBlock(8, col + 3, "water");
+        drawBoard();
+      });
+    }
+
     document.getElementById("blocks-grid-toggle").addEventListener("click", function () { showGrid = !showGrid; drawBoard(); });
     document.getElementById("blocks-clear").addEventListener("click", function () {
+      snapshotBoard();
       for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) board[r][c] = null;
       drawBoard();
     });
@@ -570,15 +676,28 @@
   (function () {
     var box = document.getElementById("fact-machine-box");
     var nextBtn = document.getElementById("fact-next-btn");
+    var favBtn = document.getElementById("fact-fav-btn");
     var catBar = document.getElementById("fact-cat-bar");
     var counterEl = document.getElementById("fact-counter");
     var searchEl = document.getElementById("fact-search");
     if (!box || !nextBtn) return;
 
+    var FAV_FACTS_KEY = "hoddernet-fav-facts";
     var facts = Array.isArray(window.HODDERNET_FACTS) ? window.HODDERNET_FACTS : [];
     var activeCat = "All";
     var deck = [];
     var deckPos = 0;
+    var currentItem = null;
+
+    function loadFavFacts() {
+      try {
+        var r = JSON.parse(localStorage.getItem(FAV_FACTS_KEY));
+        return Array.isArray(r) ? r : [];
+      } catch (e) { return []; }
+    }
+    function saveFavFacts(list) {
+      try { localStorage.setItem(FAV_FACTS_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+    }
 
     function shuffle(arr) {
       var a = arr.slice();
@@ -589,10 +708,23 @@
       return a;
     }
 
+    function updateFavPillLabel() {
+      var savedPill = catBar && catBar.querySelector('[data-fcat="Saved"]');
+      if (savedPill) savedPill.textContent = "❤️ Saved (" + loadFavFacts().length + ")";
+    }
+
+    function updateFavBtn() {
+      if (!favBtn || !currentItem) return;
+      var saved = loadFavFacts().indexOf(currentItem[1]) !== -1;
+      favBtn.textContent = saved ? "❤️ Saved!" : "🤍 Save Fact";
+    }
+
     function buildDeck() {
       var q = searchEl ? searchEl.value.toLowerCase().trim() : "";
+      var savedList = activeCat === "Saved" ? loadFavFacts() : null;
       var pool = facts.filter(function (f) {
-        var matchCat = activeCat === "All" || f[0] === activeCat;
+        var matchCat = activeCat === "All"
+          || (activeCat === "Saved" ? savedList.indexOf(f[1]) !== -1 : f[0] === activeCat);
         var matchQ = !q || f[1].toLowerCase().indexOf(q) !== -1 || f[0].toLowerCase().indexOf(q) !== -1;
         return matchCat && matchQ;
       });
@@ -602,23 +734,41 @@
 
     function showNext() {
       if (!deck.length) {
-        box.innerHTML = '<span class="fact-cat-tag">🔍 No matches</span><div>No facts matched that search — try another keyword or pick All!</div>';
+        currentItem = null;
+        box.innerHTML = '<span class="fact-cat-tag">🔍 No matches</span><div>' +
+          (activeCat === "Saved" ? "No saved facts yet — click 🤍 Save Fact on any fact you love!" : "No facts matched that search — try another keyword or pick All!") +
+          '</div>';
         if (counterEl) counterEl.textContent = "0 matches (" + facts.length + " total)";
         return;
       }
       if (deckPos >= deck.length) buildDeck();
-      var item = deck[deckPos++];
-      box.innerHTML = '<span class="fact-cat-tag">' + item[0] + '</span><div>' + item[1] + '</div>';
+      currentItem = deck[deckPos++];
+      box.innerHTML = '<span class="fact-cat-tag">' + currentItem[0] + '</span><div>' + currentItem[1] + '</div>';
       if (counterEl) counterEl.textContent = "Fact " + deckPos + " of " + deck.length + " (" + facts.length + " total!)";
+      updateFavBtn();
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", function () {
+        if (!currentItem) return;
+        var list = loadFavFacts();
+        var i = list.indexOf(currentItem[1]);
+        if (i === -1) list.push(currentItem[1]);
+        else list.splice(i, 1);
+        saveFavFacts(list);
+        updateFavBtn();
+        updateFavPillLabel();
+      });
     }
 
     if (catBar) {
-      var cats = ["All", "⚛️ Chemistry", "⛏️ Minecraft", "🧱 LEGO", "🏛️ History", "🌌 Space", "⚡ Tech & Codes", "🦕 Science"];
+      var cats = ["All", "Saved", "⚛️ Chemistry", "⛏️ Minecraft", "🧱 LEGO", "🏛️ History", "🌌 Space", "⚡ Tech & Codes", "🦕 Science"];
       cats.forEach(function (c) {
         var b = document.createElement("button");
         b.type = "button";
+        b.dataset.fcat = c;
         b.className = "game-pill" + (c === "All" ? " active" : "");
-        b.textContent = c === "All" ? "✨ All (" + facts.length + ")" : c;
+        b.textContent = c === "All" ? "✨ All (" + facts.length + ")" : (c === "Saved" ? "❤️ Saved (" + loadFavFacts().length + ")" : c);
         b.addEventListener("click", function () {
           activeCat = c;
           catBar.querySelectorAll(".game-pill").forEach(function (x) { x.classList.remove("active"); });
@@ -646,6 +796,82 @@
     });
     buildDeck();
     showNext();
+  })();
+
+  /* ---------- TOOL 3A: HodderNet Trivia Boss Battle ---------- */
+  (function () {
+    var hud = document.getElementById("trivia-hud");
+    var qEl = document.getElementById("trivia-q");
+    var optsEl = document.getElementById("trivia-opts");
+    var stEl = document.getElementById("trivia-status");
+    var restartBtn = document.getElementById("trivia-restart");
+    if (!hud || !qEl) return;
+
+    var bank = Array.isArray(window.HODDERNET_QUIZZES) ? window.HODDERNET_QUIZZES : [];
+    var BEST_KEY = "hoddernet-trivia-best";
+    var best = 0;
+    try { best = Number(localStorage.getItem(BEST_KEY) || "0"); } catch (e) { /* ignore */ }
+    var hearts = 3, streak = 0, busy = false, lastIdx = -1;
+
+    function updateHud() {
+      var h = "";
+      for (var i = 0; i < 3; i++) h += i < hearts ? "❤️" : "🖤";
+      hud.textContent = h + "   ·   🔥 Streak: " + streak + "   ·   🏆 Best: " + best;
+    }
+
+    function nextQ() {
+      if (!bank.length) return;
+      busy = false;
+      var idx;
+      do { idx = Math.floor(Math.random() * bank.length); } while (idx === lastIdx && bank.length > 1);
+      lastIdx = idx;
+      var item = bank[idx];
+      qEl.innerHTML = '<span class="fact-cat-tag" style="margin-bottom:6px">' + item.site + '</span><div>' + item.q + '</div>';
+      optsEl.innerHTML = "";
+      var order = item.opts.map(function (t, i) { return { t: t, ok: i === item.ans }; });
+      order.sort(function () { return Math.random() - 0.5; });
+      order.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = o.t;
+        b.addEventListener("click", function () {
+          if (busy) return;
+          busy = true;
+          optsEl.querySelectorAll(".quiz-opt").forEach(function (x) { x.disabled = true; });
+          if (o.ok) {
+            b.classList.add("correct");
+            streak++;
+            if (streak > best) {
+              best = streak;
+              try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { /* ignore */ }
+            }
+            stEl.textContent = "⭐ Correct! Streak: " + streak + (streak % 5 === 0 ? " 🔥 BOSS COMBO!" : "");
+            updateHud();
+            setTimeout(nextQ, 900);
+          } else {
+            b.classList.add("wrong");
+            hearts--;
+            stEl.textContent = "😅 Answer was: " + item.opts[item.ans];
+            updateHud();
+            if (hearts <= 0) {
+              stEl.textContent = "💥 Game Over! Final Streak: " + streak + " (Best: " + best + "). Answer was: " + item.opts[item.ans];
+              restartBtn.hidden = false;
+            } else {
+              setTimeout(nextQ, 1300);
+            }
+          }
+        });
+        optsEl.appendChild(b);
+      });
+      updateHud();
+    }
+
+    restartBtn.addEventListener("click", function () {
+      hearts = 3; streak = 0; restartBtn.hidden = true; stEl.textContent = "";
+      nextQ();
+    });
+    nextQ();
   })();
 
   /* ---------- TOOL 3B: Morse Code Translator & Beeper ---------- */

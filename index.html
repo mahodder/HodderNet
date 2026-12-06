@@ -52,6 +52,7 @@
   <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
+  <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
   <button class="toolbtn" type="button" id="tool-morse">📡 Morse Code</button>
   <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
   <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
@@ -174,16 +175,20 @@
     <p class="modal-sub">Click or drag to place Minecraft &amp; LEGO-style blocks! Right-click (or use Eraser) to remove.</p>
     <div class="block-palette" id="block-palette"></div>
     <div class="block-actions">
-      <button class="mini-btn" type="button" id="blocks-grid-toggle">📐 Toggle Grid</button>
-      <button class="mini-btn" type="button" id="blocks-clear">🗑️ Clear Board</button>
-      <button class="mini-btn" type="button" id="blocks-save">💾 Save PNG</button>
+      <button class="mini-btn" type="button" id="blocks-undo">↩️ Undo</button>
+      <button class="mini-btn" type="button" id="blocks-sky">☀️ Sky: Day</button>
+      <button class="mini-btn" type="button" id="blocks-stamp-tree">🌲 +Tree</button>
+      <button class="mini-btn" type="button" id="blocks-stamp-house">🏠 +House</button>
+      <button class="mini-btn" type="button" id="blocks-grid-toggle">📐 Grid</button>
+      <button class="mini-btn" type="button" id="blocks-clear">🗑️ Clear</button>
+      <button class="mini-btn" type="button" id="blocks-save">💾 PNG</button>
       <select id="blocks-slot" class="mini-select" aria-label="Build slot">
         <option value="1">Slot 1</option>
         <option value="2">Slot 2</option>
         <option value="3">Slot 3</option>
       </select>
-      <button class="mini-btn" type="button" id="blocks-slot-save">📥 Save Slot</button>
-      <button class="mini-btn" type="button" id="blocks-slot-load">📤 Load Slot</button>
+      <button class="mini-btn" type="button" id="blocks-slot-save">📥 Save</button>
+      <button class="mini-btn" type="button" id="blocks-slot-load">📤 Load</button>
     </div>
     <p class="modal-sub" id="blocks-slot-msg" aria-live="polite" style="margin-bottom:8px"></p>
     <div class="block-board-wrap">
@@ -202,7 +207,24 @@
     <div class="fact-machine-box" id="fact-machine-box" aria-live="polite"></div>
     <div class="game-controls" style="margin-top:14px">
       <button class="surprise-btn" type="button" id="fact-next-btn">⚡ Hit Me With Another Fact!</button>
+      <button class="mini-btn" type="button" id="fact-fav-btn">🤍 Save Fact</button>
       <span class="fact-counter" id="fact-counter"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Trivia Boss Battle Modal -->
+<div class="modal" id="modal-trivia" role="dialog" aria-modal="true" aria-labelledby="trivia-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="trivia-title">🏆 HodderNet Trivia Boss Battle</h2>
+    <p class="modal-sub">Random questions from across ALL HodderNet sites! You have 3 hearts — how long a streak can you build?</p>
+    <div class="game-controls" id="trivia-hud" style="font-weight:bold;font-size:1.05rem"></div>
+    <div class="fact" id="trivia-q" style="font-size:1.15rem;font-weight:bold;text-align:center;margin-bottom:12px"></div>
+    <div class="quiz-opts" id="trivia-opts" style="justify-content:center"></div>
+    <div class="quiz-score" id="trivia-status" aria-live="polite" style="text-align:center;margin-top:12px"></div>
+    <div class="game-controls" style="margin-top:10px">
+      <button class="mini-btn" type="button" id="trivia-restart" hidden>🔄 Play Again</button>
     </div>
   </div>
 </div>
@@ -322,6 +344,7 @@
 
 <script src="assets/sites-index.js"></script>
 <script src="assets/facts-data.js"></script>
+<script src="assets/quiz-bank.js"></script>
 <script src="assets/portal.js"></script>
 </body>
 </html>

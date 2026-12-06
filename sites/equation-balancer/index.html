@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Equation Balancer — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="equation-balancer">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>⚖️ Chemical Equation Balancer</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>⚖️ Count every atom — matter can never vanish!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">⚖️ The Law of Conservation of Mass says atoms are NEVER created or destroyed in a chemical reaction — every atom on the left side MUST show up on the right side!</div>
+      <div class="fact">🧱 Balancing a chemical equation is just like taking apart a LEGO spaceship and rebuilding a LEGO car: you must end up with the EXACT same count of every brick!</div>
+      <div class="fact">💧 Water is H₂O (2 hydrogens + 1 oxygen), while oxygen gas floats in pairs (O₂) — so to make water cleanly with no leftover atoms, you need 2 H₂ + 1 O₂ → 2 H₂O!</div>
+      <div class="fact">🔢 Big numbers in FRONT of a formula (coefficients) multiply the WHOLE molecule — never change the tiny subscript numbers, or you&#x27;d invent a totally different chemical!</div>
+      <div class="fact">🔥 Burning methane gas (CH₄) in oxygen (O₂) rearranges the exact same Carbon, Hydrogen, and Oxygen atoms into carbon dioxide (CO₂) and water vapour (H₂O)!</div>
+      <div class="fact">🧪 French chemist Antoine Lavoisier proved conservation of mass in the 1780s by weighing sealed glass flasks before and after burning substances inside them!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why does O₂ have a tiny &#x27;2&#x27; after it?</summary><p>Oxygen atoms are unstable alone, so two oxygen atoms always pair up into a twin molecule (O₂) — chemists call these &#x27;diatomic&#x27; molecules (H₂, N₂, O₂, F₂, Cl₂)!</p></details>
+    <details class="reveal"><summary>What happens if you change H₂O to H₂O₂?</summary><p>You didn&#x27;t balance water — you accidentally turned harmless drinking water into Hydrogen Peroxide (bleach/antiseptic)! That&#x27;s why we only change the big numbers in front!</p></details>
+    <details class="reveal"><summary>How do real chemists balance tricky equations?</summary><p>Start with the rarest element (like Carbon or Iron), balance Hydrogen next, and save lonely O₂ for very last!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Stoichiometry in Rocket Engines</summary><p>NASA rocket engineers use balanced chemical equations (2 H₂ + O₂ → 2 H₂O) to calculate the EXACT ratio of liquid hydrogen to liquid oxygen tanks so neither fuel runs out early during liftoff!</p></details>
+  </section>
+  <section class="card">
+    <h2>⚖️ Visual Atom Equation Balancer (6 Levels!)</h2>
+    <p style="margin-bottom:10px">Click <strong>+ / −</strong> to adjust the big numbers in front of each molecule until BOTH sides have the exact same atom counts! Balance 4 equations for a ⭐ star!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="eq-title" style="color:var(--pink-dark);margin:0"></h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="eq-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="eq-next">Next ➡️</button>
+      </div>
+    </div>
+    <div id="eq-row" class="logic-bench"></div>
+    <div id="eq-counts" class="fact" style="text-align:center;font-family:monospace;font-size:1.05rem"></div>
+    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:10px">Balanced: 0 / 6 (Balance 4 for a ⭐ star!)</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ph-reaction-lab/index.html">⬅️ 🧫 Acid, Base &amp; pH Simulator</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../ancient-egypt/index.html">🐫 Ancient Egypt ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var levels=[
+    {name:"Level 1: Make Water!",lhs:[{f:"H₂",a:{H:2}},{f:"O₂",a:{O:2}}],rhs:[{f:"H₂O",a:{H:2,O:1}}]},
+    {name:"Level 2: Table Salt!",lhs:[{f:"Na",a:{Na:1}},{f:"Cl₂",a:{Cl:2}}],rhs:[{f:"NaCl",a:{Na:1,Cl:1}}]},
+    {name:"Level 3: Burning Magnesium!",lhs:[{f:"Mg",a:{Mg:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"MgO",a:{Mg:1,O:1}}]},
+    {name:"Level 4: Ammonia Synthesis!",lhs:[{f:"N₂",a:{N:2}},{f:"H₂",a:{H:2}}],rhs:[{f:"NH₃",a:{N:1,H:3}}]},
+    {name:"Level 5: Burning Methane!",lhs:[{f:"CH₄",a:{C:1,H:4}},{f:"O₂",a:{O:2}}],rhs:[{f:"CO₂",a:{C:1,O:2}},{f:"H₂O",a:{H:2,O:1}}]},
+    {name:"Level 6: Iron Rusting (Boss!)",lhs:[{f:"Fe",a:{Fe:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"Fe₂O₃",a:{Fe:2,O:3}}]}
+  ];
+  var idx=0,coeffs=[],solved={};
+  var titleEl=document.getElementById("eq-title"),rowEl=document.getElementById("eq-row");
+  var cntEl=document.getElementById("eq-counts"),scEl=document.getElementById("eq-score");
+
+  function load(n){
+    idx=(n+levels.length)%levels.length;
+    var lv=levels[idx];
+    coeffs=lv.lhs.concat(lv.rhs).map(function(){return 1;});
+    render();
+  }
+  function sumSide(mols,offset){
+    var tot={};
+    mols.forEach(function(m,i){
+      var c=coeffs[offset+i];
+      Object.keys(m.a).forEach(function(el){tot[el]=(tot[el]||0)+m.a[el]*c;});
+    });
+    return tot;
+  }
+  function render(){
+    var lv=levels[idx];
+    titleEl.textContent=lv.name+(solved[idx]?" ✅":"");
+    rowEl.innerHTML="";
+    function addMol(m,ci,isLast,side){
+      var box=document.createElement("div");
+      box.className="logic-switch";
+      box.style.display="inline-flex";box.style.alignItems="center";box.style.gap="6px";
+      var minus=document.createElement("button");minus.type="button";minus.className="mini-btn";minus.textContent="−";
+      var num=document.createElement("strong");num.textContent=coeffs[ci]+" "+m.f;num.style.fontSize="1.15rem";
+      var plus=document.createElement("button");plus.type="button";plus.className="mini-btn";plus.textContent="+";
+      minus.addEventListener("click",function(){if(coeffs[ci]>1){coeffs[ci]--;render();}});
+      plus.addEventListener("click",function(){if(coeffs[ci]<6){coeffs[ci]++;render();}});
+      box.appendChild(minus);box.appendChild(num);box.appendChild(plus);
+      rowEl.appendChild(box);
+      if(!isLast){
+        var sep=document.createElement("strong");sep.textContent=" + ";rowEl.appendChild(sep);
+      }else if(side==="lhs"){
+        var arr=document.createElement("strong");arr.textContent=" ➡️ ";rowEl.appendChild(arr);
+      }
+    }
+    lv.lhs.forEach(function(m,i){addMol(m,i,i===lv.lhs.length-1,"lhs");});
+    lv.rhs.forEach(function(m,i){addMol(m,lv.lhs.length+i,i===lv.rhs.length-1,"rhs");});
+
+    var L=sumSide(lv.lhs,0),R=sumSide(lv.rhs,lv.lhs.length);
+    var els=Object.keys(L);
+    var balanced=true;
+    var parts=els.map(function(e){
+      var ok=L[e]===R[e];
+      if(!ok)balanced=false;
+      return e+": "+L[e]+" vs "+R[e]+(ok?" ✅":" ❌");
+    });
+    cntEl.textContent="Atom Counts (Left vs Right):  "+parts.join("   |   ");
+    if(balanced){
+      var isNew=!solved[idx];
+      solved[idx]=true;
+      var sc=Object.keys(solved).length,extra="";
+      if(sc===4&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      else if(sc===levels.length&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🏆 MASTER CHEMIST!";}
+      scEl.textContent="⚖️ PERFECTLY BALANCED! ("+sc+" / "+levels.length+")"+extra;
+      titleEl.textContent=lv.name+" ✅";
+    }else{
+      scEl.textContent="Balanced: "+Object.keys(solved).length+" / "+levels.length+" — adjust the + / − numbers until every atom has ✅!";
+    }
+  }
+  document.getElementById("eq-prev").addEventListener("click",function(){load(idx-1);});
+  document.getElementById("eq-next").addEventListener("click",function(){load(idx+1);});
+  load(0);
+})();
+</script>
+</body>
+</html>

@@ -230,12 +230,78 @@ SITES.append(dict(
         ("What is the Milky Way?", "Our galaxy! It contains hundreds of billions of stars, and our Sun is just one of them."),
         ("Could you weigh less on other planets?", "Yes! On Jupiter you would weigh 2.5 times more, but on the Moon only one-sixth of your Earth weight."),
     ],
-    quiz=[
-        ("How many Earths could fit inside the Sun?", ["1.3 million", "100", "1,000"], 0),
-        ("Which planet is the biggest?", ["Earth", "Jupiter", "Saturn"], 1),
-        ("Why is Mars red?", ["It has rusty dust", "It is on fire", "It has red rocks only"], 0),
-        ("Which planet spins backwards so its day is longer than its year?", ["Venus", "Mercury", "Neptune"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔭 Animated Solar System Orrery</h2>
+    <p style="margin-bottom:10px">Watch all 8 planets orbit the Sun at real relative speeds! Click any planet to highlight its orbit and inspect its stats (inspect 4 planets to earn a ⭐ star!).</p>
+    <div class="game-controls" id="orr-planets"></div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="orr-canvas" width="460" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0b1026"></canvas>
+    </div>
+    <div class="game-controls">
+      <label style="font-weight:bold">⏱️ Speed: <input id="orr-speed" type="range" min="0" max="6" step="0.5" value="2"></label>
+      <button class="mini-btn" type="button" id="orr-pause">⏸️ Pause</button>
+    </div>
+    <div class="fact" id="orr-info" style="text-align:center"></div>
+  </section>''',
+        js='''(function(){
+  var planets=[
+    {name:"Mercury",r:30,sz:4,col:"#cbd5e1",spd:4.15,info:"☿️ Mercury — Closest to the Sun! 1 year = 88 Earth days · 0 moons · Extreme swings from -180°C to +430°C."},
+    {name:"Venus",r:48,sz:6,col:"#fcd34d",spd:1.62,info:"♀️ Venus — Hottest planet (465°C) due to runaway greenhouse CO₂! Spins backwards · 0 moons."},
+    {name:"Earth",r:68,sz:6.5,col:"#38bdf8",spd:1.0,info:"🌍 Earth — Our home! 1 year = 365.25 days · 1 Moon · Only known world with liquid oceans & life."},
+    {name:"Mars",r:88,sz:5.5,col:"#f87171",spd:0.53,info:"🔴 Mars — The Red Planet (iron oxide rust)! 1 year = 687 Earth days · 2 tiny moons (Phobos & Deimos)."},
+    {name:"Jupiter",r:114,sz:11,col:"#fb923c",spd:0.22,info:"🪐 Jupiter — Biggest planet (1,300 Earths fit inside!) · 95+ moons · Famous Great Red Spot storm."},
+    {name:"Saturn",r:140,sz:9.5,col:"#fde68a",spd:0.14,info:"💍 Saturn — Spectacular ice-and-rock rings! Less dense than water · 146+ moons (including Titan!)."},
+    {name:"Uranus",r:160,sz:7.5,col:"#67e8f9",spd:0.09,info:"🧊 Uranus — Ice giant tilted 98° on its side (rolls around the Sun like a bowling ball!) · 28 moons."},
+    {name:"Neptune",r:174,sz:7.5,col:"#60a5fa",spd:0.06,info:"🌊 Neptune — Windiest planet (2,100 km/h supersonic winds!) · 1 year = 165 Earth years · 16 moons."}
+  ];
+  var cv=document.getElementById("orr-canvas"),ctx=cv.getContext("2d");
+  var bar=document.getElementById("orr-planets"),infoEl=document.getElementById("orr-info");
+  var spdEl=document.getElementById("orr-speed"),pauseBtn=document.getElementById("orr-pause");
+  var sel=2,t=0,paused=false,seen={2:true};
+
+  function selectPlanet(i){
+    sel=i;seen[i]=true;
+    infoEl.textContent=planets[i].info;
+    bar.querySelectorAll(".game-pill").forEach(function(b,bi){b.classList.toggle("active",bi===i);});
+    if(Object.keys(seen).length>=4&&window.HodderNet)window.HodderNet.markStar("solar-system");
+  }
+  planets.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="game-pill"+(i===sel?" active":"");b.textContent=p.name;
+    b.addEventListener("click",function(){selectPlanet(i);});
+    bar.appendChild(b);
+  });
+  pauseBtn.addEventListener("click",function(){paused=!paused;pauseBtn.textContent=paused?"▶️ Play":"⏸️ Pause";});
+
+  function draw(){
+    ctx.fillStyle="#0b1026";ctx.fillRect(0,0,cv.width,cv.height);
+    var cx=cv.width/2,cy=cv.height/2;
+    /* Sun */
+    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.fill();
+    planets.forEach(function(p,i){
+      ctx.strokeStyle=i===sel?"rgba(250,204,21,0.75)":"rgba(148,163,184,0.22)";
+      ctx.lineWidth=i===sel?2:1;
+      ctx.beginPath();ctx.arc(cx,cy,p.r,0,Math.PI*2);ctx.stroke();
+      var ang=t*p.spd+i*1.1;
+      var px=cx+Math.cos(ang)*p.r,py=cy+Math.sin(ang)*p.r;
+      ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(px,py,p.sz,0,Math.PI*2);ctx.fill();
+      if(p.name==="Saturn"){
+        ctx.strokeStyle="#fde68a";ctx.lineWidth=2;
+        ctx.beginPath();ctx.ellipse(px,py,p.sz+6,p.sz*0.45,0.4,0,Math.PI*2);ctx.stroke();
+      }
+      if(i===sel){
+        ctx.strokeStyle="#fff";ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(px,py,p.sz+4,0,Math.PI*2);ctx.stroke();
+      }
+    });
+    if(!paused)t+=0.01*Number(spdEl.value);
+    requestAnimationFrame(draw);
+  }
+  selectPlanet(2);
+  draw();
+})();'''
+    ),
     deep_dive=[
         ("Diamond Rain on Ice Giants", "Deep inside Uranus and Neptune, the pressure is so extreme that scientists think carbon atoms get crushed into literal diamonds that rain down toward the core!"),
         ("Why Space Is Completely Silent", "Sound needs air or matter to travel as vibration waves. Because space is a near-vacuum, even an exploding star would make zero sound if you floated nearby."),
@@ -3151,6 +3217,121 @@ SITES.append(dict(
     setTimeout(tick,220);
   });
   loadLevel(0);
+})();'''
+    ),
+))
+
+
+SITES.append(dict(
+    slug="equation-balancer", emoji="⚖️", title="Chemical Equation Balancer",
+    category="science", tags="chemistry equations balance atoms conservation mass molecules reactions math lab",
+    intro_emoji="⚖️", intro_title="Count every atom — matter can never vanish!",
+    facts=[
+        "⚖️ The Law of Conservation of Mass says atoms are NEVER created or destroyed in a chemical reaction — every atom on the left side MUST show up on the right side!",
+        "🧱 Balancing a chemical equation is just like taking apart a LEGO spaceship and rebuilding a LEGO car: you must end up with the EXACT same count of every brick!",
+        "💧 Water is H₂O (2 hydrogens + 1 oxygen), while oxygen gas floats in pairs (O₂) — so to make water cleanly with no leftover atoms, you need 2 H₂ + 1 O₂ → 2 H₂O!",
+        "🔢 Big numbers in FRONT of a formula (coefficients) multiply the WHOLE molecule — never change the tiny subscript numbers, or you'd invent a totally different chemical!",
+        "🔥 Burning methane gas (CH₄) in oxygen (O₂) rearranges the exact same Carbon, Hydrogen, and Oxygen atoms into carbon dioxide (CO₂) and water vapour (H₂O)!",
+        "🧪 French chemist Antoine Lavoisier proved conservation of mass in the 1780s by weighing sealed glass flasks before and after burning substances inside them!",
+    ],
+    reveals=[
+        ("Why does O₂ have a tiny '2' after it?", "Oxygen atoms are unstable alone, so two oxygen atoms always pair up into a twin molecule (O₂) — chemists call these 'diatomic' molecules (H₂, N₂, O₂, F₂, Cl₂)!"),
+        ("What happens if you change H₂O to H₂O₂?", "You didn't balance water — you accidentally turned harmless drinking water into Hydrogen Peroxide (bleach/antiseptic)! That's why we only change the big numbers in front!"),
+        ("How do real chemists balance tricky equations?", "Start with the rarest element (like Carbon or Iron), balance Hydrogen next, and save lonely O₂ for very last!"),
+    ],
+    deep_dive=[
+        ("Stoichiometry in Rocket Engines", "NASA rocket engineers use balanced chemical equations (2 H₂ + O₂ → 2 H₂O) to calculate the EXACT ratio of liquid hydrogen to liquid oxygen tanks so neither fuel runs out early during liftoff!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚖️ Visual Atom Equation Balancer (6 Levels!)</h2>
+    <p style="margin-bottom:10px">Click <strong>+ / −</strong> to adjust the big numbers in front of each molecule until BOTH sides have the exact same atom counts! Balance 4 equations for a ⭐ star!</p>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="eq-title" style="color:var(--pink-dark);margin:0"></h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="eq-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="eq-next">Next ➡️</button>
+      </div>
+    </div>
+    <div id="eq-row" class="logic-bench"></div>
+    <div id="eq-counts" class="fact" style="text-align:center;font-family:monospace;font-size:1.05rem"></div>
+    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:10px">Balanced: 0 / 6 (Balance 4 for a ⭐ star!)</div>
+  </section>''',
+        js='''(function(){
+  var levels=[
+    {name:"Level 1: Make Water!",lhs:[{f:"H₂",a:{H:2}},{f:"O₂",a:{O:2}}],rhs:[{f:"H₂O",a:{H:2,O:1}}]},
+    {name:"Level 2: Table Salt!",lhs:[{f:"Na",a:{Na:1}},{f:"Cl₂",a:{Cl:2}}],rhs:[{f:"NaCl",a:{Na:1,Cl:1}}]},
+    {name:"Level 3: Burning Magnesium!",lhs:[{f:"Mg",a:{Mg:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"MgO",a:{Mg:1,O:1}}]},
+    {name:"Level 4: Ammonia Synthesis!",lhs:[{f:"N₂",a:{N:2}},{f:"H₂",a:{H:2}}],rhs:[{f:"NH₃",a:{N:1,H:3}}]},
+    {name:"Level 5: Burning Methane!",lhs:[{f:"CH₄",a:{C:1,H:4}},{f:"O₂",a:{O:2}}],rhs:[{f:"CO₂",a:{C:1,O:2}},{f:"H₂O",a:{H:2,O:1}}]},
+    {name:"Level 6: Iron Rusting (Boss!)",lhs:[{f:"Fe",a:{Fe:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"Fe₂O₃",a:{Fe:2,O:3}}]}
+  ];
+  var idx=0,coeffs=[],solved={};
+  var titleEl=document.getElementById("eq-title"),rowEl=document.getElementById("eq-row");
+  var cntEl=document.getElementById("eq-counts"),scEl=document.getElementById("eq-score");
+
+  function load(n){
+    idx=(n+levels.length)%levels.length;
+    var lv=levels[idx];
+    coeffs=lv.lhs.concat(lv.rhs).map(function(){return 1;});
+    render();
+  }
+  function sumSide(mols,offset){
+    var tot={};
+    mols.forEach(function(m,i){
+      var c=coeffs[offset+i];
+      Object.keys(m.a).forEach(function(el){tot[el]=(tot[el]||0)+m.a[el]*c;});
+    });
+    return tot;
+  }
+  function render(){
+    var lv=levels[idx];
+    titleEl.textContent=lv.name+(solved[idx]?" ✅":"");
+    rowEl.innerHTML="";
+    function addMol(m,ci,isLast,side){
+      var box=document.createElement("div");
+      box.className="logic-switch";
+      box.style.display="inline-flex";box.style.alignItems="center";box.style.gap="6px";
+      var minus=document.createElement("button");minus.type="button";minus.className="mini-btn";minus.textContent="−";
+      var num=document.createElement("strong");num.textContent=coeffs[ci]+" "+m.f;num.style.fontSize="1.15rem";
+      var plus=document.createElement("button");plus.type="button";plus.className="mini-btn";plus.textContent="+";
+      minus.addEventListener("click",function(){if(coeffs[ci]>1){coeffs[ci]--;render();}});
+      plus.addEventListener("click",function(){if(coeffs[ci]<6){coeffs[ci]++;render();}});
+      box.appendChild(minus);box.appendChild(num);box.appendChild(plus);
+      rowEl.appendChild(box);
+      if(!isLast){
+        var sep=document.createElement("strong");sep.textContent=" + ";rowEl.appendChild(sep);
+      }else if(side==="lhs"){
+        var arr=document.createElement("strong");arr.textContent=" ➡️ ";rowEl.appendChild(arr);
+      }
+    }
+    lv.lhs.forEach(function(m,i){addMol(m,i,i===lv.lhs.length-1,"lhs");});
+    lv.rhs.forEach(function(m,i){addMol(m,lv.lhs.length+i,i===lv.rhs.length-1,"rhs");});
+
+    var L=sumSide(lv.lhs,0),R=sumSide(lv.rhs,lv.lhs.length);
+    var els=Object.keys(L);
+    var balanced=true;
+    var parts=els.map(function(e){
+      var ok=L[e]===R[e];
+      if(!ok)balanced=false;
+      return e+": "+L[e]+" vs "+R[e]+(ok?" ✅":" ❌");
+    });
+    cntEl.textContent="Atom Counts (Left vs Right):  "+parts.join("   |   ");
+    if(balanced){
+      var isNew=!solved[idx];
+      solved[idx]=true;
+      var sc=Object.keys(solved).length,extra="";
+      if(sc===4&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+      else if(sc===levels.length&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🏆 MASTER CHEMIST!";}
+      scEl.textContent="⚖️ PERFECTLY BALANCED! ("+sc+" / "+levels.length+")"+extra;
+      titleEl.textContent=lv.name+" ✅";
+    }else{
+      scEl.textContent="Balanced: "+Object.keys(solved).length+" / "+levels.length+" — adjust the + / − numbers until every atom has ✅!";
+    }
+  }
+  document.getElementById("eq-prev").addEventListener("click",function(){load(idx-1);});
+  document.getElementById("eq-next").addEventListener("click",function(){load(idx+1);});
+  load(0);
 })();'''
     ),
 ))

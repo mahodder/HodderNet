@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ai-lab-v2": {
+        "title": "Labo IA v2.0 (Réseau de neurones, Jetons, Vision 7×7 et Hallucinations !)",
+        "summary": "Regarde de vraies synapses grossir en direct, crée des histoires IA multi-mots et teste le découpeur de jetons, entraîne une IA de vision 7×7 et démasque des hallucinations !",
+        "link_label": "Ouvrir le Labo IA v2.0 →",
+    },
     "ai-and-energy-grid-labs": {
         "title": "2 nouveaux labos : Comment fonctionne l'IA et Réseau électrique !",
         "summary": "Découvre l'histoire de l'IA et entraîne ton propre mini réseau de neurones + prédicteur de mots, ET équilibre solaire, éolien, hydro, batteries et combustibles fossiles sur un réseau 230 kV en direct !",

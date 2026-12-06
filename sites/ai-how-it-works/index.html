@@ -69,35 +69,61 @@
     <details class="reveal deep-reveal"><summary>🧠 Attention &amp; Transformers: Why Context Matters</summary><p>In the sentence &#x27;The bat flew out of the cave&#x27; vs. &#x27;He swung the baseball bat&#x27;, the word &#x27;bat&#x27; means two totally different things! A Transformer&#x27;s Self-Attention mechanism calculates math links between &#x27;bat&#x27; and surrounding words (&#x27;flew&#x27;/&#x27;cave&#x27; vs. &#x27;swung&#x27;/&#x27;baseball&#x27;) so the AI understands the exact meaning in context.</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🧠 Interactive AI Trainer &amp; Next-Word Predictor Lab</h2>
-    <p style="margin-bottom:10px">Switch between <strong>🎯 Train a Mini AI</strong> (adjust real neural weights!) and <strong>💬 Next-Word Predictor</strong> (see how chatbots pick words with probability &amp; Temperature)! Train 3 examples for a ⭐ star!</p>
+    <h2>🧠 Interactive AI Lab v2.0 (Neural Net, LLM, Vision AI &amp; Fact-Checker!)</h2>
+    <p style="margin-bottom:10px">Explore 4 real AI superpowers offline: watch synapses grow on a live <strong>Neural Net</strong>, generate multi-word stories + <strong>Tokens</strong>, train a <strong>7×7 Vision AI</strong>, and catch <strong>AI Hallucinations</strong>!</p>
     <div class="game-controls">
-      <button class="game-pill active" type="button" data-ai-tab="train">🎯 Train Mini Classifier</button>
-      <button class="game-pill" type="button" data-ai-tab="llm">💬 Next-Word Predictor</button>
+      <button class="game-pill active" type="button" data-ai-tab="train">🧠 Neural Net</button>
+      <button class="game-pill" type="button" data-ai-tab="llm">💬 LLM &amp; Tokens</button>
+      <button class="game-pill" type="button" data-ai-tab="vision">👁️ Vision AI</button>
+      <button class="game-pill" type="button" data-ai-tab="hallu">🕵️ Hallucinations</button>
     </div>
     <div id="ai-tab-train">
       <div class="game-controls" id="ai-feat-btns"></div>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="ai-net-canvas" width="540" height="210" style="max-width:100%;border:3px solid var(--blue);border-radius:14px;background:#0f172a"></canvas>
+      </div>
       <div class="fact" id="ai-train-out" style="text-align:center;font-weight:bold"></div>
-      <div id="ai-train-bars" class="mastery-grid" style="max-width:440px;margin:10px auto"></div>
-      <div class="game-controls">
-        <button class="surprise-btn" type="button" id="ai-train-rocket">🚀 Train as Rocket!</button>
-        <button class="surprise-btn" type="button" id="ai-train-dino">🦖 Train as Dinosaur!</button>
-        <button class="mini-btn" type="button" id="ai-train-reset">🧹 Reset AI</button>
+      <div class="game-controls" style="margin-top:8px">
+        <button class="surprise-btn" type="button" id="ai-train-rocket">🚀 Train Rocket</button>
+        <button class="surprise-btn" type="button" id="ai-train-dino">🦖 Train Dinosaur</button>
+        <button class="mini-btn" type="button" id="ai-train-mystery">🧪 Mystery Test</button>
+        <button class="mini-btn" type="button" id="ai-train-reset">🧹 Reset</button>
       </div>
     </div>
     <div id="ai-tab-llm" hidden>
       <div class="game-controls">
-        <select id="ai-llm-prompt" class="mini-select" aria-label="Prompt">
-          <option value="space">🚀 Space Sentence</option>
-          <option value="minecraft">⛏️ Minecraft Sentence</option>
-          <option value="science">🌉 Bridge Science</option>
+        <select id="ai-llm-prompt" class="mini-select" aria-label="Story prompt">
+          <option value="space">🚀 Space Adventure</option>
+          <option value="minecraft">⛏️ Underground Mine</option>
         </select>
         <label style="font-weight:bold;font-size:0.9rem">🌡️ Temp: <span id="ai-llm-temp-out">Predictable (0.2)</span>
           <input id="ai-llm-temp" type="range" min="1" max="3" step="1" value="1" style="width:85px">
         </label>
+        <button class="surprise-btn" type="button" id="ai-llm-roll">🎲 Auto-Roll Token</button>
+        <button class="mini-btn" type="button" id="ai-llm-reset">🔄 Reset</button>
       </div>
-      <div class="fact" id="ai-llm-sentence" style="text-align:center;font-size:1.15rem"></div>
+      <div class="fact" id="ai-llm-sentence" style="text-align:center;font-size:1.12rem"></div>
       <div class="game-controls" id="ai-llm-choices" style="margin-top:8px"></div>
+      <hr class="soft-hr">
+      <div style="font-weight:bold;font-size:0.92rem;text-align:center;margin-bottom:6px">🔢 Live Tokenizer — See how AI chops text into chunks:</div>
+      <input id="ai-tok-input" class="timer-quest" type="text" value="Astronauts build extraordinary spaceships!" aria-label="Text to tokenize" style="margin-bottom:8px">
+      <div id="ai-tok-output" style="text-align:center"></div>
+    </div>
+    <div id="ai-tab-vision" hidden>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="ai-vis-canvas" width="210" height="210" style="border:3px solid var(--purple);border-radius:14px;cursor:crosshair;touch-action:none"></canvas>
+      </div>
+      <div class="fact" id="ai-vis-out" style="text-align:center;font-weight:bold"></div>
+      <div class="game-controls" style="margin-top:8px">
+        <button class="game-pill" type="button" data-vis-train="O">⭕ Train O</button>
+        <button class="game-pill" type="button" data-vis-train="X">❌ Train X</button>
+        <button class="game-pill" type="button" data-vis-train="P">➕ Train +</button>
+        <button class="mini-btn" type="button" id="ai-vis-heat">👁️ Brain Map</button>
+        <button class="mini-btn" type="button" id="ai-vis-clear">🧹 Clear</button>
+      </div>
+    </div>
+    <div id="ai-tab-hallu" hidden>
+      <div id="ai-hallu-box"></div>
     </div>
     <div class="quiz-score" id="ai-status" style="text-align:center;margin-top:8px" aria-live="polite"></div>
     <script src="../../assets/ai-trainer-lab.js"></script>

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ai-lab-v2",
+        date="2026-12-06",
+        emoji="🧠",
+        title="AI Lab v2.0 (Live Neural Net, Tokenizer, 7×7 Vision AI & Hallucinations!)",
+        summary="Watch real neural synapses thicken on canvas, roll multi-word LLM stories & inspect live Tokens, train a 7×7 pixel Vision AI with Brain Map heatmaps, and catch AI Hallucinations!",
+        link="sites/ai-how-it-works/index.html",
+        link_label="Open AI Lab v2.0 →",
+    ),
+    dict(
         id="ai-and-energy-grid-labs",
         date="2026-12-06",
         emoji="🧠",

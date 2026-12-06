@@ -103,11 +103,7 @@ body[data-comfort="1"] details.reveal p {
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-}
-.calm-anchor-btn {
-  background: var(--green-soft);
-  border-color: var(--green-dark);
+  margin-bottom: 8px;
 }
 .theme-switcher {
   display: inline-flex;
@@ -139,10 +135,17 @@ body[data-comfort="1"] details.reveal p {
   font-weight: bold;
   background: var(--surface);
   color: var(--ink);
-  border: 2px solid transparent;
+  border: 2px solid rgba(0, 0, 0, 0.14);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+.theme-btn.calm-anchor-btn {
+  background: var(--green-soft);
+  border-color: var(--green-dark);
+  color: var(--ink);
 }
 .theme-btn.active {
   border-color: var(--blue-dark);
@@ -469,6 +472,7 @@ body[data-theme="calm"] .portal-hero h1 {
 }
 .portal-hero p.tagline { margin-top: 6px; font-size: 1rem; color: var(--ink); font-weight: bold; }
 
+.progress-banner, .daily-quest-card { display: inline-flex; align-items: center; }
 .progress-banner:empty, .daily-quest-card:empty { display: none; }
 .status-pill {
   font-family: inherit;
@@ -478,7 +482,7 @@ body[data-theme="calm"] .portal-hero h1 {
   color: var(--green-dark);
   border: 2px solid var(--green-dark);
   border-radius: 999px;
-  padding: 4px 11px;
+  padding: 5px 12px;
   cursor: pointer;
   transition: transform 0.08s ease;
 }
@@ -1011,16 +1015,6 @@ body[data-theme="space"] .filterbtn.active { background: var(--pink); border-col
   opacity: 0.45;
   background: var(--surface-alt);
   border-color: var(--muted);
-}
-.daily-quest-card {
-  max-width: 640px;
-  margin: 12px auto 0;
-  background: var(--surface);
-  border: 3px dashed var(--purple);
-  border-radius: 18px;
-  padding: 10px 16px;
-  text-align: left;
-  font-size: 0.9rem;
 }
 .whats-new-card {
   max-width: 1068px;

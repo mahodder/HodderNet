@@ -3,6 +3,49 @@
   var PROGRESS_KEY = "hoddernet-progress";
   var THEME_KEY = "hoddernet-theme";
   var FAV_KEY = "hoddernet-favorites";
+  var SFX_KEY = "hoddernet-sfx";
+
+  /* ---------- Sound Effects (Web Audio API, 100% offline) ---------- */
+  var sfxOn = true;
+  try {
+    var savedSfx = localStorage.getItem(SFX_KEY);
+    if (savedSfx === "off") sfxOn = false;
+  } catch (e) { /* ignore */ }
+
+  var sfxCtx = null;
+  function playChime(freqs, dur) {
+    if (!sfxOn) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!sfxCtx) sfxCtx = new Ctx();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      freqs.forEach(function (f, i) {
+        var osc = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = f;
+        g.gain.setValueAtTime(0.11, sfxCtx.currentTime + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + i * 0.09 + (dur || 0.22));
+        osc.connect(g); g.connect(sfxCtx.destination);
+        osc.start(sfxCtx.currentTime + i * 0.09);
+        osc.stop(sfxCtx.currentTime + i * 0.09 + (dur || 0.22) + 0.02);
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
+    function renderSfx() {
+      btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
+      btn.textContent = sfxOn ? "🔊 SFX" : "🔇 SFX";
+    }
+    btn.addEventListener("click", function () {
+      sfxOn = !sfxOn;
+      try { localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) { /* ignore */ }
+      renderSfx();
+      if (sfxOn) playChime([523, 659], 0.14);
+    });
+    renderSfx();
+  });
 
   /* ---------- Theme persistence ---------- */
   function applyTheme(name) {
@@ -55,6 +98,7 @@
   }
 
   function celebrate() {
+    playChime([523.25, 659.25, 783.99, 1046.5], 0.28);
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var colors = ["#ff8fab", "#ffd43b", "#74c0fc", "#8ce99a", "#b197fc", "#ffa94d"];
     for (var i = 0; i < 28; i++) {
@@ -74,7 +118,8 @@
     loadProgress: loadProgress,
     markVisited: markVisited,
     markStar: markStar,
-    celebrate: celebrate
+    celebrate: celebrate,
+    playChime: playChime
   };
 
   var slug = document.body.dataset.slug || "";
@@ -179,9 +224,11 @@
           opts.forEach(function (o) { o.disabled = true; });
           if (btn.hasAttribute("data-correct")) {
             btn.classList.add("correct");
+            playChime([587, 880], 0.16);
             correct++;
           } else {
             btn.classList.add("wrong");
+            playChime([220], 0.18);
             opts.forEach(function (o) {
               if (o.hasAttribute("data-correct")) o.classList.add("correct");
             });
@@ -205,6 +252,36 @@
       list.forEach(function (d) { if (!d.open) allOpen = false; });
       list.forEach(function (d) { d.open = !allOpen; });
       btn.textContent = allOpen ? "👀 Reveal All" : "🙈 Hide All";
+    });
+  });
+
+  /* ---------- Read Aloud (browser speechSynthesis, 100% offline) ---------- */
+  document.querySelectorAll("[data-read-aloud]").forEach(function (btn) {
+    if (!("speechSynthesis" in window)) {
+      btn.hidden = true;
+      return;
+    }
+    var speaking = false;
+    btn.addEventListener("click", function () {
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        speaking = false;
+        btn.textContent = "🗣️ Read Aloud";
+        return;
+      }
+      var card = btn.closest(".card");
+      if (!card) return;
+      var texts = [];
+      card.querySelectorAll(".fact").forEach(function (f) { texts.push(f.textContent); });
+      if (!texts.length) return;
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(texts.join(". "));
+      utter.rate = 0.96;
+      utter.onend = function () { speaking = false; btn.textContent = "🗣️ Read Aloud"; };
+      utter.onerror = function () { speaking = false; btn.textContent = "🗣️ Read Aloud"; };
+      speaking = true;
+      btn.textContent = "⏹️ Stop Reading";
+      window.speechSynthesis.speak(utter);
     });
   });
 

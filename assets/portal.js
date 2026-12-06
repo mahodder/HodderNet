@@ -3,6 +3,24 @@
   var THEME_KEY = "hoddernet-theme";
   var FAV_KEY = "hoddernet-favorites";
   var PROGRESS_KEY = "hoddernet-progress";
+  var SFX_KEY = "hoddernet-sfx";
+  var FACTS_COUNT_KEY = "hoddernet-facts-seen";
+
+  /* ---------- Global SFX Toggle ---------- */
+  var sfxOn = true;
+  try { if (localStorage.getItem(SFX_KEY) === "off") sfxOn = false; } catch (e) { /* ignore */ }
+  document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
+    function renderSfx() {
+      btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
+      btn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    }
+    btn.addEventListener("click", function () {
+      sfxOn = !sfxOn;
+      try { localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) { /* ignore */ }
+      renderSfx();
+    });
+    renderSfx();
+  });
 
   /* ---------- Theme Switcher ---------- */
   function applyTheme(name) {
@@ -156,17 +174,35 @@
       var total = tiles.length;
       var visited = data.visited.length;
       var stars = data.stars.length;
-      if (!visited && !stars) {
-        banner.innerHTML = "";
-        return;
-      }
+      var factsSeen = 0;
+      try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
+
+      var rank = "🌱 Curious Explorer";
+      if (stars >= 15 || visited >= 35) rank = "🚀 HodderNet Legend";
+      else if (stars >= 8 || visited >= 20) rank = "🧠 Polymath";
+      else if (stars >= 4 || visited >= 10) rank = "🔬 Junior Scientist";
+      else if (stars >= 1 || visited >= 3) rank = "🧭 Trailblazer";
+
+      var trophies = [
+        { label: "🧪 Chemist", ok: data.stars.indexOf("chemistry-lab") !== -1 || data.visited.indexOf("periodic-elements") !== -1 },
+        { label: "🔐 Codebreaker", ok: data.stars.indexOf("world-war-codebreakers") !== -1 },
+        { label: "🧱 Builder", ok: data.visited.indexOf("lego-engineering") !== -1 || data.visited.indexOf("minecraft-science") !== -1 },
+        { label: "🌌 Space Ace", ok: data.stars.indexOf("solar-system") !== -1 || data.visited.indexOf("black-holes-quantum") !== -1 },
+        { label: "🎲 Fact Hunter", ok: factsSeen >= 10 },
+        { label: "⭐ Star Collector", ok: stars >= 5 }
+      ];
+
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
+      var shelf = trophies.map(function (tr) {
+        return '<span class="trophy-pill' + (tr.ok ? '' : ' locked') + '">' + tr.label + '</span>';
+      }).join("");
       banner.innerHTML =
         '<div class="progress-top">' +
-          '<span>🧭 Explored ' + visited + ' / ' + total + ' places · ⭐ ' + stars + ' stars</span>' +
+          '<span>' + rank + ' · Explored ' + visited + ' / ' + total + ' · ⭐ ' + stars + ' stars</span>' +
           '<button type="button" class="progress-reset" id="progress-reset">Reset</button>' +
         '</div>' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="trophy-shelf">' + shelf + '</div>';
       var resetBtn = document.getElementById("progress-reset");
       if (resetBtn) {
         resetBtn.addEventListener("click", function () {
@@ -179,6 +215,55 @@
     renderProgress();
   })();
 
+  /* ---------- Daily 3-Mission Quest Card (date-seeded offline) ---------- */
+  (function () {
+    var card = document.getElementById("daily-quest-card");
+    if (!card) return;
+    var today = new Date();
+    var dayKey = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+    var storageKey = "hoddernet-daily-" + dayKey;
+    var seed = today.getFullYear() * 372 + (today.getMonth() + 1) * 31 + today.getDate();
+    var pool = [
+      "🧪 Explore 1 Science or Chemistry site",
+      "🔐 Crack 2 missions in Codebreaker Academy",
+      "🎲 Discover 5 facts in the Wild Fact Machine",
+      "🧱 Build something cool in Brick Builder",
+      "🏛️ Visit 1 History site & read its Deep Dive",
+      "🧩 Solve 2 levels in Pattern Sequence Cracker",
+      "📡 Transmit your name in Morse Code",
+      "⚛️ Play 1 Mystery Element round in Periodic Table",
+      "⚒️ Craft 2 recipes in the 3×3 Crafting Lab",
+      "⏳ Play a 5-streak in History Timeline Detective"
+    ];
+    var picks = [];
+    for (var i = 0; i < 3; i++) {
+      picks.push(pool[(seed + i * 3) % pool.length]);
+    }
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (e) { done = {}; }
+
+    function renderQuests() {
+      var doneCount = Object.keys(done).filter(function (k) { return done[k]; }).length;
+      card.innerHTML =
+        '<h3>🎯 Today\'s 3 Quests (' + doneCount + '/3 done — tap to check off!)</h3>' +
+        '<div class="quest-list" id="quest-list"></div>';
+      var list = document.getElementById("quest-list");
+      picks.forEach(function (label, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "quest-item" + (done[idx] ? " done" : "");
+        b.textContent = (done[idx] ? "✅ " : "⬜ ") + label;
+        b.addEventListener("click", function () {
+          done[idx] = !done[idx];
+          try { localStorage.setItem(storageKey, JSON.stringify(done)); } catch (e) { /* ignore */ }
+          renderQuests();
+        });
+        list.appendChild(b);
+      });
+    }
+    renderQuests();
+  })();
+
   /* ---------- Modals ---------- */
   [
     ["tool-periodic", "modal-periodic"],
@@ -188,7 +273,8 @@
     ["tool-timer", "modal-timer"],
     ["tool-calc", "modal-calc"],
     ["tool-msg", "modal-msg"],
-    ["tool-draw", "modal-draw"]
+    ["tool-draw", "modal-draw"],
+    ["tool-creator", "modal-creator"]
   ].forEach(function (pair) {
     var trigger = document.getElementById(pair[0]);
     var modal = document.getElementById(pair[1]);
@@ -440,6 +526,43 @@
       a.href = canvas.toDataURL("image/png");
       a.click();
     });
+
+    /* Save / Load localStorage build slots */
+    var slotSel = document.getElementById("blocks-slot");
+    var slotMsg = document.getElementById("blocks-slot-msg");
+    var blockById = {};
+    blocks.forEach(function (b) { blockById[b.id] = b; });
+
+    document.getElementById("blocks-slot-save").addEventListener("click", function () {
+      var slot = slotSel ? slotSel.value : "1";
+      var compact = board.map(function (row) { return row.map(function (cell) { return cell ? cell.id : ""; }); });
+      try {
+        localStorage.setItem("hoddernet-brick-slot-" + slot, JSON.stringify(compact));
+        if (slotMsg) slotMsg.textContent = "✅ Saved build to Slot " + slot + "!";
+      } catch (e) {
+        if (slotMsg) slotMsg.textContent = "⚠️ Could not save slot in this browser mode.";
+      }
+    });
+    document.getElementById("blocks-slot-load").addEventListener("click", function () {
+      var slot = slotSel ? slotSel.value : "1";
+      try {
+        var raw = JSON.parse(localStorage.getItem("hoddernet-brick-slot-" + slot));
+        if (!Array.isArray(raw)) {
+          if (slotMsg) slotMsg.textContent = "📭 Slot " + slot + " is empty — build something and save it first!";
+          return;
+        }
+        for (var r = 0; r < ROWS; r++) {
+          for (var c = 0; c < COLS; c++) {
+            var id = raw[r] && raw[r][c];
+            board[r][c] = id && blockById[id] ? blockById[id] : null;
+          }
+        }
+        drawBoard();
+        if (slotMsg) slotMsg.textContent = "📤 Loaded build from Slot " + slot + "!";
+      } catch (e) {
+        if (slotMsg) slotMsg.textContent = "⚠️ Could not load Slot " + slot + ".";
+      }
+    });
     drawBoard();
   })();
 
@@ -514,7 +637,13 @@
       });
     }
 
-    nextBtn.addEventListener("click", showNext);
+    nextBtn.addEventListener("click", function () {
+      try {
+        var c = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0") + 1;
+        localStorage.setItem(FACTS_COUNT_KEY, String(c));
+      } catch (e) { /* ignore */ }
+      showNext();
+    });
     buildDeck();
     showNext();
   })();
@@ -761,7 +890,75 @@
       grid.appendChild(b);
     });
 
-    document.addEventListener("keydown", function (e) {
+    /* ---------- TOOL 8: Build Your Own Mini-Site Creator ---------- */
+  (function () {
+    var form = document.getElementById("creator-form");
+    var preview = document.getElementById("cr-preview");
+    var codeEl = document.getElementById("cr-code");
+    var copyBtn = document.getElementById("cr-copy");
+    if (!form) return;
+
+    function slugify(s) {
+      return (s || "my-site").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-site";
+    }
+    function pyStr(s) {
+      return JSON.stringify(String(s || ""));
+    }
+
+    function generate() {
+      var emoji = (document.getElementById("cr-emoji").value || "🌟").trim();
+      var title = (document.getElementById("cr-title").value || "My Topic").trim();
+      var cat = document.getElementById("cr-cat").value;
+      var factsRaw = document.getElementById("cr-facts").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      var q = (document.getElementById("cr-q").value || "Fun quiz question?").trim();
+      var a1 = (document.getElementById("cr-a1").value || "Right answer").trim();
+      var a2 = (document.getElementById("cr-a2").value || "Wrong answer 1").trim();
+      var a3 = (document.getElementById("cr-a3").value || "Wrong answer 2").trim();
+      var slug = slugify(title);
+
+      preview.style.display = "block";
+      preview.innerHTML =
+        "<strong>" + emoji + " " + title.replace(/</g, "&lt;") + "</strong> (slug: <code>" + slug + "</code>)<br>" +
+        factsRaw.map(function (f) { return "• " + f.replace(/</g, "&lt;"); }).join("<br>") +
+        "<br><em>Quiz: " + q.replace(/</g, "&lt;") + " (Answer: " + a1.replace(/</g, "&lt;") + ")</em>";
+
+      var snippet =
+        "SITES.append(dict(\n" +
+        "    slug=" + pyStr(slug) + ", emoji=" + pyStr(emoji) + ", title=" + pyStr(title) + ",\n" +
+        "    category=" + pyStr(cat) + ", tags=" + pyStr(title.toLowerCase()) + ",\n" +
+        "    intro_title=" + pyStr("Welcome to " + title + "!") + ",\n" +
+        "    facts=[\n" +
+        factsRaw.map(function (f) { return "        " + pyStr(f) + ","; }).join("\n") + "\n" +
+        "    ],\n" +
+        "    reveals=[\n" +
+        "        (\"Why is this topic awesome?\", \"Because you created it yourself!\"),\n" +
+        "    ],\n" +
+        "    quiz=[\n" +
+        "        (" + pyStr(q) + ", [" + pyStr(a1) + ", " + pyStr(a2) + ", " + pyStr(a3) + "], 0),\n" +
+        "    ],\n" +
+        "))";
+      codeEl.style.display = "block";
+      codeEl.textContent = snippet;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      generate();
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!codeEl.textContent) generate();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codeEl.textContent).then(function () {
+            copyBtn.textContent = "✅ Copied!";
+            setTimeout(function () { copyBtn.textContent = "📋 Copy Python Code"; }, 1600);
+          });
+        }
+      });
+    }
+  })();
+
+  document.addEventListener("keydown", function (e) {
       if (!modal.classList.contains("open")) return;
       if (e.key >= "0" && e.key <= "9") { handleKey(e.key); e.preventDefault(); }
       else if (e.key === "+" || e.key === "-" || e.key === "." || e.key === "(" || e.key === ")") { handleKey(e.key); e.preventDefault(); }
@@ -915,6 +1112,74 @@
     function end() { drawing = false; }
     canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
     canvas.addEventListener("touchstart", start, { passive: false }); canvas.addEventListener("touchmove", move, { passive: false }); canvas.addEventListener("touchend", end);
+  })();
+
+  /* ---------- TOOL 8: Build Your Own Mini-Site Creator ---------- */
+  (function () {
+    var form = document.getElementById("creator-form");
+    var preview = document.getElementById("cr-preview");
+    var codeEl = document.getElementById("cr-code");
+    var copyBtn = document.getElementById("cr-copy");
+    if (!form) return;
+
+    function slugify(s) {
+      return (s || "my-site").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-site";
+    }
+    function pyStr(s) {
+      return JSON.stringify(String(s || ""));
+    }
+
+    function generate() {
+      var emoji = (document.getElementById("cr-emoji").value || "🌟").trim();
+      var title = (document.getElementById("cr-title").value || "My Topic").trim();
+      var cat = document.getElementById("cr-cat").value;
+      var factsRaw = document.getElementById("cr-facts").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      var q = (document.getElementById("cr-q").value || "Fun quiz question?").trim();
+      var a1 = (document.getElementById("cr-a1").value || "Right answer").trim();
+      var a2 = (document.getElementById("cr-a2").value || "Wrong answer 1").trim();
+      var a3 = (document.getElementById("cr-a3").value || "Wrong answer 2").trim();
+      var slug = slugify(title);
+
+      preview.style.display = "block";
+      preview.innerHTML =
+        "<strong>" + emoji + " " + title.replace(/</g, "&lt;") + "</strong> (slug: <code>" + slug + "</code>)<br>" +
+        factsRaw.map(function (f) { return "• " + f.replace(/</g, "&lt;"); }).join("<br>") +
+        "<br><em>Quiz: " + q.replace(/</g, "&lt;") + " (Answer: " + a1.replace(/</g, "&lt;") + ")</em>";
+
+      var snippet =
+        "SITES.append(dict(\n" +
+        "    slug=" + pyStr(slug) + ", emoji=" + pyStr(emoji) + ", title=" + pyStr(title) + ",\n" +
+        "    category=" + pyStr(cat) + ", tags=" + pyStr(title.toLowerCase()) + ",\n" +
+        "    intro_title=" + pyStr("Welcome to " + title + "!") + ",\n" +
+        "    facts=[\n" +
+        factsRaw.map(function (f) { return "        " + pyStr(f) + ","; }).join("\n") + "\n" +
+        "    ],\n" +
+        "    reveals=[\n" +
+        "        (\"Why is this topic awesome?\", \"Because you created it yourself!\"),\n" +
+        "    ],\n" +
+        "    quiz=[\n" +
+        "        (" + pyStr(q) + ", [" + pyStr(a1) + ", " + pyStr(a2) + ", " + pyStr(a3) + "], 0),\n" +
+        "    ],\n" +
+        "))";
+      codeEl.style.display = "block";
+      codeEl.textContent = snippet;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      generate();
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!codeEl.textContent) generate();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codeEl.textContent).then(function () {
+            copyBtn.textContent = "✅ Copied!";
+            setTimeout(function () { copyBtn.textContent = "📋 Copy Python Code"; }, 1600);
+          });
+        }
+      });
+    }
   })();
 
   document.addEventListener("keydown", function (e) {

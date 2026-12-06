@@ -33,6 +33,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
     <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
     <span class="cat-chip">{cat_emoji} {cat_label}</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -43,7 +44,10 @@ SITE_TEMPLATE = """<!DOCTYPE html>
 </header>
 <main class="container">
   <section class="card">
-    <h2>{intro_emoji} {intro_title}</h2>
+    <div class="card-head">
+      <h2>{intro_emoji} {intro_title}</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
     <div class="factgrid">
 {facts}
     </div>
@@ -84,10 +88,12 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
       <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
       <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
     </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" style="margin-left:8px">🔊 SFX: ON</button>
   </div>
   <h1>🌈 HodderNet 🌈</h1>
   <p class="tagline">Your friendly offline corner of the internet — {site_count} fun places to explore, learn and play! 🎉</p>
   <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
+  <div class="daily-quest-card" id="daily-quest-card"></div>
 </header>
 
 <div class="searchbar">
@@ -118,6 +124,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
   <button class="toolbtn" type="button" id="tool-calc">🧮 Calculator</button>
   <button class="toolbtn" type="button" id="tool-draw">🎨 Draw Pad</button>
+  <button class="toolbtn" type="button" id="tool-creator">📝 Site Creator</button>
   <button class="toolbtn" type="button" id="tool-msg">💌 Message Box</button>
 </div>
 
@@ -147,8 +154,16 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <div class="block-actions">
       <button class="mini-btn" type="button" id="blocks-grid-toggle">📐 Toggle Grid</button>
       <button class="mini-btn" type="button" id="blocks-clear">🗑️ Clear Board</button>
-      <button class="mini-btn" type="button" id="blocks-save">💾 Save Blueprint PNG</button>
+      <button class="mini-btn" type="button" id="blocks-save">💾 Save PNG</button>
+      <select id="blocks-slot" class="mini-select" aria-label="Build slot">
+        <option value="1">Slot 1</option>
+        <option value="2">Slot 2</option>
+        <option value="3">Slot 3</option>
+      </select>
+      <button class="mini-btn" type="button" id="blocks-slot-save">📥 Save Slot</button>
+      <button class="mini-btn" type="button" id="blocks-slot-load">📤 Load Slot</button>
     </div>
+    <p class="modal-sub" id="blocks-slot-msg" aria-live="polite" style="margin-bottom:8px"></p>
     <div class="block-board-wrap">
       <canvas id="blockcanvas" width="640" height="440"></canvas>
     </div>
@@ -230,6 +245,44 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
       <button type="submit">📨 Leave a Message</button>
     </form>
     <div class="msglist" id="msglist"></div>
+  </div>
+</div>
+
+<!-- Build Your Own Mini-Site Creator Modal -->
+<div class="modal" id="modal-creator" role="dialog" aria-modal="true" aria-labelledby="creator-title">
+  <div class="modal-panel modal-panel-xl">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="creator-title">📝 Build Your Own HodderNet Mini-Site!</h2>
+    <p class="modal-sub">Invent your own topic, facts, and quiz — preview it live or copy the Python code to add it permanently to HodderNet!</p>
+    <form class="msgform" id="creator-form">
+      <div class="creator-row">
+        <input id="cr-emoji" type="text" maxlength="4" value="🐉" placeholder="Emoji" aria-label="Site emoji" style="width:76px;text-align:center">
+        <input id="cr-title" type="text" maxlength="40" value="My Awesome Topic" placeholder="Site title" aria-label="Site title" required style="flex:1">
+        <select id="cr-cat" class="mini-select" aria-label="Category">
+          <option value="builders">🧱 Building &amp; Tech</option>
+          <option value="science">🔬 Science &amp; Chem</option>
+          <option value="history">🏛️ History</option>
+          <option value="math">🔢 Math &amp; Logic</option>
+          <option value="animals">🦁 Animals</option>
+          <option value="fun">🎨 Fun &amp; Culture</option>
+        </select>
+      </div>
+      <textarea id="cr-facts" rows="3" placeholder="Write 3–5 facts (one per line)..." required>🌟 Fact 1: Write something cool here!
+🔥 Fact 2: Add a surprising detail!
+⚡ Fact 3: Put your favourite trivia here!</textarea>
+      <input id="cr-q" type="text" maxlength="100" value="What is the coolest thing about this topic?" placeholder="Quiz question" aria-label="Quiz question">
+      <div class="creator-row">
+        <input id="cr-a1" type="text" maxlength="50" value="The right answer!" placeholder="Correct answer" aria-label="Correct answer" style="flex:1">
+        <input id="cr-a2" type="text" maxlength="50" value="Silly wrong answer 1" placeholder="Wrong option 1" aria-label="Wrong option 1" style="flex:1">
+        <input id="cr-a3" type="text" maxlength="50" value="Silly wrong answer 2" placeholder="Wrong option 2" aria-label="Wrong option 2" style="flex:1">
+      </div>
+      <div class="game-controls">
+        <button class="surprise-btn" type="submit">✨ Generate Preview &amp; Code</button>
+        <button class="mini-btn" type="button" id="cr-copy">📋 Copy Python Code</button>
+      </div>
+    </form>
+    <div id="cr-preview" class="fact" style="display:none;margin-bottom:10px"></div>
+    <pre id="cr-code" class="cipher-ref" style="display:none;white-space:pre-wrap;max-height:200px;overflow:auto"></pre>
   </div>
 </div>
 

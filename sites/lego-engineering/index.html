@@ -12,6 +12,7 @@
     <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
     <span class="cat-chip">🧱 Building, Coding &amp; Tech</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
@@ -22,7 +23,10 @@
 </header>
 <main class="container">
   <section class="card">
-    <h2>🧱 Tiny bricks, giant engineering!</h2>
+    <div class="card-head">
+      <h2>🧱 Tiny bricks, giant engineering!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
     <div class="factgrid">
       <div class="fact">🤯 Six standard 2×4 LEGO bricks of the same colour can be combined in 915,103,765 different ways — mathematically proven by a computer scientist in 2004!</div>
       <div class="fact">🔬 LEGO moulds are machined to a precision of 0.002 millimetres (2 micrometres) — thinner than a human red blood cell — so bricks from 1958 still snap cleanly onto bricks made today!</div>

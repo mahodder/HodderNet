@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive World Map — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="world-explorer">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🌍 Interactive World Map</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🌍 Click all 7 continents to explore our planet!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🌏 Asia is Earth&#x27;s largest continent by BOTH land area and population — home to Mount Everest (8,849 m) and more than half of all humans on Earth!</div>
+      <div class="fact">🌍 Africa is the second-largest continent, home to 54 countries, the Sahara Desert, the Nile River (~6,650 km), and the cradle of human evolution!</div>
+      <div class="fact">🌎 South America holds the Amazon Rainforest (producing huge rainfall and hosting ~10% of all known species on Earth) and the 7,000-km Andes Mountains!</div>
+      <div class="fact">🧊 Antarctica is the coldest, windiest, and DRIEST continent on Earth — technically a giant icy desert holding ~70% of the planet&#x27;s fresh water!</div>
+      <div class="fact">🦘 Oceania includes Australia (the only nation that spans an entire continent), New Zealand, and thousands of Pacific islands including the Great Barrier Reef!</div>
+      <div class="fact">🌊 About 71% of Earth&#x27;s surface is covered by ONE connected global ocean (divided into the Pacific, Atlantic, Indian, Southern, and Arctic oceans)!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What was Pangaea?</summary><p>About 250 million years ago, ALL seven continents were locked together in one giant supercontinent called Pangaea — slowly drifting apart on tectonic plates ever since!</p></details>
+    <details class="reveal"><summary>Which ocean is the biggest?</summary><p>The Pacific Ocean! It&#x27;s so gigantic that ALL seven continents on Earth could fit inside it with room left over!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Why Flat World Maps Distort Size (Mercator Projection)</summary><p>Peeling a round globe onto a flat rectangle stretches areas near the North and South Poles — making Greenland look as big as Africa on many maps, even though Africa is actually 14 TIMES larger than Greenland!</p></details>
+  </section>
+  <section class="card">
+    <h2>🌍 Clickable Offline World Continents Map</h2>
+    <p style="margin-bottom:10px">Click any continent on the map below to inspect its geography, wildlife, and history! Explore all <strong>7 continents</strong> to earn a ⭐ star!</p>
+    <div style="text-align:center">
+      <svg id="world-svg" viewBox="0 0 760 390" style="width:100%;max-width:680px;border:3px solid var(--blue);border-radius:16px;background:#bfe6ff" role="img" aria-label="Clickable world continents map">
+        <g id="cont-na" data-cont="na" style="cursor:pointer">
+          <path d="M40,55 L185,40 L235,95 L195,155 L155,195 L130,190 L105,155 L55,120 Z" fill="#51cf66" stroke="#1e293b" stroke-width="3"/>
+          <text x="130" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
+        </g>
+        <g id="cont-sa" data-cont="sa" style="cursor:pointer">
+          <path d="M165,205 L235,210 L265,260 L235,340 L195,355 L175,285 Z" fill="#94d82d" stroke="#1e293b" stroke-width="3"/>
+          <text x="212" y="278" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">South</text>
+          <text x="212" y="294" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">America</text>
+        </g>
+        <g id="cont-eu" data-cont="eu" style="cursor:pointer">
+          <path d="M335,55 L445,45 L465,105 L410,130 L345,120 L325,90 Z" fill="#ffd43b" stroke="#1e293b" stroke-width="3"/>
+          <text x="395" y="95" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
+        </g>
+        <g id="cont-af" data-cont="af" style="cursor:pointer">
+          <path d="M335,140 L445,140 L475,205 L435,315 L380,310 L355,225 L325,190 Z" fill="#ffa94d" stroke="#1e293b" stroke-width="3"/>
+          <text x="398" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
+        </g>
+        <g id="cont-as" data-cont="as" style="cursor:pointer">
+          <path d="M455,45 L675,55 L700,145 L635,205 L545,215 L485,175 L465,115 Z" fill="#ff8787" stroke="#1e293b" stroke-width="3"/>
+          <text x="580" y="132" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
+        </g>
+        <g id="cont-oc" data-cont="oc" style="cursor:pointer">
+          <path d="M585,250 L690,245 L715,310 L645,330 L580,305 Z" fill="#b197fc" stroke="#1e293b" stroke-width="3"/>
+          <text x="648" y="292" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
+        </g>
+        <g id="cont-an" data-cont="an" style="cursor:pointer">
+          <path d="M130,362 L630,362 L660,384 L100,384 Z" fill="#f8f9fa" stroke="#1e293b" stroke-width="3"/>
+          <text x="380" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fact" id="world-info" style="margin-top:10px;text-align:center">Click any continent above to explore! (0 / 7 explored)</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ancient-wonders/index.html">⬅️ 🏛️ Ancient Wonders &amp; Megastructures</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../math-games/index.html">🧮 Math Games Playground ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var data={
+    na:"🌎 North America — 23 countries! Tallest peak: Denali (6,190 m). Home to the Grand Canyon, Great Lakes, giant redwoods, and NASA's Kennedy Space Center!",
+    sa:"🌎 South America — 12 countries! Home to the Amazon Rainforest, Andes Mountains, Inca city of Machu Picchu, and Angel Falls (world's tallest waterfall at 979 m)!",
+    eu:"🌍 Europe — ~44 countries! Home to Ancient Greece & Rome, Viking Scandinavia, Stonehenge, the Alps, and the CERN Large Hadron Collider!",
+    af:"🌍 Africa — 54 countries! Home to the Great Pyramids of Giza, the Sahara Desert, the Nile River, Serengeti wildlife, and the medieval Library of Timbuktu!",
+    as:"🌏 Asia — 48 countries! Tallest peak on Earth: Mount Everest (8,849 m). Birthplace of paper, the compass, printing, silk, and home to giant pandas & tigers!",
+    oc:"🦘 Oceania — Australia, New Zealand & Pacific Islands! Home to the Great Barrier Reef, kangaroos, koalas, lyrebirds, and the world's oldest continuous First Nations cultures (60,000+ years)!",
+    an:"🧊 Antarctica — 0 permanent residents, ~40+ scientific research stations! Coldest temperature ever recorded on Earth (−89.2°C) and home to emperor penguins!"
+  };
+  var seen={},infoEl=document.getElementById("world-info"),svg=document.getElementById("world-svg");
+  svg.addEventListener("click",function(e){
+    var g=e.target.closest("[data-cont]");
+    if(!g)return;
+    var k=g.dataset.cont;
+    seen[k]=true;
+    svg.querySelectorAll("[data-cont] path").forEach(function(p){p.setAttribute("stroke-width","3");});
+    var path=g.querySelector("path");
+    if(path)path.setAttribute("stroke-width","6");
+    var cnt=Object.keys(seen).length,extra="";
+    if(cnt===7&&window.HodderNet){
+      window.HodderNet.markStar("world-explorer");
+      window.HodderNet.celebrate();
+      extra=" 🏆 ALL 7 CONTINENTS EXPLORED! 🌟 Star earned!";
+    }
+    infoEl.textContent=data[k]+" ("+cnt+" / 7 explored)"+extra;
+  });
+})();
+</script>
+</body>
+</html>

@@ -728,11 +728,70 @@ SITES.append(dict(
         ("Why is Switzerland's flag square?", "Swiss regiments used square flags in battle, and the square shape was kept because it became beloved."),
         ("What do colours on flags mean?", "Often they don't mean much officially — but red is often bravery, blue is freedom, green is hope, and white is peace in many designs."),
     ],
-    quiz=[
-        ("Which country's flag is a square?", ["Switzerland", "Canada", "Japan"], 0),
-        ("How many stars are on Brazil's flag?", ["27", "50", "10"], 0),
-        ("Which flag has two triangles?", ["Nepal", "Australia", "Japan"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🚩 Endless 32-Flag World Challenge</h2>
+    <p style="margin-bottom:10px">Guess which country belongs to each flag! Get <strong>8 right</strong> to earn a ⭐ star!</p>
+    <div id="flag-emoji" style="font-size:4.5rem;text-align:center;line-height:1.2;margin:8px 0"></div>
+    <p id="flag-hint" style="text-align:center;font-weight:bold;color:var(--blue-dark);margin-bottom:12px"></p>
+    <div class="quiz-opts" id="flag-opts" style="justify-content:center"></div>
+    <div class="quiz-score" id="flag-score" style="text-align:center;margin-top:12px" aria-live="polite">Score: 0 · Streak: 0</div>
+  </section>''',
+        js='''(function(){
+  var flags=[
+    ["🇯🇵","Japan","Asia"],["🇨🇭","Switzerland","Europe"],["🇨🇦","Canada","North America"],["🇧🇷","Brazil","South America"],
+    ["🇳🇵","Nepal","Asia"],["🇦🇺","Australia","Oceania"],["🇬🇧","United Kingdom","Europe"],["🇺🇸","United States","North America"],
+    ["🇫🇷","France","Europe"],["🇩🇪","Germany","Europe"],["🇮🇹","Italy","Europe"],["🇪🇸","Spain","Europe"],
+    ["🇲🇽","Mexico","North America"],["🇦🇷","Argentina","South America"],["🇪🇬","Egypt","Africa"],["🇿🇦","South Africa","Africa"],
+    ["🇰🇪","Kenya","Africa"],["🇮🇳","India","Asia"],["🇨🇳","China","Asia"],["🇰🇷","South Korea","Asia"],
+    ["🇳🇿","New Zealand","Oceania"],["🇳🇴","Norway","Europe"],["🇸🇪","Sweden","Europe"],["🇬🇷","Greece","Europe"],
+    ["🇹🇷","Turkey","Europe / Asia"],["🇵🇪","Peru","South America"],["🇨🇱","Chile","South America"],["🇮🇸","Iceland","Europe"],
+    ["🇮🇪","Ireland","Europe"],["🇵🇹","Portugal","Europe"],["🇹🇭","Thailand","Asia"],["🇲🇦","Morocco","Africa"]
+  ];
+  var fEl=document.getElementById("flag-emoji"),hEl=document.getElementById("flag-hint");
+  var oEl=document.getElementById("flag-opts"),sEl=document.getElementById("flag-score");
+  var score=0,streak=0,best=0,last=-1,busy=false;
+  function next(){
+    busy=false;
+    var i;
+    do{i=Math.floor(Math.random()*flags.length);}while(i===last);
+    last=i;
+    var ans=flags[i];
+    fEl.textContent=ans[0];
+    hEl.textContent="Continent hint: "+ans[2];
+    var choices=[ans];
+    while(choices.length<4){
+      var cand=flags[Math.floor(Math.random()*flags.length)];
+      if(choices.indexOf(cand)===-1)choices.push(cand);
+    }
+    choices.sort(function(){return Math.random()-0.5;});
+    oEl.innerHTML="";
+    choices.forEach(function(ch){
+      var b=document.createElement("button");
+      b.type="button";b.className="quiz-opt";b.textContent=ch[1];
+      b.addEventListener("click",function(){
+        if(busy)return;busy=true;
+        oEl.querySelectorAll(".quiz-opt").forEach(function(x){
+          x.disabled=true;
+          if(x.textContent===ans[1])x.classList.add("correct");
+        });
+        if(ch[1]===ans[1]){
+          score++;streak++;if(streak>best)best=streak;
+          var extra="";
+          if(score===8&&window.HodderNet){window.HodderNet.markStar("world-flags");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          sEl.textContent="✅ Correct! "+ans[0]+" "+ans[1]+" · Score: "+score+" · Streak: "+streak+" (Best: "+best+")"+extra;
+        }else{
+          b.classList.add("wrong");streak=0;
+          sEl.textContent="😅 That was "+ans[0]+" "+ans[1]+"! Score: "+score+" (Best streak: "+best+")";
+        }
+        setTimeout(next,1100);
+      });
+      oEl.appendChild(b);
+    });
+  }
+  next();
+})();'''
+    ),
     deep_dive=[
         ("Why Almost No Flags Use Purple", "Until 1856, purple dye ('Tyrian purple') had to be extracted from tens of thousands of tiny Mediterranean sea snails — making it more expensive than gold! Only two national flags (Dominica and Nicaragua) include purple today."),
     ],
@@ -4041,6 +4100,96 @@ SITES.append(dict(
   });
   document.getElementById("han-reset").addEventListener("click",reset);
   reset();
+})();'''
+    ),
+))
+
+
+SITES.append(dict(
+    slug="world-explorer", emoji="🌍", title="Interactive World Map",
+    category="history", tags="world map continents geography earth oceans landmarks rivers mountains explorer",
+    intro_emoji="🌍", intro_title="Click all 7 continents to explore our planet!",
+    facts=[
+        "🌏 Asia is Earth's largest continent by BOTH land area and population — home to Mount Everest (8,849 m) and more than half of all humans on Earth!",
+        "🌍 Africa is the second-largest continent, home to 54 countries, the Sahara Desert, the Nile River (~6,650 km), and the cradle of human evolution!",
+        "🌎 South America holds the Amazon Rainforest (producing huge rainfall and hosting ~10% of all known species on Earth) and the 7,000-km Andes Mountains!",
+        "🧊 Antarctica is the coldest, windiest, and DRIEST continent on Earth — technically a giant icy desert holding ~70% of the planet's fresh water!",
+        "🦘 Oceania includes Australia (the only nation that spans an entire continent), New Zealand, and thousands of Pacific islands including the Great Barrier Reef!",
+        "🌊 About 71% of Earth's surface is covered by ONE connected global ocean (divided into the Pacific, Atlantic, Indian, Southern, and Arctic oceans)!",
+    ],
+    reveals=[
+        ("What was Pangaea?", "About 250 million years ago, ALL seven continents were locked together in one giant supercontinent called Pangaea — slowly drifting apart on tectonic plates ever since!"),
+        ("Which ocean is the biggest?", "The Pacific Ocean! It's so gigantic that ALL seven continents on Earth could fit inside it with room left over!"),
+    ],
+    deep_dive=[
+        ("Why Flat World Maps Distort Size (Mercator Projection)", "Peeling a round globe onto a flat rectangle stretches areas near the North and South Poles — making Greenland look as big as Africa on many maps, even though Africa is actually 14 TIMES larger than Greenland!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌍 Clickable Offline World Continents Map</h2>
+    <p style="margin-bottom:10px">Click any continent on the map below to inspect its geography, wildlife, and history! Explore all <strong>7 continents</strong> to earn a ⭐ star!</p>
+    <div style="text-align:center">
+      <svg id="world-svg" viewBox="0 0 760 390" style="width:100%;max-width:680px;border:3px solid var(--blue);border-radius:16px;background:#bfe6ff" role="img" aria-label="Clickable world continents map">
+        <g id="cont-na" data-cont="na" style="cursor:pointer">
+          <path d="M40,55 L185,40 L235,95 L195,155 L155,195 L130,190 L105,155 L55,120 Z" fill="#51cf66" stroke="#1e293b" stroke-width="3"/>
+          <text x="130" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">North America</text>
+        </g>
+        <g id="cont-sa" data-cont="sa" style="cursor:pointer">
+          <path d="M165,205 L235,210 L265,260 L235,340 L195,355 L175,285 Z" fill="#94d82d" stroke="#1e293b" stroke-width="3"/>
+          <text x="212" y="278" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">South</text>
+          <text x="212" y="294" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">America</text>
+        </g>
+        <g id="cont-eu" data-cont="eu" style="cursor:pointer">
+          <path d="M335,55 L445,45 L465,105 L410,130 L345,120 L325,90 Z" fill="#ffd43b" stroke="#1e293b" stroke-width="3"/>
+          <text x="395" y="95" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Europe</text>
+        </g>
+        <g id="cont-af" data-cont="af" style="cursor:pointer">
+          <path d="M335,140 L445,140 L475,205 L435,315 L380,310 L355,225 L325,190 Z" fill="#ffa94d" stroke="#1e293b" stroke-width="3"/>
+          <text x="398" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">Africa</text>
+        </g>
+        <g id="cont-as" data-cont="as" style="cursor:pointer">
+          <path d="M455,45 L675,55 L700,145 L635,205 L545,215 L485,175 L465,115 Z" fill="#ff8787" stroke="#1e293b" stroke-width="3"/>
+          <text x="580" y="132" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">Asia</text>
+        </g>
+        <g id="cont-oc" data-cont="oc" style="cursor:pointer">
+          <path d="M585,250 L690,245 L715,310 L645,330 L580,305 Z" fill="#b197fc" stroke="#1e293b" stroke-width="3"/>
+          <text x="648" y="292" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">Oceania</text>
+        </g>
+        <g id="cont-an" data-cont="an" style="cursor:pointer">
+          <path d="M130,362 L630,362 L660,384 L100,384 Z" fill="#f8f9fa" stroke="#1e293b" stroke-width="3"/>
+          <text x="380" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">Antarctica</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fact" id="world-info" style="margin-top:10px;text-align:center">Click any continent above to explore! (0 / 7 explored)</div>
+  </section>''',
+        js='''(function(){
+  var data={
+    na:"🌎 North America — 23 countries! Tallest peak: Denali (6,190 m). Home to the Grand Canyon, Great Lakes, giant redwoods, and NASA's Kennedy Space Center!",
+    sa:"🌎 South America — 12 countries! Home to the Amazon Rainforest, Andes Mountains, Inca city of Machu Picchu, and Angel Falls (world's tallest waterfall at 979 m)!",
+    eu:"🌍 Europe — ~44 countries! Home to Ancient Greece & Rome, Viking Scandinavia, Stonehenge, the Alps, and the CERN Large Hadron Collider!",
+    af:"🌍 Africa — 54 countries! Home to the Great Pyramids of Giza, the Sahara Desert, the Nile River, Serengeti wildlife, and the medieval Library of Timbuktu!",
+    as:"🌏 Asia — 48 countries! Tallest peak on Earth: Mount Everest (8,849 m). Birthplace of paper, the compass, printing, silk, and home to giant pandas & tigers!",
+    oc:"🦘 Oceania — Australia, New Zealand & Pacific Islands! Home to the Great Barrier Reef, kangaroos, koalas, lyrebirds, and the world's oldest continuous First Nations cultures (60,000+ years)!",
+    an:"🧊 Antarctica — 0 permanent residents, ~40+ scientific research stations! Coldest temperature ever recorded on Earth (−89.2°C) and home to emperor penguins!"
+  };
+  var seen={},infoEl=document.getElementById("world-info"),svg=document.getElementById("world-svg");
+  svg.addEventListener("click",function(e){
+    var g=e.target.closest("[data-cont]");
+    if(!g)return;
+    var k=g.dataset.cont;
+    seen[k]=true;
+    svg.querySelectorAll("[data-cont] path").forEach(function(p){p.setAttribute("stroke-width","3");});
+    var path=g.querySelector("path");
+    if(path)path.setAttribute("stroke-width","6");
+    var cnt=Object.keys(seen).length,extra="";
+    if(cnt===7&&window.HodderNet){
+      window.HodderNet.markStar("world-explorer");
+      window.HodderNet.celebrate();
+      extra=" 🏆 ALL 7 CONTINENTS EXPLORED! 🌟 Star earned!";
+    }
+    infoEl.textContent=data[k]+" ("+cnt+" / 7 explored)"+extra;
+  });
 })();'''
     ),
 ))

@@ -51,37 +51,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Why Almost No Flags Use Purple</summary><p>Until 1856, purple dye (&#x27;Tyrian purple&#x27;) had to be extracted from tens of thousands of tiny Mediterranean sea snails — making it more expensive than gold! Only two national flags (Dominica and Nicaragua) include purple today.</p></details>
   </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Which country&#x27;s flag is a square?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Switzerland</button>
-          <button class="quiz-opt" type="button">Canada</button>
-          <button class="quiz-opt" type="button">Japan</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many stars are on Brazil&#x27;s flag?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>27</button>
-          <button class="quiz-opt" type="button">50</button>
-          <button class="quiz-opt" type="button">10</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which flag has two triangles?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Nepal</button>
-          <button class="quiz-opt" type="button">Australia</button>
-          <button class="quiz-opt" type="button">Japan</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <h2>🚩 Endless 32-Flag World Challenge</h2>
+    <p style="margin-bottom:10px">Guess which country belongs to each flag! Get <strong>8 right</strong> to earn a ⭐ star!</p>
+    <div id="flag-emoji" style="font-size:4.5rem;text-align:center;line-height:1.2;margin:8px 0"></div>
+    <p id="flag-hint" style="text-align:center;font-weight:bold;color:var(--blue-dark);margin-bottom:12px"></p>
+    <div class="quiz-opts" id="flag-opts" style="justify-content:center"></div>
+    <div class="quiz-score" id="flag-score" style="text-align:center;margin-top:12px" aria-live="polite">Score: 0 · Streak: 0</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../vikings/index.html">⬅️ ⚔️ The Viking Age</a>
@@ -91,5 +66,61 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var flags=[
+    ["🇯🇵","Japan","Asia"],["🇨🇭","Switzerland","Europe"],["🇨🇦","Canada","North America"],["🇧🇷","Brazil","South America"],
+    ["🇳🇵","Nepal","Asia"],["🇦🇺","Australia","Oceania"],["🇬🇧","United Kingdom","Europe"],["🇺🇸","United States","North America"],
+    ["🇫🇷","France","Europe"],["🇩🇪","Germany","Europe"],["🇮🇹","Italy","Europe"],["🇪🇸","Spain","Europe"],
+    ["🇲🇽","Mexico","North America"],["🇦🇷","Argentina","South America"],["🇪🇬","Egypt","Africa"],["🇿🇦","South Africa","Africa"],
+    ["🇰🇪","Kenya","Africa"],["🇮🇳","India","Asia"],["🇨🇳","China","Asia"],["🇰🇷","South Korea","Asia"],
+    ["🇳🇿","New Zealand","Oceania"],["🇳🇴","Norway","Europe"],["🇸🇪","Sweden","Europe"],["🇬🇷","Greece","Europe"],
+    ["🇹🇷","Turkey","Europe / Asia"],["🇵🇪","Peru","South America"],["🇨🇱","Chile","South America"],["🇮🇸","Iceland","Europe"],
+    ["🇮🇪","Ireland","Europe"],["🇵🇹","Portugal","Europe"],["🇹🇭","Thailand","Asia"],["🇲🇦","Morocco","Africa"]
+  ];
+  var fEl=document.getElementById("flag-emoji"),hEl=document.getElementById("flag-hint");
+  var oEl=document.getElementById("flag-opts"),sEl=document.getElementById("flag-score");
+  var score=0,streak=0,best=0,last=-1,busy=false;
+  function next(){
+    busy=false;
+    var i;
+    do{i=Math.floor(Math.random()*flags.length);}while(i===last);
+    last=i;
+    var ans=flags[i];
+    fEl.textContent=ans[0];
+    hEl.textContent="Continent hint: "+ans[2];
+    var choices=[ans];
+    while(choices.length<4){
+      var cand=flags[Math.floor(Math.random()*flags.length)];
+      if(choices.indexOf(cand)===-1)choices.push(cand);
+    }
+    choices.sort(function(){return Math.random()-0.5;});
+    oEl.innerHTML="";
+    choices.forEach(function(ch){
+      var b=document.createElement("button");
+      b.type="button";b.className="quiz-opt";b.textContent=ch[1];
+      b.addEventListener("click",function(){
+        if(busy)return;busy=true;
+        oEl.querySelectorAll(".quiz-opt").forEach(function(x){
+          x.disabled=true;
+          if(x.textContent===ans[1])x.classList.add("correct");
+        });
+        if(ch[1]===ans[1]){
+          score++;streak++;if(streak>best)best=streak;
+          var extra="";
+          if(score===8&&window.HodderNet){window.HodderNet.markStar("world-flags");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
+          sEl.textContent="✅ Correct! "+ans[0]+" "+ans[1]+" · Score: "+score+" · Streak: "+streak+" (Best: "+best+")"+extra;
+        }else{
+          b.classList.add("wrong");streak=0;
+          sEl.textContent="😅 That was "+ans[0]+" "+ans[1]+"! Score: "+score+" (Best streak: "+best+")";
+        }
+        setTimeout(next,1100);
+      });
+      oEl.appendChild(b);
+    });
+  }
+  next();
+})();
+</script>
 </body>
 </html>

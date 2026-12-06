@@ -13,10 +13,15 @@
     return l;
   }
 
+  function safeKey(attr) {
+    return "enAttr" + String(attr || "").replace(/[^a-zA-Z0-9]/g, "");
+  }
+
   function rememberEl(el, attr) {
     if (!el) return;
     if (attr) {
-      if (el.dataset["en_" + attr] === undefined) el.dataset["en_" + attr] = el.getAttribute(attr) || "";
+      var k = safeKey(attr);
+      if (el.dataset[k] === undefined) el.dataset[k] = el.getAttribute(attr) || "";
     } else {
       if (el.dataset.enText === undefined) el.dataset.enText = el.textContent;
     }
@@ -31,7 +36,7 @@
   function applyAttr(el, attr, frVal, isFr) {
     if (!el || frVal === undefined || frVal === null) return;
     rememberEl(el, attr);
-    el.setAttribute(attr, isFr ? frVal : el.dataset["en_" + attr]);
+    el.setAttribute(attr, isFr ? frVal : el.dataset[safeKey(attr)]);
   }
 
   function applyPortalLang(lang) {
@@ -106,7 +111,12 @@
       }
     }
 
-    // Display modal buttons
+    // Display modal buttons & labels
+    applyText(document.querySelector("#modal-display .modal-sub"), ui.display_sub, isFr);
+    var dispLabels = document.querySelectorAll("#modal-display .display-label");
+    if (dispLabels[1]) applyText(dispLabels[1], ui.display_lbl_theme, isFr);
+    if (dispLabels[2]) applyText(dispLabels[2], ui.display_lbl_sound, isFr);
+    if (dispLabels[3]) applyText(dispLabels[3], ui.display_lbl_backup, isFr);
     document.querySelectorAll('[data-theme-set="pastel"]').forEach(function (b) { applyText(b, ui.theme_pastel, isFr); });
     document.querySelectorAll('[data-theme-set="space"]').forEach(function (b) { applyText(b, ui.theme_space, isFr); });
     document.querySelectorAll('[data-theme-set="calm"]').forEach(function (b) { applyText(b, ui.theme_calm, isFr); });
@@ -116,6 +126,41 @@
     applyText(document.getElementById("progress-export"), ui.export_btn, isFr);
     applyText(document.getElementById("progress-import"), ui.import_btn, isFr);
     applyText(document.getElementById("progress-reset"), ui.reset_btn, isFr);
+
+    // Profile modal
+    applyText(document.querySelector("#modal-profile .modal-sub"), ui.profile_sub, isFr);
+    applyAttr(document.getElementById("prof-name"), "placeholder", ui.prof_name_ph, isFr);
+    applyAttr(document.getElementById("prof-title"), "placeholder", ui.prof_title_ph, isFr);
+    applyText(document.querySelector('#profile-form button[type="submit"]'), ui.prof_save_btn, isFr);
+    applyText(document.getElementById("prof-cert-btn"), ui.prof_cert_btn, isFr);
+
+    // Other modals (Periodic, Blocks, Fact Machine, Trivia, Hunt, Notebook, Morse, Timer, Messages)
+    applyText(document.querySelector('[data-ptab="table"]'), ui.periodic_tab_table, isFr);
+    applyText(document.querySelector('[data-ptab="atom"]'), ui.periodic_tab_atom, isFr);
+    applyAttr(document.getElementById("periodic-search"), "placeholder", ui.periodic_search_ph, isFr);
+    applyText(document.getElementById("periodic-layout-btn"), ui.periodic_layout_btn, isFr);
+    applyText(document.getElementById("periodic-quiz-btn"), ui.periodic_quiz_btn, isFr);
+    applyText(document.getElementById("periodic-detail"), ui.periodic_detail_default, isFr);
+    applyText(document.querySelector("#ptab-atom .modal-sub"), ui.atom_sub, isFr);
+    applyText(document.querySelector("#modal-blocks .modal-sub"), ui.blocks_sub, isFr);
+    applyAttr(document.getElementById("fact-search"), "placeholder", ui.fact_search_ph, isFr);
+    applyText(document.getElementById("fact-next-btn"), ui.fact_next_btn, isFr);
+    applyText(document.querySelector("#modal-trivia .modal-sub"), ui.trivia_sub, isFr);
+    applyText(document.getElementById("trivia-restart"), ui.trivia_restart, isFr);
+    applyText(document.querySelector("#modal-hunt .modal-sub"), ui.hunt_sub, isFr);
+    applyText(document.querySelector("#modal-notebook .modal-sub"), ui.nb_sub, isFr);
+    applyAttr(document.getElementById("nb-title"), "placeholder", ui.nb_title_ph, isFr);
+    applyAttr(document.getElementById("nb-body"), "placeholder", ui.nb_body_ph, isFr);
+    applyText(document.querySelector('#nb-form button[type="submit"]'), ui.nb_save_btn, isFr);
+    applyText(document.querySelector("#modal-morse .modal-sub"), ui.morse_sub, isFr);
+    applyText(document.getElementById("morse-play"), ui.morse_play, isFr);
+    applyText(document.getElementById("morse-stop"), ui.morse_stop, isFr);
+    applyAttr(document.getElementById("timer-quest"), "placeholder", ui.timer_quest_ph, isFr);
+    applyText(document.getElementById("timer-start"), ui.timer_start, isFr);
+    applyText(document.getElementById("timer-reset"), ui.timer_reset, isFr);
+    applyAttr(document.getElementById("msg-name"), "placeholder", ui.msg_name_ph, isFr);
+    applyAttr(document.getElementById("msg-text"), "placeholder", ui.msg_text_ph, isFr);
+    applyText(document.querySelector('#msgform button[type="submit"]'), ui.msg_send_btn, isFr);
 
     // Calm Corner modal
     var calmSub = document.querySelector("#modal-calm .modal-sub");

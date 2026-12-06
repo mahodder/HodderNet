@@ -375,23 +375,27 @@
     renderProgress();
 
     /* ---------- 1-Click Recently Visited Quick-Resume ---------- */
-    var resumeBtn = document.getElementById("resume-last-btn");
-    if (resumeBtn) {
+    function renderResume() {
+      var resumeBtn = document.getElementById("resume-last-btn");
+      if (!resumeBtn) return;
       try {
         var last = JSON.parse(localStorage.getItem("hoddernet-last-site") || "null");
         if (last && last.slug) {
           var exists = tiles.some(function (t) { return t.dataset.slug === last.slug; });
           if (exists) {
-            var shortTitle = String(last.title || last.slug);
-            if (shortTitle.length > 20) shortTitle = shortTitle.slice(0, 19) + "…";
+            var frTitle = isFr() && window.HODDERNET_FR && window.HODDERNET_FR.siteTitles && window.HODDERNET_FR.siteTitles[last.slug];
+            var fullTitle = String(frTitle || last.title || last.slug);
+            var shortTitle = fullTitle.length > 20 ? fullTitle.slice(0, 19) + "…" : fullTitle;
             resumeBtn.href = "sites/" + last.slug + "/index.html";
             resumeBtn.textContent = "⏪ " + (last.emoji || "✨") + " " + shortTitle;
-            resumeBtn.title = "Pick up where you left off: " + (last.title || last.slug);
+            resumeBtn.title = (isFr() ? "Reprendre là où tu t'étais arrêté : " : "Pick up where you left off: ") + fullTitle;
             resumeBtn.hidden = false;
           }
         }
       } catch (e) { /* ignore */ }
     }
+    document.addEventListener("hoddernet:langchange", renderResume);
+    renderResume();
   })();
 
   /* ---------- Daily 3-Mission Quest Card (collapsible 1-line bar) ---------- */
@@ -1816,31 +1820,43 @@
       } catch (e) { /* ignore */ }
       var factsSeen = 0;
       try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
-      var rank = "🌱 Curious Explorer";
-      if (data.stars.length >= 15 || data.visited.length >= 35) rank = "🚀 HodderNet Legend";
-      else if (data.stars.length >= 8 || data.visited.length >= 20) rank = "🧠 Polymath";
-      else if (data.stars.length >= 4 || data.visited.length >= 10) rank = "🔬 Junior Scientist";
-      else if (data.stars.length >= 1 || data.visited.length >= 3) rank = "🧭 Trailblazer";
+      var fr = isFr();
+      var rMap = (fr && frUi().ranks) || {};
+      var rank = rMap.explorer || "🌱 Curious Explorer";
+      if (data.stars.length >= 15 || data.visited.length >= 35) rank = rMap.legend || "🚀 HodderNet Legend";
+      else if (data.stars.length >= 8 || data.visited.length >= 20) rank = rMap.polymath || "🧠 Polymath";
+      else if (data.stars.length >= 4 || data.visited.length >= 10) rank = rMap.scientist || "🔬 Junior Scientist";
+      else if (data.stars.length >= 1 || data.visited.length >= 3) rank = rMap.trailblazer || "🧭 Trailblazer";
       return { visited: data.visited.length, stars: data.stars.length, facts: factsSeen, rank: rank, total: tiles.length };
     }
 
     function renderProfile() {
+      var fr = isFr();
       if (greet) {
         greet.textContent = prof.name
-          ? prof.avatar + " Welcome back, " + prof.name + " — " + (prof.title || "Explorer") + "!"
+          ? prof.avatar + (fr ? " Bon retour, " : " Welcome back, ") + prof.name + " — " + (prof.title || (fr ? "Explorateur" : "Explorer")) + "!"
           : "";
       }
       var st = getStats();
-      var displayName = (prof.name || "Curious Explorer").replace(/</g, "&lt;");
-      var displayTitle = (prof.title || "Chief Science Explorer").replace(/</g, "&lt;");
+      var displayName = (prof.name || (fr ? "Explorateur curieux" : "Curious Explorer")).replace(/</g, "&lt;");
+      var displayTitle = (prof.title || (fr ? "Scientifique en chef" : "Chief Science Explorer")).replace(/</g, "&lt;");
       preview.innerHTML =
         '<div style="font-size:2.4rem">' + prof.avatar + ' 🏆</div>' +
-        '<div style="font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Official HodderNet Certificate of Discovery</div>' +
+        '<div style="font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">' +
+          (fr ? 'Certificat officiel de découverte HodderNet' : 'Official HodderNet Certificate of Discovery') +
+        '</div>' +
         '<div style="font-size:1.55rem;font-weight:bold;color:var(--pink-dark);margin:4px 0">' + displayName + '</div>' +
         '<div style="font-weight:bold;color:var(--blue-dark)">' + displayTitle + ' · ' + st.rank + '</div>' +
-        '<div style="margin-top:8px">🧭 Explored <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> stars earned · 🎲 <strong>' + st.facts + '</strong> wild facts discovered</div>' +
-        '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">Awarded on ' + new Date().toLocaleDateString() + ' · HodderNet 100% Offline Portal</div>';
+        '<div style="margin-top:8px">' +
+          (fr
+            ? '🧭 Explorés <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> étoiles · 🎲 <strong>' + st.facts + '</strong> faits étonnants'
+            : '🧭 Explored <strong>' + st.visited + ' / ' + st.total + '</strong> sites · ⭐ <strong>' + st.stars + '</strong> stars earned · 🎲 <strong>' + st.facts + '</strong> wild facts discovered') +
+        '</div>' +
+        '<div style="font-size:0.8rem;color:var(--muted);margin-top:6px">' +
+          (fr ? 'Décerné le ' : 'Awarded on ') + new Date().toLocaleDateString(fr ? 'fr-CA' : undefined) + (fr ? ' · Portail HodderNet 100 % hors ligne' : ' · HodderNet 100% Offline Portal') +
+        '</div>';
     }
+    document.addEventListener("hoddernet:langchange", renderProfile);
 
     function renderAvatars() {
       picker.innerHTML = "";

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocks, Minerals &amp; Gems — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="rocks-minerals">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>💎 Rocks, Minerals &amp; Gems</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>💎 Real-world geology &amp; the Mohs hardness scale!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">⛏️ Geologists measure mineral scratch-hardness on the Mohs Scale from 1 to 10: Talc is 1 (you can scratch it with a fingernail!), Quartz is 7, Emerald is 8, and Diamond is 10!</div>
+      <div class="fact">🔥 Rocks constantly recycle in the Rock Cycle: Igneous rocks cool from magma (like basalt &amp; granite), Sedimentary rocks press from sand/mud (like sandstone), and Metamorphic rocks transform under heat &amp; pressure (like marble)!</div>
+      <div class="fact">💎 Rubies and sapphires are actually the EXACT same mineral (corundum, Mohs 9) — tiny traces of chromium turn it ruby-red, while iron and titanium turn it sapphire-blue!</div>
+      <div class="fact">🪨 Pumice is a volcanic igneous rock so packed with trapped gas bubbles that it actually FLOATS on water!</div>
+      <div class="fact">⚡ Quartz crystals are &#x27;piezoelectric&#x27; — squeeze a quartz crystal and it generates a tiny spark of electricity! That&#x27;s why tiny vibrating quartz crystals keep wristwatches accurate!</div>
+      <div class="fact">💜 Amethyst geodes form inside hollow gas bubbles trapped in ancient lava flows, where mineral-rich water slowly grows purple quartz crystals over millions of years!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is the difference between a rock and a mineral?</summary><p>A mineral is a single pure crystal recipe (like quartz or gold), while a rock (like granite) is a chunky mixture of several different minerals baked together!</p></details>
+    <details class="reveal"><summary>Where does real emerald get its green colour?</summary><p>Emeralds are crystals of the mineral beryl tinted vivid green by trace atoms of chromium or vanadium.</p></details>
+    <details class="reveal"><summary>Why does fool&#x27;s gold (pyrite) trick people?</summary><p>Pyrite is iron sulfide (FeS₂) that grows in shiny brass-gold cubes — you can tell it from real gold because pyrite leaves a greenish-black streak on unglazed tile, while real gold leaves a gold streak!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Why Mohs Isn&#x27;t Linear</summary><p>Diamond (Mohs 10) isn&#x27;t just slightly harder than Corundum (Mohs 9) — on an absolute hardness scale, diamond is roughly FOUR TIMES harder than corundum and over 1,500 times harder than talc!</p></details>
+  </section>
+  <section class="card">
+    <h2>🎮 Quiz time!</h2>
+    <div data-quiz>
+        <div class="quiz-item">
+          <p class="quiz-q">Which mineral sits at the very top (10) of the Mohs hardness scale?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Diamond</button>
+          <button class="quiz-opt" type="button">Quartz</button>
+          <button class="quiz-opt" type="button">Talc</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Which volcanic rock is so full of gas bubbles that it floats on water?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Pumice</button>
+          <button class="quiz-opt" type="button">Granite</button>
+          <button class="quiz-opt" type="button">Obsidian</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Rubies and sapphires are both varieties of which mineral?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Corundum</button>
+          <button class="quiz-opt" type="button">Quartz</button>
+          <button class="quiz-opt" type="button">Pyrite</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">What are rocks formed from cooled magma or lava called?</p>
+          <div class="quiz-opts">
+          <button class="quiz-opt" type="button" data-correct>Igneous rocks</button>
+          <button class="quiz-opt" type="button">Sedimentary rocks</button>
+          <button class="quiz-opt" type="button">Metamorphic rocks</button>
+          </div>
+        </div>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-score" data-score aria-live="polite"></div>
+      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../rockets-orbits/index.html">⬅️ 🚀 Rockets &amp; Orbital Mechanics</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../microbes-worlds/index.html">🦠 Microbes &amp; Invisible Worlds ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+</body>
+</html>

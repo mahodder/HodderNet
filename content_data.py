@@ -2263,3 +2263,312 @@ SITES.append(dict(
 })();'''
     ),
 ))
+
+
+# ==================== WAVE 3: 6 NEW HIGH-DEPTH SITES ====================
+
+SITES.append(dict(
+    slug="rockets-orbits", emoji="🚀", title="Rockets & Orbital Mechanics",
+    category="science", tags="rockets space orbit gravity apollo jwst saturn v escape velocity jump weight",
+    intro_emoji="🚀", intro_title="How rockets escape Earth and stay in orbit!",
+    facts=[
+        "🔥 Rockets work in the empty vacuum of space because of Newton's Third Law: pushing super-hot exhaust gas backwards at thousands of km/h pushes the rocket forwards — no air needed!",
+        "🌍 To escape Earth's gravity completely, a spacecraft needs to reach 'escape velocity': about 11.2 kilometres EVERY SECOND (over 40,000 km/h)!",
+        "🛰️ Astronauts on the International Space Station float NOT because there is zero gravity — Earth's gravity up there is still ~90% as strong! They're actually falling AROUND Earth so fast they keep missing it!",
+        "🚀 Rockets drop empty fuel tanks in 'stages' on the way up so they don't waste precious fuel carrying dead metal into orbit — SpaceX boosters even fly back down and land themselves!",
+        "🔭 The James Webb Space Telescope (JWST) orbits a special gravitational balance point called L2, 1.5 million kilometres past Earth, shielded from the Sun by a tennis-court-sized sunshield!",
+        "🌙 The Saturn V Moon rocket stood 111 metres tall (taller than the Statue of Liberty!) and generated more power during liftoff than 85 Hoover Dams!",
+    ],
+    reveals=[
+        ("Why do rockets curve sideways instead of flying straight up?", "Going straight up just makes you fall straight back down! To stay in orbit, a rocket must accelerate sideways to ~28,000 km/h so its curved fall matches Earth's round horizon!"),
+        ("What is a gravity assist ('slingshot')?", "Spacecraft fly close behind a moving planet to steal a tiny bit of its orbital momentum, speeding up for free without burning a single drop of extra rocket fuel!"),
+        ("Why do returning capsules glow orange-hot?", "Slamming into Earth's atmosphere at 28,000 km/h compresses the air in front of the heat shield so hard it heats up to over 1,600°C!"),
+    ],
+    deep_dive=[
+        ("The Tyranny of the Rocket Equation", "Russian teacher Konstantin Tsiolkovsky proved in 1903 why rockets are ~90% fuel by mass: to carry extra fuel, you need even MORE fuel just to lift that extra fuel — exponential math!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌌 Solar System Gravity &amp; Jump Lab</h2>
+    <p style="margin-bottom:10px">Enter any weight and jump height on Earth to see how heavy you'd feel and how high you'd jump across the cosmos!</p>
+    <div class="game-controls">
+      <label style="font-weight:bold">Weight (kg): <input id="grav-w" type="number" min="1" max="500" value="30" class="mini-select" style="width:86px"></label>
+      <label style="font-weight:bold">Earth Jump (cm): <input id="grav-j" type="number" min="5" max="300" value="40" class="mini-select" style="width:86px"></label>
+    </div>
+    <div id="grav-bars" class="factgrid"></div>
+    <div class="quiz-score" id="grav-note" style="margin-top:10px"></div>
+  </section>''',
+        js='''(function(){
+  var worlds=[
+    {name:"🌕 The Moon",g:0.165,color:"#94a3b8"},
+    {name:"❄️ Pluto",g:0.063,color:"#74c0fc"},
+    {name:"🔴 Mars",g:0.38,color:"#ff6b6b"},
+    {name:"🌍 Earth",g:1.0,color:"#51cf66"},
+    {name:"🪐 Jupiter (cloud tops)",g:2.53,color:"#f59f00"},
+    {name:"⭐ Neutron Star",g:100000000000,color:"#b197fc"}
+  ];
+  var wEl=document.getElementById("grav-w"),jEl=document.getElementById("grav-j");
+  var bars=document.getElementById("grav-bars"),note=document.getElementById("grav-note");
+  var starred=false;
+
+  function render(){
+    var w=Math.max(1,Number(wEl.value)||30);
+    var j=Math.max(5,Number(jEl.value)||40);
+    bars.innerHTML="";
+    worlds.forEach(function(p){
+      var row=document.createElement("div");
+      row.className="fact";
+      if(p.g>1000){
+        row.innerHTML="<strong>"+p.name+"</strong> — Weight: <strong>"+(w*100).toLocaleString()+" BILLION kg!</strong> · Jump: 0.0000000004 cm (instant pancake!)";
+      }else{
+        var nw=(w*p.g).toFixed(1);
+        var nj=Math.round(j/p.g);
+        var pct=Math.min(100,Math.max(4,Math.round((nj/(j/0.063))*100)));
+        row.innerHTML=
+          "<strong>"+p.name+"</strong> ("+p.g+"× Earth gravity) — Weight: <strong>"+nw+" kg</strong> · Jump: <strong>"+nj+" cm</strong> ("+(nj/100).toFixed(2)+" m)"+
+          '<div class="progress-track" style="height:10px;margin-top:6px"><div class="progress-fill" style="width:'+pct+'%;background:'+p.color+'"></div></div>';
+      }
+      bars.appendChild(row);
+    });
+    note.textContent="🚀 On Pluto you'd jump "+((j/0.063)/100).toFixed(1)+" metres — right over a house!";
+  }
+  function onEdit(){
+    render();
+    if(!starred&&window.HodderNet){
+      starred=true;
+      window.HodderNet.markStar("rockets-orbits");
+    }
+  }
+  wEl.addEventListener("input",onEdit);
+  jEl.addEventListener("input",onEdit);
+  render();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="rocks-minerals", emoji="💎", title="Rocks, Minerals & Gems",
+    category="science", tags="rocks minerals gems mohs hardness diamond emerald quartz obsidian geology minecraft mining",
+    intro_emoji="💎", intro_title="Real-world geology & the Mohs hardness scale!",
+    facts=[
+        "⛏️ Geologists measure mineral scratch-hardness on the Mohs Scale from 1 to 10: Talc is 1 (you can scratch it with a fingernail!), Quartz is 7, Emerald is 8, and Diamond is 10!",
+        "🔥 Rocks constantly recycle in the Rock Cycle: Igneous rocks cool from magma (like basalt & granite), Sedimentary rocks press from sand/mud (like sandstone), and Metamorphic rocks transform under heat & pressure (like marble)!",
+        "💎 Rubies and sapphires are actually the EXACT same mineral (corundum, Mohs 9) — tiny traces of chromium turn it ruby-red, while iron and titanium turn it sapphire-blue!",
+        "🪨 Pumice is a volcanic igneous rock so packed with trapped gas bubbles that it actually FLOATS on water!",
+        "⚡ Quartz crystals are 'piezoelectric' — squeeze a quartz crystal and it generates a tiny spark of electricity! That's why tiny vibrating quartz crystals keep wristwatches accurate!",
+        "💜 Amethyst geodes form inside hollow gas bubbles trapped in ancient lava flows, where mineral-rich water slowly grows purple quartz crystals over millions of years!",
+    ],
+    reveals=[
+        ("What is the difference between a rock and a mineral?", "A mineral is a single pure crystal recipe (like quartz or gold), while a rock (like granite) is a chunky mixture of several different minerals baked together!"),
+        ("Where does real emerald get its green colour?", "Emeralds are crystals of the mineral beryl tinted vivid green by trace atoms of chromium or vanadium."),
+        ("Why does fool's gold (pyrite) trick people?", "Pyrite is iron sulfide (FeS₂) that grows in shiny brass-gold cubes — you can tell it from real gold because pyrite leaves a greenish-black streak on unglazed tile, while real gold leaves a gold streak!"),
+    ],
+    deep_dive=[
+        ("Why Mohs Isn't Linear", "Diamond (Mohs 10) isn't just slightly harder than Corundum (Mohs 9) — on an absolute hardness scale, diamond is roughly FOUR TIMES harder than corundum and over 1,500 times harder than talc!"),
+    ],
+    quiz=[
+        ("Which mineral sits at the very top (10) of the Mohs hardness scale?", ["Diamond", "Quartz", "Talc"], 0),
+        ("Which volcanic rock is so full of gas bubbles that it floats on water?", ["Pumice", "Granite", "Obsidian"], 0),
+        ("Rubies and sapphires are both varieties of which mineral?", ["Corundum", "Quartz", "Pyrite"], 0),
+        ("What are rocks formed from cooled magma or lava called?", ["Igneous rocks", "Sedimentary rocks", "Metamorphic rocks"], 0),
+    ],
+))
+
+SITES.append(dict(
+    slug="microbes-worlds", emoji="🦠", title="Microbes & Invisible Worlds",
+    category="science", tags="microbes bacteria viruses cells microscope tardigrades bioluminescence immune vaccines biology",
+    intro_emoji="🔬", intro_title="Billions of tiny living wonders too small to see!",
+    facts=[
+        "🦠 There are more bacteria living peacefully in and on your body (~38 trillion!) than human cells (~30 trillion) — most of them are helpful allies that help you digest food!",
+        "🌊 Some ocean microbes called dinoflagellates glow bright electric blue when waves disturb them — a chemical light show called bioluminescence!",
+        "💨 Roughly HALF of all the oxygen you breathe comes not from land trees, but from microscopic ocean phytoplankton floating near the sea surface!",
+        "🧬 Viruses are 10 to 100 times smaller than bacteria — they aren't even full cells, just tiny packets of genetic instructions wrapped in a geometric protein shell!",
+        "🛡️ Your immune system's white blood cells patrol your bloodstream like microscopic knights — and memory cells remember past germs so they can defeat them faster next time!",
+        "🍞 Yeast is a helpful single-celled fungus that eats sugar and burps out tiny bubbles of carbon dioxide gas — making bread dough puff up light and fluffy!",
+    ],
+    reveals=[
+        ("Who was the first person to see microbes?", "Dutch cloth merchant Antonie van Leeuwenhoek in the 1670s! He ground his own tiny glass lenses, looked at a drop of pond water, and named the wiggling critters 'animalcules'!"),
+        ("How does a vaccine work?", "A vaccine shows your immune system a harmless 'wanted poster' (a weakened piece or blueprint of a germ) so your body practises building antibodies before the real germ ever arrives!"),
+        ("What is the weirdest microbe habitat on Earth?", "Extremophiles live in boiling deep-sea hydrothermal vents (over 100°C!), super-salty lakes, and even inside solid rocks kilometres underground!"),
+    ],
+    deep_dive=[
+        ("Bacteriophages: Tiny Lunar Landers", "Bacteriophages are viruses that hunt ONLY bacteria (never humans!). Under an electron microscope, they look astonishingly like miniature alien spider-robots or Apollo lunar landers!"),
+    ],
+    quiz=[
+        ("Roughly how much of Earth's oxygen is made by microscopic ocean phytoplankton?", ["About half (50%)", "About 1%", "Zero"], 0),
+        ("What helpful microbe makes bread dough rise with tiny CO₂ bubbles?", ["Yeast", "Algae", "Moss"], 0),
+        ("What do we call living microbes that glow in the dark?", ["Bioluminescent", "Magnetic", "Volcanic"], 0),
+    ],
+))
+
+SITES.append(dict(
+    slug="ancient-wonders", emoji="🏛️", title="Ancient Wonders & Megastructures",
+    category="history", tags="ancient wonders pyramids petra angkor wat stonehenge machu picchu architecture engineering history",
+    intro_emoji="🏛️", intro_title="Mind-blowing megastructures built without modern machines!",
+    facts=[
+        "🏔️ Machu Picchu in Peru was built by the Inca high in the Andes mountains using 'ashlar' stonework — stones carved so precisely that not even a sheet of paper fits between them, with ZERO mortar!",
+        "🪨 Petra in Jordan is a 2,000-year-old desert city carved directly into solid rose-pink sandstone cliffs — complete with hidden clay pipes and dams that captured rare desert flash floods!",
+        "🛕 Angkor Wat in Cambodia (built ~1150 CE) is the largest religious monument on Earth, covering 162 hectares — surrounded by a massive hand-dug moat and reservoirs!",
+        "☀️ Stonehenge in England (~2500 BCE) aligns with the sunrise on the summer solstice and sunset on the winter solstice — some of its 25-tonne sarsen stones were hauled over 25 km!",
+        "🗼 The Lighthouse of Alexandria in ancient Egypt stood over 100 metres tall and used a giant polished bronze mirror by day (and a roaring fire by night) to guide ships 50 km away!",
+        "🌉 The Pont du Gard in France is a 3-storey Roman stone aqueduct bridge built nearly 2,000 years ago without mortar — and it's STILL standing strong today!",
+    ],
+    reveals=[
+        ("Which of the Seven Wonders of the Ancient World is still standing?", "Only ONE: the Great Pyramid of Giza in Egypt — which is also the oldest of all seven (built around 2560 BCE)!"),
+        ("Why didn't Inca stone walls collapse during earthquakes?", "Because they used interlocking trapezoidal stones with no mortar — during an earthquake, the stones dance slightly and settle right back into place!"),
+        ("How did ancient builders lift multi-tonne blocks without cranes?", "Clever physics! Wooden sledges over wet sand (which cuts friction in half!), earthen ramps, wooden levers, counterweights, and lots of teamwork!"),
+    ],
+    deep_dive=[
+        ("Wet Sand Physics at Giza", "Physicists proved in 2014 that adding the right amount of water to desert sand makes it twice as stiff and cuts sliding friction in HALF — matching an ancient Egyptian tomb painting showing a worker pouring water in front of a giant statue sledge!"),
+    ],
+    quiz=[
+        ("Which of the Seven Wonders of the Ancient World is still standing today?", ["The Great Pyramid of Giza", "The Colossus of Rhodes", "The Hanging Gardens"], 0),
+        ("How did the Inca hold Machu Picchu's giant stone walls together?", ["Precision interlocking stones with zero mortar", "Steel bolts", "Tree sap glue"], 0),
+        ("What desert city in Jordan was carved straight into rose-pink cliffs?", ["Petra", "Pompeii", "Babylon"], 0),
+    ],
+))
+
+SITES.append(dict(
+    slug="electricity-magnets", emoji="🧲", title="Electricity & Magnets",
+    category="science", tags="electricity magnets circuits voltage current electromagnet tesla edison faraday physics",
+    intro_emoji="🧲", intro_title="The invisible force powering our modern world!",
+    facts=[
+        "⚡ Electricity and magnetism are two sides of the EXACT same force (electromagnetism) — move a magnet near a coil of copper wire and electrons start flowing as electric current!",
+        "🧲 Wrap insulated copper wire around an iron nail and connect a battery, and you've built an electromagnet — strong enough at giant scale to lift whole cars in scrapyards!",
+        "🌍 Earth's liquid iron outer core spins like a giant dynamo, creating a magnetic shield (the magnetosphere) that deflects deadly solar wind and creates shimmering auroras at the poles!",
+        "💡 Think of a circuit like water in pipes: Voltage is the water pressure, Current (amps) is how much water flows per second, and Resistance (ohms) is how narrow the pipe is!",
+        "🔋 In 1800, Italian physicist Alessandro Volta invented the very first electric battery (the 'voltaic pile') by stacking alternating discs of zinc, copper, and saltwater-soaked cardboard!",
+        "🐦 Migratory birds like robins and sea turtles can actually sense Earth's magnetic field to navigate thousands of kilometres across oceans without a compass!",
+    ],
+    reveals=[
+        ("Why do magnets always have BOTH a North and a South pole?", "If you snap a bar magnet in half, you don't get a separate North piece and South piece — you instantly get TWO smaller magnets, each with its own North and South pole!"),
+        ("What was the 'War of the Currents'?", "In the 1880s, Thomas Edison pushed Direct Current (DC) while Nikola Tesla & George Westinghouse championed Alternating Current (AC) — AC won for power grids because transformers can step its voltage up to travel hundreds of kilometres efficiently!"),
+        ("Why don't birds get shocked sitting on a power line?", "Electricity only flows when there's a voltage difference between two points. With both feet on the same wire, there's no path through the bird to the ground!"),
+    ],
+    deep_dive=[
+        ("Michael Faraday's Motor (1821)", "Self-taught bookbinder's apprentice Michael Faraday discovered electromagnetic induction — the exact principle behind every wind turbine, hydro dam, and power plant generator on Earth today!"),
+    ],
+    quiz=[
+        ("What happens if you break a bar magnet in half?", ["You get two smaller magnets, each with North & South", "One half is only North and one is only South", "It stops being magnetic"], 0),
+        ("Who invented the first electric battery in 1800?", ["Alessandro Volta", "Isaac Newton", "Galileo"], 0),
+        ("In the water-pipe analogy for electricity, what is Voltage like?", ["Water pressure", "Pipe colour", "Water temperature"], 0),
+    ],
+))
+
+SITES.append(dict(
+    slug="strategy-nim", emoji="♟️", title="Strategy, Chess & Game Theory",
+    category="math", tags="chess strategy game theory nim math logic puzzles binary xor ai games",
+    intro_emoji="♟️", intro_title="Think three moves ahead like a grandmaster!",
+    facts=[
+        "♟️ There are more possible chess games (the Shannon Number: ~10¹²⁰) than there are ATOMS in the entire observable universe (~10⁸⁰)!",
+        "🧠 In 1997, IBM's Deep Blue became the first computer to defeat a reigning World Chess Champion (Garry Kasparov) in a full match!",
+        "🎯 'Game Theory' is the math of strategy — scientists use it to study chess, auctions, traffic jams, and even how animals decide whether to share or compete!",
+        "🔢 The ancient stone-taking game of Nim looks like guesswork, yet mathematicians proved it has a 100% unbeatable winning strategy using binary XOR!",
+        "🐴 A chess Knight is the only piece that can jump over other pieces — and every single move it makes ALWAYS lands on the opposite square colour!",
+        "👑 The longest possible chess game before a draw rule kicks in is over 5,000 moves, yet the fastest possible checkmate ('Fool's Mate') takes just TWO moves!",
+    ],
+    reveals=[
+        ("What is the secret binary trick to winning Nim?", "Write the number of gems in each pile in binary and XOR them together (called the 'nim-sum'). If you leave your opponent a nim-sum of 0 (like two equal piles: 3 and 3), you can copy their moves and ALWAYS win!"),
+        ("What is a 'fork' in chess?", "A sneaky tactical move where ONE piece (especially a Knight!) attacks two of your opponent's valuable pieces at the exact same time so they can only save one!"),
+        ("What is the 'Prisoner's Dilemma'?", "A famous Game Theory puzzle showing why two players cooperating together beats both acting selfishly — it explains why teamwork evolved in nature!"),
+    ],
+    deep_dive=[
+        ("Solved Games vs. Unsolved Games", "Tic-Tac-Toe and Checkers are 'solved' (a computer knows the exact optimal play from move 1). Chess and Go are so astronomically huge that even the fastest supercomputers still rely on clever search and neural networks!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>♟️ Nim Gem Strategy Duel</h2>
+    <p style="margin-bottom:10px">Take <strong>1, 2, or 3 gems</strong> from any single pile on your turn. Whoever takes the <strong>VERY LAST GEM</strong> wins! Beat the AI to earn a ⭐ star!</p>
+    <div id="nim-piles" class="nim-piles"></div>
+    <div class="game-controls" style="margin-top:12px">
+      <button class="mini-btn" type="button" id="nim-reset">🔄 New Game</button>
+      <button class="mini-btn" type="button" id="nim-tip">💡 Strategy Hint</button>
+    </div>
+    <div class="quiz-score" id="nim-status" aria-live="polite">Your turn! Click a pile button to take gems.</div>
+  </section>''',
+        js='''(function(){
+  var piles=[3,5,7],turn="player",over=false;
+  var wrap=document.getElementById("nim-piles"),statusEl=document.getElementById("nim-status");
+
+  function total(){return piles[0]+piles[1]+piles[2];}
+  function render(){
+    wrap.innerHTML="";
+    piles.forEach(function(cnt,i){
+      var col=document.createElement("div");
+      col.className="fact";
+      col.style.textAlign="center";
+      var gems="";
+      for(var k=0;k<cnt;k++)gems+="💎";
+      col.innerHTML="<strong>Pile "+(i+1)+" ("+cnt+")</strong><div style='font-size:1.35rem;min-height:2rem;margin:6px 0'>"+(gems||"· empty ·")+"</div>";
+      var btns=document.createElement("div");
+      btns.className="game-controls";
+      btns.style.marginBottom="0";
+      [1,2,3].forEach(function(n){
+        var b=document.createElement("button");
+        b.type="button";b.className="mini-btn";b.textContent="-"+n;
+        b.disabled=over||turn!=="player"||cnt<n;
+        b.addEventListener("click",function(){playerMove(i,n);});
+        btns.appendChild(b);
+      });
+      col.appendChild(btns);
+      wrap.appendChild(col);
+    });
+  }
+
+  function playerMove(pileIdx,take){
+    if(over||turn!=="player"||piles[pileIdx]<take)return;
+    piles[pileIdx]-=take;
+    if(total()===0){
+      over=true;
+      statusEl.textContent="🏆 YOU BEAT THE AI! Master Strategist! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("strategy-nim");window.HodderNet.celebrate();}
+      render();
+      return;
+    }
+    turn="ai";
+    statusEl.textContent="🤖 AI is thinking...";
+    render();
+    setTimeout(aiMove,650);
+  }
+
+  function aiMove(){
+    if(over)return;
+    /* Smart-but-beatable AI: plays winning move 65% of the time, otherwise random legal move */
+    var chosen=null;
+    if(Math.random()<0.65){
+      outer: for(var i=0;i<3;i++){
+        for(var t=1;t<=Math.min(3,piles[i]);t++){
+          var copy=piles.slice();copy[i]-=t;
+          if((copy[0]^copy[1]^copy[2])===0){chosen=[i,t];break outer;}
+        }
+      }
+    }
+    if(!chosen){
+      var nonEmpty=[0,1,2].filter(function(i){return piles[i]>0;});
+      var pi=nonEmpty[Math.floor(Math.random()*nonEmpty.length)];
+      var tk=Math.floor(Math.random()*Math.min(3,piles[pi]))+1;
+      chosen=[pi,tk];
+    }
+    piles[chosen[0]]-=chosen[1];
+    if(total()===0){
+      over=true;
+      statusEl.textContent="🤖 AI took "+chosen[1]+" from Pile "+(chosen[0]+1)+" and grabbed the last gem! Hit 🔄 New Game to outsmart it!";
+    }else{
+      turn="player";
+      statusEl.textContent="🤖 AI took "+chosen[1]+" from Pile "+(chosen[0]+1)+". Your turn!";
+    }
+    render();
+  }
+
+  document.getElementById("nim-reset").addEventListener("click",function(){
+    piles=[3,5,7];turn="player";over=false;
+    statusEl.textContent="Your turn! Take 1, 2, or 3 gems from any pile.";
+    render();
+  });
+  document.getElementById("nim-tip").addEventListener("click",function(){
+    statusEl.textContent="💡 Pro Tip: Try to leave TWO equal piles (like 3 & 3, or 2 & 2) and 0 in the third — then mirror whatever the AI does!";
+  });
+  render();
+})();'''
+    ),
+))

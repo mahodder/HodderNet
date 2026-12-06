@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy, Chess &amp; Game Theory — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="strategy-nim">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>♟️ Strategy, Chess &amp; Game Theory</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>♟️ Think three moves ahead like a grandmaster!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">♟️ There are more possible chess games (the Shannon Number: ~10¹²⁰) than there are ATOMS in the entire observable universe (~10⁸⁰)!</div>
+      <div class="fact">🧠 In 1997, IBM&#x27;s Deep Blue became the first computer to defeat a reigning World Chess Champion (Garry Kasparov) in a full match!</div>
+      <div class="fact">🎯 &#x27;Game Theory&#x27; is the math of strategy — scientists use it to study chess, auctions, traffic jams, and even how animals decide whether to share or compete!</div>
+      <div class="fact">🔢 The ancient stone-taking game of Nim looks like guesswork, yet mathematicians proved it has a 100% unbeatable winning strategy using binary XOR!</div>
+      <div class="fact">🐴 A chess Knight is the only piece that can jump over other pieces — and every single move it makes ALWAYS lands on the opposite square colour!</div>
+      <div class="fact">👑 The longest possible chess game before a draw rule kicks in is over 5,000 moves, yet the fastest possible checkmate (&#x27;Fool&#x27;s Mate&#x27;) takes just TWO moves!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is the secret binary trick to winning Nim?</summary><p>Write the number of gems in each pile in binary and XOR them together (called the &#x27;nim-sum&#x27;). If you leave your opponent a nim-sum of 0 (like two equal piles: 3 and 3), you can copy their moves and ALWAYS win!</p></details>
+    <details class="reveal"><summary>What is a &#x27;fork&#x27; in chess?</summary><p>A sneaky tactical move where ONE piece (especially a Knight!) attacks two of your opponent&#x27;s valuable pieces at the exact same time so they can only save one!</p></details>
+    <details class="reveal"><summary>What is the &#x27;Prisoner&#x27;s Dilemma&#x27;?</summary><p>A famous Game Theory puzzle showing why two players cooperating together beats both acting selfishly — it explains why teamwork evolved in nature!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Solved Games vs. Unsolved Games</summary><p>Tic-Tac-Toe and Checkers are &#x27;solved&#x27; (a computer knows the exact optimal play from move 1). Chess and Go are so astronomically huge that even the fastest supercomputers still rely on clever search and neural networks!</p></details>
+  </section>
+  <section class="card">
+    <h2>♟️ Nim Gem Strategy Duel</h2>
+    <p style="margin-bottom:10px">Take <strong>1, 2, or 3 gems</strong> from any single pile on your turn. Whoever takes the <strong>VERY LAST GEM</strong> wins! Beat the AI to earn a ⭐ star!</p>
+    <div id="nim-piles" class="nim-piles"></div>
+    <div class="game-controls" style="margin-top:12px">
+      <button class="mini-btn" type="button" id="nim-reset">🔄 New Game</button>
+      <button class="mini-btn" type="button" id="nim-tip">💡 Strategy Hint</button>
+    </div>
+    <div class="quiz-score" id="nim-status" aria-live="polite">Your turn! Click a pile button to take gems.</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../number-sequences/index.html">⬅️ 🧩 Sequence &amp; Pattern Cracker</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../farm-animals/index.html">🚜 Farm Animals ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var piles=[3,5,7],turn="player",over=false;
+  var wrap=document.getElementById("nim-piles"),statusEl=document.getElementById("nim-status");
+
+  function total(){return piles[0]+piles[1]+piles[2];}
+  function render(){
+    wrap.innerHTML="";
+    piles.forEach(function(cnt,i){
+      var col=document.createElement("div");
+      col.className="fact";
+      col.style.textAlign="center";
+      var gems="";
+      for(var k=0;k<cnt;k++)gems+="💎";
+      col.innerHTML="<strong>Pile "+(i+1)+" ("+cnt+")</strong><div style='font-size:1.35rem;min-height:2rem;margin:6px 0'>"+(gems||"· empty ·")+"</div>";
+      var btns=document.createElement("div");
+      btns.className="game-controls";
+      btns.style.marginBottom="0";
+      [1,2,3].forEach(function(n){
+        var b=document.createElement("button");
+        b.type="button";b.className="mini-btn";b.textContent="-"+n;
+        b.disabled=over||turn!=="player"||cnt<n;
+        b.addEventListener("click",function(){playerMove(i,n);});
+        btns.appendChild(b);
+      });
+      col.appendChild(btns);
+      wrap.appendChild(col);
+    });
+  }
+
+  function playerMove(pileIdx,take){
+    if(over||turn!=="player"||piles[pileIdx]<take)return;
+    piles[pileIdx]-=take;
+    if(total()===0){
+      over=true;
+      statusEl.textContent="🏆 YOU BEAT THE AI! Master Strategist! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("strategy-nim");window.HodderNet.celebrate();}
+      render();
+      return;
+    }
+    turn="ai";
+    statusEl.textContent="🤖 AI is thinking...";
+    render();
+    setTimeout(aiMove,650);
+  }
+
+  function aiMove(){
+    if(over)return;
+    /* Smart-but-beatable AI: plays winning move 65% of the time, otherwise random legal move */
+    var chosen=null;
+    if(Math.random()<0.65){
+      outer: for(var i=0;i<3;i++){
+        for(var t=1;t<=Math.min(3,piles[i]);t++){
+          var copy=piles.slice();copy[i]-=t;
+          if((copy[0]^copy[1]^copy[2])===0){chosen=[i,t];break outer;}
+        }
+      }
+    }
+    if(!chosen){
+      var nonEmpty=[0,1,2].filter(function(i){return piles[i]>0;});
+      var pi=nonEmpty[Math.floor(Math.random()*nonEmpty.length)];
+      var tk=Math.floor(Math.random()*Math.min(3,piles[pi]))+1;
+      chosen=[pi,tk];
+    }
+    piles[chosen[0]]-=chosen[1];
+    if(total()===0){
+      over=true;
+      statusEl.textContent="🤖 AI took "+chosen[1]+" from Pile "+(chosen[0]+1)+" and grabbed the last gem! Hit 🔄 New Game to outsmart it!";
+    }else{
+      turn="player";
+      statusEl.textContent="🤖 AI took "+chosen[1]+" from Pile "+(chosen[0]+1)+". Your turn!";
+    }
+    render();
+  }
+
+  document.getElementById("nim-reset").addEventListener("click",function(){
+    piles=[3,5,7];turn="player";over=false;
+    statusEl.textContent="Your turn! Take 1, 2, or 3 gems from any pile.";
+    render();
+  });
+  document.getElementById("nim-tip").addEventListener("click",function(){
+    statusEl.textContent="💡 Pro Tip: Try to leave TWO equal piles (like 3 & 3, or 2 & 2) and 0 in the third — then mirror whatever the AI does!";
+  });
+  render();
+})();
+</script>
+</body>
+</html>

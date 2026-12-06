@@ -988,6 +988,11 @@ body[data-theme="calm"] .portal-hero h1 {
   flex-wrap: wrap;
   gap: 8px;
 }
+.nim-piles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
 
 /* Focus Timer Tool */
 .timer-quest {

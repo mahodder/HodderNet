@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockets &amp; Orbital Mechanics — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="rockets-orbits">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🚀 Rockets &amp; Orbital Mechanics</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🚀 How rockets escape Earth and stay in orbit!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🔥 Rockets work in the empty vacuum of space because of Newton&#x27;s Third Law: pushing super-hot exhaust gas backwards at thousands of km/h pushes the rocket forwards — no air needed!</div>
+      <div class="fact">🌍 To escape Earth&#x27;s gravity completely, a spacecraft needs to reach &#x27;escape velocity&#x27;: about 11.2 kilometres EVERY SECOND (over 40,000 km/h)!</div>
+      <div class="fact">🛰️ Astronauts on the International Space Station float NOT because there is zero gravity — Earth&#x27;s gravity up there is still ~90% as strong! They&#x27;re actually falling AROUND Earth so fast they keep missing it!</div>
+      <div class="fact">🚀 Rockets drop empty fuel tanks in &#x27;stages&#x27; on the way up so they don&#x27;t waste precious fuel carrying dead metal into orbit — SpaceX boosters even fly back down and land themselves!</div>
+      <div class="fact">🔭 The James Webb Space Telescope (JWST) orbits a special gravitational balance point called L2, 1.5 million kilometres past Earth, shielded from the Sun by a tennis-court-sized sunshield!</div>
+      <div class="fact">🌙 The Saturn V Moon rocket stood 111 metres tall (taller than the Statue of Liberty!) and generated more power during liftoff than 85 Hoover Dams!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why do rockets curve sideways instead of flying straight up?</summary><p>Going straight up just makes you fall straight back down! To stay in orbit, a rocket must accelerate sideways to ~28,000 km/h so its curved fall matches Earth&#x27;s round horizon!</p></details>
+    <details class="reveal"><summary>What is a gravity assist (&#x27;slingshot&#x27;)?</summary><p>Spacecraft fly close behind a moving planet to steal a tiny bit of its orbital momentum, speeding up for free without burning a single drop of extra rocket fuel!</p></details>
+    <details class="reveal"><summary>Why do returning capsules glow orange-hot?</summary><p>Slamming into Earth&#x27;s atmosphere at 28,000 km/h compresses the air in front of the heat shield so hard it heats up to over 1,600°C!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The Tyranny of the Rocket Equation</summary><p>Russian teacher Konstantin Tsiolkovsky proved in 1903 why rockets are ~90% fuel by mass: to carry extra fuel, you need even MORE fuel just to lift that extra fuel — exponential math!</p></details>
+  </section>
+  <section class="card">
+    <h2>🌌 Solar System Gravity &amp; Jump Lab</h2>
+    <p style="margin-bottom:10px">Enter any weight and jump height on Earth to see how heavy you'd feel and how high you'd jump across the cosmos!</p>
+    <div class="game-controls">
+      <label style="font-weight:bold">Weight (kg): <input id="grav-w" type="number" min="1" max="500" value="30" class="mini-select" style="width:86px"></label>
+      <label style="font-weight:bold">Earth Jump (cm): <input id="grav-j" type="number" min="5" max="300" value="40" class="mini-select" style="width:86px"></label>
+    </div>
+    <div id="grav-bars" class="factgrid"></div>
+    <div class="quiz-score" id="grav-note" style="margin-top:10px"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../black-holes-quantum/index.html">⬅️ 🕳️ Black Holes &amp; Quantum</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../rocks-minerals/index.html">💎 Rocks, Minerals &amp; Gems ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var worlds=[
+    {name:"🌕 The Moon",g:0.165,color:"#94a3b8"},
+    {name:"❄️ Pluto",g:0.063,color:"#74c0fc"},
+    {name:"🔴 Mars",g:0.38,color:"#ff6b6b"},
+    {name:"🌍 Earth",g:1.0,color:"#51cf66"},
+    {name:"🪐 Jupiter (cloud tops)",g:2.53,color:"#f59f00"},
+    {name:"⭐ Neutron Star",g:100000000000,color:"#b197fc"}
+  ];
+  var wEl=document.getElementById("grav-w"),jEl=document.getElementById("grav-j");
+  var bars=document.getElementById("grav-bars"),note=document.getElementById("grav-note");
+  var starred=false;
+
+  function render(){
+    var w=Math.max(1,Number(wEl.value)||30);
+    var j=Math.max(5,Number(jEl.value)||40);
+    bars.innerHTML="";
+    worlds.forEach(function(p){
+      var row=document.createElement("div");
+      row.className="fact";
+      if(p.g>1000){
+        row.innerHTML="<strong>"+p.name+"</strong> — Weight: <strong>"+(w*100).toLocaleString()+" BILLION kg!</strong> · Jump: 0.0000000004 cm (instant pancake!)";
+      }else{
+        var nw=(w*p.g).toFixed(1);
+        var nj=Math.round(j/p.g);
+        var pct=Math.min(100,Math.max(4,Math.round((nj/(j/0.063))*100)));
+        row.innerHTML=
+          "<strong>"+p.name+"</strong> ("+p.g+"× Earth gravity) — Weight: <strong>"+nw+" kg</strong> · Jump: <strong>"+nj+" cm</strong> ("+(nj/100).toFixed(2)+" m)"+
+          '<div class="progress-track" style="height:10px;margin-top:6px"><div class="progress-fill" style="width:'+pct+'%;background:'+p.color+'"></div></div>';
+      }
+      bars.appendChild(row);
+    });
+    note.textContent="🚀 On Pluto you'd jump "+((j/0.063)/100).toFixed(1)+" metres — right over a house!";
+  }
+  function onEdit(){
+    render();
+    if(!starred&&window.HodderNet){
+      starred=true;
+      window.HodderNet.markStar("rockets-orbits");
+    }
+  }
+  wEl.addEventListener("input",onEdit);
+  jEl.addEventListener("input",onEdit);
+  render();
+})();
+</script>
+</body>
+</html>

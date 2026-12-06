@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="lego-technic-gear-lab-v2",
+        date="2026-12-06",
+        emoji="⚙️",
+        title="LEGO Technic Gear Lab v2.0 (Compound Gearboxes & Live Test Bench!)",
+        summary="Build Single, 3-Gear Idler, and 2-Stage Compound gearboxes (up to 25:1 torque!), test them on a live Hill Climber, Drag Strip & Crane Winch, see real LEGO stud spacing, and beat 8 missions!",
+        link="sites/lego-engineering/index.html",
+        link_label="Open LEGO Gear Lab →",
+    ),
+    dict(
         id="chiptune-bridge-trophies-v2",
         date="2026-12-06",
         emoji="🎹",

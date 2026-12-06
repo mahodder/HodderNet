@@ -1749,91 +1749,51 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚙️ LEGO Technic Gear Ratio &amp; Torque Lab</h2>
-    <p style="margin-bottom:10px">Pick a <strong>Driver Gear</strong> (powered by motor) and a <strong>Driven Gear</strong> (turns the wheels) — watch real gear ratios in action and solve the 3 engineering missions for a ⭐ star!</p>
+    <h2>⚙️ LEGO Technic Gear Ratio, Compound Gearbox &amp; Torque Lab v2.0</h2>
+    <p style="margin-bottom:10px">Build <strong>Single</strong>, <strong>3-Gear Idler</strong>, or <strong>Compound 2-Stage Gearboxes</strong> with real LEGO Technic tooth sizes! Test your gearbox on the live Hill Climber, Drag Strip, or Crane Winch and complete the 8 engineering missions!</p>
     <div class="game-controls">
-      <label style="font-weight:bold">Driver (Motor):
-        <select id="gear-a" class="mini-select"><option value="8" selected>8 teeth</option><option value="16">16 teeth</option><option value="24">24 teeth</option><option value="40">40 teeth</option></select>
-      </label>
-      <label style="font-weight:bold">Driven (Wheel):
-        <select id="gear-b" class="mini-select"><option value="8">8 teeth</option><option value="16">16 teeth</option><option value="24" selected>24 teeth</option><option value="40">40 teeth</option></select>
-      </label>
+      <button class="game-pill active" type="button" data-gear-mode="single">⚙️ Single (2 Gears)</button>
+      <button class="game-pill" type="button" data-gear-mode="idler">🔁 Idler (3 Gears)</button>
+      <button class="game-pill" type="button" data-gear-mode="compound">⛓️ Compound (2-Stage)</button>
     </div>
-    <div style="text-align:center;margin:10px 0"><canvas id="gear-canvas" width="440" height="200" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:var(--surface-alt)"></canvas></div>
+    <div class="game-controls">
+      <label style="font-weight:bold">Driver A:
+        <select id="gear-a" class="mini-select"><option value="8" selected>8T</option><option value="12">12T</option><option value="16">16T</option><option value="20">20T</option><option value="24">24T</option><option value="40">40T</option></select>
+      </label>
+      <label id="gear-m-wrap" style="font-weight:bold" hidden>Idler M:
+        <select id="gear-m" class="mini-select"><option value="8">8T</option><option value="12">12T</option><option value="16" selected>16T</option><option value="20">20T</option><option value="24">24T</option><option value="40">40T</option></select>
+      </label>
+      <label style="font-weight:bold">Driven B:
+        <select id="gear-b" class="mini-select"><option value="8">8T</option><option value="12">12T</option><option value="16">16T</option><option value="20">20T</option><option value="24" selected>24T</option><option value="40">40T</option></select>
+      </label>
+      <span id="gear-s2-wrap" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap" hidden>
+        <label style="font-weight:bold">Stage 2 C:
+          <select id="gear-c" class="mini-select"><option value="8" selected>8T</option><option value="12">12T</option><option value="16">16T</option><option value="20">20T</option><option value="24">24T</option><option value="40">40T</option></select>
+        </label>
+        <label style="font-weight:bold">Output D:
+          <select id="gear-d" class="mini-select"><option value="8">8T</option><option value="12">12T</option><option value="16">16T</option><option value="20">20T</option><option value="24" selected>24T</option><option value="40">40T</option></select>
+        </label>
+      </span>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-gear-bench="hill">🏔️ Hill Climber</button>
+      <button class="game-pill" type="button" data-gear-bench="drag">🏎️ Drag Strip</button>
+      <button class="game-pill" type="button" data-gear-bench="crane">🏗️ Crane Winch</button>
+      <button class="mini-btn" type="button" id="gear-rev">↻ Motor: CW</button>
+      <button class="mini-btn" type="button" id="gear-pause">⏸️ Pause</button>
+      <label style="font-weight:bold;font-size:0.88rem">⚡ <span id="gear-rpm-out">60 RPM</span> <input id="gear-rpm" type="range" min="20" max="140" value="60" style="width:85px"></label>
+    </div>
+    <div style="text-align:center;margin:8px 0"><canvas id="gear-canvas" width="580" height="255" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:var(--surface-alt)"></canvas></div>
     <div class="fact" id="gear-readout" style="text-align:center;font-weight:bold"></div>
+    <div class="periodic-detail" id="gear-studs" style="text-align:center;margin-top:6px"></div>
     <div class="fact" id="gear-mission" style="text-align:center;margin-top:8px"></div>
     <div class="game-controls" style="margin-top:8px">
       <button class="surprise-btn" type="button" id="gear-test">🔧 Test Mission Build!</button>
     </div>
-    <div class="quiz-score" id="gear-score" aria-live="polite">Missions passed: 0 / 3</div>
+    <div class="quiz-score" id="gear-score" aria-live="polite" style="text-align:center">Missions completed: 0 / 8</div>
+    <script src="../../assets/lego-gears.js"></script>
   </section>''',
-        js=r'''(function(){
-  var cv=document.getElementById("gear-canvas"),ctx=cv.getContext("2d");
-  var selA=document.getElementById("gear-a"),selB=document.getElementById("gear-b");
-  var readEl=document.getElementById("gear-readout"),misEl=document.getElementById("gear-mission"),scEl=document.getElementById("gear-score");
-  var missions=[
-    {desc:"🏔️ Mission 1 (Monster Truck): Make the output wheel spin 3× SLOWER with 3× MORE torque!",check:function(a,b){return Math.abs(b/a-3)<0.01;}},
-    {desc:"🏎️ Mission 2 (Drag Racer): Make the output wheel spin 5× FASTER for top speed!",check:function(a,b){return Math.abs(a/b-5)<0.01;}},
-    {desc:"⚖️ Mission 3 (Direct Drive): Make both gears spin at the EXACT same speed (1:1) in opposite directions!",check:function(a,b){return a===b;}}
-  ];
-  var mIdx=0,passed=0,angle=0;
-
-  function drawGear(cx,cy,teeth,r,ang,col){
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);
-    ctx.fillStyle=col;ctx.strokeStyle="#2b2b2b";ctx.lineWidth=2;
-    ctx.beginPath();
-    var step=Math.PI*2/teeth;
-    for(var i=0;i<teeth;i++){
-      var a1=i*step,a2=a1+step*0.45;
-      ctx.lineTo(Math.cos(a1)*(r+7),Math.sin(a1)*(r+7));
-      ctx.lineTo(Math.cos(a2)*(r+7),Math.sin(a2)*(r+7));
-      ctx.lineTo(Math.cos(a2+step*0.1)*r,Math.sin(a2+step*0.1)*r);
-      ctx.lineTo(Math.cos(a1+step)*r,Math.sin(a1+step)*r);
-    }
-    ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(0,0,r*0.28,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.fillStyle="#2b2b2b";ctx.fillRect(-3,-r*0.24,6,r*0.48);ctx.fillRect(-r*0.24,-3,r*0.48,6);
-    ctx.restore();
-  }
-
-  function updateText(){
-    var a=Number(selA.value),b=Number(selB.value);
-    var ratio=(b/a).toFixed(2).replace(/\.00$/,"");
-    var speed=(a/b).toFixed(2).replace(/\.00$/,"");
-    readEl.textContent="Gear Ratio: "+ratio+":1 · Wheel Speed: "+speed+"× · Torque (Power): "+ratio+"× (opposite direction!)";
-    misEl.textContent=missions[mIdx%missions.length].desc;
-  }
-
-  function loop(){
-    var a=Number(selA.value),b=Number(selB.value);
-    var rA=16+a*1.3,rB=16+b*1.3;
-    ctx.clearRect(0,0,cv.width,cv.height);
-    var cx1=cv.width/2-(rA+rB)/2+rA-4;
-    var cx2=cx1+rA+rB+6;
-    drawGear(cx1,100,a,rA,angle,"#f59f00");
-    drawGear(cx2,100,b,rB,-angle*(a/b)+Math.PI/b,"#339af0");
-    angle+=0.025;
-    requestAnimationFrame(loop);
-  }
-
-  selA.addEventListener("change",updateText);
-  selB.addEventListener("change",updateText);
-  document.getElementById("gear-test").addEventListener("click",function(){
-    var a=Number(selA.value),b=Number(selB.value);
-    var m=missions[mIdx%missions.length];
-    if(m.check(a,b)){
-      passed++;mIdx++;
-      var extra="";
-      if(passed>=3&&window.HodderNet){window.HodderNet.markStar("lego-engineering");window.HodderNet.celebrate();extra=" 🌟 Master Technic Engineer!";}
-      scEl.textContent="🎉 Mission Passed! ("+a+"T → "+b+"T) · Passed: "+passed+" / 3"+extra;
-      updateText();
-    }else{
-      scEl.textContent="🔧 Not quite! Look at the Gear Ratio & Speed readout above and try a different pair of gears!";
-    }
-  });
-  updateText();
-  loop();
-})();'''
+        js=""
     ),
 ))
 

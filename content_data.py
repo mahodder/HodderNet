@@ -4746,3 +4746,65 @@ SITES.append(dict(
         js=""
     ),
 ))
+
+# 79. Laser & Mirror Optics Puzzle Lab
+SITES.append(dict(
+    slug="laser-optics",
+    emoji="🔦",
+    title="Laser & Mirror Optics Lab",
+    category="science",
+    tags="laser light mirrors optics reflection prism beam splitter physics puzzle photons science",
+    intro_emoji="✨",
+    intro_title="Bounce Light Like a Quantum Physicist!",
+    facts=[
+        "⚡ Light travels at an astonishing 299,792 kilometres per second in empty space — fast enough to circle the entire Earth 7.5 times in a single second!",
+        "🪞 The Law of Reflection is beautifully simple: the angle a light beam hits a mirror ALWAYS equals the angle it bounces off — which is why a 45° mirror turns a laser beam by exactly 90°!",
+        "🔦 LASER is actually an acronym: Light Amplification by Stimulated Emission of Radiation — every photon in a laser marches in lockstep at the exact same wavelength and direction!",
+        "💎 A beam splitter is a half-silvered mirror or crystal prism that reflects half of the incoming light and lets the other half pass straight through!",
+        "🌐 High-speed fibre-optic internet cables work by bouncing laser pulses inside hair-thin glass threads thousands of times per metre using Total Internal Reflection!",
+        "🌕 Apollo astronauts placed special corner-cube mirrors on the Moon — scientists on Earth still bounce lasers off them today to measure the Moon's exact distance to the millimetre!",
+        "🌈 Ordinary white flashlight beams spread out and contain all rainbow colours mixed together, whereas a laser beam stays razor-tight and usually emits one pure colour!",
+        "🔭 Giant space telescopes like the James Webb Space Telescope use 18 gold-coated hexagonal mirrors to focus faint infrared light from galaxies billions of light-years away!",
+        "🐱 Never shine a real laser pointer at eyes (humans or pets!) — because all the energy is focused into a tiny dot, even a small laser can hurt delicate retinas!",
+        "🧪 Scientists use lasers cooled with magnets ('optical tweezers') to pick up and move single microscopic living cells without ever touching them!",
+    ],
+    reveals=[
+        ("Why does a 45° mirror bounce a horizontal laser straight up or down?", "Because the incoming beam meets the mirror at 45° and bounces off at 45° on the other side — 45° + 45° = a crisp 90° right-angle turn!"),
+        ("Why can't you see a laser beam from the side in completely clean air?", "Because light only reaches your eyes when something scatters it toward you — like tiny dust specks, fog, or mist floating in the beam's path!"),
+        ("How does a prism or beam splitter create two beams from one?", "At the quantum level, each photon has a 50/50 probability of reflecting or passing through the crystal surface — so trillions of photons split cleanly into two equal beams!"),
+        ("What is the 'speed of light' inside glass or water?", "Light actually slows down to about 200,000 km/s inside glass (about 66% of its vacuum speed), which is why light bends (refracts) when entering water or lenses!"),
+        ("What real-world machines use lasers every day?", "Barcode scanners at the grocery store, fibre-optic internet, 3D laser cutters, eye surgery tools, self-driving car LiDAR, and Blu-ray players!"),
+    ],
+    deep_dive=[
+        ("Fermat's Principle of Least Time", "French mathematician Pierre de Fermat discovered that light doesn't just bounce randomly — between any two points, a light ray ALWAYS takes the path that requires the shortest travel time! The Law of Reflection and Snell's Law of Refraction both fall straight out of that single elegant rule."),
+        ("How LIGO Uses 4-Kilometre Lasers to Detect Gravity Waves", "The LIGO observatory splits a powerful laser down two 4-kilometre vacuum tunnels and bounces it between ultra-smooth mirrors hundreds of times. When a gravitational wave from colliding black holes passes Earth, it stretches one tunnel by less than 1/10,000th the width of a proton — and the laser interference pattern detects it!"),
+    ],
+    custom_game=dict(
+        html=r'''<section class="card">
+    <h2>🔦 Interactive Laser &amp; Mirror Optics Puzzle Lab</h2>
+    <p style="margin-bottom:10px">Tap any empty square to place a <strong>/</strong> mirror, tap again to rotate to <strong>\</strong>, or tap a 3rd time to remove! Light up every <strong>💎 Target Sensor</strong> across 8 levels (solve 3+ for a ⭐ star)!</p>
+    <div class="game-controls">
+      <button class="game-pill active" type="button" data-las-lvl="0">1</button>
+      <button class="game-pill" type="button" data-las-lvl="1">2</button>
+      <button class="game-pill" type="button" data-las-lvl="2">3</button>
+      <button class="game-pill" type="button" data-las-lvl="3">4</button>
+      <button class="game-pill" type="button" data-las-lvl="4">5</button>
+      <button class="game-pill" type="button" data-las-lvl="5">6</button>
+      <button class="game-pill" type="button" data-las-lvl="6">7</button>
+      <button class="game-pill" type="button" data-las-lvl="7">8</button>
+    </div>
+    <div class="game-controls">
+      <button class="mini-btn" type="button" id="las-hint">💡 Hint</button>
+      <button class="mini-btn" type="button" id="las-clear">🧹 Clear Mirrors</button>
+      <button class="surprise-btn" type="button" id="las-next" hidden>➡️ Next Level!</button>
+    </div>
+    <div id="las-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="laser-canvas" width="540" height="420" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer;touch-action:none"></canvas>
+    </div>
+    <div class="quiz-score" id="las-status" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/laser-optics.js"></script>
+  </section>''',
+        js=""
+    ),
+))

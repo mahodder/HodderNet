@@ -297,6 +297,18 @@
 
       var trophySlot = document.getElementById("profile-trophies-slot");
       if (trophySlot) {
+        // Per-category mastery breakdown
+        var catOrder = ["builders", "science", "history", "math", "animals", "fun", "people"];
+        var catEn = { builders: "🧱 Build & Code", science: "🔬 Science", history: "🏛️ History", math: "🔢 Math", animals: "🦁 Nature", fun: "🎨 Fun", people: "💛 Feelings" };
+        var catFr = (window.HODDERNET_FR && window.HODDERNET_FR.catsShort) || {};
+        var masteryRows = catOrder.map(function (cid) {
+          var catTiles = tiles.filter(function (t) { return t.dataset.cat === cid; });
+          var doneCnt = catTiles.filter(function (t) { return data.visited.indexOf(t.dataset.slug) !== -1; }).length;
+          var mpct = Math.round((doneCnt / Math.max(1, catTiles.length)) * 100);
+          var lbl = (fr && catFr[cid]) ? catFr[cid] : catEn[cid];
+          return '<div class="mastery-row"><span>' + lbl + '</span><div class="mastery-bar"><div class="mastery-fill" style="width:' + mpct + '%"></div></div><span>' + doneCnt + '/' + catTiles.length + '</span></div>';
+        }).join("");
+
         trophySlot.innerHTML =
           '<div class="progress-top">' +
             '<span>' + rank + ' · ' + (fr ? 'Explorés ' : 'Explored ') + visited + ' / ' + total + ' · ⭐ ' + stars + (fr ? ' étoiles' : ' stars') + '</span>' +
@@ -306,7 +318,8 @@
           '<div class="trophy-shelf">' + shelf + '</div>' +
           '<div id="trophy-clue-box" style="margin-top:8px;font-size:0.84rem;color:var(--ink);text-align:center;font-weight:normal">' +
             (fr ? '💡 Touche n\'importe quel trophée ci-dessus pour voir comment le débloquer !' : '💡 Tap any trophy above to see how to unlock it!') +
-          '</div>';
+          '</div>' +
+          '<details class="mastery-details"><summary>' + (fr ? '📊 Maîtrise par catégorie' : '📊 Category Mastery Breakdown') + '</summary><div class="mastery-grid">' + masteryRows + '</div></details>';
         trophySlot.querySelectorAll("[data-trophy-idx]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var t = trophies[Number(btn.dataset.trophyIdx)];
@@ -1190,7 +1203,12 @@
     var restartBtn = document.getElementById("trivia-restart");
     if (!hud || !qEl) return;
 
-    var bank = Array.isArray(window.HODDERNET_QUIZZES) ? window.HODDERNET_QUIZZES : [];
+    function getBank() {
+      if (isFr() && Array.isArray(window.HODDERNET_QUIZZES_FR) && window.HODDERNET_QUIZZES_FR.length) {
+        return window.HODDERNET_QUIZZES_FR;
+      }
+      return Array.isArray(window.HODDERNET_QUIZZES) ? window.HODDERNET_QUIZZES : [];
+    }
     var BEST_KEY = "hoddernet-trivia-best";
     var best = 0;
     try { best = Number(localStorage.getItem(BEST_KEY) || "0"); } catch (e) { /* ignore */ }
@@ -1199,10 +1217,13 @@
     function updateHud() {
       var h = "";
       for (var i = 0; i < 3; i++) h += i < hearts ? "❤️" : "🖤";
-      hud.textContent = h + "   ·   🔥 Streak: " + streak + "   ·   🏆 Best: " + best;
+      hud.textContent = isFr()
+        ? (h + "   ·   🔥 Série : " + streak + "   ·   🏆 Record : " + best)
+        : (h + "   ·   🔥 Streak: " + streak + "   ·   🏆 Best: " + best);
     }
 
     function nextQ() {
+      var bank = getBank();
       if (!bank.length) return;
       busy = false;
       var idx;
@@ -1229,16 +1250,20 @@
               best = streak;
               try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { /* ignore */ }
             }
-            stEl.textContent = "⭐ Correct! Streak: " + streak + (streak % 5 === 0 ? " 🔥 BOSS COMBO!" : "");
+            stEl.textContent = isFr()
+              ? ("⭐ Bravo ! Série : " + streak + (streak % 5 === 0 ? " 🔥 COMBO DE BOSS !" : ""))
+              : ("⭐ Correct! Streak: " + streak + (streak % 5 === 0 ? " 🔥 BOSS COMBO!" : ""));
             updateHud();
             setTimeout(nextQ, 900);
           } else {
             b.classList.add("wrong");
             hearts--;
-            stEl.textContent = "😅 Answer was: " + item.opts[item.ans];
+            stEl.textContent = (isFr() ? "😅 La réponse était : " : "😅 Answer was: ") + item.opts[item.ans];
             updateHud();
             if (hearts <= 0) {
-              stEl.textContent = "💥 Game Over! Final Streak: " + streak + " (Best: " + best + "). Answer was: " + item.opts[item.ans];
+              stEl.textContent = isFr()
+                ? ("💥 Partie terminée ! Série finale : " + streak + " (Record : " + best + "). Réponse : " + item.opts[item.ans])
+                : ("💥 Game Over! Final Streak: " + streak + " (Best: " + best + "). Answer was: " + item.opts[item.ans]);
               restartBtn.hidden = false;
             } else {
               setTimeout(nextQ, 1300);
@@ -1254,6 +1279,7 @@
       hearts = 3; streak = 0; restartBtn.hidden = true; stEl.textContent = "";
       nextQ();
     });
+    document.addEventListener("hoddernet:langchange", function () { updateHud(); nextQ(); });
     nextQ();
   })();
 
@@ -1264,46 +1290,48 @@
     if (!listEl || !progEl) return;
 
     var clues = [
-      { id: 1, clue: "Which metal melts right in the palm of your hand at 29.8°C? (Type its name or symbol!)", site: "sites/periodic-elements/index.html", siteLabel: "⚛️ Extreme Elements", accept: ["GALLIUM", "GA"] },
-      { id: 2, clue: "In Ancient Egypt's Deep Dive, which queen lived closer to the iPhone than to the Great Pyramid?", site: "sites/ancient-egypt/index.html", siteLabel: "🐫 Ancient Egypt", accept: ["CLEOPATRA"] },
-      { id: 3, clue: "Which NASA spacecraft carried three aluminium LEGO minifigures all the way to Jupiter?", site: "sites/lego-engineering/index.html", siteLabel: "🧱 LEGO & Engineering", accept: ["JUNO"] },
-      { id: 4, clue: "Which volcanic igneous rock is so packed with gas bubbles that it FLOATS on water?", site: "sites/rocks-minerals/index.html", siteLabel: "💎 Rocks & Minerals", accept: ["PUMICE"] },
-      { id: 5, clue: "What power of 2 is the max item stack size in Minecraft (2⁶)?", site: "sites/number-sequences/index.html", siteLabel: "🧩 Pattern Cracker", accept: ["64"] },
-      { id: 6, clue: "What is the name of the volcanic island that rose out of the sea near Iceland in 1963?", site: "sites/volcanoes/index.html", siteLabel: "🌋 Volcanoes", accept: ["SURTSEY"] },
-      { id: 7, clue: "Which amazing Australian bird on the 10-cent coin can mimic chainsaws and cameras?", site: "sites/australia/index.html", siteLabel: "🦘 Australia", accept: ["LYREBIRD", "SUPERB LYREBIRD"] },
-      { id: 8, clue: "Which Greek librarian measured Earth's circumference in 240 BCE using two sticks and shadows?", site: "sites/ancient-greece/index.html", siteLabel: "🏺 Ancient Greece", accept: ["ERATOSTHENES"] },
-      { id: 9, clue: "Which universal logic gate can be used alone to build EVERY other computer logic gate?", site: "sites/redstone-logic/index.html", siteLabel: "⚡ Logic Gates", accept: ["NAND", "NAND GATE"] },
-      { id: 10, clue: "What World War II cipher machine had over 158 quintillion settings?", site: "sites/world-war-codebreakers/index.html", siteLabel: "🔐 Secret Codes", accept: ["ENIGMA", "ENIGMA MACHINE"] }
+      { id: 1, clue: "Which metal melts right in the palm of your hand at 29.8°C? (Type its name or symbol!)", clueFr: "Quel métal fond directement dans la paume de ta main à 29,8 °C ? (Écris son nom ou son symbole !)", site: "sites/periodic-elements/index.html", siteLabel: "⚛️ Extreme Elements", siteLabelFr: "⚛️ Éléments extrêmes", accept: ["GALLIUM", "GA"] },
+      { id: 2, clue: "In Ancient Egypt's Deep Dive, which queen lived closer to the iPhone than to the Great Pyramid?", clueFr: "Dans la Plongée géniale de l'Égypte ancienne, quelle reine a vécu plus près du iPhone que de la Grande Pyramide ?", site: "sites/ancient-egypt/index.html", siteLabel: "🐫 Ancient Egypt", siteLabelFr: "🐫 Égypte ancienne", accept: ["CLEOPATRA", "CLEOPATRE", "CLÉOPÂTRE"] },
+      { id: 3, clue: "Which NASA spacecraft carried three aluminium LEGO minifigures all the way to Jupiter?", clueFr: "Quelle sonde spatiale de la NASA a transporté trois figurines LEGO en aluminium jusqu'à Jupiter ?", site: "sites/lego-engineering/index.html", siteLabel: "🧱 LEGO & Engineering", siteLabelFr: "🧱 LEGO et ingénierie", accept: ["JUNO"] },
+      { id: 4, clue: "Which volcanic igneous rock is so packed with gas bubbles that it FLOATS on water?", clueFr: "Quelle roche volcanique est tellement remplie de bulles de gaz qu'elle FLOTTE sur l'eau ?", site: "sites/rocks-minerals/index.html", siteLabel: "💎 Rocks & Minerals", siteLabelFr: "💎 Roches et minéraux", accept: ["PUMICE", "PONCE", "PIERRE PONCE"] },
+      { id: 5, clue: "What power of 2 is the max item stack size in Minecraft (2⁶)?", clueFr: "Quelle puissance de 2 est la taille maximale d'une pile d'objets dans Minecraft (2⁶) ?", site: "sites/number-sequences/index.html", siteLabel: "🧩 Pattern Cracker", siteLabelFr: "🧩 Suites logiques", accept: ["64"] },
+      { id: 6, clue: "What is the name of the volcanic island that rose out of the sea near Iceland in 1963?", clueFr: "Quel est le nom de l'île volcanique qui a surgi de la mer près de l'Islande en 1963 ?", site: "sites/volcanoes/index.html", siteLabel: "🌋 Volcanoes", siteLabelFr: "🌋 Volcans", accept: ["SURTSEY"] },
+      { id: 7, clue: "Which amazing Australian bird on the 10-cent coin can mimic chainsaws and cameras?", clueFr: "Quel oiseau australien incroyable sur la pièce de 10 cents peut imiter des tronçonneuses et des caméras ?", site: "sites/australia/index.html", siteLabel: "🦘 Australia", siteLabelFr: "🦘 Australie", accept: ["LYREBIRD", "SUPERB LYREBIRD", "OISEAU-LYRE", "OISEAU LYRE"] },
+      { id: 8, clue: "Which Greek librarian measured Earth's circumference in 240 BCE using two sticks and shadows?", clueFr: "Quel bibliothécaire grec a mesuré la circonférence de la Terre en 240 av. J.-C. avec deux bâtons et des ombres ?", site: "sites/ancient-greece/index.html", siteLabel: "🏺 Ancient Greece", siteLabelFr: "🏺 Grèce antique", accept: ["ERATOSTHENES", "ERATOSTHENE", "ÉRATOSTHÈNE"] },
+      { id: 9, clue: "Which universal logic gate can be used alone to build EVERY other computer logic gate?", clueFr: "Quelle porte logique universelle peut à elle seule bâtir TOUTES les autres portes d'un ordinateur ?", site: "sites/redstone-logic/index.html", siteLabel: "⚡ Logic Gates", siteLabelFr: "⚡ Portes logiques", accept: ["NAND", "NAND GATE", "NON-ET", "NON ET"] },
+      { id: 10, clue: "What World War II cipher machine had over 158 quintillion settings?", clueFr: "Quelle machine de chiffrement de la Seconde Guerre mondiale avait plus de 158 trillions de réglages ?", site: "sites/world-war-codebreakers/index.html", siteLabel: "🔐 Secret Codes", siteLabelFr: "🔐 Codes secrets", accept: ["ENIGMA", "ENIGMA MACHINE"] }
     ];
 
     var solved = {};
     try { solved = JSON.parse(localStorage.getItem(HUNT_KEY)) || {}; } catch (e) { solved = {}; }
 
     function renderHunt() {
+      var fr = isFr();
       var cnt = clues.filter(function (c) { return solved[c.id]; }).length;
       progEl.textContent = cnt === clues.length
-        ? "👑 MASTER DETECTIVE! All 10 / 10 Scavenger Hunt Clues Cracked!"
-        : "🔍 Clues Solved: " + cnt + " / " + clues.length;
+        ? (fr ? "👑 MAÎTRE DÉTECTIVE ! Les 10 / 10 indices de la chasse au trésor sont résolus !" : "👑 MASTER DETECTIVE! All 10 / 10 Scavenger Hunt Clues Cracked!")
+        : (fr ? "🔍 Indices résolus : " : "🔍 Clues Solved: ") + cnt + " / " + clues.length;
       listEl.innerHTML = "";
       clues.forEach(function (c) {
         var row = document.createElement("div");
         row.className = "fact";
         var isDone = !!solved[c.id];
+        var lbl = fr ? c.siteLabelFr : c.siteLabel;
         row.innerHTML =
-          "<strong>Clue #" + c.id + (isDone ? " ✅ SOLVED!" : "") + "</strong> — " + c.clue +
-          ' <a href="' + c.site + '" style="font-weight:bold;color:var(--blue-dark)">(' + c.siteLabel + ')</a>';
+          "<strong>" + (fr ? "Indice #" : "Clue #") + c.id + (isDone ? (fr ? " ✅ RÉSOLU !" : " ✅ SOLVED!") : "") + "</strong> — " + (fr ? c.clueFr : c.clue) +
+          ' <a href="' + c.site + '" style="font-weight:bold;color:var(--blue-dark)">(' + lbl + ')</a>';
         if (!isDone) {
           var form = document.createElement("form");
           form.style.cssText = "display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
           var inp = document.createElement("input");
           inp.type = "text";
-          inp.placeholder = "Type answer...";
+          inp.placeholder = fr ? "Écris ta réponse..." : "Type answer...";
           inp.className = "mini-select";
           inp.style.flex = "1";
           var btn = document.createElement("button");
           btn.type = "submit";
           btn.className = "mini-btn";
-          btn.textContent = "🔎 Check";
+          btn.textContent = fr ? "🔎 Vérifier" : "🔎 Check";
           var msg = document.createElement("span");
           msg.style.cssText = "font-size:0.85rem;font-weight:bold;align-self:center;color:var(--red)";
           form.addEventListener("submit", function (e) {
@@ -1314,7 +1342,7 @@
               try { localStorage.setItem(HUNT_KEY, JSON.stringify(solved)); } catch (err) { /* ignore */ }
               renderHunt();
             } else {
-              msg.textContent = "Not quite — visit " + c.siteLabel + " to find the clue!";
+              msg.textContent = fr ? ("Pas tout à fait — visite " + lbl + " pour trouver l'indice !") : ("Not quite — visit " + lbl + " to find the clue!");
             }
           });
           form.appendChild(inp); form.appendChild(btn); form.appendChild(msg);
@@ -1323,6 +1351,7 @@
         listEl.appendChild(row);
       });
     }
+    document.addEventListener("hoddernet:langchange", renderHunt);
     renderHunt();
   })();
 

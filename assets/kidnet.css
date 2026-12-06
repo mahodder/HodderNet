@@ -1503,6 +1503,56 @@ body[data-theme="space"] .filterbtn.active { background: var(--pink); border-col
 
 footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(--muted); font-size: 0.9rem; }
 
+/* ---------- Mini-Site Display Drawer & Category Mastery Bars ---------- */
+.site-display-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 10px;
+  padding: 8px 14px;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+.mastery-details {
+  margin-top: 10px;
+  border-top: 2px dashed rgba(0, 0, 0, 0.1);
+  padding-top: 8px;
+}
+.mastery-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--blue-dark);
+  text-align: center;
+}
+.mastery-grid {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.mastery-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.mastery-bar {
+  height: 10px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.mastery-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green-dark));
+  border-radius: 999px;
+}
+
 /* ---------- Mini-Site Quick-Jump Bar & Resume Pill ---------- */
 .resume-pill {
   text-decoration: none;

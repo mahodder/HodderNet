@@ -113,7 +113,8 @@ class TestHodderNet(unittest.TestCase):
             for rel in parser.links + parser.scripts:
                 if rel.startswith(("http://", "https://", "#")):
                     continue
-                target = os.path.normpath(os.path.join(site_dir, rel))
+                rel_path = rel.split("#", 1)[0]
+                target = os.path.normpath(os.path.join(site_dir, rel_path))
                 self.assertTrue(os.path.exists(target), f"{slug}: broken link/script {rel}")
 
             # Quiz correctness
@@ -157,6 +158,7 @@ class TestHodderNet(unittest.TestCase):
             os.path.join(ROOT, "assets", "chiptune-lab.js"),
             os.path.join(ROOT, "assets", "bridge-builder.js"),
             os.path.join(ROOT, "assets", "lego-gears.js"),
+            os.path.join(ROOT, "assets", "laser-optics.js"),
             os.path.join(ROOT, "assets", "i18n.js"),
             os.path.join(ROOT, "assets", "i18n-fr.js"),
         ]

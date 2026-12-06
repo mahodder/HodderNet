@@ -6,6 +6,17 @@
   var SFX_KEY = "hoddernet-sfx";
   var COMFORT_KEY = "hoddernet-comfort";
 
+  /* ---------- Mini-Site Display Drawer Toggle ---------- */
+  document.querySelectorAll("[data-site-display]").forEach(function (btn) {
+    var drawer = document.getElementById("site-display-drawer");
+    if (!drawer) return;
+    btn.addEventListener("click", function () {
+      var open = drawer.hidden;
+      drawer.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
   /* ---------- Reading Comfort Mode (Large text & wide spacing) ---------- */
   function applyComfort(on) {
     if (on) document.body.setAttribute("data-comfort", "1");

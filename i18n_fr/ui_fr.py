@@ -191,6 +191,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "laser-optics-fr-trivia-mastery": {
+        "title": "Labo d'optique laser, Défi quiz en français et Maîtrise par catégorie !",
+        "summary": "Fais rebondir des lasers avec des miroirs et prismes sur 8 niveaux, joue aux 226 questions du Défi quiz et aux 10 indices de la Chasse au trésor en français canadien, suis ta Maîtrise par catégorie dans Profil et profite d'en-têtes épurés !",
+        "link_label": "Jouer au Labo laser →",
+    },
     "bridge-builder-v2": {
         "title": "Labo de physique des ponts v2.0 (Vrai stress, câbles et 5 niveaux !)",
         "summary": "Physique améliorée : une route plate sans support casse ! Construis avec Route, Bois, Acier et Câbles de tension sur 5 niveaux, dont Pilier central, Pont suspendu et Convoi géant !",

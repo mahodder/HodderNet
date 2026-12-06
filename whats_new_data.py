@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="laser-optics-fr-trivia-mastery",
+        date="2026-12-06",
+        emoji="🔦",
+        title="Laser & Mirror Optics Lab, French Trivia Boss & Category Mastery Bars!",
+        summary="Bounce lasers through mirrors & crystal splitters across 8 levels, play all 226 Trivia Boss questions & 10 Scavenger Hunt clues in Canadian French, track Category Mastery in Profile, and enjoy cleaner mini-site headers!",
+        link="sites/laser-optics/index.html",
+        link_label="Play Laser Optics Lab →",
+    ),
+    dict(
         id="bridge-builder-v2",
         date="2026-12-06",
         emoji="🌉",

@@ -679,4 +679,53 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "laser-optics": {
+        "title": "Labo d'optique : lasers et miroirs",
+        "intro_title": "Fais rebondir la lumière comme un physicien !",
+        "facts": [
+            "⚡ La lumière voyage à une vitesse hallucinante de 299 792 kilomètres par seconde dans le vide — assez vite pour faire 7,5 fois le tour complet de la Terre en une seule seconde !",
+            "🪞 La loi de la réflexion est d'une simplicité géniale : l'angle auquel un rayon frappe un miroir est TOUJOURS égal à l'angle auquel il rebondit — voilà pourquoi un miroir à 45° fait tourner un laser à exactement 90° !",
+            "🔦 LASER est en fait un acronyme (en anglais) qui signifie « amplification de la lumière par émission stimulée de rayonnement » : tous les photons d'un laser avancent au pas dans la même direction et à la même longueur d'onde !",
+            "💎 Un séparateur de faisceau est un miroir semi-argenté ou un prisme de cristal qui réfléchit la moitié de la lumière et laisse passer l'autre moitié tout droit !",
+            "🌐 Les câbles Internet à fibre optique fonctionnent en faisant rebondir des impulsions laser dans des fils de verre aussi fins qu'un cheveu grâce à la réflexion totale interne !",
+            "🌕 Les astronautes d'Apollo ont posé des miroirs spéciaux sur la Lune : encore aujourd'hui, des scientifiques sur Terre y font rebondir des lasers pour mesurer la distance de la Lune au millimètre près !",
+            "🌈 Le faisceau d'une lampe de poche ordinaire s'élargit et mélange toutes les couleurs de l'arc-en-ciel, tandis qu'un laser reste ultrafin et d'une seule couleur pure !",
+            "🔭 Des télescopes spatiaux géants comme James-Webb utilisent 18 miroirs hexagonaux plaqués or pour capter la faible lumière infrarouge de galaxies situées à des milliards d'années-lumière !",
+            "🐱 Ne pointe jamais un vrai pointeur laser vers les yeux (humains ou animaux !) : comme toute son énergie est concentrée en un point minuscule, même un petit laser peut blesser la rétine !",
+            "🧪 Les scientifiques utilisent des lasers (« pinces optiques ») pour saisir et déplacer une seule cellule microscopique vivante sans jamais la toucher !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi un miroir incliné à 45° renvoie-t-il un laser horizontal tout droit vers le haut ou le bas ?",
+                "Parce que le faisceau arrive à 45° sur le miroir et repart à 45° de l'autre côté : 45° + 45° = un virage parfait à angle droit de 90° !",
+            ],
+            [
+                "Pourquoi ne voit-on pas un rayon laser de côté dans de l'air parfaitement pur ?",
+                "Parce que la lumière n'atteint tes yeux que si quelque chose la diffuse vers toi — comme de minuscules grains de poussière, du brouillard ou de la brume sur son trajet !",
+            ],
+            [
+                "Comment un prisme séparateur crée-t-il deux faisceaux à partir d'un seul ?",
+                "À l'échelle quantique, chaque photon a 50 % de chances de rebondir et 50 % de traverser la surface du cristal — ainsi des milliards de photons se séparent en deux faisceaux égaux !",
+            ],
+            [
+                "Quelle est la vitesse de la lumière dans le verre ou dans l'eau ?",
+                "La lumière ralentit à environ 200 000 km/s dans le verre (environ 66 % de sa vitesse dans le vide), ce qui explique pourquoi elle dévie (se réfracte) en entrant dans l'eau ou une lentille !",
+            ],
+            [
+                "Quelles machines du quotidien utilisent des lasers chaque jour ?",
+                "Les lecteurs de codes-barres à l'épicerie, Internet par fibre optique, les découpeuses laser 3D, la chirurgie des yeux, les capteurs LiDAR des voitures autonomes et les lecteurs Blu-ray !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Le principe de moindre temps de Fermat",
+                "Le mathématicien français Pierre de Fermat a découvert que la lumière ne rebondit pas au hasard : entre deux points, un rayon lumineux choisit TOUJOURS le trajet qui prend le moins de temps ! La loi de la réflexion et la loi de la réfraction découlent toutes deux directement de cette règle élégante.",
+            ],
+            [
+                "Comment LIGO utilise des lasers de 4 km pour détecter les ondes gravitationnelles",
+                "L'observatoire LIGO divise un puissant laser dans deux tunnels sous vide de 4 kilomètres et le fait rebondir des centaines de fois entre des miroirs ultraplats. Quand une onde gravitationnelle issue de trous noirs en collision traverse la Terre, elle étire un tunnel de moins d'un dix-millième de la largeur d'un proton — et le laser le détecte !",
+            ],
+        ],
+        "quiz": [],
+    },
 }

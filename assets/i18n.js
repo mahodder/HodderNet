@@ -230,6 +230,8 @@
 
     // Header chrome
     applyText(document.querySelector(".back-home"), ui.site_home, isFr);
+    applyText(document.querySelector("[data-site-display]"), ui["tool-display"], isFr);
+    applyText(document.querySelector("[data-site-calm]"), ui["tool-calm"], isFr);
     var catChip = document.querySelector(".cat-chip[data-cat-id]");
     if (catChip && fr && fr.catsFull && fr.catsFull[catChip.dataset.catId]) {
       applyText(catChip, fr.catsFull[catChip.dataset.catId], isFr);

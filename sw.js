@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (cache-first for offline PWA support) */
-var CACHE_NAME = "hoddernet-offline-v16";
+var CACHE_NAME = "hoddernet-offline-v17";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -18,7 +18,8 @@ var CORE_ASSETS = [
   "./assets/game-of-life.js",
   "./assets/chiptune-lab.js",
   "./assets/bridge-builder.js",
-  "./assets/lego-gears.js"
+  "./assets/lego-gears.js",
+  "./assets/laser-optics.js"
 ];
 
 self.addEventListener("install", function (event) {

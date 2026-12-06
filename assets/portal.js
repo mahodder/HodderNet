@@ -81,7 +81,10 @@
 
   function renderFavorites() {
     var favs = loadFavs();
-    if (favFilterBtn) favFilterBtn.textContent = "❤️ Favorites (" + favs.length + ")";
+    if (favFilterBtn) {
+      favFilterBtn.textContent = "❤️ Favorites (" + favs.length + ")";
+      favFilterBtn.hidden = favs.length === 0;
+    }
     tiles.forEach(function (t) {
       var slot = t.querySelector(".tile-fav");
       if (!slot) return;
@@ -223,79 +226,98 @@
       ];
 
       var pct = Math.min(100, Math.round((visited / Math.max(1, total)) * 100));
+      var unlockedCount = trophies.filter(function (tr) { return tr.ok; }).length;
       var shelf = trophies.map(function (tr) {
         return '<span class="trophy-pill' + (tr.ok ? '' : ' locked') + '">' + tr.label + '</span>';
       }).join("");
+
       banner.innerHTML =
-        '<div class="progress-top">' +
-          '<span>' + rank + ' · Explored ' + visited + ' / ' + total + ' · ⭐ ' + stars + ' stars</span>' +
-          '<span style="display:inline-flex;gap:8px;align-items:center">' +
-            '<button type="button" class="progress-reset" id="progress-export" title="Download backup JSON">💾 Export</button>' +
-            '<button type="button" class="progress-reset" id="progress-import" title="Restore backup JSON">📂 Import</button>' +
-            '<button type="button" class="progress-reset" id="progress-reset">Reset</button>' +
-          '</span>' +
-        '</div>' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="trophy-shelf">' + shelf + '</div>';
-      var exportBtn = document.getElementById("progress-export");
-      if (exportBtn) {
-        exportBtn.addEventListener("click", function () {
-          var dump = {};
-          try {
-            for (var i = 0; i < localStorage.length; i++) {
-              var k = localStorage.key(i);
-              if (k && k.indexOf("hoddernet-") === 0) dump[k] = localStorage.getItem(k);
+        '<button type="button" class="status-pill" id="open-trophies-btn" title="View all trophies, rank &amp; certificate">' +
+          rank + ' · ' + visited + '/' + total + ' · ⭐ ' + stars + ' · 🏆 ' + unlockedCount + '/' + trophies.length +
+        '</button>';
+      var openTrophiesBtn = document.getElementById("open-trophies-btn");
+      if (openTrophiesBtn) {
+        openTrophiesBtn.addEventListener("click", function () {
+          var pm = document.getElementById("modal-profile");
+          if (pm) {
+            pm.classList.add("open");
+            var cb = pm.querySelector(".modal-close");
+            if (cb) cb.focus();
+          }
+        });
+      }
+
+      var trophySlot = document.getElementById("profile-trophies-slot");
+      if (trophySlot) {
+        trophySlot.innerHTML =
+          '<div class="progress-top">' +
+            '<span>' + rank + ' · Explored ' + visited + ' / ' + total + ' · ⭐ ' + stars + ' stars</span>' +
+            '<span>🏆 ' + unlockedCount + ' / ' + trophies.length + ' Trophies</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="trophy-shelf">' + shelf + '</div>';
+      }
+    }
+
+    var exportBtn = document.getElementById("progress-export");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        var dump = {};
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("hoddernet-") === 0) dump[k] = localStorage.getItem(k);
+          }
+        } catch (e) { /* ignore */ }
+        var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "hoddernet-save.json";
+        a.click();
+      });
+    }
+    var importBtn = document.getElementById("progress-import");
+    if (importBtn) {
+      importBtn.addEventListener("click", function () {
+        var inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "application/json,.json";
+        inp.addEventListener("change", function () {
+          var file = inp.files && inp.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result || "{}"));
+              Object.keys(parsed).forEach(function (k) {
+                if (k.indexOf("hoddernet-") === 0) localStorage.setItem(k, parsed[k]);
+              });
+              window.location.reload();
+            } catch (err) {
+              window.alert("Could not read that save file — make sure it's a valid hoddernet-save.json!");
             }
-          } catch (e) { /* ignore */ }
-          var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "hoddernet-save.json";
-          a.click();
+          };
+          reader.readAsText(file);
         });
-      }
-      var importBtn = document.getElementById("progress-import");
-      if (importBtn) {
-        importBtn.addEventListener("click", function () {
-          var inp = document.createElement("input");
-          inp.type = "file";
-          inp.accept = "application/json,.json";
-          inp.addEventListener("change", function () {
-            var file = inp.files && inp.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function () {
-              try {
-                var parsed = JSON.parse(String(reader.result || "{}"));
-                Object.keys(parsed).forEach(function (k) {
-                  if (k.indexOf("hoddernet-") === 0) localStorage.setItem(k, parsed[k]);
-                });
-                window.location.reload();
-              } catch (err) {
-                window.alert("Could not read that save file — make sure it's a valid hoddernet-save.json!");
-              }
-            };
-            reader.readAsText(file);
-          });
-          inp.click();
-        });
-      }
-      var resetBtn = document.getElementById("progress-reset");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-          if (!window.confirm("Reset your explored badges and stars?")) return;
-          try { localStorage.removeItem(PROGRESS_KEY); } catch (e) { /* ignore */ }
-          renderProgress();
-        });
-      }
+        inp.click();
+      });
+    }
+    var resetBtn = document.getElementById("progress-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (!window.confirm("Reset your explored badges and stars?")) return;
+        try { localStorage.removeItem(PROGRESS_KEY); } catch (e) { /* ignore */ }
+        renderProgress();
+      });
     }
     renderProgress();
   })();
 
-  /* ---------- Daily 3-Mission Quest Card (date-seeded offline) ---------- */
+  /* ---------- Daily 3-Mission Quest Card (collapsible 1-line bar) ---------- */
   (function () {
     var card = document.getElementById("daily-quest-card");
-    if (!card) return;
+    var drawer = document.getElementById("quest-drawer");
+    if (!card || !drawer) return;
     var today = new Date();
     var dayKey = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
     var storageKey = "hoddernet-daily-" + dayKey;
@@ -318,12 +340,24 @@
     }
     var done = {};
     try { done = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (e) { done = {}; }
+    var open = false;
 
     function renderQuests() {
       var doneCount = Object.keys(done).filter(function (k) { return done[k]; }).length;
       card.innerHTML =
-        '<h3>🎯 Today\'s 3 Quests (' + doneCount + '/3 done — tap to check off!)</h3>' +
-        '<div class="quest-list" id="quest-list"></div>';
+        '<button type="button" class="status-pill status-quest" id="quest-toggle-btn" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '🎯 Quests: ' + doneCount + '/3 ' + (open ? '▴' : '▾') +
+        '</button>';
+      var toggleBtn = document.getElementById("quest-toggle-btn");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          open = !open;
+          drawer.hidden = !open;
+          renderQuests();
+        });
+      }
+      drawer.hidden = !open;
+      drawer.innerHTML = '<div class="quest-list" id="quest-list"></div>';
       var list = document.getElementById("quest-list");
       picks.forEach(function (label, idx) {
         var b = document.createElement("button");
@@ -397,6 +431,7 @@
 
   /* ---------- Modals ---------- */
   [
+    ["tool-display", "modal-display"],
     ["tool-calm", "modal-calm"],
     ["tool-periodic", "modal-periodic"],
     ["tool-blocks", "modal-blocks"],

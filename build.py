@@ -86,34 +86,31 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <body>
 <header class="portal-hero">
   <div class="hero-top-bar">
-    <div class="theme-switcher" role="group" aria-label="Color theme">
-      <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
-      <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
-      <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
-    </div>
-    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" style="margin-left:8px">🔊 SFX: ON</button>
-    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" style="margin-left:6px" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
-    <button class="theme-btn" type="button" id="tool-calm" style="margin-left:6px;background:var(--green-soft);border-color:var(--green-dark)" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
+    <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
+    <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
+    <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
-  <h1>🌈 HodderNet 🌈</h1>
+  <h1>🌈 HodderNet</h1>
   <div id="profile-greeting" class="profile-greeting"></div>
-  <p class="tagline">Your friendly offline corner of the internet — {site_count} fun places to explore, learn and play! 🎉</p>
-  <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
-  <div class="daily-quest-card" id="daily-quest-card"></div>
+  <div class="hero-status-row">
+    <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
+    <div class="daily-quest-card" id="daily-quest-card"></div>
+  </div>
+  <div class="quest-drawer" id="quest-drawer" hidden></div>
 </header>
 
 <div class="searchbar">
   <div class="search-wrap">
-    <input id="searchbox" type="search" placeholder="🔎 Search topics... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
+    <input id="searchbox" type="search" placeholder="🔎 Search {site_count} fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
 </div>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
-  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ Everything ({site_count})</button>
-  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Interactive Labs ({lab_count})</button>
-  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false">❤️ Favorites (0)</button>
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All ({site_count})</button>
+  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs ({lab_count})</button>
+  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
 {filter_buttons}
 </div>
 
@@ -122,27 +119,57 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
 
-<h2 class="section-label">🛠️ Fun Tools &amp; Sandboxes</h2>
-<div class="toolgrid" id="toolgrid">
+<div class="toolgrid" id="toolgrid" role="region" aria-label="Fun Tools and Sandboxes">
   <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
   <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
   <button class="toolbtn" type="button" id="tool-hunt">🗺️ Scavenger Hunt</button>
   <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
-  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (7)</button>
+  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (6)</button>
   <button class="toolbtn tool-extra" type="button" id="tool-notebook" hidden>📓 Notebook</button>
   <button class="toolbtn tool-extra" type="button" id="tool-morse" hidden>📡 Morse Code</button>
   <button class="toolbtn tool-extra" type="button" id="tool-calc" hidden>🧮 Calculator</button>
   <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
   <button class="toolbtn tool-extra" type="button" id="tool-creator" hidden>📝 Site Creator</button>
-  <button class="toolbtn tool-extra" type="button" id="tool-profile" hidden>👤 Profile &amp; Certificate</button>
   <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
 </div>
 
 {sections}
 
 {whats_new}
+
+<!-- Display, Comfort & Save Backup Modal -->
+<div class="modal" id="modal-display" role="dialog" aria-modal="true" aria-labelledby="display-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="display-title">⚙️ Display, Sound &amp; Save Data</h2>
+    <p class="modal-sub">Customise how HodderNet looks, sounds, and feels — saved automatically on this device.</p>
+    <div class="display-group">
+      <div class="display-label">🎨 Color Theme</div>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
+        <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
+        <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+      </div>
+    </div>
+    <div class="display-group">
+      <div class="display-label">🔊 Sound &amp; Reading</div>
+      <div class="game-controls" style="margin-bottom:0">
+        <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true">🔊 SFX: ON</button>
+        <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Reading Comfort</button>
+      </div>
+    </div>
+    <div class="display-group">
+      <div class="display-label">💾 Save Data &amp; Backup (Parent / Device Transfer)</div>
+      <div class="game-controls" style="margin-bottom:0">
+        <button class="mini-btn" type="button" id="progress-export" title="Download backup JSON">💾 Export Save</button>
+        <button class="mini-btn" type="button" id="progress-import" title="Restore backup JSON">📂 Import Save</button>
+        <button class="mini-btn" type="button" id="progress-reset" style="border-color:var(--red);color:var(--red)">🗑️ Reset Progress</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- One-Click Calm Corner Modal -->
 <div class="modal" id="modal-calm" role="dialog" aria-modal="true" aria-labelledby="calm-title">
@@ -403,8 +430,9 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <div class="modal" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="modal-panel modal-panel-wide">
     <button class="modal-close" type="button" aria-label="Close">✖</button>
-    <h2 id="profile-title">👤 Explorer Profile &amp; Certificate</h2>
-    <p class="modal-sub">Customise your Explorer Avatar &amp; Title, and print your official HodderNet Achievement Certificate anytime!</p>
+    <h2 id="profile-title">👤 Explorer Profile, Trophies &amp; Certificate</h2>
+    <p class="modal-sub">Track your Explorer Rank &amp; Trophies, customise your avatar, and print your Achievement Certificate!</p>
+    <div id="profile-trophies-slot" class="profile-trophies-box"></div>
     <form class="msgform" id="profile-form">
       <div class="game-controls" id="avatar-picker"></div>
       <div class="creator-row">
@@ -634,9 +662,18 @@ def build_portal(categories, sites, whats_new):
     for s in sites:
         by_cat[s["category"]].append(s)
 
+    short_labels = {
+        "builders": "Build & Code",
+        "science": "Science",
+        "history": "History",
+        "math": "Math",
+        "animals": "Nature",
+        "fun": "Fun",
+        "people": "Feelings",
+    }
     filter_buttons = "\n".join(
         f'  <button class="filterbtn" type="button" data-cat="{esc(c["id"])}" aria-pressed="false">'
-        f'{c["emoji"]} {esc(c["label"])} ({len(by_cat[c["id"]])})</button>'
+        f'{c["emoji"]} {esc(short_labels.get(c["id"], c["label"]))}</button>'
         for c in categories
     )
 

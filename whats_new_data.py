@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="calm-portal-ux-cleanup",
+        date="2026-12-06",
+        emoji="✨",
+        title="Cleaner, Calmer Top Bar & Faster Jump to Mini-Sites!",
+        summary="Tidied up the top of HodderNet with a 3-button bar (Display, Profile, Calm Corner), 1-line Rank & Quests strip, single-row category filters, and a sleek quick-launch tool dock!",
+        link="",
+        link_label="",
+    ),
+    dict(
         id="calm-corner-gol-toolbar",
         date="2026-12-06",
         emoji="🦠",

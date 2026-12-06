@@ -167,6 +167,7 @@ class TestHodderNet(unittest.TestCase):
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
             portal = fh.read()
         for tool_id in (
+            "tool-display",
             "tool-calm",
             "tool-more-toggle",
             "tool-periodic",

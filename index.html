@@ -11,41 +11,38 @@
 <body>
 <header class="portal-hero">
   <div class="hero-top-bar">
-    <div class="theme-switcher" role="group" aria-label="Color theme">
-      <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
-      <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
-      <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
-    </div>
-    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" style="margin-left:8px">🔊 SFX: ON</button>
-    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" style="margin-left:6px" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
-    <button class="theme-btn" type="button" id="tool-calm" style="margin-left:6px;background:var(--green-soft);border-color:var(--green-dark)" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
+    <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
+    <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
+    <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
   </div>
-  <h1>🌈 HodderNet 🌈</h1>
+  <h1>🌈 HodderNet</h1>
   <div id="profile-greeting" class="profile-greeting"></div>
-  <p class="tagline">Your friendly offline corner of the internet — 76 fun places to explore, learn and play! 🎉</p>
-  <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
-  <div class="daily-quest-card" id="daily-quest-card"></div>
+  <div class="hero-status-row">
+    <div class="progress-banner" id="progress-banner" aria-live="polite"></div>
+    <div class="daily-quest-card" id="daily-quest-card"></div>
+  </div>
+  <div class="quest-drawer" id="quest-drawer" hidden></div>
 </header>
 
 <div class="searchbar">
   <div class="search-wrap">
-    <input id="searchbox" type="search" placeholder="🔎 Search topics... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
+    <input id="searchbox" type="search" placeholder="🔎 Search 76 fun places... (try 'minecraft', 'atoms', 'lego')" aria-label="Search sites">
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
 </div>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
-  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ Everything (76)</button>
-  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Interactive Labs (32)</button>
-  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false">❤️ Favorites (0)</button>
-  <button class="filterbtn" type="button" data-cat="builders" aria-pressed="false">🧱 Building, Coding &amp; Tech (6)</button>
-  <button class="filterbtn" type="button" data-cat="science" aria-pressed="false">🔬 Science, Space &amp; Chemistry (18)</button>
-  <button class="filterbtn" type="button" data-cat="history" aria-pressed="false">🏛️ History &amp; World (13)</button>
-  <button class="filterbtn" type="button" data-cat="math" aria-pressed="false">🔢 Math &amp; Logic Games (10)</button>
-  <button class="filterbtn" type="button" data-cat="animals" aria-pressed="false">🦁 Animals &amp; Nature (8)</button>
-  <button class="filterbtn" type="button" data-cat="fun" aria-pressed="false">🎨 Fun, Facts &amp; Culture (9)</button>
-  <button class="filterbtn" type="button" data-cat="people" aria-pressed="false">💛 People &amp; Feelings (12)</button>
+  <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All (76)</button>
+  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs (32)</button>
+  <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
+  <button class="filterbtn" type="button" data-cat="builders" aria-pressed="false">🧱 Build &amp; Code</button>
+  <button class="filterbtn" type="button" data-cat="science" aria-pressed="false">🔬 Science</button>
+  <button class="filterbtn" type="button" data-cat="history" aria-pressed="false">🏛️ History</button>
+  <button class="filterbtn" type="button" data-cat="math" aria-pressed="false">🔢 Math</button>
+  <button class="filterbtn" type="button" data-cat="animals" aria-pressed="false">🦁 Nature</button>
+  <button class="filterbtn" type="button" data-cat="fun" aria-pressed="false">🎨 Fun</button>
+  <button class="filterbtn" type="button" data-cat="people" aria-pressed="false">💛 Feelings</button>
 </div>
 
 <div id="empty-state" class="empty-state" hidden>
@@ -53,21 +50,19 @@
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
 
-<h2 class="section-label">🛠️ Fun Tools &amp; Sandboxes</h2>
-<div class="toolgrid" id="toolgrid">
+<div class="toolgrid" id="toolgrid" role="region" aria-label="Fun Tools and Sandboxes">
   <button class="toolbtn" type="button" id="tool-periodic">⚛️ Periodic Table</button>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
   <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
   <button class="toolbtn" type="button" id="tool-hunt">🗺️ Scavenger Hunt</button>
   <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
-  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (7)</button>
+  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (6)</button>
   <button class="toolbtn tool-extra" type="button" id="tool-notebook" hidden>📓 Notebook</button>
   <button class="toolbtn tool-extra" type="button" id="tool-morse" hidden>📡 Morse Code</button>
   <button class="toolbtn tool-extra" type="button" id="tool-calc" hidden>🧮 Calculator</button>
   <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
   <button class="toolbtn tool-extra" type="button" id="tool-creator" hidden>📝 Site Creator</button>
-  <button class="toolbtn tool-extra" type="button" id="tool-profile" hidden>👤 Profile &amp; Certificate</button>
   <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
 </div>
 
@@ -175,15 +170,16 @@
   <a class="tile" href="sites/focus-executive-skills/index.html" data-slug="focus-executive-skills" data-cat="people" data-lab="1" data-tags="executive function focus time blindness planning side quests adhd audhd organization procrastination"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Brain Mission Control</span></a>
 </div>
 
-  <section class="whats-new-card" id="whats-new-card" data-latest-id="calm-corner-gol-toolbar" aria-label="What's New in HodderNet">
+  <section class="whats-new-card" id="whats-new-card" data-latest-id="calm-portal-ux-cleanup" aria-label="What's New in HodderNet">
     <div class="wn-head">
       <h3>🆕 What's New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>
-      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (8)</button>
+      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (9)</button>
     </div>
     <div class="wn-list">
+      <div class="wn-item"><div class="wn-body"><strong>✨ Cleaner, Calmer Top Bar &amp; Faster Jump to Mini-Sites!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Tidied up the top of HodderNet with a 3-button bar (Display, Profile, Calm Corner), 1-line Rank &amp; Quests strip, single-row category filters, and a sleek quick-launch tool dock!</div></div></div>
       <div class="wn-item"><div class="wn-body"><strong>🦠 Conway&#x27;s Game of Life, One-Click Calm Corner &amp; Tidy Tool Bar!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Watch 4 math rules launch infinite Gliders in Conway&#x27;s Game of Life, open Calm Corner in 1 click, filter by Interactive Labs, and enjoy a cleaner collapsible tool bar!</div></div><a class="mini-btn wn-link" href="sites/game-of-life/index.html">Play Game of Life →</a></div>
       <div class="wn-item"><div class="wn-body"><strong>🧠 Big People &amp; Feelings Upgrade (4 New Interactive Labs!)</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Added Amazing Brains &amp; Neurodiversity (Brain Owner&#x27;s Manual), Sensory &amp; Box-Breathing Calm Lab, Friendship Decoder, Brain Mission Control (Side-Quest Breaker), and Feelings Thermometer!</div></div><a class="mini-btn wn-link" href="sites/amazing-brains/index.html">Explore Amazing Brains →</a></div>
-      <div class="wn-item"><div class="wn-body"><strong>🆕 New &#x27;What&#x27;s New&#x27; Board!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Check right here anytime to spot brand-new mini-sites, puzzles, and upgrades the moment they drop!</div></div></div>
+      <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🆕 New &#x27;What&#x27;s New&#x27; Board!</strong> <span class="wn-date">2026-12-06</span><div class="wn-summary">Check right here anytime to spot brand-new mini-sites, puzzles, and upgrades the moment they drop!</div></div></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>📚 Mega Content Bump Across All 71 Sites!</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Every single mini-site now has 10–12 facts, 5–7 reveals, and 2–4 Genius Deep Dives — plus 231 Trivia Boss questions!</div></div><button type="button" class="mini-btn wn-link" data-open-tool="tool-trivia">Play Trivia Boss →</button></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🤖 Robot Maze Coder v2.0 (12 Levels + F1 + Maze Maker!)</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Program reusable F1 functions, 2×–4× loops, IF sensors, Keys, Portals &amp; Ice slides — or build and share your own mazes!</div></div><a class="mini-btn wn-link" href="sites/robot-maze/index.html">Launch Robot Maze →</a></div>
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🚀 HodderNet v2.0: Physics Sims, Brain Arcade &amp; Explorer Profile!</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Added States of Matter Chamber, Rocket Orbit Simulator, Minesweeper, 2048, Tower of Hanoi, World Map, and Printable Certificates!</div></div><a class="mini-btn wn-link" href="sites/rocket-launch-sim/index.html">Launch Rocket Sim →</a></div>
@@ -191,6 +187,38 @@
       <div class="wn-item wn-extra" hidden><div class="wn-body"><strong>🔐 23-Mission Codebreaker Academy &amp; 1,216 Wild Facts!</strong> <span class="wn-date">2026-12-05</span><div class="wn-summary">Crack Binary ASCII, Vigenère, Morse &amp; Caesar ciphers, and search over 1,200 wild science, history, LEGO &amp; Minecraft facts!</div></div><a class="mini-btn wn-link" href="sites/world-war-codebreakers/index.html">Crack Codes →</a></div>
     </div>
   </section>
+
+<!-- Display, Comfort & Save Backup Modal -->
+<div class="modal" id="modal-display" role="dialog" aria-modal="true" aria-labelledby="display-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="display-title">⚙️ Display, Sound &amp; Save Data</h2>
+    <p class="modal-sub">Customise how HodderNet looks, sounds, and feels — saved automatically on this device.</p>
+    <div class="display-group">
+      <div class="display-label">🎨 Color Theme</div>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
+        <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
+        <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+      </div>
+    </div>
+    <div class="display-group">
+      <div class="display-label">🔊 Sound &amp; Reading</div>
+      <div class="game-controls" style="margin-bottom:0">
+        <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true">🔊 SFX: ON</button>
+        <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Reading Comfort</button>
+      </div>
+    </div>
+    <div class="display-group">
+      <div class="display-label">💾 Save Data &amp; Backup (Parent / Device Transfer)</div>
+      <div class="game-controls" style="margin-bottom:0">
+        <button class="mini-btn" type="button" id="progress-export" title="Download backup JSON">💾 Export Save</button>
+        <button class="mini-btn" type="button" id="progress-import" title="Restore backup JSON">📂 Import Save</button>
+        <button class="mini-btn" type="button" id="progress-reset" style="border-color:var(--red);color:var(--red)">🗑️ Reset Progress</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- One-Click Calm Corner Modal -->
 <div class="modal" id="modal-calm" role="dialog" aria-modal="true" aria-labelledby="calm-title">
@@ -451,8 +479,9 @@
 <div class="modal" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="modal-panel modal-panel-wide">
     <button class="modal-close" type="button" aria-label="Close">✖</button>
-    <h2 id="profile-title">👤 Explorer Profile &amp; Certificate</h2>
-    <p class="modal-sub">Customise your Explorer Avatar &amp; Title, and print your official HodderNet Achievement Certificate anytime!</p>
+    <h2 id="profile-title">👤 Explorer Profile, Trophies &amp; Certificate</h2>
+    <p class="modal-sub">Track your Explorer Rank &amp; Trophies, customise your avatar, and print your Achievement Certificate!</p>
+    <div id="profile-trophies-slot" class="profile-trophies-box"></div>
     <form class="msgform" id="profile-form">
       <div class="game-controls" id="avatar-picker"></div>
       <div class="creator-row">

@@ -405,11 +405,88 @@ SITES.append(dict(
         ("Can you predict an earthquake?", "Not exactly — scientists can measure where stress builds up, but the exact moment is still a surprise."),
         ("Do volcanoes ever help?", "Yes! Ash makes farming soil rich, and old volcanoes leave behind cosy hot springs."),
     ],
-    quiz=[
-        ("What is melted rock underground called?", ["Lava", "Magma", "Marble"], 1),
-        ("What causes an earthquake?", ["Rock slabs grinding underground", "Rain", "The Moon"], 0),
-        ("What does volcanic ash make super-rich?", ["Sand", "Farming soil", "Glass"], 1),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌋 Interactive Plate Tectonics &amp; Volcano Lab</h2>
+    <p style="margin-bottom:10px">Pick a tectonic plate boundary below and hit <strong>🌍 Move Plates!</strong> Test all 3 boundary types to earn a ⭐ star!</p>
+    <div class="game-controls" id="tec-modes">
+      <button class="game-pill active" type="button" data-tmode="convergent">⛰️ Convergent (Collide)</button>
+      <button class="game-pill" type="button" data-tmode="divergent">🌊 Divergent (Pull Apart)</button>
+      <button class="game-pill" type="button" data-tmode="transform">⚡ Transform (Slide Past)</button>
+      <button class="surprise-btn" type="button" id="tec-go">🌍 Move Plates!</button>
+    </div>
+    <div style="text-align:center;margin:8px 0"><canvas id="tec-canvas" width="460" height="210" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#e7f5ff"></canvas></div>
+    <div class="fact" id="tec-info" style="text-align:center"></div>
+  </section>''',
+        js='''(function(){
+  var cv=document.getElementById("tec-canvas"),ctx=cv.getContext("2d");
+  var infoEl=document.getElementById("tec-info"),mode="convergent",prog=0,anim=false,seen={convergent:true};
+  var descs={
+    convergent:"⛰️ Convergent: Two plates CRASH together — one dives underneath, melting into magma that erupts as a volcano and pushes up giant mountains like the Himalayas!",
+    divergent:"🌊 Divergent: Two plates PULL APART — glowing hot magma rises up from Earth's mantle to form brand-new ocean crust and mid-ocean ridges!",
+    transform:"⚡ Transform: Two plates GRIND sideways past each other — stress builds up until the rock snaps, unleashing a powerful earthquake (like California's San Andreas Fault)!"
+  };
+
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    /* Sky & Mantle */
+    ctx.fillStyle="#dbeafe";ctx.fillRect(0,0,460,105);
+    ctx.fillStyle="#ea580c";ctx.fillRect(0,145,460,65);
+    ctx.fillStyle="#facc15";ctx.fillRect(0,175,460,35);
+
+    var p=prog;
+    if(mode==="convergent"){
+      /* Left plate diving, right plate lifting mountain + magma plume */
+      ctx.fillStyle="#78716c";ctx.fillRect(0,105,220-p*10,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(220-p*18,105-p*26,250,42+p*26);
+      /* Volcano cone */
+      ctx.fillStyle="#44403c";
+      ctx.beginPath();ctx.moveTo(240,105);ctx.lineTo(290,105-p*62);ctx.lineTo(340,105);ctx.closePath();ctx.fill();
+      if(p>0.55){
+        ctx.fillStyle="#ef4444";
+        ctx.beginPath();ctx.arc(290,105-p*64,10+(p-0.55)*18,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#facc15";
+        ctx.beginPath();ctx.arc(290,105-p*64,5+(p-0.55)*8,0,Math.PI*2);ctx.fill();
+      }
+    }else if(mode==="divergent"){
+      var gap=p*48;
+      ctx.fillStyle="#78716c";ctx.fillRect(0,105,225-gap,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(235+gap,105,225,42);
+      ctx.fillStyle="#f97316";ctx.fillRect(225-gap,145-p*36,10+gap*2,40+p*36);
+      ctx.fillStyle="#38bdf8";ctx.fillRect(225-gap,105,10+gap*2,12);
+    }else{
+      var shake=anim?Math.sin(p*45)*5:0;
+      ctx.fillStyle="#78716c";ctx.fillRect(shake,105,228,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(232-shake,105,228,42);
+      ctx.strokeStyle="#ef4444";ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(230,100);ctx.lineTo(230+shake,152);ctx.stroke();
+      if(p>0.2){
+        ctx.strokeStyle="rgba(239,68,68,"+(1-p*0.7)+")";ctx.lineWidth=3;
+        ctx.beginPath();ctx.arc(230,126,p*90,0,Math.PI*2);ctx.stroke();
+      }
+    }
+    if(anim){
+      prog+=0.02;
+      if(prog>=1){prog=1;anim=false;}
+      requestAnimationFrame(draw);
+    }
+  }
+
+  document.getElementById("tec-modes").addEventListener("click",function(e){
+    var b=e.target.closest("[data-tmode]");
+    if(!b)return;
+    mode=b.dataset.tmode;seen[mode]=true;prog=0;anim=false;
+    document.querySelectorAll("#tec-modes [data-tmode]").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    infoEl.textContent=descs[mode];
+    if(Object.keys(seen).length>=3&&window.HodderNet)window.HodderNet.markStar("volcanoes");
+    draw();
+  });
+  document.getElementById("tec-go").addEventListener("click",function(){prog=0;anim=true;draw();});
+  infoEl.textContent=descs[mode];
+  draw();
+})();'''
+    ),
     deep_dive=[
         ("Real-Life Obsidian!", "When silica-rich lava cools super fast — too fast for mineral crystals to form — it turns into real volcanic glass called obsidian. Unlike in Minecraft, real obsidian is super sharp (sharper than surgical steel!) and brittle, not blast-proof!"),
         ("Olympus Mons on Mars", "The biggest volcano in our Solar System isn't on Earth — it's Olympus Mons on Mars, nearly 3 times taller than Mount Everest!"),
@@ -3356,6 +3433,263 @@ SITES.append(dict(
   document.getElementById("eq-prev").addEventListener("click",function(){load(idx-1);});
   document.getElementById("eq-next").addEventListener("click",function(){load(idx+1);});
   load(0);
+})();'''
+    ),
+))
+
+
+# ==================== V2.0 WAVE: SCIENCE SIMULATORS ====================
+
+SITES.append(dict(
+    slug="states-of-matter", emoji="💧", title="States of Matter Chamber",
+    category="science", tags="chemistry physics states matter solid liquid gas plasma temperature molecules absolute zero",
+    intro_emoji="🌡️", intro_title="Heat up molecules from Absolute Zero to Plasma!",
+    facts=[
+        "❄️ At Absolute Zero (−273.15°C or 0 Kelvin), atoms lose almost all thermal motion — it is the coldest temperature physically possible in the entire universe!",
+        "🧊 In a SOLID, molecules are locked neatly in place, vibrating back and forth like kids dancing on their own floor tiles.",
+        "💧 Heat a solid past its melting point and molecules break free to slide past each other — becoming a LIQUID that takes the shape of its container!",
+        "💨 Heat a liquid past its boiling point and molecules shoot apart at hundreds of metres per second — becoming an invisible GAS!",
+        "⚡ Heat a gas to extreme temperatures (thousands of degrees, like inside lightning or the Sun!) and electrons rip off atoms, creating glowing electrically charged PLASMA — the 4th state of matter!",
+        "✨ Over 99% of all visible matter in the entire universe is PLASMA — because stars and nebulae are made of it!",
+    ],
+    reveals=[
+        ("What is sublimation?", "When a solid skips the liquid stage and turns straight into a gas — like dry ice (frozen CO₂) turning directly into spooky white fog!"),
+        ("Why does iron melt at 1,538°C while water melts at 0°C?", "Different atoms hold onto each other with different bond strengths! Metallic bonds in iron are vastly stronger than the hydrogen bonds holding ice crystals together."),
+        ("Is there a 5th state of matter?", "YES! Near Absolute Zero, certain atoms merge into a single quantum 'super-atom' called a Bose-Einstein Condensate (predicted by Satyendra Nath Bose and Albert Einstein in 1924)!"),
+    ],
+    deep_dive=[
+        ("Triple Point of Water", "At one exact temperature (0.01°C) and super-low pressure (0.006 atmospheres), water can exist as SOLID ice, LIQUID water, and GAS vapour ALL AT THE EXACT SAME TIME — boiling and freezing together!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌡️ Interactive Molecular Temperature Chamber</h2>
+    <p style="margin-bottom:10px">Pick a substance and drag the temperature slider to watch real molecules shift between <strong>Solid, Liquid, Gas, and Plasma</strong>! Reach all 4 states to earn a ⭐ star!</p>
+    <div class="game-controls" id="mat-presets">
+      <button class="game-pill active" type="button" data-sub="water">💧 Water (H₂O)</button>
+      <button class="game-pill" type="button" data-sub="neon">✨ Neon (Ne)</button>
+      <button class="game-pill" type="button" data-sub="iron">⚙️ Iron (Fe)</button>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="mat-canvas" width="460" height="240" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="game-controls">
+      <label style="font-weight:bold;width:min(420px,95%)">🌡️ Temp: <span id="mat-temp-val">20°C</span>
+        <input id="mat-slider" type="range" min="-273" max="3500" value="20" style="width:100%">
+      </label>
+    </div>
+    <div class="quiz-score" id="mat-state" style="text-align:center" aria-live="polite"></div>
+  </section>''',
+        js='''(function(){
+  var subs={
+    water:{name:"Water (H₂O)",melt:0,boil:100,plasma:2200,col:"#38bdf8"},
+    neon:{name:"Neon (Ne)",melt:-249,boil:-246,plasma:1800,col:"#fb7185"},
+    iron:{name:"Iron (Fe)",melt:1538,boil:2862,plasma:3300,col:"#cbd5e1"}
+  };
+  var sub="water",seen={};
+  var cv=document.getElementById("mat-canvas"),ctx=cv.getContext("2d");
+  var sl=document.getElementById("mat-slider"),tVal=document.getElementById("mat-temp-val"),stEl=document.getElementById("mat-state");
+  var pts=[];
+  for(var i=0;i<28;i++){
+    pts.push({
+      gx:110+(i%7)*40, gy:120+Math.floor(i/7)*28,
+      x:110+(i%7)*40, y:120+Math.floor(i/7)*28,
+      vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*3
+    });
+  }
+
+  function getState(temp){
+    var s=subs[sub];
+    if(temp>=s.plasma)return "plasma";
+    if(temp>=s.boil)return "gas";
+    if(temp>=s.melt)return "liquid";
+    return "solid";
+  }
+
+  function updateLabel(){
+    var temp=Number(sl.value),st=getState(temp);
+    seen[st]=true;
+    var k=(temp+273).toFixed(0);
+    tVal.textContent=temp+"°C ("+k+" K)";
+    var labels={
+      solid:"🧊 SOLID — Molecules locked in a vibrating crystal!",
+      liquid:"💧 LIQUID — Molecules flowing freely at the bottom!",
+      gas:"💨 GAS — High-speed molecules bouncing everywhere!",
+      plasma:"⚡ PLASMA — Super-heated ionized atoms & glowing electrons!"
+    };
+    var extra="";
+    if(Object.keys(seen).length>=4&&window.HodderNet){
+      window.HodderNet.markStar("states-of-matter");
+      extra=" 🌟 All 4 states unlocked!";
+    }
+    stEl.textContent=subs[sub].name+": "+labels[st]+extra;
+  }
+
+  function loop(){
+    var temp=Number(sl.value),st=getState(temp),s=subs[sub];
+    ctx.fillStyle=st==="plasma"?"#2e1065":"#0f172a";
+    ctx.fillRect(0,0,cv.width,cv.height);
+    var spd=Math.max(0.2,Math.min(10,(temp+273)/260));
+    pts.forEach(function(p){
+      if(st==="solid"){
+        var jit=Math.max(0.2,(temp+273)/180);
+        p.x=p.gx+(Math.random()-0.5)*jit*3;
+        p.y=p.gy+(Math.random()-0.5)*jit*3;
+      }else if(st==="liquid"){
+        p.x+=p.vx*(spd*0.6);p.y+=p.vy*(spd*0.5)+0.35;
+        if(p.x<16||p.x>cv.width-16)p.vx*=-1;
+        if(p.y<135){p.y=135;p.vy=Math.abs(p.vy);}
+        if(p.y>cv.height-16){p.y=cv.height-16;p.vy=-Math.abs(p.vy)*0.8;}
+      }else{
+        var boost=st==="plasma"?2.2:1.2;
+        p.x+=p.vx*spd*boost;p.y+=p.vy*spd*boost;
+        if(p.x<12||p.x>cv.width-12)p.vx*=-1;
+        if(p.y<12||p.y>cv.height-12)p.vy*=-1;
+        p.x=Math.max(12,Math.min(cv.width-12,p.x));
+        p.y=Math.max(12,Math.min(cv.height-12,p.y));
+      }
+      ctx.fillStyle=st==="plasma"?"#facc15":s.col;
+      ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();
+      if(st==="plasma"){
+        ctx.strokeStyle="#c084fc";ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(p.x,p.y,13,0,Math.PI*2);ctx.stroke();
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  sl.addEventListener("input",updateLabel);
+  document.getElementById("mat-presets").addEventListener("click",function(e){
+    var b=e.target.closest("[data-sub]");
+    if(!b)return;
+    sub=b.dataset.sub;
+    document.querySelectorAll("#mat-presets .game-pill").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    updateLabel();
+  });
+  updateLabel();
+  loop();
+})();'''
+    ),
+))
+
+SITES.append(dict(
+    slug="rocket-launch-sim", emoji="🛰️", title="Rocket Orbit Simulator",
+    category="science", tags="rocket orbit simulator physics gravity launch kerbal space trajectory astronomy",
+    intro_emoji="🛰️", intro_title="Fire a rocket into orbit using real gravity physics!",
+    facts=[
+        "🎯 Isaac Newton imagined a giant cannon on top of a tall mountain: fire a ball slowly and it hits the ground; fire it fast enough sideways and it falls ALL THE WAY AROUND Earth in orbit!",
+        "📐 Launch angle matters! Real rockets start straight up to punch through thick lower air, then pitch sideways ('gravity turn') to build huge orbital speed.",
+        "🌀 Every orbit is an ellipse (a slightly stretched oval) with the planet sitting at one focus — discovered by Johannes Kepler in 1609!",
+        "⚡ At the closest point of an orbit (perigee), a satellite speeds up; at the farthest point (apogee), gravity slows it down!",
+        "🚀 Too little thrust → splashdown back on Earth. Just-right sideways speed → stable orbit! Even faster → escape velocity into deep space!",
+        "🛰️ There are over 10,000 active satellites orbiting Earth right now — helping with GPS navigation, weather forecasts, and space science!",
+    ],
+    reveals=[
+        ("What is a 'geostationary' orbit?", "At 35,786 km above the Equator, a satellite takes exactly 24 hours to orbit Earth — matching Earth's spin so it hovers over the exact same spot all day!"),
+        ("Why do rockets launch near the Equator?", "Earth spins fastest at the Equator (~1,670 km/h eastward!), giving rockets launched eastward a free speed boost!"),
+        ("What happens if you fire retro-rockets backwards in orbit?", "Slowing down drops the opposite side of your orbit into Earth's atmosphere so astronauts can safely splash down!"),
+    ],
+    deep_dive=[
+        ("Hohmann Transfer Orbits", "To fly from Earth to Mars using the least fuel, NASA fires a rocket into an elliptical transfer orbit that touches Earth's orbit at one end and Mars's orbit at the other — taking about 7 to 9 months!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🛰️ Mini Rocket Orbit Simulator</h2>
+    <p style="margin-bottom:10px">Adjust <strong>Launch Angle</strong> and <strong>Thrust</strong>, then hit <strong>🔥 Launch!</strong> Complete 1 full orbit around Earth (without crashing!) to earn a ⭐ star!</p>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="orb-canvas" width="460" height="320" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#090d1f"></canvas>
+    </div>
+    <div class="game-controls">
+      <label style="font-weight:bold">📐 Angle: <span id="orb-ang-v">0°</span> <input id="orb-ang" type="range" min="-40" max="40" value="0"></label>
+      <label style="font-weight:bold">🔥 Thrust: <span id="orb-spd-v">3.2</span> <input id="orb-spd" type="range" min="1.5" max="5.2" step="0.1" value="3.2"></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="orb-launch">🔥 Launch Rocket!</button>
+      <button class="mini-btn" type="button" id="orb-reset">🔄 Reset Pad</button>
+    </div>
+    <div class="quiz-score" id="orb-status" style="text-align:center" aria-live="polite">Hint: Try Angle 0° and Thrust around 3.2 to 3.6 for a clean orbit!</div>
+  </section>''',
+        js='''(function(){
+  var cv=document.getElementById("orb-canvas"),ctx=cv.getContext("2d");
+  var angIn=document.getElementById("orb-ang"),spdIn=document.getElementById("orb-spd");
+  var angV=document.getElementById("orb-ang-v"),spdV=document.getElementById("orb-spd-v");
+  var stEl=document.getElementById("orb-status");
+  var CX=230,CY=160,ER=36,GM=1050;
+  var flying=false,rx=CX,ry=CY-95,vx=0,vy=0,trail=[],totalAngle=0,lastAng=0,won=false;
+
+  function resetPad(){
+    flying=false;rx=CX;ry=CY-95;vx=0;vy=0;trail=[];totalAngle=0;won=false;
+    draw();
+  }
+  function draw(){
+    ctx.fillStyle="#090d1f";ctx.fillRect(0,0,cv.width,cv.height);
+    /* Earth */
+    ctx.fillStyle="#2563eb";ctx.beginPath();ctx.arc(CX,CY,ER,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#22c55e";ctx.beginPath();ctx.arc(CX-10,CY-8,12,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(CX+14,CY+10,9,0,Math.PI*2);ctx.fill();
+    /* Launch ring hint */
+    ctx.strokeStyle="rgba(148,163,184,0.2)";ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.arc(CX,CY,95,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    /* Trail */
+    if(trail.length>1){
+      ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(trail[0][0],trail[0][1]);
+      for(var i=1;i<trail.length;i++)ctx.lineTo(trail[i][0],trail[i][1]);
+      ctx.stroke();
+    }
+    /* Rocket */
+    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(rx,ry,5.5,0,Math.PI*2);ctx.fill();
+  }
+
+  function step(){
+    if(!flying)return;
+    var dx=CX-rx,dy=CY-ry,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+    if(r<=ER+4){
+      flying=false;
+      stEl.textContent="💥 Splashdown on Earth! Try a little MORE thrust so you curve around the planet!";
+      draw();return;
+    }
+    if(r>290){
+      flying=false;
+      stEl.textContent="🚀 ESCAPE VELOCITY! You escaped Earth into deep space! Try slightly LESS thrust to stay in orbit!";
+      draw();return;
+    }
+    var a=GM/r2;
+    vx+=(dx/r)*a;vy+=(dy/r)*a;
+    rx+=vx;ry+=vy;
+    trail.push([rx,ry]);if(trail.length>260)trail.shift();
+
+    var curAng=Math.atan2(ry-CY,rx-CX);
+    var dAng=curAng-lastAng;
+    if(dAng>Math.PI)dAng-=Math.PI*2;
+    if(dAng<-Math.PI)dAng+=Math.PI*2;
+    totalAngle+=Math.abs(dAng);
+    lastAng=curAng;
+
+    if(!won&&totalAngle>=Math.PI*2){
+      won=true;
+      stEl.textContent="🏆 STABLE ORBIT ACHIEVED! You orbited Earth using real gravity physics! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("rocket-launch-sim");window.HodderNet.celebrate();}
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  function updateReadout(){angV.textContent=angIn.value+"°";spdV.textContent=spdIn.value;}
+  angIn.addEventListener("input",updateReadout);
+  spdIn.addEventListener("input",updateReadout);
+  document.getElementById("orb-reset").addEventListener("click",function(){resetPad();stEl.textContent="Ready on orbital launch rail!";});
+  document.getElementById("orb-launch").addEventListener("click",function(){
+    resetPad();
+    var rad=(Number(angIn.value)*Math.PI)/180;
+    var sp=Number(spdIn.value);
+    vx=Math.cos(rad)*sp;vy=Math.sin(rad)*sp;
+    lastAng=Math.atan2(ry-CY,rx-CX);
+    flying=true;
+    stEl.textContent="🚀 Liftoff! Tracking orbital trajectory...";
+    step();
+  });
+  updateReadout();resetPad();
 })();'''
     ),
 ))

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States of Matter Chamber — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="states-of-matter">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>💧 States of Matter Chamber</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🌡️ Heat up molecules from Absolute Zero to Plasma!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">❄️ At Absolute Zero (−273.15°C or 0 Kelvin), atoms lose almost all thermal motion — it is the coldest temperature physically possible in the entire universe!</div>
+      <div class="fact">🧊 In a SOLID, molecules are locked neatly in place, vibrating back and forth like kids dancing on their own floor tiles.</div>
+      <div class="fact">💧 Heat a solid past its melting point and molecules break free to slide past each other — becoming a LIQUID that takes the shape of its container!</div>
+      <div class="fact">💨 Heat a liquid past its boiling point and molecules shoot apart at hundreds of metres per second — becoming an invisible GAS!</div>
+      <div class="fact">⚡ Heat a gas to extreme temperatures (thousands of degrees, like inside lightning or the Sun!) and electrons rip off atoms, creating glowing electrically charged PLASMA — the 4th state of matter!</div>
+      <div class="fact">✨ Over 99% of all visible matter in the entire universe is PLASMA — because stars and nebulae are made of it!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is sublimation?</summary><p>When a solid skips the liquid stage and turns straight into a gas — like dry ice (frozen CO₂) turning directly into spooky white fog!</p></details>
+    <details class="reveal"><summary>Why does iron melt at 1,538°C while water melts at 0°C?</summary><p>Different atoms hold onto each other with different bond strengths! Metallic bonds in iron are vastly stronger than the hydrogen bonds holding ice crystals together.</p></details>
+    <details class="reveal"><summary>Is there a 5th state of matter?</summary><p>YES! Near Absolute Zero, certain atoms merge into a single quantum &#x27;super-atom&#x27; called a Bose-Einstein Condensate (predicted by Satyendra Nath Bose and Albert Einstein in 1924)!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Triple Point of Water</summary><p>At one exact temperature (0.01°C) and super-low pressure (0.006 atmospheres), water can exist as SOLID ice, LIQUID water, and GAS vapour ALL AT THE EXACT SAME TIME — boiling and freezing together!</p></details>
+  </section>
+  <section class="card">
+    <h2>🌡️ Interactive Molecular Temperature Chamber</h2>
+    <p style="margin-bottom:10px">Pick a substance and drag the temperature slider to watch real molecules shift between <strong>Solid, Liquid, Gas, and Plasma</strong>! Reach all 4 states to earn a ⭐ star!</p>
+    <div class="game-controls" id="mat-presets">
+      <button class="game-pill active" type="button" data-sub="water">💧 Water (H₂O)</button>
+      <button class="game-pill" type="button" data-sub="neon">✨ Neon (Ne)</button>
+      <button class="game-pill" type="button" data-sub="iron">⚙️ Iron (Fe)</button>
+    </div>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="mat-canvas" width="460" height="240" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="game-controls">
+      <label style="font-weight:bold;width:min(420px,95%)">🌡️ Temp: <span id="mat-temp-val">20°C</span>
+        <input id="mat-slider" type="range" min="-273" max="3500" value="20" style="width:100%">
+      </label>
+    </div>
+    <div class="quiz-score" id="mat-state" style="text-align:center" aria-live="polite"></div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../equation-balancer/index.html">⬅️ ⚖️ Chemical Equation Balancer</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../rocket-launch-sim/index.html">🛰️ Rocket Orbit Simulator ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var subs={
+    water:{name:"Water (H₂O)",melt:0,boil:100,plasma:2200,col:"#38bdf8"},
+    neon:{name:"Neon (Ne)",melt:-249,boil:-246,plasma:1800,col:"#fb7185"},
+    iron:{name:"Iron (Fe)",melt:1538,boil:2862,plasma:3300,col:"#cbd5e1"}
+  };
+  var sub="water",seen={};
+  var cv=document.getElementById("mat-canvas"),ctx=cv.getContext("2d");
+  var sl=document.getElementById("mat-slider"),tVal=document.getElementById("mat-temp-val"),stEl=document.getElementById("mat-state");
+  var pts=[];
+  for(var i=0;i<28;i++){
+    pts.push({
+      gx:110+(i%7)*40, gy:120+Math.floor(i/7)*28,
+      x:110+(i%7)*40, y:120+Math.floor(i/7)*28,
+      vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*3
+    });
+  }
+
+  function getState(temp){
+    var s=subs[sub];
+    if(temp>=s.plasma)return "plasma";
+    if(temp>=s.boil)return "gas";
+    if(temp>=s.melt)return "liquid";
+    return "solid";
+  }
+
+  function updateLabel(){
+    var temp=Number(sl.value),st=getState(temp);
+    seen[st]=true;
+    var k=(temp+273).toFixed(0);
+    tVal.textContent=temp+"°C ("+k+" K)";
+    var labels={
+      solid:"🧊 SOLID — Molecules locked in a vibrating crystal!",
+      liquid:"💧 LIQUID — Molecules flowing freely at the bottom!",
+      gas:"💨 GAS — High-speed molecules bouncing everywhere!",
+      plasma:"⚡ PLASMA — Super-heated ionized atoms & glowing electrons!"
+    };
+    var extra="";
+    if(Object.keys(seen).length>=4&&window.HodderNet){
+      window.HodderNet.markStar("states-of-matter");
+      extra=" 🌟 All 4 states unlocked!";
+    }
+    stEl.textContent=subs[sub].name+": "+labels[st]+extra;
+  }
+
+  function loop(){
+    var temp=Number(sl.value),st=getState(temp),s=subs[sub];
+    ctx.fillStyle=st==="plasma"?"#2e1065":"#0f172a";
+    ctx.fillRect(0,0,cv.width,cv.height);
+    var spd=Math.max(0.2,Math.min(10,(temp+273)/260));
+    pts.forEach(function(p){
+      if(st==="solid"){
+        var jit=Math.max(0.2,(temp+273)/180);
+        p.x=p.gx+(Math.random()-0.5)*jit*3;
+        p.y=p.gy+(Math.random()-0.5)*jit*3;
+      }else if(st==="liquid"){
+        p.x+=p.vx*(spd*0.6);p.y+=p.vy*(spd*0.5)+0.35;
+        if(p.x<16||p.x>cv.width-16)p.vx*=-1;
+        if(p.y<135){p.y=135;p.vy=Math.abs(p.vy);}
+        if(p.y>cv.height-16){p.y=cv.height-16;p.vy=-Math.abs(p.vy)*0.8;}
+      }else{
+        var boost=st==="plasma"?2.2:1.2;
+        p.x+=p.vx*spd*boost;p.y+=p.vy*spd*boost;
+        if(p.x<12||p.x>cv.width-12)p.vx*=-1;
+        if(p.y<12||p.y>cv.height-12)p.vy*=-1;
+        p.x=Math.max(12,Math.min(cv.width-12,p.x));
+        p.y=Math.max(12,Math.min(cv.height-12,p.y));
+      }
+      ctx.fillStyle=st==="plasma"?"#facc15":s.col;
+      ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();
+      if(st==="plasma"){
+        ctx.strokeStyle="#c084fc";ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(p.x,p.y,13,0,Math.PI*2);ctx.stroke();
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  sl.addEventListener("input",updateLabel);
+  document.getElementById("mat-presets").addEventListener("click",function(e){
+    var b=e.target.closest("[data-sub]");
+    if(!b)return;
+    sub=b.dataset.sub;
+    document.querySelectorAll("#mat-presets .game-pill").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    updateLabel();
+  });
+  updateLabel();
+  loop();
+})();
+</script>
+</body>
+</html>

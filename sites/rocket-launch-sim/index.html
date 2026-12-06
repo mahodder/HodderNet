@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Orbit Simulator — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="rocket-launch-sim">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 HodderNet Home</a>
+    <span class="cat-chip">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="fav-toggle" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+</button>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿</button>
+    </div>
+  </div>
+  <h1>🛰️ Rocket Orbit Simulator</h1>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <h2>🛰️ Fire a rocket into orbit using real gravity physics!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🎯 Isaac Newton imagined a giant cannon on top of a tall mountain: fire a ball slowly and it hits the ground; fire it fast enough sideways and it falls ALL THE WAY AROUND Earth in orbit!</div>
+      <div class="fact">📐 Launch angle matters! Real rockets start straight up to punch through thick lower air, then pitch sideways (&#x27;gravity turn&#x27;) to build huge orbital speed.</div>
+      <div class="fact">🌀 Every orbit is an ellipse (a slightly stretched oval) with the planet sitting at one focus — discovered by Johannes Kepler in 1609!</div>
+      <div class="fact">⚡ At the closest point of an orbit (perigee), a satellite speeds up; at the farthest point (apogee), gravity slows it down!</div>
+      <div class="fact">🚀 Too little thrust → splashdown back on Earth. Just-right sideways speed → stable orbit! Even faster → escape velocity into deep space!</div>
+      <div class="fact">🛰️ There are over 10,000 active satellites orbiting Earth right now — helping with GPS navigation, weather forecasts, and space science!</div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is a &#x27;geostationary&#x27; orbit?</summary><p>At 35,786 km above the Equator, a satellite takes exactly 24 hours to orbit Earth — matching Earth&#x27;s spin so it hovers over the exact same spot all day!</p></details>
+    <details class="reveal"><summary>Why do rockets launch near the Equator?</summary><p>Earth spins fastest at the Equator (~1,670 km/h eastward!), giving rockets launched eastward a free speed boost!</p></details>
+    <details class="reveal"><summary>What happens if you fire retro-rockets backwards in orbit?</summary><p>Slowing down drops the opposite side of your orbit into Earth&#x27;s atmosphere so astronauts can safely splash down!</p></details>
+  </section>
+  <section class="card card-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Hohmann Transfer Orbits</summary><p>To fly from Earth to Mars using the least fuel, NASA fires a rocket into an elliptical transfer orbit that touches Earth&#x27;s orbit at one end and Mars&#x27;s orbit at the other — taking about 7 to 9 months!</p></details>
+  </section>
+  <section class="card">
+    <h2>🛰️ Mini Rocket Orbit Simulator</h2>
+    <p style="margin-bottom:10px">Adjust <strong>Launch Angle</strong> and <strong>Thrust</strong>, then hit <strong>🔥 Launch!</strong> Complete 1 full orbit around Earth (without crashing!) to earn a ⭐ star!</p>
+    <div style="text-align:center;margin:8px 0">
+      <canvas id="orb-canvas" width="460" height="320" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#090d1f"></canvas>
+    </div>
+    <div class="game-controls">
+      <label style="font-weight:bold">📐 Angle: <span id="orb-ang-v">0°</span> <input id="orb-ang" type="range" min="-40" max="40" value="0"></label>
+      <label style="font-weight:bold">🔥 Thrust: <span id="orb-spd-v">3.2</span> <input id="orb-spd" type="range" min="1.5" max="5.2" step="0.1" value="3.2"></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" type="button" id="orb-launch">🔥 Launch Rocket!</button>
+      <button class="mini-btn" type="button" id="orb-reset">🔄 Reset Pad</button>
+    </div>
+    <div class="quiz-score" id="orb-status" style="text-align:center" aria-live="polite">Hint: Try Angle 0° and Thrust around 3.2 to 3.6 for a clean orbit!</div>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../states-of-matter/index.html">⬅️ 💧 States of Matter Chamber</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../ancient-egypt/index.html">🐫 Ancient Egypt ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById("orb-canvas"),ctx=cv.getContext("2d");
+  var angIn=document.getElementById("orb-ang"),spdIn=document.getElementById("orb-spd");
+  var angV=document.getElementById("orb-ang-v"),spdV=document.getElementById("orb-spd-v");
+  var stEl=document.getElementById("orb-status");
+  var CX=230,CY=160,ER=36,GM=1050;
+  var flying=false,rx=CX,ry=CY-95,vx=0,vy=0,trail=[],totalAngle=0,lastAng=0,won=false;
+
+  function resetPad(){
+    flying=false;rx=CX;ry=CY-95;vx=0;vy=0;trail=[];totalAngle=0;won=false;
+    draw();
+  }
+  function draw(){
+    ctx.fillStyle="#090d1f";ctx.fillRect(0,0,cv.width,cv.height);
+    /* Earth */
+    ctx.fillStyle="#2563eb";ctx.beginPath();ctx.arc(CX,CY,ER,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#22c55e";ctx.beginPath();ctx.arc(CX-10,CY-8,12,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(CX+14,CY+10,9,0,Math.PI*2);ctx.fill();
+    /* Launch ring hint */
+    ctx.strokeStyle="rgba(148,163,184,0.2)";ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.arc(CX,CY,95,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    /* Trail */
+    if(trail.length>1){
+      ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(trail[0][0],trail[0][1]);
+      for(var i=1;i<trail.length;i++)ctx.lineTo(trail[i][0],trail[i][1]);
+      ctx.stroke();
+    }
+    /* Rocket */
+    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(rx,ry,5.5,0,Math.PI*2);ctx.fill();
+  }
+
+  function step(){
+    if(!flying)return;
+    var dx=CX-rx,dy=CY-ry,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+    if(r<=ER+4){
+      flying=false;
+      stEl.textContent="💥 Splashdown on Earth! Try a little MORE thrust so you curve around the planet!";
+      draw();return;
+    }
+    if(r>290){
+      flying=false;
+      stEl.textContent="🚀 ESCAPE VELOCITY! You escaped Earth into deep space! Try slightly LESS thrust to stay in orbit!";
+      draw();return;
+    }
+    var a=GM/r2;
+    vx+=(dx/r)*a;vy+=(dy/r)*a;
+    rx+=vx;ry+=vy;
+    trail.push([rx,ry]);if(trail.length>260)trail.shift();
+
+    var curAng=Math.atan2(ry-CY,rx-CX);
+    var dAng=curAng-lastAng;
+    if(dAng>Math.PI)dAng-=Math.PI*2;
+    if(dAng<-Math.PI)dAng+=Math.PI*2;
+    totalAngle+=Math.abs(dAng);
+    lastAng=curAng;
+
+    if(!won&&totalAngle>=Math.PI*2){
+      won=true;
+      stEl.textContent="🏆 STABLE ORBIT ACHIEVED! You orbited Earth using real gravity physics! 🌟 Star earned!";
+      if(window.HodderNet){window.HodderNet.markStar("rocket-launch-sim");window.HodderNet.celebrate();}
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  function updateReadout(){angV.textContent=angIn.value+"°";spdV.textContent=spdIn.value;}
+  angIn.addEventListener("input",updateReadout);
+  spdIn.addEventListener("input",updateReadout);
+  document.getElementById("orb-reset").addEventListener("click",function(){resetPad();stEl.textContent="Ready on orbital launch rail!";});
+  document.getElementById("orb-launch").addEventListener("click",function(){
+    resetPad();
+    var rad=(Number(angIn.value)*Math.PI)/180;
+    var sp=Number(spdIn.value);
+    vx=Math.cos(rad)*sp;vy=Math.sin(rad)*sp;
+    lastAng=Math.atan2(ry-CY,rx-CX);
+    flying=true;
+    stEl.textContent="🚀 Liftoff! Tracking orbital trajectory...";
+    step();
+  });
+  updateReadout();resetPad();
+})();
+</script>
+</body>
+</html>

@@ -52,37 +52,16 @@
     <details class="reveal deep-reveal"><summary>🧠 Olympus Mons on Mars</summary><p>The biggest volcano in our Solar System isn&#x27;t on Earth — it&#x27;s Olympus Mons on Mars, nearly 3 times taller than Mount Everest!</p></details>
   </section>
   <section class="card">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What is melted rock underground called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Lava</button>
-          <button class="quiz-opt" type="button" data-correct>Magma</button>
-          <button class="quiz-opt" type="button">Marble</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What causes an earthquake?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-correct>Rock slabs grinding underground</button>
-          <button class="quiz-opt" type="button">Rain</button>
-          <button class="quiz-opt" type="button">The Moon</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What does volcanic ash make super-rich?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button">Sand</button>
-          <button class="quiz-opt" type="button" data-correct>Farming soil</button>
-          <button class="quiz-opt" type="button">Glass</button>
-          </div>
-        </div>
+    <h2>🌋 Interactive Plate Tectonics &amp; Volcano Lab</h2>
+    <p style="margin-bottom:10px">Pick a tectonic plate boundary below and hit <strong>🌍 Move Plates!</strong> Test all 3 boundary types to earn a ⭐ star!</p>
+    <div class="game-controls" id="tec-modes">
+      <button class="game-pill active" type="button" data-tmode="convergent">⛰️ Convergent (Collide)</button>
+      <button class="game-pill" type="button" data-tmode="divergent">🌊 Divergent (Pull Apart)</button>
+      <button class="game-pill" type="button" data-tmode="transform">⚡ Transform (Slide Past)</button>
+      <button class="surprise-btn" type="button" id="tec-go">🌍 Move Plates!</button>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div style="text-align:center;margin:8px 0"><canvas id="tec-canvas" width="460" height="210" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#e7f5ff"></canvas></div>
+    <div class="fact" id="tec-info" style="text-align:center"></div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../plants/index.html">⬅️ 🌱 Plants &amp; Growing</a>
@@ -92,5 +71,75 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/kidnet.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById("tec-canvas"),ctx=cv.getContext("2d");
+  var infoEl=document.getElementById("tec-info"),mode="convergent",prog=0,anim=false,seen={convergent:true};
+  var descs={
+    convergent:"⛰️ Convergent: Two plates CRASH together — one dives underneath, melting into magma that erupts as a volcano and pushes up giant mountains like the Himalayas!",
+    divergent:"🌊 Divergent: Two plates PULL APART — glowing hot magma rises up from Earth's mantle to form brand-new ocean crust and mid-ocean ridges!",
+    transform:"⚡ Transform: Two plates GRIND sideways past each other — stress builds up until the rock snaps, unleashing a powerful earthquake (like California's San Andreas Fault)!"
+  };
+
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    /* Sky & Mantle */
+    ctx.fillStyle="#dbeafe";ctx.fillRect(0,0,460,105);
+    ctx.fillStyle="#ea580c";ctx.fillRect(0,145,460,65);
+    ctx.fillStyle="#facc15";ctx.fillRect(0,175,460,35);
+
+    var p=prog;
+    if(mode==="convergent"){
+      /* Left plate diving, right plate lifting mountain + magma plume */
+      ctx.fillStyle="#78716c";ctx.fillRect(0,105,220-p*10,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(220-p*18,105-p*26,250,42+p*26);
+      /* Volcano cone */
+      ctx.fillStyle="#44403c";
+      ctx.beginPath();ctx.moveTo(240,105);ctx.lineTo(290,105-p*62);ctx.lineTo(340,105);ctx.closePath();ctx.fill();
+      if(p>0.55){
+        ctx.fillStyle="#ef4444";
+        ctx.beginPath();ctx.arc(290,105-p*64,10+(p-0.55)*18,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#facc15";
+        ctx.beginPath();ctx.arc(290,105-p*64,5+(p-0.55)*8,0,Math.PI*2);ctx.fill();
+      }
+    }else if(mode==="divergent"){
+      var gap=p*48;
+      ctx.fillStyle="#78716c";ctx.fillRect(0,105,225-gap,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(235+gap,105,225,42);
+      ctx.fillStyle="#f97316";ctx.fillRect(225-gap,145-p*36,10+gap*2,40+p*36);
+      ctx.fillStyle="#38bdf8";ctx.fillRect(225-gap,105,10+gap*2,12);
+    }else{
+      var shake=anim?Math.sin(p*45)*5:0;
+      ctx.fillStyle="#78716c";ctx.fillRect(shake,105,228,42);
+      ctx.fillStyle="#57534e";ctx.fillRect(232-shake,105,228,42);
+      ctx.strokeStyle="#ef4444";ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(230,100);ctx.lineTo(230+shake,152);ctx.stroke();
+      if(p>0.2){
+        ctx.strokeStyle="rgba(239,68,68,"+(1-p*0.7)+")";ctx.lineWidth=3;
+        ctx.beginPath();ctx.arc(230,126,p*90,0,Math.PI*2);ctx.stroke();
+      }
+    }
+    if(anim){
+      prog+=0.02;
+      if(prog>=1){prog=1;anim=false;}
+      requestAnimationFrame(draw);
+    }
+  }
+
+  document.getElementById("tec-modes").addEventListener("click",function(e){
+    var b=e.target.closest("[data-tmode]");
+    if(!b)return;
+    mode=b.dataset.tmode;seen[mode]=true;prog=0;anim=false;
+    document.querySelectorAll("#tec-modes [data-tmode]").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    infoEl.textContent=descs[mode];
+    if(Object.keys(seen).length>=3&&window.HodderNet)window.HodderNet.markStar("volcanoes");
+    draw();
+  });
+  document.getElementById("tec-go").addEventListener("click",function(){prog=0;anim=true;draw();});
+  infoEl.textContent=descs[mode];
+  draw();
+})();
+</script>
 </body>
 </html>

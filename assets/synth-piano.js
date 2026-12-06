@@ -37,10 +37,25 @@
   function getCtx() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
+    if (!audioCtx) {
+      try { audioCtx = new AC({ latencyHint: "interactive" }); } catch (e) { audioCtx = new AC(); }
+    }
     if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
+  function warmAudio() {
+    var ctx = getCtx();
+    if (!ctx) return;
+    try {
+      var buf = ctx.createBuffer(1, 1, 22050);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (e) { /* ignore */ }
+  }
+  document.addEventListener("pointerdown", warmAudio, { once: true, passive: true });
+  document.addEventListener("keydown", warmAudio, { once: true });
 
   function playTone(freq, durSec) {
     try {
@@ -55,7 +70,7 @@
       osc.frequency.setValueAtTime(freq, now);
       var peak = voice === "square" || voice === "sawtooth" ? 0.11 : 0.2;
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(peak, now + 0.015);
+      g.gain.linearRampToValueAtTime(peak, now + 0.004);
       g.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(g);
       g.connect(ctx.destination);
@@ -253,7 +268,10 @@
     b.className = "piano-key";
     b.style.borderBottomColor = note.col;
     b.innerHTML = '<span>' + note.n + '</span><small>' + note.k.toUpperCase() + '</small>';
-    b.addEventListener("click", function () { handleNote(idx); });
+    b.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      handleNote(idx);
+    });
     wrap.appendChild(b);
     btns.push(b);
   });

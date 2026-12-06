@@ -1646,7 +1646,9 @@
       try {
         var Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
+        if (!audioCtx) {
+          try { audioCtx = new Ctx({ latencyHint: "interactive" }); } catch (e) { audioCtx = new Ctx(); }
+        }
         if (audioCtx.state === "suspended") audioCtx.resume();
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
@@ -1712,12 +1714,17 @@
 
     var totalSec = 600, remainSec = 600, running = false, intervalId = null, soundOn = true;
 
+    var timerAudioCtx = null;
     function chime() {
       if (!soundOn) return;
       try {
         var Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
-        var ctx = new Ctx();
+        if (!timerAudioCtx) {
+          try { timerAudioCtx = new Ctx({ latencyHint: "interactive" }); } catch (e) { timerAudioCtx = new Ctx(); }
+        }
+        if (timerAudioCtx.state === "suspended") timerAudioCtx.resume();
+        var ctx = timerAudioCtx;
         [523.25, 659.25, 783.99].forEach(function (freq, i) {
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();

@@ -42,22 +42,41 @@
   } catch (e) { /* ignore */ }
 
   var sfxCtx = null;
+  function getSfxCtx() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!sfxCtx) {
+      try { sfxCtx = new Ctx({ latencyHint: "interactive" }); } catch (e) { sfxCtx = new Ctx(); }
+    }
+    if (sfxCtx.state === "suspended") sfxCtx.resume();
+    return sfxCtx;
+  }
+  document.addEventListener("pointerdown", function () {
+    var c = getSfxCtx();
+    if (!c) return;
+    try {
+      var buf = c.createBuffer(1, 1, 22050);
+      var src = c.createBufferSource();
+      src.buffer = buf;
+      src.connect(c.destination);
+      src.start(0);
+    } catch (e) { /* ignore */ }
+  }, { once: true, passive: true });
+
   function playChime(freqs, dur) {
     if (!sfxOn) return;
     try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!sfxCtx) sfxCtx = new Ctx();
-      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      var c = getSfxCtx();
+      if (!c) return;
       freqs.forEach(function (f, i) {
-        var osc = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+        var osc = c.createOscillator(), g = c.createGain();
         osc.type = "triangle";
         osc.frequency.value = f;
-        g.gain.setValueAtTime(0.11, sfxCtx.currentTime + i * 0.09);
-        g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + i * 0.09 + (dur || 0.22));
-        osc.connect(g); g.connect(sfxCtx.destination);
-        osc.start(sfxCtx.currentTime + i * 0.09);
-        osc.stop(sfxCtx.currentTime + i * 0.09 + (dur || 0.22) + 0.02);
+        g.gain.setValueAtTime(0.11, c.currentTime + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.09 + (dur || 0.22));
+        osc.connect(g); g.connect(c.destination);
+        osc.start(c.currentTime + i * 0.09);
+        osc.stop(c.currentTime + i * 0.09 + (dur || 0.22) + 0.02);
       });
     } catch (e) { /* ignore */ }
   }

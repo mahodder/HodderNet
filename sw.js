@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v21";
+var CACHE_NAME = "hoddernet-offline-v22";
 var CORE_ASSETS = [
   "./",
   "./index.html",

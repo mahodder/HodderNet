@@ -32,11 +32,26 @@
   function getCtx() {
     if (!audioCtx) {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (AC) {
+        try { audioCtx = new AC({ latencyHint: "interactive" }); } catch (e) { audioCtx = new AC(); }
+      }
     }
     if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
+  function warmAudio() {
+    var ctx = getCtx();
+    if (!ctx) return;
+    try {
+      var buf = ctx.createBuffer(1, 1, 22050);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (e) { /* ignore */ }
+  }
+  document.addEventListener("pointerdown", warmAudio, { once: true, passive: true });
+  document.addEventListener("keydown", warmAudio, { once: true });
 
   function playNote(row, dur) {
     var ctx = getCtx();
@@ -91,7 +106,8 @@
           b.type = "button";
           b.className = "chip-cell" + (si % 4 === 0 ? " beat" : "");
           b.setAttribute("aria-label", ROWS[ri].name + " step " + (si + 1));
-          b.addEventListener("click", function () {
+          b.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
             pattern[ri][si] = !pattern[ri][si];
             b.classList.toggle("on", pattern[ri][si]);
             b.style.background = pattern[ri][si] ? ROWS[ri].col : "";

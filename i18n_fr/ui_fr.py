@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "power-grid-v2": {
+        "title": "Labo Réseau électrique v2.0 (Cycle 24h, 120 V vs 230 kV et météo !)",
+        "summary": "Compare 120 V (fils en surchauffe !) et 230 kV, lance un cycle 24h avec vraie batterie qui se recharge toute seule et événements météo, et touche chaque station pour l'inspecter !",
+        "link_label": "Piloter le réseau →",
+    },
     "ai-lab-v2": {
         "title": "Labo IA v2.0 (Réseau de neurones, Jetons, Vision 7×7 et Hallucinations !)",
         "summary": "Regarde de vraies synapses grossir en direct, crée des histoires IA multi-mots et teste le découpeur de jetons, entraîne une IA de vision 7×7 et démasque des hallucinations !",

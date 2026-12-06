@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="power-grid-v2",
+        date="2026-12-06",
+        emoji="⚡",
+        title="Power Grid & Transmission Lab v2.0 (24h Cycle, 120V vs 230kV & Weather!)",
+        summary="Flip transmission lines between 120V (red-hot!) and 230kV, run a live 24-hour day with real auto-charging Grid Batteries & surprise weather events, and tap any station to inspect how it works!",
+        link="sites/energy-power-grid/index.html",
+        link_label="Run the Power Grid →",
+    ),
+    dict(
         id="ai-lab-v2",
         date="2026-12-06",
         emoji="🧠",

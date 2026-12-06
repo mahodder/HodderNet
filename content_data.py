@@ -4858,23 +4858,31 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚡ Interactive City Power Grid &amp; Transmission Simulator</h2>
-    <p style="margin-bottom:10px">Balance <strong>Green Energy</strong>, <strong>Batteries</strong>, and <strong>Fossil Backup</strong> to keep the city's lights on across <strong>Sunny Noon</strong>, <strong>Evening Rush</strong>, and <strong>Calm Night</strong> with <strong>CO₂ ≤ 25%</strong> to earn a ⭐ star!</p>
+    <h2>⚡ Interactive City Power Grid &amp; Transmission Lab v2.0</h2>
+    <p style="margin-bottom:10px">Test <strong>120 V vs. 230 kV</strong> transmission losses, tap any station on the diagram to inspect it, trigger live weather events, and hit <strong>▶️ Run 24h Day</strong> to survive a full day/night cycle with real Battery charging &amp; low CO₂ for a ⭐ star!</p>
     <div class="game-controls">
-      <button class="game-pill active" type="button" data-grid-time="noon">☀️ Sunny Noon</button>
-      <button class="game-pill" type="button" data-grid-time="evening">🌅 Evening Rush</button>
-      <button class="game-pill" type="button" data-grid-time="night">🌙 Calm Night</button>
+      <button class="surprise-btn" type="button" id="grid-play-24h">▶️ Run 24h Day</button>
+      <button class="game-pill active" type="button" data-grid-time="noon">☀️ Noon</button>
+      <button class="game-pill" type="button" data-grid-time="evening">🌅 Evening</button>
+      <button class="game-pill" type="button" data-grid-time="night">🌙 Night</button>
+      <button class="mini-btn" type="button" id="grid-weather-btn">🌩️ Weather Event</button>
+    </div>
+    <div class="game-controls">
+      <span style="font-weight:bold;font-size:0.88rem">⚡ Line Voltage:</span>
+      <button class="game-pill" type="button" data-grid-volt="120">🔥 120 V (Hot!)</button>
+      <button class="game-pill" type="button" data-grid-volt="12000">⚡ 12 kV</button>
+      <button class="game-pill active" type="button" data-grid-volt="230000">🗼 230 kV (Best)</button>
     </div>
     <div style="text-align:center;margin:8px 0">
-      <canvas id="grid-canvas" width="600" height="255" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
+      <canvas id="grid-canvas" width="600" height="255" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
     </div>
+    <div id="grid-inspect" class="fact" style="text-align:center;margin-bottom:8px;font-size:0.9rem">🔍 Tap Plants, Step-Up Transformer, 230 kV Towers, Substation, or City Homes above to see how each step works!</div>
     <div id="grid-hud" class="periodic-detail" style="text-align:center;margin-bottom:8px"></div>
     <div class="mastery-grid" style="max-width:520px;margin:0 auto 10px">
-      <label class="mastery-row"><span>☀️ Solar</span><input id="gr-solar" type="range" min="0" max="90" value="60"><span id="gr-solar-v">60 MW</span></label>
-      <label class="mastery-row"><span>💨 Wind</span><input id="gr-wind" type="range" min="0" max="90" value="40"><span id="gr-wind-v">26 MW</span></label>
-      <label class="mastery-row"><span>💧 Hydro / ⚛️</span><input id="gr-hydro" type="range" min="0" max="90" value="45"><span id="gr-hydro-v">45 MW</span></label>
-      <label class="mastery-row"><span>🔋 Battery</span><input id="gr-batt" type="range" min="0" max="60" value="0"><span id="gr-batt-v">0 MW</span></label>
-      <label class="mastery-row"><span>🔥 Fossil Fuel</span><input id="gr-fossil" type="range" min="0" max="120" value="20"><span id="gr-fossil-v">20 MW</span></label>
+      <label class="mastery-row"><span>☀️ Solar</span><input id="gr-solar" type="range" min="0" max="100" value="70"><span id="gr-solar-v">70 MW</span></label>
+      <label class="mastery-row"><span>💨 Wind</span><input id="gr-wind" type="range" min="0" max="100" value="55"><span id="gr-wind-v">35 MW</span></label>
+      <label class="mastery-row"><span>💧 Hydro / ⚛️</span><input id="gr-hydro" type="range" min="0" max="100" value="65"><span id="gr-hydro-v">65 MW</span></label>
+      <label class="mastery-row"><span>🔥 Fossil Fuel</span><input id="gr-fossil" type="range" min="0" max="120" value="15"><span id="gr-fossil-v">15 MW</span></label>
     </div>
     <div class="quiz-score" id="grid-status" style="text-align:center" aria-live="polite"></div>
     <script src="../../assets/power-grid-sim.js"></script>

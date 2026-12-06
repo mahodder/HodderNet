@@ -46,21 +46,42 @@
     <details class="reveal deep-reveal"><summary>🧠 The First Electronic Programmable Computer</summary><p>To crack an even harder cipher called Lorenz, engineer Tommy Flowers at Bletchley Park built Colossus in 1943 — the world&#x27;s first programmable electronic digital computer!</p></details>
   </section>
   <section class="card">
-    <h2>🔐 Caesar Cipher Lab</h2>
-    <p style="margin-bottom:12px">Try shifting letters to encode your own secret message — or crack the <strong>Secret Mission</strong> below for a ⭐ star!</p>
+    <h2>🔐 Codebreaker Academy (15 Missions!)</h2>
+    <p style="margin-bottom:10px">Use the <strong>Caesar Wheel</strong> below to test shifts or encode your own messages — then crack all <strong>15 secret missions</strong> across 7 real historical ciphers!</p>
     <div class="cipher-box">
       <input id="cipher-in" type="text" maxlength="60" value="HELLO HODDERNET" aria-label="Message to encode">
       <div class="game-controls" style="margin:10px 0">
-        <label for="cipher-shift" style="font-weight:bold;color:#1971c2">Shift: <span id="shift-val">3</span></label>
-        <input id="cipher-shift" type="range" min="1" max="25" value="3">
+        <label for="cipher-shift" style="font-weight:bold;color:var(--blue-dark)">Caesar Shift: <span id="shift-val">3</span></label>
+        <input id="cipher-shift" type="range" min="-25" max="25" value="3">
       </div>
       <div class="fact" id="cipher-out" style="font-family:monospace;font-size:1.2rem;letter-spacing:2px;text-align:center"></div>
     </div>
+    <details class="reveal" style="margin-top:12px">
+      <summary>📖 Spy Decoder Cheat Sheet (A1Z26 · Atbash · Morse)</summary>
+      <div class="cipher-ref">
+        <strong>A1Z26:</strong> A=1 B=2 C=3 D=4 E=5 F=6 G=7 H=8 I=9 J=10 K=11 L=12 M=13 N=14 O=15 P=16 Q=17 R=18 S=19 T=20 U=21 V=22 W=23 X=24 Y=25 Z=26<br>
+        <strong>Atbash Mirror:</strong> A↔Z B↔Y C↔X D↔W E↔V F↔U G↔T H↔S I↔R J↔Q K↔P L↔O M↔N<br>
+        <strong>Morse:</strong> A ·− | C −·−· | D −·· | E · | N −· | O −−− | S ··· | T −
+      </div>
+    </details>
     <hr class="soft-hr">
-    <h3 style="color:#d6336c;margin:10px 0 6px">🕵️ Mission: Crack this Caesar Cipher (Shift -3)!</h3>
-    <p id="mission-code" style="font-family:monospace;font-size:1.35rem;font-weight:bold;text-align:center;margin:10px 0;color:#1971c2"></p>
-    <div class="quiz-opts" id="mission-opts" style="justify-content:center"></div>
-    <div class="quiz-score" id="mission-score" aria-live="polite">Crack 2 secret codes to earn a ⭐ star!</div>
+    <div class="card-head" style="margin-bottom:8px">
+      <h3 id="mission-title" style="color:var(--pink-dark);margin:0"></h3>
+      <div style="display:flex;gap:6px">
+        <button class="mini-btn" type="button" id="mission-prev">⬅️ Prev</button>
+        <button class="mini-btn" type="button" id="mission-next">Next ➡️</button>
+      </div>
+    </div>
+    <p id="mission-brief" style="font-size:0.95rem;margin-bottom:8px"></p>
+    <div class="fact" id="mission-code" style="font-family:monospace;font-size:1.45rem;font-weight:bold;letter-spacing:3px;text-align:center"></div>
+    <form class="mission-input-row" id="mission-form">
+      <input id="mission-guess" type="text" maxlength="20" placeholder="Type decoded word..." autocomplete="off" aria-label="Decoded answer">
+      <button class="mini-btn" type="submit">🔓 Crack It!</button>
+      <button class="mini-btn" type="button" id="mission-hint-btn">💡 Hint</button>
+      <button class="mini-btn" type="button" id="mission-choices-btn">👀 Choices</button>
+    </form>
+    <div class="quiz-opts" id="mission-opts" style="justify-content:center;margin-top:8px" hidden></div>
+    <div class="quiz-score" id="mission-score" aria-live="polite" style="margin-top:10px">Cracked: 0 / 15 (Crack 5 for a ⭐ star!)</div>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../ancient-greece/index.html">⬅️ 🏺 Ancient Greece &amp; Thinkers</a>
@@ -76,8 +97,8 @@
     var out="";
     for(var i=0;i<str.length;i++){
       var c=str.charCodeAt(i);
-      if(c>=65&&c<=90)out+=String.fromCharCode(((c-65+n+26)%26)+65);
-      else if(c>=97&&c<=122)out+=String.fromCharCode(((c-97+n+26)%26)+97);
+      if(c>=65&&c<=90)out+=String.fromCharCode(((c-65+n%26+26)%26)+65);
+      else if(c>=97&&c<=122)out+=String.fromCharCode(((c-97+n%26+26)%26)+97);
       else out+=str[i];
     }
     return out;
@@ -86,7 +107,7 @@
   var sval=document.getElementById("shift-val"),outEl=document.getElementById("cipher-out");
   function updateCipher(){
     var s=Number(rng.value);
-    sval.textContent=s;
+    sval.textContent=(s>0?"+":"")+s;
     outEl.textContent=shiftText(inp.value.toUpperCase(),s);
   }
   inp.addEventListener("input",updateCipher);
@@ -94,15 +115,66 @@
   updateCipher();
 
   var missions=[
-    {plain:"DIAMOND",choices:["DIAMOND","EMERALD","REDSTONE"]},
-    {plain:"ATOMS",choices:["ATOMS","WATER","LASER"]},
-    {plain:"EUREKA",choices:["EUREKA","ENIGMA","VIKING"]}
+    {rank:"🟢 Rookie",type:"Caesar Cipher (Shift +3)",code:"GLDPRQG",plain:"DIAMOND",hint:"Shift each letter BACK 3 places (or paste into the Caesar Wheel above with shift -3!).",choices:["DIAMOND","EMERALD","REDSTONE"]},
+    {rank:"🟢 Rookie",type:"Caesar Cipher (Shift +3)",code:"DWRPV",plain:"ATOMS",hint:"Shift each letter BACK 3: D→A, W→T, R→O...",choices:["ATOMS","WATER","LASER"]},
+    {rank:"🟢 Rookie",type:"Reverse Cipher",code:"NAIDISBO",plain:"OBSIDIAN",hint:"Read the secret word completely backwards from right to left!",choices:["OBSIDIAN","NETHERITE","BASALT"]},
+    {rank:"🔵 Agent",type:"Caesar Cipher (Shift +1)",code:"SFETUPOF",plain:"REDSTONE",hint:"Every letter moved 1 step forward in the alphabet (S→R, F→E...).",choices:["REDSTONE","REPEATER","PISTONS"]},
+    {rank:"🔵 Agent",type:"Caesar Cipher (Shift +5)",code:"QJLT",plain:"LEGO",hint:"Shift every letter BACK 5 places! Q is 5 letters after L.",choices:["LEGO","GEAR","AXLE"]},
+    {rank:"🔵 Agent",type:"Caesar Cipher (Shift +5)",code:"JZWJPF",plain:"EUREKA",hint:"Archimedes shouted this word! Shift each letter BACK 5 places.",choices:["EUREKA","ENIGMA","ATHENS"]},
+    {rank:"🔵 Agent",type:"A1Z26 Number Code",code:"20-21-18-9-14-7",plain:"TURING",hint:"A=1, B=2, C=3... Open the Spy Cheat Sheet! 20=T, 21=U, 18=R...",choices:["TURING","ENIGMA","CIPHER"]},
+    {rank:"🔵 Agent",type:"A1Z26 Number Code",code:"13-9-14-5-3-18-1-6-20",plain:"MINECRAFT",hint:"13=M, 9=I, 14=N, 5=E... A favourite block-building game!",choices:["MINECRAFT","REDSTONE","CRAFTING"]},
+    {rank:"🟣 Master",type:"Atbash Mirror (A↔Z)",code:"TLOW",plain:"GOLD",hint:"Flip the alphabet like a mirror: A↔Z, B↔Y, G↔T, L↔O, D↔W!",choices:["GOLD","IRON","ZINC"]},
+    {rank:"🟣 Master",type:"Atbash Mirror (A↔Z)",code:"XIZUG",plain:"CRAFT",hint:"Use the Atbash Mirror in the Cheat Sheet: X→C, I→R, Z→A...",choices:["CRAFT","BRICK","BLOCK"]},
+    {rank:"🟣 Master",type:"Morse Code",code:"···  −−−  ···",plain:"SOS",hint:"The most famous distress signal in history! ··· = S, −−− = O.",choices:["SOS","TNT","DNA"]},
+    {rank:"🟣 Master",type:"Morse Code",code:"−·−·  −−−  −··  ·",plain:"CODE",hint:"Check the Morse Cheat Sheet: −·−· = C, −−− = O, −·· = D, · = E!",choices:["CODE","DATA","NODE"]},
+    {rank:"🟣 Master",type:"Morse Code",code:"−·  ·  −−−  −·",plain:"NEON",hint:"A glowing noble gas! −· = N, · = E, −−− = O, −· = N.",choices:["NEON","IRON","ZINC"]},
+    {rank:"🏆 Genius",type:"2-Rail Fence Cipher",code:"EIM NGA",plain:"ENIGMA",hint:"The word was written in a zig-zag on 2 rows (E I M on top, N G A on bottom). Zip the two halves back together alternating: E-N-I-G-M-A!",choices:["ENIGMA","EUREKA","BINARY"]},
+    {rank:"🏆 Genius",type:"ROT13 (Shift 13)",code:"DHNAGHZ",plain:"QUANTUM",hint:"ROT13 shifts by 13 — because 13+13=26, pasting DHNAGHZ into the Caesar Wheel at +13 decodes it!",choices:["QUANTUM","GRAVITY","NEUTRON"]}
   ];
-  var idx=0,cracked=0;
-  var codeEl=document.getElementById("mission-code"),optsEl=document.getElementById("mission-opts"),scoreEl=document.getElementById("mission-score");
-  function loadMission(){
-    var m=missions[idx%missions.length];
-    codeEl.textContent=shiftText(m.plain,3);
+
+  var idx=0,solved={};
+  var titleEl=document.getElementById("mission-title");
+  var briefEl=document.getElementById("mission-brief");
+  var codeEl=document.getElementById("mission-code");
+  var guessEl=document.getElementById("mission-guess");
+  var optsEl=document.getElementById("mission-opts");
+  var scoreEl=document.getElementById("mission-score");
+
+  function solvedCount(){return Object.keys(solved).length;}
+
+  function checkAnswer(word){
+    var m=missions[idx];
+    var clean=(word||"").toUpperCase().trim();
+    if(!clean)return;
+    if(clean===m.plain){
+      var isNew=!solved[idx];
+      solved[idx]=true;
+      var count=solvedCount();
+      var extra="";
+      if(count===5&&isNew&&window.HodderNet){
+        window.HodderNet.markStar("world-war-codebreakers");
+        window.HodderNet.celebrate();
+        extra=" 🌟 Star earned!";
+      }else if(count===missions.length&&isNew&&window.HodderNet){
+        window.HodderNet.markStar("world-war-codebreakers");
+        window.HodderNet.celebrate();
+        extra=" 🏆 ALL 15 MISSIONS CRACKED — MASTER CODEBREAKER!";
+      }
+      scoreEl.textContent="🔓 CRACKED! "+m.code+" = "+m.plain+" · Cracked: "+count+" / "+missions.length+extra;
+      guessEl.value="";
+      renderMission(true);
+    }else{
+      scoreEl.textContent="🤔 Not '"+clean+"' — try again, check the Cheat Sheet, or click 💡 Hint!";
+    }
+  }
+
+  function renderMission(keepScore){
+    var m=missions[idx];
+    var doneMark=solved[idx]?" ✅":"";
+    titleEl.textContent="Mission "+(idx+1)+"/"+missions.length+" · "+m.rank+doneMark;
+    briefEl.textContent="Cipher: "+m.type;
+    codeEl.textContent=m.code;
+    optsEl.hidden=true;
     optsEl.innerHTML="";
     var list=m.choices.slice().sort(function(){return Math.random()-0.5;});
     list.forEach(function(word){
@@ -110,28 +182,35 @@
       b.type="button";
       b.className="quiz-opt";
       b.textContent=word;
-      b.addEventListener("click",function(){
-        if(word===m.plain){
-          cracked++;
-          b.classList.add("correct");
-          var extra="";
-          if(cracked===2&&window.HodderNet){
-            window.HodderNet.markStar("world-war-codebreakers");
-            window.HodderNet.celebrate();
-            extra=" 🌟 Star earned!";
-          }
-          scoreEl.textContent="🔓 Cracked! '"+shiftText(m.plain,3)+"' = "+m.plain+" ("+cracked+" cracked)"+extra;
-          idx++;
-          setTimeout(loadMission,1000);
-        }else{
-          b.classList.add("wrong");
-          scoreEl.textContent="🤔 Hint: shift each letter BACK 3 places in the alphabet!";
-        }
-      });
+      b.addEventListener("click",function(){checkAnswer(word);});
       optsEl.appendChild(b);
     });
+    if(!keepScore){
+      scoreEl.textContent="Cracked: "+solvedCount()+" / "+missions.length+(solved[idx]?" (Already cracked! ✅)":" (Crack 5 for a ⭐ star!)");
+    }
   }
-  loadMission();
+
+  document.getElementById("mission-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    checkAnswer(guessEl.value);
+  });
+  document.getElementById("mission-hint-btn").addEventListener("click",function(){
+    scoreEl.textContent="💡 Hint: "+missions[idx].hint;
+  });
+  document.getElementById("mission-choices-btn").addEventListener("click",function(){
+    optsEl.hidden=!optsEl.hidden;
+  });
+  document.getElementById("mission-prev").addEventListener("click",function(){
+    idx=(idx-1+missions.length)%missions.length;
+    guessEl.value="";
+    renderMission(false);
+  });
+  document.getElementById("mission-next").addEventListener("click",function(){
+    idx=(idx+1)%missions.length;
+    guessEl.value="";
+    renderMission(false);
+  });
+  renderMission(false);
 })();
 </script>
 </body>

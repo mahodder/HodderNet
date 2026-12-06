@@ -171,12 +171,14 @@
 
 <!-- Random Fact Machine Modal -->
 <div class="modal" id="modal-fact" role="dialog" aria-modal="true" aria-labelledby="fact-title">
-  <div class="modal-panel">
+  <div class="modal-panel modal-panel-wide">
     <button class="modal-close" type="button" aria-label="Close">✖</button>
     <h2 id="fact-title">🎲 Wild Fact Machine</h2>
+    <div class="game-controls" id="fact-cat-bar"></div>
     <div class="fact-machine-box" id="fact-machine-box" aria-live="polite"></div>
     <div class="game-controls" style="margin-top:14px">
       <button class="surprise-btn" type="button" id="fact-next-btn">⚡ Hit Me With Another Fact!</button>
+      <span class="fact-counter" id="fact-counter"></span>
     </div>
   </div>
 </div>

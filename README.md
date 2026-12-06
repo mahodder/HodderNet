@@ -13,7 +13,7 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
 - **53 Educational Mini-Sites** across 7 categories:
   - 🧱 Building, Coding & Tech (3 sites: Minecraft & Real Science, LEGO & Engineering, Logic Gates & Computers)
   - 🔬 Science, Space & Chemistry (10 sites, including Molecule Maker Lab, Extreme Elements, Black Holes & Quantum)
-  - 🏛️ History & World (10 sites, including Ancient Greece, Secret Codes & History Cipher Lab, History's Wild Inventions)
+  - 🏛️ History & World (10 sites, including Ancient Greece, Secret Codes & History 15-Mission Codebreaker Academy, History's Wild Inventions)
   - 🔢 Math & Logic Games (5 sites, including Math Challenge Machine & Emoji Memory Match)
   - 🦁 Animals & Nature (8 sites)
   - 🎨 Fun, Facts & Culture (9 sites, including Wild & Weird Facts)
@@ -26,7 +26,7 @@ No internet connection, no tracking, no ads, no external CDNs, and no build tool
 - **7 Built-in Fun Tools & Sandboxes**:
   - ⚛️ **Mini Periodic Table Explorer** — 42 clickable elements with facts, search, and Mystery Element Quiz
   - 🧱 **Brick & Block Builder** — 16×11 Minecraft & LEGO-style block canvas with grid toggle & Save Blueprint PNG
-  - 🎲 **Wild Fact Machine** — rapid-fire mind-bending science, chemistry, history, LEGO, and Minecraft facts
+  - 🎲 **Wild Fact Machine** — 126 curated mind-bending science, chemistry, history, LEGO, and Minecraft facts with category filters and non-repeating deck
   - ⏱️ **Quest Focus Timer** — 5/10/15/25m presets, custom quest label, visual progress bar, and optional Web Audio chime
   - 🧮 **Calculator** with parentheses, keyboard support, and safe expression evaluation
   - 🎨 **Draw Pad** with 8 colors, eraser, brush sizes (`S`/`M`/`L`), undo history, clear, and **Save PNG**

@@ -515,12 +515,22 @@
     if (!toggle) return;
     var extras = Array.prototype.slice.call(document.querySelectorAll(".tool-extra"));
     var open = false;
+    function renderToggleLabel() {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (isFr()) {
+        toggle.textContent = open
+          ? (frUi().fewer_tools || "🔼 Moins d'outils")
+          : (frUi().more_tools || "➕ Plus d'outils ({n})").replace("{n}", extras.length);
+      } else {
+        toggle.textContent = open ? "🔼 Fewer Tools" : "➕ More Tools (" + extras.length + ")";
+      }
+    }
     toggle.addEventListener("click", function () {
       open = !open;
       extras.forEach(function (b) { b.hidden = !open; });
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "🔼 Fewer Tools" : "➕ More Tools (" + extras.length + ")";
+      renderToggleLabel();
     });
+    document.addEventListener("hoddernet:langchange", renderToggleLabel);
   })();
 
   /* ---------- Modals ---------- */

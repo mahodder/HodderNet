@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,19 @@
     <details class="reveal deep-reveal"><summary>🧠 How Memory Cells &amp; Vaccines Train Your Immune System</summary><p>White blood cells called B-cells and T-cells learn to recognise germs by their unique surface markers (antigens). After fighting an infection — or meeting a safe vaccine — &#x27;memory cells&#x27; stay on patrol for years, ready to produce antibodies quickly before you even feel sick next time!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Negative Feedback &amp; Homeostasis (Your Body&#x27;s Thermostat)</summary><p>Human cells work best near 37°C. A brain region called the hypothalamus constantly monitors blood temperature: if you get too hot, it widens skin blood vessels and triggers cooling sweat; if you get too cold, it triggers tiny muscle contractions (shivering) to generate heat!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many bones does a grown-up have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>206</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">300</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">100</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many times does your heart beat in a day?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 100,000</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 100</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About a million</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is most of what we taste actually?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Smell</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Touch</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Sight</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the hardest substance in the human body?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Bone</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Tooth enamel</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Fingernails</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why is your left lung slightly smaller than your right lung?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>To leave room for your heart</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Because you only breathe with your right lung when running</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">To store extra water</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🫀 Interactive Human Body Systems Lab</h2>
+    <div class="game-controls" id="hb-systems" style="margin-bottom:6px"></div>
+    <div class="game-controls" id="hb-activity" style="margin-bottom:6px"></div>
+    <div id="hb-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="hb-canvas" width="640" height="340" style="max-width:100%;border:3px solid var(--pink, #f06595);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    <div class="game-controls">
+      <button class="surprise-btn" id="hb-doc-btn" type="button">🩺 Junior Doctor Quiz</button>
     </div>
+    <div class="fact" id="hb-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/human-body-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../weather/index.html" data-nav-slug="weather" data-nav-dir="prev" data-nav-emoji="⛈️">⬅️ ⛈️ Weather &amp; Storms</a>
@@ -127,7 +92,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Le corps humain", "intro_title": "L'incroyable machine qui est TOI", "facts": ["🫀 Ton cœur bat environ 100 000 fois par jour sans que tu aies jamais besoin de lui demander.", "🦴 Les bébés naissent avec environ 300 os, mais les adultes n'en ont que 206 — certains fusionnent ensemble en grandissant !", "🧠 Ton cerveau utilise environ 20 % de ton énergie, même pendant que tu dors.", "👆 Aucune paire d'empreintes digitales n'est identique — même les vrais jumeaux en ont des différentes !", "👁️ Tes yeux envoient des messages à ton cerveau plus vite qu'un clin d'œil.", "💪 À poids égal, tes os sont plus solides que l'acier !", "🩸 Ton corps fabrique environ deux millions de tout nouveaux globules rouges chaque seconde dans ta moelle osseuse pour remplacer ceux qui sont usés !", "🧬 Mis bout à bout, tous les vaisseaux sanguins d'un corps humain adulte s'étireraient sur près de 100 000 kilomètres — assez pour faire plus de deux fois le tour de la Terre !", "🦷 L'émail dentaire — la couche extérieure blanche et brillante de tes dents — est la substance la plus dure de tout ton corps, encore plus dure que l'os !", "🫁 Tes poumons ne sont pas des jumeaux identiques : ton poumon gauche est un peu plus petit que ton poumon droit pour laisser de la place à ton cœur !", "🦠 Ton intestin héberge des milliers de milliards de microbes utiles qui décomposent les fibres difficiles et fabriquent des vitamines que tes propres cellules ne peuvent pas produire !"], "reveals": [["Pourquoi rougit-on ?", "Quand on se sent gêné, les vaisseaux sanguins dans nos joues s'élargissent — c'est ça, rougir ! C'est automatique et on ne peut pas le contrôler."], ["Comment fonctionnent les papilles gustatives ?", "Les papilles détectent le sucré, le salé, l'acide et l'amer — mais la plus grande partie de ce qu'on « goûte » est en fait de l'odeur !"], ["Qu'est-ce qu'un hoquet ?", "Un spasme du diaphragme, le muscle sous tes poumons. Les scientifiques ne savent pas encore complètement pourquoi on l'attrape !"], ["Pourquoi ton estomac ne se digère-t-il pas lui-même ?", "Ton estomac utilise un puissant acide chlorhydrique pour décomposer les aliments, alors sa paroi interne se recouvre constamment d'un mucus protecteur — et remplace ses cellules de surface tous les quelques jours !"], ["Pourquoi tes doigts deviennent-ils tout fripés après un long bain ?", "Ce n'est pas juste l'eau qui s'infiltre ! Ton système nerveux resserre activement les vaisseaux sanguins sous la peau mouillée pour créer des plis — donnant à tes doigts une meilleure prise, comme des pneus de pluie !"]], "deep_dive": [["La vitesse électrique de ton cerveau", "Ton cerveau contient environ 86 milliards de neurones reliés par plus de 100 000 milliards de synapses — envoyant des signaux électriques jusqu'à 400 km/h tout en ne consommant qu'environ 20 watts d'énergie (moins qu'une ampoule faible) !"], ["Comment les cellules mémoire et les vaccins entraînent ton système immunitaire", "Des globules blancs appelés lymphocytes B et T apprennent à reconnaître les microbes grâce à leurs marqueurs de surface uniques (les antigènes). Après avoir combattu une infection — ou rencontré un vaccin sécuritaire — des « cellules mémoire » restent en patrouille pendant des années, prêtes à produire vite des anticorps avant même que tu te sentes malade la prochaine fois !"], ["Rétroaction négative et homéostasie (le thermostat de ton corps)", "Les cellules humaines fonctionnent le mieux près de 37 °C. Une région du cerveau appelée hypothalamus surveille constamment la température du sang : si tu as trop chaud, il élargit les vaisseaux sanguins de la peau et déclenche une sueur rafraîchissante ; si tu as trop froid, il déclenche de minuscules contractions musculaires (les frissons) pour produire de la chaleur !"]], "quiz": [["Combien d'os un adulte a-t-il ?", ["206", "300", "100"], 0], ["Combien de fois ton cœur bat-il en une journée ?", ["Environ 100 000", "Environ 100", "Environ un million"], 0], ["Qu'est-ce qui constitue la plus grande partie de ce qu'on goûte en réalité ?", ["L'odorat", "Le toucher", "La vue"], 0], ["Quelle est la substance la plus dure du corps humain ?", ["L'os", "L'émail des dents", "Les ongles"], 1], ["Pourquoi ton poumon gauche est-il légèrement plus petit que ton poumon droit ?", ["Pour laisser de la place à ton cœur", "Parce qu'on ne respire qu'avec le poumon droit en courant", "Pour emmagasiner de l'eau en réserve"], 0]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Le corps humain", "intro_title": "L'incroyable machine qui est TOI", "facts": ["🫀 Ton cœur bat environ 100 000 fois par jour sans que tu aies jamais besoin de lui demander.", "🦴 Les bébés naissent avec environ 300 os, mais les adultes n'en ont que 206 — certains fusionnent ensemble en grandissant !", "🧠 Ton cerveau utilise environ 20 % de ton énergie, même pendant que tu dors.", "👆 Aucune paire d'empreintes digitales n'est identique — même les vrais jumeaux en ont des différentes !", "👁️ Tes yeux envoient des messages à ton cerveau plus vite qu'un clin d'œil.", "💪 À poids égal, tes os sont plus solides que l'acier !", "🩸 Ton corps fabrique environ deux millions de tout nouveaux globules rouges chaque seconde dans ta moelle osseuse pour remplacer ceux qui sont usés !", "🧬 Mis bout à bout, tous les vaisseaux sanguins d'un corps humain adulte s'étireraient sur près de 100 000 kilomètres — assez pour faire plus de deux fois le tour de la Terre !", "🦷 L'émail dentaire — la couche extérieure blanche et brillante de tes dents — est la substance la plus dure de tout ton corps, encore plus dure que l'os !", "🫁 Tes poumons ne sont pas des jumeaux identiques : ton poumon gauche est un peu plus petit que ton poumon droit pour laisser de la place à ton cœur !", "🦠 Ton intestin héberge des milliers de milliards de microbes utiles qui décomposent les fibres difficiles et fabriquent des vitamines que tes propres cellules ne peuvent pas produire !"], "reveals": [["Pourquoi rougit-on ?", "Quand on se sent gêné, les vaisseaux sanguins dans nos joues s'élargissent — c'est ça, rougir ! C'est automatique et on ne peut pas le contrôler."], ["Comment fonctionnent les papilles gustatives ?", "Les papilles détectent le sucré, le salé, l'acide et l'amer — mais la plus grande partie de ce qu'on « goûte » est en fait de l'odeur !"], ["Qu'est-ce qu'un hoquet ?", "Un spasme du diaphragme, le muscle sous tes poumons. Les scientifiques ne savent pas encore complètement pourquoi on l'attrape !"], ["Pourquoi ton estomac ne se digère-t-il pas lui-même ?", "Ton estomac utilise un puissant acide chlorhydrique pour décomposer les aliments, alors sa paroi interne se recouvre constamment d'un mucus protecteur — et remplace ses cellules de surface tous les quelques jours !"], ["Pourquoi tes doigts deviennent-ils tout fripés après un long bain ?", "Ce n'est pas juste l'eau qui s'infiltre ! Ton système nerveux resserre activement les vaisseaux sanguins sous la peau mouillée pour créer des plis — donnant à tes doigts une meilleure prise, comme des pneus de pluie !"]], "deep_dive": [["La vitesse électrique de ton cerveau", "Ton cerveau contient environ 86 milliards de neurones reliés par plus de 100 000 milliards de synapses — envoyant des signaux électriques jusqu'à 400 km/h tout en ne consommant qu'environ 20 watts d'énergie (moins qu'une ampoule faible) !"], ["Comment les cellules mémoire et les vaccins entraînent ton système immunitaire", "Des globules blancs appelés lymphocytes B et T apprennent à reconnaître les microbes grâce à leurs marqueurs de surface uniques (les antigènes). Après avoir combattu une infection — ou rencontré un vaccin sécuritaire — des « cellules mémoire » restent en patrouille pendant des années, prêtes à produire vite des anticorps avant même que tu te sentes malade la prochaine fois !"], ["Rétroaction négative et homéostasie (le thermostat de ton corps)", "Les cellules humaines fonctionnent le mieux près de 37 °C. Une région du cerveau appelée hypothalamus surveille constamment la température du sang : si tu as trop chaud, il élargit les vaisseaux sanguins de la peau et déclenche une sueur rafraîchissante ; si tu as trop froid, il déclenche de minuscules contractions musculaires (les frissons) pour produire de la chaleur !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

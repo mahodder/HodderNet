@@ -278,11 +278,26 @@ SITES.append(dict(
         ("Why does thunder rumble?", "Thunder is the sound of air rapidly heated by lightning. It rumbles because the sound bounces off clouds and hills."),
         ("What is the eye of a storm?", "A big hurricane has a calm, often clear centre called the eye — the wildest weather is in the ring around it."),
     ],
-    quiz=[
-        ("How hot is lightning compared to the Sun?", ["Five times hotter", "The same", "Cold"], 0),
-        ("How many sides does a snowflake have?", ["Six", "Four", "Eight"], 0),
-        ("What is a cloud made of?", ["Tiny water droplets", "Cotton wool", "Smoke"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⛈️ Weather, Lightning &amp; Storm Simulator</h2>
+    <div class="game-controls" id="wx-missions" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="wx-canvas" width="640" height="300" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="wx-temp-l">🌡️ Air Temp:</span><input id="wx-temp" type="range" min="-15" max="40" value="22"><span id="wx-temp-v">22 °C</span></label>
+      <label class="mastery-row"><span id="wx-hum-l">💧 Humidity:</span><input id="wx-hum" type="range" min="0" max="100" value="30"><span id="wx-hum-v">30%</span></label>
+      <label class="mastery-row"><span id="wx-wind-l">💨 Wind Shear:</span><input id="wx-wind" type="range" min="0" max="120" value="15"><span id="wx-wind-v">15 km/h</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="wx-bolt" type="button">⚡ Flash Lightning!</button>
+    </div>
+    <div class="fact" id="wx-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/weather-storm-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("Why Hurricanes Spin Opposite Ways", "Earth's rotation creates the Coriolis Effect, twisting hurricanes counter-clockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere — and preventing hurricanes from ever crossing the Equator!"),
     ],
@@ -304,11 +319,23 @@ SITES.append(dict(
         ("How do taste buds work?", "Taste buds detect sweet, salty, sour and bitter — but most of what we 'taste' is actually smell!"),
         ("What is a hiccup?", "A spasm of the diaphragm, the muscle under your lungs. Scientists don't fully know why we get them!"),
     ],
-    quiz=[
-        ("How many bones does a grown-up have?", ["206", "300", "100"], 0),
-        ("How many times does your heart beat in a day?", ["About 100,000", "About 100", "About a million"], 0),
-        ("What is most of what we taste actually?", ["Smell", "Touch", "Sight"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🫀 Interactive Human Body Systems Lab</h2>
+    <div class="game-controls" id="hb-systems" style="margin-bottom:6px"></div>
+    <div class="game-controls" id="hb-activity" style="margin-bottom:6px"></div>
+    <div id="hb-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="hb-canvas" width="640" height="340" style="max-width:100%;border:3px solid var(--pink, #f06595);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="hb-doc-btn" type="button">🩺 Junior Doctor Quiz</button>
+    </div>
+    <div class="fact" id="hb-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/human-body-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("Your Brain's Electrical Speed", "Your brain contains ~86 billion neurons connected by over 100 trillion synapses — firing electrical signals up to 400 km/h while running on only about 20 watts of power (less than a dim lightbulb)!"),
     ],
@@ -1630,88 +1657,20 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🧪 Molecule Maker Lab</h2>
-    <p style="margin-bottom:12px">Click atoms to add them to the beaker, then hit <strong>⚗️ React!</strong> Discover 5 real molecules to earn a ⭐ star!</p>
-    <div class="game-controls" id="chem-atoms">
-      <button class="game-pill" type="button" data-el="H">H (Hydrogen)</button>
-      <button class="game-pill" type="button" data-el="O">O (Oxygen)</button>
-      <button class="game-pill" type="button" data-el="C">C (Carbon)</button>
-      <button class="game-pill" type="button" data-el="Na">Na (Sodium)</button>
-      <button class="game-pill" type="button" data-el="Cl">Cl (Chlorine)</button>
-      <button class="game-pill" type="button" data-el="N">N (Nitrogen)</button>
-      <button class="game-pill" type="button" data-el="Fe">Fe (Iron)</button>
+    <h2>🧪 Visual Chemistry Molecule Maker v2.0</h2>
+    <div class="game-controls" id="mol-atoms" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="mol-canvas" width="620" height="270" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div class="chem-beaker" id="chem-beaker">Beaker is empty — tap atoms above!</div>
     <div class="game-controls">
-      <button class="mini-btn" type="button" id="chem-react">⚗️ React!</button>
-      <button class="mini-btn" type="button" id="chem-clear">🧹 Clear Beaker</button>
+      <button class="surprise-btn" id="mol-react" type="button">⚗️ React &amp; Bond!</button>
+      <button class="mini-btn" id="mol-clear" type="button">🧹 Clear Chamber</button>
     </div>
-    <div class="quiz-score" id="chem-result" aria-live="polite">Discovered: 0 / 8 molecules</div>
-    <div class="chem-log" id="chem-log"></div>
+    <div class="fact" id="mol-info" style="text-align:center;margin:8px 0" aria-live="polite"></div>
+    <div class="game-controls" id="mol-shelf"></div>
+    <script src="../../assets/chemistry-molecule-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var recipes={
-    "H2O":{name:"Water (H₂O)",desc:"Essential for all life on Earth — and ice floats!"},
-    "CO2":{name:"Carbon Dioxide (CO₂)",desc:"The fizzy gas in soda bubbles and what plants breathe in!"},
-    "ClNa":{name:"Table Salt (NaCl)",desc:"Explosive metal + toxic gas = tasty crunchy salt crystals!"},
-    "CH4":{name:"Methane (CH₄)",desc:"Natural gas — also found in huge lakes on Saturn's moon Titan!"},
-    "H2O2":{name:"Hydrogen Peroxide (H₂O₂)",desc:"Used to clean scrapes and make giant 'elephant toothpaste' foam!"},
-    "H3N":{name:"Ammonia (NH₃)",desc:"A sharp-smelling molecule found in clouds on Jupiter!"},
-    "O2":{name:"Oxygen Gas (O₂)",desc:"Makes up 21% of Earth's air — what your lungs breathe right now!"},
-    "Fe2O3":{name:"Iron Oxide / Rust (Fe₂O₃)",desc:"Reddish rust — the exact chemical that makes planet Mars look red!"}
-  };
-  var beaker=[];
-  var found={};
-  var beakerEl=document.getElementById("chem-beaker");
-  var resEl=document.getElementById("chem-result");
-  var logEl=document.getElementById("chem-log");
-
-  function formulaKey(list){
-    var counts={};
-    list.forEach(function(el){counts[el]=(counts[el]||0)+1;});
-    return Object.keys(counts).sort().map(function(k){return k+(counts[k]>1?counts[k]:"");}).join("");
-  }
-  function renderBeaker(){
-    beakerEl.textContent=beaker.length ? "In beaker: "+beaker.join(" + ") : "Beaker is empty — tap atoms above!";
-  }
-  function renderLog(){
-    var keys=Object.keys(found);
-    logEl.innerHTML=keys.map(function(k){
-      return '<div class="fact">✅ <strong>'+found[k].name+'</strong> — '+found[k].desc+'</div>';
-    }).join("");
-  }
-  document.getElementById("chem-atoms").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-el]");
-    if(!btn||beaker.length>=7)return;
-    beaker.push(btn.dataset.el);
-    renderBeaker();
-  });
-  document.getElementById("chem-clear").addEventListener("click",function(){
-    beaker=[];
-    renderBeaker();
-  });
-  document.getElementById("chem-react").addEventListener("click",function(){
-    if(!beaker.length){resEl.textContent="Add some atoms first! Hint: try H + H + O";return;}
-    var key=formulaKey(beaker);
-    var hit=recipes[key];
-    if(hit){
-      var isNew=!found[key];
-      found[key]=hit;
-      var count=Object.keys(found).length;
-      resEl.textContent=(isNew?"🎉 NEW MOLECULE: ":"✨ Made again: ")+hit.name+" ("+count+" / 8 discovered)";
-      renderLog();
-      if(count===5&&isNew&&window.HodderNet){
-        window.HodderNet.markStar("chemistry-lab");
-        window.HodderNet.celebrate();
-        resEl.textContent+=" 🌟 Star earned!";
-      }
-      beaker=[];
-      renderBeaker();
-    }else{
-      resEl.textContent="💨 Poof! No stable match yet. Hints: H+H+O, Na+Cl, C+O+O, C+H+H+H+H, O+O, Fe+Fe+O+O+O";
-    }
-  });
-})();'''
+        js=""
     ),
 ))
 
@@ -2614,142 +2573,24 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚡ Live Electric &amp; Redstone Circuit Grid</h2>
-    <p style="margin-bottom:10px">Place <strong>🔋 Battery</strong>, <strong>🔘 Switch</strong>, <strong>〰️ Wire</strong>, and <strong>💡 Lamp</strong> on the 8×6 board — click any placed Switch to flip it ON/OFF! Light up <strong>2+ Lamps</strong> to earn a ⭐ star!</p>
-    <div class="game-controls" id="cir-tools">
-      <button class="game-pill active" type="button" data-ctool="W">〰️ Wire</button>
-      <button class="game-pill" type="button" data-ctool="P">🔋 Battery</button>
-      <button class="game-pill" type="button" data-ctool="S">🔘 Switch</button>
-      <button class="game-pill" type="button" data-ctool="N">🔄 NOT Inverter</button>
-      <button class="game-pill" type="button" data-ctool="L">💡 Lamp</button>
-      <button class="game-pill" type="button" data-ctool="">🧽 Erase</button>
+    <h2>🧲 Electromagnet &amp; Compass Physics Lab v2.0</h2>
+    <div class="game-controls" id="em-missions" style="margin-bottom:6px"></div>
+    <div id="em-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="em-canvas" width="640" height="300" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div id="cir-grid" class="cir-grid"></div>
-    <div class="game-controls" style="margin-top:10px">
-      <button class="mini-btn" type="button" id="cir-demo1">💡 Switch Demo</button>
-      <button class="mini-btn" type="button" id="cir-demo2">⚡ Dual Lamp</button>
-      <button class="mini-btn" type="button" id="cir-demo3">🔄 NOT Alarm</button>
-      <button class="mini-btn" type="button" id="cir-clear">🗑️ Clear Grid</button>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="em-volt-l">🔋 Battery Voltage:</span><input id="em-volt" type="range" min="0" max="12" value="3"><span id="em-volt-v">3 V</span></label>
+      <label class="mastery-row"><span id="em-coils-l">🌀 Copper Coil Turns:</span><input id="em-coils" type="range" min="5" max="60" step="5" value="15"><span id="em-coils-v">15</span></label>
     </div>
-    <div class="quiz-score" id="cir-status" aria-live="polite">Build a circuit connecting 🔋 Battery → 〰️ Wire → 💡 Lamp!</div>
+    <div class="game-controls">
+      <button class="game-pill active" id="em-core" type="button">🔩 Core: Iron Nail (Strong!)</button>
+      <button class="surprise-btn" id="em-flip" type="button">🔄 Flip Battery Polarity (+ / −)</button>
+    </div>
+    <div class="fact" id="em-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/electromagnet-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var R=6,C=8,grid=[],tool="W",starred=false;
-  for(var r=0;r<R;r++){grid[r]=[];for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
-  var wrap=document.getElementById("cir-grid"),st=document.getElementById("cir-status");
-
-  function computePower(){
-    function propagate(sources){
-      var pow=[];
-      for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
-      var q=[];
-      sources.forEach(function(pt){pow[pt[0]][pt[1]]=true;q.push(pt);});
-      var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
-      while(q.length){
-        var cur=q.shift();
-        dirs.forEach(function(d){
-          var nr=cur[0]+d[0],nc=cur[1]+d[1];
-          if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
-          var cell=grid[nr][nc];
-          if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
-            pow[nr][nc]=true;
-            if(cell.t!=="L")q.push([nr,nc]);
-          }
-        });
-      }
-      return pow;
-    }
-    var baseSources=[];
-    for(var r2=0;r2<R;r2++)for(var c2=0;c2<C;c2++)if(grid[r2][c2].t==="P")baseSources.push([r2,c2]);
-    var pow=propagate(baseSources);
-    /* Second pass: NOT inverters emit power if their LEFT neighbor is NOT powered! */
-    var invSources=baseSources.slice();
-    for(var r3=0;r3<R;r3++){
-      for(var c3=0;c3<C;c3++){
-        if(grid[r3][c3].t==="N"){
-          var leftPowered=(c3>0&&pow[r3][c3-1]);
-          if(!leftPowered)invSources.push([r3,c3]);
-        }
-      }
-    }
-    return propagate(invSources);
-  }
-
-  function render(){
-    var pow=computePower(),litLamps=0;
-    wrap.innerHTML="";
-    for(var r=0;r<R;r++){
-      for(var c=0;c<C;c++){
-        (function(rr,cc){
-          var cell=grid[rr][cc],isPow=pow[rr][cc];
-          var b=document.createElement("button");
-          b.type="button";
-          b.className="cir-cell"+(isPow?" powered":"")+(cell.t==="L"&&isPow?" lit-lamp":"");
-          if(cell.t==="P")b.textContent="🔋";
-          else if(cell.t==="W")b.textContent=isPow?"⚡":"〰️";
-          else if(cell.t==="S")b.textContent=cell.on?"🟢":"🔴";
-          else if(cell.t==="N")b.textContent="🔄";
-          else if(cell.t==="L"){b.textContent=isPow?"💡":"⚫";if(isPow)litLamps++;}
-          b.title=cell.t==="S"?"Click to toggle switch (or use Erase)":"Click to place";
-          b.addEventListener("click",function(){
-            if(cell.t==="S"&&tool!==""){
-              cell.on=!cell.on;
-            }else{
-              grid[rr][cc]={t:tool,on:tool==="S"};
-            }
-            render();
-          });
-          wrap.appendChild(b);
-        })(r,c);
-      }
-    }
-    if(litLamps>=2&&!starred){
-      starred=true;
-      if(window.HodderNet){window.HodderNet.markStar("electricity-magnets");window.HodderNet.celebrate();}
-      st.textContent="⚡ AWESOME! "+litLamps+" lamps powered simultaneously! 🌟 Star earned!";
-    }else if(litLamps>0){
-      st.textContent="💡 "+litLamps+" lamp"+(litLamps===1?"":"s")+" lit! (Light 2+ lamps at once for a ⭐ star!)";
-    }else{
-      st.textContent="Place 🔋 Battery, 〰️ Wire, 🔘 Switch (click to toggle!), and 💡 Lamp!";
-    }
-  }
-
-  function clearAll(){for(var r=0;r<R;r++)for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
-  function demo1(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"W",on:false};grid[2][3]={t:"S",on:true};
-    grid[2][4]={t:"W",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
-    render();
-  }
-  function demo2(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
-    grid[1][3]={t:"W",on:false};grid[1][4]={t:"W",on:false};grid[1][5]={t:"L",on:false};
-    grid[3][3]={t:"W",on:false};grid[3][4]={t:"W",on:false};grid[3][5]={t:"L",on:false};
-    render();
-  }
-
-  function demo3(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
-    grid[2][4]={t:"N",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
-    render();
-    st.textContent="🔄 NOT Inverter Alarm! Click the 🟢 Switch to turn it OFF — watch the 💡 Lamp turn ON!";
-  }
-
-  document.getElementById("cir-tools").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-ctool]");
-    if(!btn)return;
-    tool=btn.dataset.ctool;
-    document.querySelectorAll("#cir-tools .game-pill").forEach(function(x){x.classList.remove("active");});
-    btn.classList.add("active");
-  });
-  document.getElementById("cir-demo1").addEventListener("click",demo1);
-  document.getElementById("cir-demo2").addEventListener("click",demo2);
-  document.getElementById("cir-demo3").addEventListener("click",demo3);
-  document.getElementById("cir-clear").addEventListener("click",function(){clearAll();render();});
-  demo1();
-})();'''
+        js=""
     ),
 ))
 

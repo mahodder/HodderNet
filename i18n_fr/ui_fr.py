@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "body-weather-chem-em-v2": {
+        "title": "4 grands labos de sciences : Corps humain, Météo, Molécules v2 et Électroaimant v2 !",
+        "summary": "Observe ton cœur battre plus vite du repos à la course, crée tempêtes de neige et tornades avec éclairs, assemble des molécules 2D liées et soulève des trombones avec un électroaimant et une boussole !",
+        "link_label": "Explorer le Corps humain →",
+    },
     "ocean-depth-v2": {
         "title": "Labo Sous-marin abyssal v2.0 (Coques, Sonar Ping, Titanic et Bras robot !)",
         "summary": "Améliore ta coque d'aluminium (500 m) vers l'acier puis le titane (11 000 m), lance des Sonar Pings sonores, active le mode Bioluminescence, repère le Titanic et récolte 3 échantillons abyssaux !",

@@ -72,24 +72,18 @@
     <details class="reveal deep-reveal"><summary>🧠 Polymer Chains: From Slime to Kevlar</summary><p>Polymers are giant chain molecules built by linking thousands of identical small molecules (monomers) end-to-end. Mixing PVA glue with borate ions cross-links polymer chains into stretchy slime, while tightly aligned polymer chains create bulletproof Kevlar!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🧪 Molecule Maker Lab</h2>
-    <p style="margin-bottom:12px">Click atoms to add them to the beaker, then hit <strong>⚗️ React!</strong> Discover 5 real molecules to earn a ⭐ star!</p>
-    <div class="game-controls" id="chem-atoms">
-      <button class="game-pill" type="button" data-el="H">H (Hydrogen)</button>
-      <button class="game-pill" type="button" data-el="O">O (Oxygen)</button>
-      <button class="game-pill" type="button" data-el="C">C (Carbon)</button>
-      <button class="game-pill" type="button" data-el="Na">Na (Sodium)</button>
-      <button class="game-pill" type="button" data-el="Cl">Cl (Chlorine)</button>
-      <button class="game-pill" type="button" data-el="N">N (Nitrogen)</button>
-      <button class="game-pill" type="button" data-el="Fe">Fe (Iron)</button>
+    <h2>🧪 Visual Chemistry Molecule Maker v2.0</h2>
+    <div class="game-controls" id="mol-atoms" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="mol-canvas" width="620" height="270" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div class="chem-beaker" id="chem-beaker">Beaker is empty — tap atoms above!</div>
     <div class="game-controls">
-      <button class="mini-btn" type="button" id="chem-react">⚗️ React!</button>
-      <button class="mini-btn" type="button" id="chem-clear">🧹 Clear Beaker</button>
+      <button class="surprise-btn" id="mol-react" type="button">⚗️ React &amp; Bond!</button>
+      <button class="mini-btn" id="mol-clear" type="button">🧹 Clear Chamber</button>
     </div>
-    <div class="quiz-score" id="chem-result" aria-live="polite">Discovered: 0 / 8 molecules</div>
-    <div class="chem-log" id="chem-log"></div>
+    <div class="fact" id="mol-info" style="text-align:center;margin:8px 0" aria-live="polite"></div>
+    <div class="game-controls" id="mol-shelf"></div>
+    <script src="../../assets/chemistry-molecule-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../five-senses/index.html" data-nav-slug="five-senses" data-nav-dir="prev" data-nav-emoji="👁️">⬅️ 👁️ The Five Senses</a>
@@ -102,70 +96,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Chimie et atomes", "intro_title": "Mélange des atomes, bâtis des molécules, explore la matière !", "facts": ["⚛️ Tout ce que tu peux toucher — ton bureau, l'air, les étoiles et TOI — est fait de minuscules atomes. Une seule goutte d'eau contient plus d'un sextillion (1 000 000 000 000 000 000 000) de molécules d'eau !", "🎈 Les atomes sont faits à plus de 99,9999999 % de vide ! Si le noyau d'un atome avait la taille d'une bille au milieu d'un stade de football, ses électrons seraient de minuscules grains filant tout autour dans les gradins du haut.", "🧂 Le sodium pur explose dans l'eau et le chlore est un gaz jaune toxique — pourtant, liés chimiquement ensemble (NaCl), ils forment le sel de table ordinaire que tu mets sur tes frites !", "🔥 Les réactions exothermiques dégagent de la chaleur (comme un feu de camp ou des chauffe-mains), tandis que les réactions endothermiques absorbent la chaleur et deviennent froides (comme les compresses froides instantanées !).", "🍋 Les acides (comme le jus de citron et le vinaigre) ont un pH inférieur à 7 et un goût acide ; les bases (comme le bicarbonate de soude et le savon) ont un pH supérieur à 7 et semblent glissantes. Les mélanger produit du gaz CO₂ pétillant !", "🌟 Chaque élément lourd sur Terre — y compris le fer dans ton sang et l'or des bijoux — a été forgé à l'intérieur d'anciennes étoiles qui ont explosé (des supernovas) et d'étoiles à neutrons entrées en collision !", "🎆 Quand des feux d'artifice éclatent en couleurs vives, tu observes des électrons qui sautent ! Chauffer des sels métalliques excite leurs électrons, et en retombant ils émettent des couleurs précises : le strontium brille rouge, le cuivre bleu et le baryum vert.", "⚡ Un vrai éclair chauffe l'air autour de lui à environ 30 000 °C — cinq fois plus chaud que la surface du Soleil — brisant les molécules d'oxygène qui se recombinent en gaz O₃ à l'odeur piquante appelé ozone !", "🧬 Les catalyseurs sont les grands entremetteurs de la chimie : ils accélèrent énormément les réactions chimiques en abaissant l'énergie nécessaire pour démarrer, tout en ressortant intacts à la fin pour recommencer encore et encore !", "🫧 La mousse du « dentifrice d'éléphant » jaillit parce qu'un catalyseur (comme la levure ou l'iodure de potassium) décompose très vite le peroxyde d'hydrogène (H₂O₂) en eau et en oxygène — tandis que le savon à vaisselle piège l'oxygène dans des milliers de bulles tièdes !", "🌟 Les bâtons lumineux brillent grâce à la « chimioluminescence » : plier le tube de plastique brise une minuscule ampoule de verre à l'intérieur, mélangeant deux liquides qui excitent des molécules de colorant pour produire de la lumière pendant des heures sans chaleur !"], "reveals": [["Qu'est-ce qui décide de quel élément est un atome ?", "Son nombre de protons (le numéro atomique) ! Tout atome avec 1 proton est de l'hydrogène, avec 6 protons c'est du carbone, et avec 79 protons c'est de l'or."], ["Pourquoi la glace flotte-t-elle sur l'eau liquide ?", "Quand l'eau gèle, ses molécules H₂O s'imbriquent en un réseau cristallin hexagonal avec plus d'espace vide entre elles — rendant la glace solide environ 9 % moins dense que l'eau liquide !"], ["Qu'est-ce qu'un gaz noble ?", "Un élément de la colonne tout à droite du tableau périodique (comme l'hélium et le néon). Leur couche externe d'électrons est déjà pleine à craquer, donc ils ne réagissent presque jamais avec les autres éléments !"], ["Quelle est la différence entre un changement physique et une réaction chimique ?", "Dans un changement physique (comme faire fondre de la glace ou dissoudre du sucre), les molécules restent les mêmes et on peut souvent revenir en arrière. Dans une réaction chimique (comme cuire un gâteau ou faire rouiller du fer), les atomes brisent leurs anciens liens et se réarrangent en de toutes nouvelles substances !"], ["Pourquoi couper un oignon fait-il pleurer tes yeux ?", "Trancher les cellules d'un oignon laisse des enzymes réagir avec des composés de soufre pour libérer un gaz dans l'air. Quand ce gaz atteint tes yeux, il forme une infime trace d'acide doux qui déclenche tes glandes lacrymales pour tout rincer !"]], "deep_dive": [["Liaisons covalentes ou liaisons ioniques", "Les atomes s'unissent pour remplir leur couche externe d'électrons. Dans une liaison ionique (comme le sel NaCl), un atome donne un électron à l'autre pour que les charges opposées s'attirent. Dans une liaison covalente (comme l'eau H₂O), les atomes partagent des électrons !"], ["Conservation de la masse", "Dans toute réaction chimique, les atomes ne sont jamais ni créés ni détruits — ils changent juste de partenaires, comme démonter un modèle LEGO et reconstruire quelque chose de neuf avec exactement les mêmes briques !"], ["Des états de la matière au-delà du solide, du liquide et du gaz", "Chauffe un gaz assez fort et les électrons s'arrachent des atomes, créant du PLASMA — la matière lumineuse dans les étoiles, la foudre et les enseignes au néon ! Refroidis certains atomes près du zéro absolu (-273,15 °C) et ils fusionnent en un condensat de Bose-Einstein, se comportant comme un seul super-atome quantique géant."], ["Chaînes de polymères : de la slime au Kevlar", "Les polymères sont de gigantesques molécules en chaîne fabriquées en attachant bout à bout des milliers de petites molécules identiques (monomères). Mélanger de la colle blanche PVA avec des ions borate relie les chaînes en slime extensible, tandis que des chaînes bien alignées créent le Kevlar pare-balles !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var recipes={
-    "H2O":{name:"Water (H₂O)",desc:"Essential for all life on Earth — and ice floats!"},
-    "CO2":{name:"Carbon Dioxide (CO₂)",desc:"The fizzy gas in soda bubbles and what plants breathe in!"},
-    "ClNa":{name:"Table Salt (NaCl)",desc:"Explosive metal + toxic gas = tasty crunchy salt crystals!"},
-    "CH4":{name:"Methane (CH₄)",desc:"Natural gas — also found in huge lakes on Saturn's moon Titan!"},
-    "H2O2":{name:"Hydrogen Peroxide (H₂O₂)",desc:"Used to clean scrapes and make giant 'elephant toothpaste' foam!"},
-    "H3N":{name:"Ammonia (NH₃)",desc:"A sharp-smelling molecule found in clouds on Jupiter!"},
-    "O2":{name:"Oxygen Gas (O₂)",desc:"Makes up 21% of Earth's air — what your lungs breathe right now!"},
-    "Fe2O3":{name:"Iron Oxide / Rust (Fe₂O₃)",desc:"Reddish rust — the exact chemical that makes planet Mars look red!"}
-  };
-  var beaker=[];
-  var found={};
-  var beakerEl=document.getElementById("chem-beaker");
-  var resEl=document.getElementById("chem-result");
-  var logEl=document.getElementById("chem-log");
-
-  function formulaKey(list){
-    var counts={};
-    list.forEach(function(el){counts[el]=(counts[el]||0)+1;});
-    return Object.keys(counts).sort().map(function(k){return k+(counts[k]>1?counts[k]:"");}).join("");
-  }
-  function renderBeaker(){
-    beakerEl.textContent=beaker.length ? "In beaker: "+beaker.join(" + ") : "Beaker is empty — tap atoms above!";
-  }
-  function renderLog(){
-    var keys=Object.keys(found);
-    logEl.innerHTML=keys.map(function(k){
-      return '<div class="fact">✅ <strong>'+found[k].name+'</strong> — '+found[k].desc+'</div>';
-    }).join("");
-  }
-  document.getElementById("chem-atoms").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-el]");
-    if(!btn||beaker.length>=7)return;
-    beaker.push(btn.dataset.el);
-    renderBeaker();
-  });
-  document.getElementById("chem-clear").addEventListener("click",function(){
-    beaker=[];
-    renderBeaker();
-  });
-  document.getElementById("chem-react").addEventListener("click",function(){
-    if(!beaker.length){resEl.textContent="Add some atoms first! Hint: try H + H + O";return;}
-    var key=formulaKey(beaker);
-    var hit=recipes[key];
-    if(hit){
-      var isNew=!found[key];
-      found[key]=hit;
-      var count=Object.keys(found).length;
-      resEl.textContent=(isNew?"🎉 NEW MOLECULE: ":"✨ Made again: ")+hit.name+" ("+count+" / 8 discovered)";
-      renderLog();
-      if(count===5&&isNew&&window.HodderNet){
-        window.HodderNet.markStar("chemistry-lab");
-        window.HodderNet.celebrate();
-        resEl.textContent+=" 🌟 Star earned!";
-      }
-      beaker=[];
-      renderBeaker();
-    }else{
-      resEl.textContent="💨 Poof! No stable match yet. Hints: H+H+O, Na+Cl, C+O+O, C+H+H+H+H, O+O, Fe+Fe+O+O+O";
-    }
-  });
-})();
-</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v30";
+var CACHE_NAME = "hoddernet-offline-v31";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -32,7 +32,11 @@ var CORE_ASSETS = [
   "./assets/turtle-fractal-lab.js",
   "./assets/canada-atlas-lab.js",
   "./assets/volcano-tectonics-lab.js",
-  "./assets/states-matter-lab.js"
+  "./assets/states-matter-lab.js",
+  "./assets/human-body-lab.js",
+  "./assets/weather-storm-lab.js",
+  "./assets/chemistry-molecule-lab.js",
+  "./assets/electromagnet-lab.js"
 ];
 
 self.addEventListener("install", function (event) {

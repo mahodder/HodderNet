@@ -27,6 +27,12 @@ LAB_UI_FR = {
     "ocean-depth-lab": {
         "h2": "🌊 Explorateur sous-marin des profondeurs océaniques v2.0",
     },
+    "human-body": {
+        "h2": "🫀 Labo interactif des systèmes du corps humain",
+    },
+    "weather": {
+        "h2": "⛈️ Simulateur de météo, d'éclairs et de tempêtes",
+    },
     "turtle-fractals": {
         "h2": "🐢 Studio de tortue graphique et géométrie fractale",
     },
@@ -82,19 +88,7 @@ LAB_UI_FR = {
         },
     },
     "chemistry-lab": {
-        "h2": "🧪 Labo créateur de molécules",
-        "p": "Clique sur des atomes pour les ajouter au bécher, puis clique sur ⚗️ Réagir ! Découvre 5 vraies molécules pour gagner une ⭐ étoile !",
-        "btns": {
-            "H (Hydrogen)": "H (Hydrogène)",
-            "O (Oxygen)": "O (Oxygène)",
-            "C (Carbon)": "C (Carbone)",
-            "Na (Sodium)": "Na (Sodium)",
-            "Cl (Chlorine)": "Cl (Chlore)",
-            "N (Nitrogen)": "N (Azote)",
-            "Fe (Iron)": "Fe (Fer)",
-            "⚗️ React!": "⚗️ Réagir !",
-            "🧹 Clear Beaker": "🧹 Vider le bécher",
-        },
+        "h2": "🧪 Créateur visuel de molécules v2.0",
     },
     "world-war-codebreakers": {
         "h2": "🔐 Académie des décrypteurs (23 missions · Niveaux 1 et 2 !)",
@@ -143,20 +137,7 @@ LAB_UI_FR = {
         "p": "Entre un poids et une hauteur de saut sur Terre pour voir combien tu pèserais et à quelle hauteur tu sauterais sur d'autres mondes !",
     },
     "electricity-magnets": {
-        "h2": "⚡ Grille de circuits électriques et Redstone en direct",
-        "p": "Place 🔋 Pile, 🔘 Interrupteur, 〰️ Fil et 💡 Lampe sur la grille 8×6 — clique sur un interrupteur pour l'actionner !",
-        "btns": {
-            "〰️ Wire": "〰️ Fil",
-            "🔋 Battery": "🔋 Pile",
-            "🔘 Switch": "🔘 Interrupteur",
-            "🔄 NOT Inverter": "🔄 Inverseur NON",
-            "💡 Lamp": "💡 Lampe",
-            "🧽 Erase": "🧽 Effacer",
-            "💡 Switch Demo": "💡 Démo interrupteur",
-            "⚡ Dual Lamp": "⚡ Double lampe",
-            "🔄 NOT Alarm": "🔄 Alarme NON",
-            "🗑️ Clear Grid": "🗑️ Vider la grille",
-        },
+        "h2": "🧲 Labo d'électroaimant et boussole v2.0",
     },
     "strategy-nim": {
         "h2": "♟️ Duel stratégique des gemmes de Nim",

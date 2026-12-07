@@ -73,24 +73,22 @@
     <details class="reveal deep-reveal"><summary>🧠 Maxwell&#x27;s Equations &amp; Speed of Light</summary><p>In the 1860s, James Clerk Maxwell united electricity and magnetism into four equations — and discovered that rippling electric and magnetic fields travel together as waves at ~300,000 km/s, proving that LIGHT ITSELF is an electromagnetic wave!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>⚡ Live Electric &amp; Redstone Circuit Grid</h2>
-    <p style="margin-bottom:10px">Place <strong>🔋 Battery</strong>, <strong>🔘 Switch</strong>, <strong>〰️ Wire</strong>, and <strong>💡 Lamp</strong> on the 8×6 board — click any placed Switch to flip it ON/OFF! Light up <strong>2+ Lamps</strong> to earn a ⭐ star!</p>
-    <div class="game-controls" id="cir-tools">
-      <button class="game-pill active" type="button" data-ctool="W">〰️ Wire</button>
-      <button class="game-pill" type="button" data-ctool="P">🔋 Battery</button>
-      <button class="game-pill" type="button" data-ctool="S">🔘 Switch</button>
-      <button class="game-pill" type="button" data-ctool="N">🔄 NOT Inverter</button>
-      <button class="game-pill" type="button" data-ctool="L">💡 Lamp</button>
-      <button class="game-pill" type="button" data-ctool="">🧽 Erase</button>
+    <h2>🧲 Electromagnet &amp; Compass Physics Lab v2.0</h2>
+    <div class="game-controls" id="em-missions" style="margin-bottom:6px"></div>
+    <div id="em-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="em-canvas" width="640" height="300" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div id="cir-grid" class="cir-grid"></div>
-    <div class="game-controls" style="margin-top:10px">
-      <button class="mini-btn" type="button" id="cir-demo1">💡 Switch Demo</button>
-      <button class="mini-btn" type="button" id="cir-demo2">⚡ Dual Lamp</button>
-      <button class="mini-btn" type="button" id="cir-demo3">🔄 NOT Alarm</button>
-      <button class="mini-btn" type="button" id="cir-clear">🗑️ Clear Grid</button>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="em-volt-l">🔋 Battery Voltage:</span><input id="em-volt" type="range" min="0" max="12" value="3"><span id="em-volt-v">3 V</span></label>
+      <label class="mastery-row"><span id="em-coils-l">🌀 Copper Coil Turns:</span><input id="em-coils" type="range" min="5" max="60" step="5" value="15"><span id="em-coils-v">15</span></label>
     </div>
-    <div class="quiz-score" id="cir-status" aria-live="polite">Build a circuit connecting 🔋 Battery → 〰️ Wire → 💡 Lamp!</div>
+    <div class="game-controls">
+      <button class="game-pill active" id="em-core" type="button">🔩 Core: Iron Nail (Strong!)</button>
+      <button class="surprise-btn" id="em-flip" type="button">🔄 Flip Battery Polarity (+ / −)</button>
+    </div>
+    <div class="fact" id="em-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/electromagnet-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../microbes-worlds/index.html" data-nav-slug="microbes-worlds" data-nav-dir="prev" data-nav-emoji="🦠">⬅️ 🦠 Microbes &amp; Invisible Worlds</a>
@@ -103,124 +101,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Électricité et aimants", "intro_title": "La force invisible qui alimente notre monde moderne!", "facts": ["⚡ L’électricité et le magnétisme sont deux facettes de la MÊME force (l’électromagnétisme) — déplace un aimant près d’une bobine de fil de cuivre et des électrons se mettent à circuler en courant électrique!", "🧲 Enroule du fil de cuivre isolé autour d’un clou en fer et branche une pile : tu viens de fabriquer un électroaimant — assez puissant à grande échelle pour soulever des autos entières dans les cours à ferraille!", "🌍 Le noyau externe de fer liquide de la Terre tourne comme une dynamo géante, créant un bouclier magnétique (la magnétosphère) qui dévie le vent solaire mortel et crée des aurores scintillantes aux pôles!", "💡 Imagine un circuit comme de l’eau dans des tuyaux : la tension (volts) est la pression de l’eau, le courant (ampères) est la quantité d’eau qui coule par seconde, et la résistance (ohms) est à quel point le tuyau est étroit!", "🔋 En 1800, le physicien italien Alessandro Volta a inventé la toute première pile électrique (la « pile voltaïque ») en empilant en alternance des disques de zinc, de cuivre et de carton imbibé d’eau salée!", "🐦 Les oiseaux migrateurs comme les rouges-gorges et les tortues marines peuvent réellement ressentir le champ magnétique terrestre pour naviguer sur des milliers de kilomètres au-dessus des océans sans boussole!", "⚡ Un seul éclair de foudre peut chauffer l’air autour de lui à environ 30 000 °C — CINQ FOIS plus chaud que la surface du Soleil — faisant exploser l’air vers l’extérieur sous forme de tonnerre!", "🚆 Les trains Maglev (« lévitation magnétique ») flottent à quelques centimètres au-dessus de leurs rails grâce à de puissants électroaimants — avec zéro frottement de roues, des trains Maglev record ont dépassé 600 km/h!", "🔌 Des matériaux comme le cuivre, l’argent et l’or sont d’excellents conducteurs électriques parce que leurs électrons externes circulent librement d’atome en atome, tandis que le caoutchouc, le verre et le plastique sont des isolants qui retiennent bien les électrons!", "💡 Dans un circuit en série, chaque ampoule partage une seule boucle — dévisse une ampoule et elles s’éteignent TOUTES! Dans un circuit en parallèle, chaque ampoule a sa propre branche, alors les autres restent allumées.", "🏥 Les appareils d’IRM à l’hôpital utilisent d’immenses aimants supraconducteurs refroidis à l’hélium liquide jusqu’à −269 °C — créant des champs magnétiques des dizaines de milliers de fois plus forts que celui de la Terre pour prendre des images 3D nettes à l’intérieur de ton corps sans rayons X!", "⚡ L’électricité statique se produit quand le frottement (comme des bas sur un tapis ou un ballon sur les cheveux) arrache des électrons vers un objet, accumulant des milliers de volts qui jaillissent dans l’air en une minuscule étincelle inoffensive!"], "reveals": [["Pourquoi les aimants ont-ils toujours À LA FOIS un pôle Nord et un pôle Sud?", "Si tu casses un aimant droit en deux, tu n’obtiens pas un morceau Nord séparé et un morceau Sud — tu obtiens instantanément DEUX plus petits aimants, chacun avec son propre pôle Nord et pôle Sud!"], ["Qu’était la « guerre des courants »?", "Dans les années 1880, Thomas Edison poussait le courant continu (CC) tandis que Nikola Tesla et George Westinghouse défendaient le courant alternatif (CA) — le CA l’a emporté pour les réseaux électriques parce que les transformateurs peuvent élever sa tension pour voyager efficacement sur des centaines de kilomètres!"], ["Pourquoi les oiseaux ne reçoivent-ils pas de choc électrique en se perchant sur un fil à haute tension?", "L’électricité ne circule que lorsqu’il y a une différence de tension entre deux points. Avec les deux pattes sur le même fil, il n’y a aucun chemin passant par l’oiseau vers le sol!"], ["Quelle est la loi d’Ohm en une formule rapide?", "Tension = Courant × Résistance (V = I × R)! Double la tension sur le même circuit et deux fois plus de courant circule; double la résistance et le courant diminue de moitié!"], ["Pourquoi le pôle Nord magnétique de la Terre agit-il en fait comme le pôle Sud d’un aimant droit?", "Parce que les pôles magnétiques opposés s’attirent! La pointe « chercheuse du Nord » de l’aiguille de ta boussole pointe vers l’Arctique canadien parce que les lignes du champ magnétique terrestre entrent près du Nord géographique comme le pôle Sud d’un aimant géant!"], ["Comment les haut-parleurs transforment-ils l’électricité en musique?", "Un courant électrique variable traverse une bobine mobile collée à un cône en papier juste à côté d’un aimant permanent — poussant et tirant le cône d’avant en arrière des milliers de fois par seconde pour créer des ondes sonores!"]], "deep_dive": [["Le moteur de Michael Faraday (1821)", "L’apprenti relieur autodidacte Michael Faraday a découvert l’induction électromagnétique — exactement le principe derrière chaque éolienne, barrage hydroélectrique et génératrice de centrale électrique sur Terre aujourd’hui!"], ["Supraconducteurs et résistance électrique nulle", "Refroidis certains métaux et céramiques sous une température critique et leur résistance électrique tombe à EXACTEMENT ZÉRO! Le courant peut tourner en boucle dans un anneau supraconducteur pour toujours sans perdre une seule goutte d’énergie en chaleur — et même faire léviter des aimants grâce à l’effet Meissner!"], ["Les équations de Maxwell et la vitesse de la lumière", "Dans les années 1860, James Clerk Maxwell a unifié l’électricité et le magnétisme en quatre équations — et a découvert que des champs électriques et magnétiques qui ondulent voyagent ensemble en vagues à ~300 000 km/s, prouvant que la LUMIÈRE ELLE-MÊME est une onde électromagnétique!"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var R=6,C=8,grid=[],tool="W",starred=false;
-  for(var r=0;r<R;r++){grid[r]=[];for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
-  var wrap=document.getElementById("cir-grid"),st=document.getElementById("cir-status");
-
-  function computePower(){
-    function propagate(sources){
-      var pow=[];
-      for(var r=0;r<R;r++){pow[r]=[];for(var c=0;c<C;c++)pow[r][c]=false;}
-      var q=[];
-      sources.forEach(function(pt){pow[pt[0]][pt[1]]=true;q.push(pt);});
-      var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
-      while(q.length){
-        var cur=q.shift();
-        dirs.forEach(function(d){
-          var nr=cur[0]+d[0],nc=cur[1]+d[1];
-          if(nr<0||nr>=R||nc<0||nc>=C||pow[nr][nc])return;
-          var cell=grid[nr][nc];
-          if(cell.t==="W"||cell.t==="L"||(cell.t==="S"&&cell.on)){
-            pow[nr][nc]=true;
-            if(cell.t!=="L")q.push([nr,nc]);
-          }
-        });
-      }
-      return pow;
-    }
-    var baseSources=[];
-    for(var r2=0;r2<R;r2++)for(var c2=0;c2<C;c2++)if(grid[r2][c2].t==="P")baseSources.push([r2,c2]);
-    var pow=propagate(baseSources);
-    /* Second pass: NOT inverters emit power if their LEFT neighbor is NOT powered! */
-    var invSources=baseSources.slice();
-    for(var r3=0;r3<R;r3++){
-      for(var c3=0;c3<C;c3++){
-        if(grid[r3][c3].t==="N"){
-          var leftPowered=(c3>0&&pow[r3][c3-1]);
-          if(!leftPowered)invSources.push([r3,c3]);
-        }
-      }
-    }
-    return propagate(invSources);
-  }
-
-  function render(){
-    var pow=computePower(),litLamps=0;
-    wrap.innerHTML="";
-    for(var r=0;r<R;r++){
-      for(var c=0;c<C;c++){
-        (function(rr,cc){
-          var cell=grid[rr][cc],isPow=pow[rr][cc];
-          var b=document.createElement("button");
-          b.type="button";
-          b.className="cir-cell"+(isPow?" powered":"")+(cell.t==="L"&&isPow?" lit-lamp":"");
-          if(cell.t==="P")b.textContent="🔋";
-          else if(cell.t==="W")b.textContent=isPow?"⚡":"〰️";
-          else if(cell.t==="S")b.textContent=cell.on?"🟢":"🔴";
-          else if(cell.t==="N")b.textContent="🔄";
-          else if(cell.t==="L"){b.textContent=isPow?"💡":"⚫";if(isPow)litLamps++;}
-          b.title=cell.t==="S"?"Click to toggle switch (or use Erase)":"Click to place";
-          b.addEventListener("click",function(){
-            if(cell.t==="S"&&tool!==""){
-              cell.on=!cell.on;
-            }else{
-              grid[rr][cc]={t:tool,on:tool==="S"};
-            }
-            render();
-          });
-          wrap.appendChild(b);
-        })(r,c);
-      }
-    }
-    if(litLamps>=2&&!starred){
-      starred=true;
-      if(window.HodderNet){window.HodderNet.markStar("electricity-magnets");window.HodderNet.celebrate();}
-      st.textContent="⚡ AWESOME! "+litLamps+" lamps powered simultaneously! 🌟 Star earned!";
-    }else if(litLamps>0){
-      st.textContent="💡 "+litLamps+" lamp"+(litLamps===1?"":"s")+" lit! (Light 2+ lamps at once for a ⭐ star!)";
-    }else{
-      st.textContent="Place 🔋 Battery, 〰️ Wire, 🔘 Switch (click to toggle!), and 💡 Lamp!";
-    }
-  }
-
-  function clearAll(){for(var r=0;r<R;r++)for(var c=0;c<C;c++)grid[r][c]={t:"",on:false};}
-  function demo1(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"W",on:false};grid[2][3]={t:"S",on:true};
-    grid[2][4]={t:"W",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
-    render();
-  }
-  function demo2(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
-    grid[1][3]={t:"W",on:false};grid[1][4]={t:"W",on:false};grid[1][5]={t:"L",on:false};
-    grid[3][3]={t:"W",on:false};grid[3][4]={t:"W",on:false};grid[3][5]={t:"L",on:false};
-    render();
-  }
-
-  function demo3(){
-    clearAll();
-    grid[2][1]={t:"P",on:true};grid[2][2]={t:"S",on:true};grid[2][3]={t:"W",on:false};
-    grid[2][4]={t:"N",on:false};grid[2][5]={t:"W",on:false};grid[2][6]={t:"L",on:false};
-    render();
-    st.textContent="🔄 NOT Inverter Alarm! Click the 🟢 Switch to turn it OFF — watch the 💡 Lamp turn ON!";
-  }
-
-  document.getElementById("cir-tools").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-ctool]");
-    if(!btn)return;
-    tool=btn.dataset.ctool;
-    document.querySelectorAll("#cir-tools .game-pill").forEach(function(x){x.classList.remove("active");});
-    btn.classList.add("active");
-  });
-  document.getElementById("cir-demo1").addEventListener("click",demo1);
-  document.getElementById("cir-demo2").addEventListener("click",demo2);
-  document.getElementById("cir-demo3").addEventListener("click",demo3);
-  document.getElementById("cir-clear").addEventListener("click",function(){clearAll();render();});
-  demo1();
-})();
-</script>
 </body>
 </html>

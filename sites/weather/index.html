@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,22 @@
     <details class="reveal deep-reveal"><summary>🧠 Adiabatic Cooling (Why Mountaintops Are Cold Even Though Warm Air Rises)</summary><p>Warm air rises because it is less dense, so why is it freezing on high peaks? As rising air reaches lower atmospheric pressure higher up, it expands — and expanding gas spends energy and cools down! This cooling also forces water vapour to condense into clouds.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Dew Point vs. Relative Humidity</summary><p>Warm air can hold far more invisible water vapour than cold air. When humid air cools overnight down to its &#x27;dew point&#x27; temperature, it hits 100% capacity and extra vapour condenses into morning dew on grass — or frost if surfaces are below freezing!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How hot is lightning compared to the Sun?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Five times hotter</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The same</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Cold</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many sides does a snowflake have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Six</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Four</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Eight</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a cloud made of?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Tiny water droplets</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Cotton wool</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Smoke</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why does the outer rainbow in a double rainbow have its colours reversed?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sunlight bounces twice inside each raindrop</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Wind flips the raindrops upside down</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The Moon reflects the colours</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How do hailstones grow larger inside a storm cloud?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">They stick to snowflakes on the ground</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Strong updrafts toss them up to collect more freezing layers</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Lightning freezes puddles in mid-air</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>⛈️ Weather, Lightning &amp; Storm Simulator</h2>
+    <div class="game-controls" id="wx-missions" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="wx-canvas" width="640" height="300" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="wx-temp-l">🌡️ Air Temp:</span><input id="wx-temp" type="range" min="-15" max="40" value="22"><span id="wx-temp-v">22 °C</span></label>
+      <label class="mastery-row"><span id="wx-hum-l">💧 Humidity:</span><input id="wx-hum" type="range" min="0" max="100" value="30"><span id="wx-hum-v">30%</span></label>
+      <label class="mastery-row"><span id="wx-wind-l">💨 Wind Shear:</span><input id="wx-wind" type="range" min="0" max="120" value="15"><span id="wx-wind-v">15 km/h</span></label>
     </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="wx-bolt" type="button">⚡ Flash Lightning!</button>
+    </div>
+    <div class="fact" id="wx-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/weather-storm-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../solar-system/index.html" data-nav-slug="solar-system" data-nav-dir="prev" data-nav-emoji="🪐">⬅️ 🪐 The Solar System</a>
@@ -127,7 +95,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "La météo et les tempêtes", "intro_title": "Qu'est-ce qui rend le ciel grognon ?", "facts": ["⛈️ Un seul orage possède assez d'énergie pour alimenter toute une ville pendant une journée !", "🌈 Un arc-en-ciel est en fait un cercle complet — nous ne voyons habituellement que la moitié supérieure à cause de l'endroit où nous sommes placés.", "❄️ Les flocons de neige ont toujours six côtés, et jamais deux ne sont exactement pareils.", "🌪️ Une tornade peut soulever une maison et la déposer complètement ailleurs — les scientifiques en ont déjà suivi une au radar !", "☁️ Un nuage a l'air moelleux, mais il est en réalité fait de milliards de minuscules gouttelettes d'eau serrées ensemble.", "⚡ La foudre est cinq fois plus chaude que la surface du Soleil !", "🌬️ Le vent est simplement de l'air qui file des zones de haute pression (où l'air frais descend et se tasse) vers les zones de basse pression (où l'air chaud monte) !", "🧊 Les grêlons se forment dans de grands nuages d'orage lorsque de forts courants ascendants lancent des billes de glace dans l'air glacial encore et encore, ajoutant de nouvelles couches de glace comme un oignon !", "🌫️ Le brouillard est littéralement un nuage posé droit sur le sol, formé quand l'air humide refroidit assez pour que la vapeur d'eau invisible se condense en minuscules gouttelettes flottantes !", "🌈 Quand la lumière du soleil rebondit deux fois à l'intérieur des gouttes de pluie, un deuxième arc-en-ciel plus pâle peut apparaître au-dessus du premier — avec ses couleurs inversées à l'envers !", "🏜️ Le centre de l'Antarctique est techniquement le plus grand désert de la Terre parce que l'air glacial ne contient presque aucune humidité pour faire de la neige !"], "reveals": [["Comment la pluie se forme-t-elle ?", "L'eau s'évapore des lacs et des océans, monte, refroidit et forme des nuages. Quand les gouttelettes se cognent ensemble et deviennent lourdes, elles tombent en pluie !"], ["Pourquoi le tonnerre gronde-t-il ?", "Le tonnerre est le bruit de l'air chauffé très vite par l'éclair. Il gronde parce que le son rebondit sur les nuages et les collines."], ["Qu'est-ce que l'œil d'une tempête ?", "Un gros ouragan a un centre calme et souvent dégagé appelé l'œil — le temps le plus déchaîné se trouve dans l'anneau tout autour."], ["Pourquoi les nuages moelleux paraissent-ils blancs, tandis que les nuages d'orage sont gris foncé ?", "Les minuscules gouttelettes dispersent toutes les couleurs de la lumière du soleil de façon égale, rendant les nuages minces blanc éclatant. Les grands nuages d'orage sont si épais et remplis d'eau et de glace qu'une grande partie de la lumière est bloquée avant d'atteindre le bas !"], ["Comment l'électricité statique dans un nuage crée-t-elle un éclair ?", "Des cristaux de glace et des grêlons qui tourbillonnent dans un nuage d'orage s'entrechoquent et arrachent des électrons. Une fois que d'énormes charges électriques opposées s'accumulent, une étincelle géante jaillit dans les airs sous forme d'éclair !"]], "deep_dive": [["Pourquoi les ouragans tournent en sens inverses", "La rotation de la Terre crée l'effet de Coriolis, faisant tourner les ouragans dans le sens antihoraire dans l'hémisphère Nord et dans le sens horaire dans l'hémisphère Sud — et empêchant les ouragans de jamais traverser l'équateur !"], ["Le refroidissement adiabatique (pourquoi les sommets des montagnes sont froids même si l'air chaud monte)", "L'air chaud monte parce qu'il est moins dense, alors pourquoi gèle-t-il en haut des sommets ? À mesure que l'air qui monte atteint une pression atmosphérique plus faible en altitude, il prend de l'expansion — et un gaz qui se dilate dépense de l'énergie et refroidit ! Ce refroidissement force aussi la vapeur d'eau à se condenser en nuages."], ["Point de rosée vs humidité relative", "L'air chaud peut contenir beaucoup plus de vapeur d'eau invisible que l'air froid. Quand l'air humide refroidit la nuit jusqu'à atteindre sa température de « point de rosée », il atteint 100 % de sa capacité et le surplus de vapeur se condense en rosée du matin sur le gazon — ou en givre si les surfaces sont sous zéro !"]], "quiz": [["À quel point la foudre est-elle chaude par rapport au Soleil ?", ["Cinq fois plus chaude", "Pareille", "Froide"], 0], ["Combien de côtés un flocon de neige a-t-il ?", ["Six", "Quatre", "Huit"], 0], ["De quoi un nuage est-il fait ?", ["De minuscules gouttelettes d'eau", "D'ouate", "De fumée"], 0], ["Pourquoi l'arc-en-ciel extérieur d'un double arc-en-ciel a-t-il ses couleurs inversées ?", ["La lumière du soleil rebondit deux fois dans chaque goutte de pluie", "Le vent retourne les gouttes à l'envers", "La Lune reflète les couleurs"], 0], ["Comment les grêlons grossissent-ils à l'intérieur d'un nuage d'orage ?", ["Ils collent aux flocons de neige sur le sol", "De forts courants ascendants les lancent vers le haut pour accumuler d'autres couches glacées", "La foudre gèle les flaques dans les airs"], 1]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "La météo et les tempêtes", "intro_title": "Qu'est-ce qui rend le ciel grognon ?", "facts": ["⛈️ Un seul orage possède assez d'énergie pour alimenter toute une ville pendant une journée !", "🌈 Un arc-en-ciel est en fait un cercle complet — nous ne voyons habituellement que la moitié supérieure à cause de l'endroit où nous sommes placés.", "❄️ Les flocons de neige ont toujours six côtés, et jamais deux ne sont exactement pareils.", "🌪️ Une tornade peut soulever une maison et la déposer complètement ailleurs — les scientifiques en ont déjà suivi une au radar !", "☁️ Un nuage a l'air moelleux, mais il est en réalité fait de milliards de minuscules gouttelettes d'eau serrées ensemble.", "⚡ La foudre est cinq fois plus chaude que la surface du Soleil !", "🌬️ Le vent est simplement de l'air qui file des zones de haute pression (où l'air frais descend et se tasse) vers les zones de basse pression (où l'air chaud monte) !", "🧊 Les grêlons se forment dans de grands nuages d'orage lorsque de forts courants ascendants lancent des billes de glace dans l'air glacial encore et encore, ajoutant de nouvelles couches de glace comme un oignon !", "🌫️ Le brouillard est littéralement un nuage posé droit sur le sol, formé quand l'air humide refroidit assez pour que la vapeur d'eau invisible se condense en minuscules gouttelettes flottantes !", "🌈 Quand la lumière du soleil rebondit deux fois à l'intérieur des gouttes de pluie, un deuxième arc-en-ciel plus pâle peut apparaître au-dessus du premier — avec ses couleurs inversées à l'envers !", "🏜️ Le centre de l'Antarctique est techniquement le plus grand désert de la Terre parce que l'air glacial ne contient presque aucune humidité pour faire de la neige !"], "reveals": [["Comment la pluie se forme-t-elle ?", "L'eau s'évapore des lacs et des océans, monte, refroidit et forme des nuages. Quand les gouttelettes se cognent ensemble et deviennent lourdes, elles tombent en pluie !"], ["Pourquoi le tonnerre gronde-t-il ?", "Le tonnerre est le bruit de l'air chauffé très vite par l'éclair. Il gronde parce que le son rebondit sur les nuages et les collines."], ["Qu'est-ce que l'œil d'une tempête ?", "Un gros ouragan a un centre calme et souvent dégagé appelé l'œil — le temps le plus déchaîné se trouve dans l'anneau tout autour."], ["Pourquoi les nuages moelleux paraissent-ils blancs, tandis que les nuages d'orage sont gris foncé ?", "Les minuscules gouttelettes dispersent toutes les couleurs de la lumière du soleil de façon égale, rendant les nuages minces blanc éclatant. Les grands nuages d'orage sont si épais et remplis d'eau et de glace qu'une grande partie de la lumière est bloquée avant d'atteindre le bas !"], ["Comment l'électricité statique dans un nuage crée-t-elle un éclair ?", "Des cristaux de glace et des grêlons qui tourbillonnent dans un nuage d'orage s'entrechoquent et arrachent des électrons. Une fois que d'énormes charges électriques opposées s'accumulent, une étincelle géante jaillit dans les airs sous forme d'éclair !"]], "deep_dive": [["Pourquoi les ouragans tournent en sens inverses", "La rotation de la Terre crée l'effet de Coriolis, faisant tourner les ouragans dans le sens antihoraire dans l'hémisphère Nord et dans le sens horaire dans l'hémisphère Sud — et empêchant les ouragans de jamais traverser l'équateur !"], ["Le refroidissement adiabatique (pourquoi les sommets des montagnes sont froids même si l'air chaud monte)", "L'air chaud monte parce qu'il est moins dense, alors pourquoi gèle-t-il en haut des sommets ? À mesure que l'air qui monte atteint une pression atmosphérique plus faible en altitude, il prend de l'expansion — et un gaz qui se dilate dépense de l'énergie et refroidit ! Ce refroidissement force aussi la vapeur d'eau à se condenser en nuages."], ["Point de rosée vs humidité relative", "L'air chaud peut contenir beaucoup plus de vapeur d'eau invisible que l'air froid. Quand l'air humide refroidit la nuit jusqu'à atteindre sa température de « point de rosée », il atteint 100 % de sa capacité et le surplus de vapeur se condense en rosée du matin sur le gazon — ou en givre si les surfaces sont sous zéro !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

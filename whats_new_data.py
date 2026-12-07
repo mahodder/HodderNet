@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="body-weather-chem-em-v2",
+        date="2026-12-06",
+        emoji="🫀",
+        title="4 Big Science Labs: Human Body, Weather Storms, Molecule Maker v2 & Electromagnet v2!",
+        summary="Watch your heart pump faster from Resting to Sprinting, build Snowstorms & Tornadoes with lightning thunder, snap bonded 2D molecules together, and lift steel paperclips with an iron-core Electromagnet & Compass!",
+        link="sites/human-body/index.html",
+        link_label="Explore Human Body Lab →",
+    ),
+    dict(
         id="ocean-depth-v2",
         date="2026-12-06",
         emoji="🌊",

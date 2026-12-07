@@ -581,13 +581,7 @@ SITES_FR = {
                 "L'air chaud peut contenir beaucoup plus de vapeur d'eau invisible que l'air froid. Quand l'air humide refroidit la nuit jusqu'à atteindre sa température de « point de rosée », il atteint 100 % de sa capacité et le surplus de vapeur se condense en rosée du matin sur le gazon — ou en givre si les surfaces sont sous zéro !",
             ],
         ],
-        "quiz": [
-            ["À quel point la foudre est-elle chaude par rapport au Soleil ?", ["Cinq fois plus chaude", "Pareille", "Froide"], 0],
-            ["Combien de côtés un flocon de neige a-t-il ?", ["Six", "Quatre", "Huit"], 0],
-            ["De quoi un nuage est-il fait ?", ["De minuscules gouttelettes d'eau", "D'ouate", "De fumée"], 0],
-            ["Pourquoi l'arc-en-ciel extérieur d'un double arc-en-ciel a-t-il ses couleurs inversées ?", ["La lumière du soleil rebondit deux fois dans chaque goutte de pluie", "Le vent retourne les gouttes à l'envers", "La Lune reflète les couleurs"], 0],
-            ["Comment les grêlons grossissent-ils à l'intérieur d'un nuage d'orage ?", ["Ils collent aux flocons de neige sur le sol", "De forts courants ascendants les lancent vers le haut pour accumuler d'autres couches glacées", "La foudre gèle les flaques dans les airs"], 1],
-        ],
+        "quiz": [],
     },
     "human-body": {
         "title": "Le corps humain",
@@ -641,13 +635,7 @@ SITES_FR = {
                 "Les cellules humaines fonctionnent le mieux près de 37 °C. Une région du cerveau appelée hypothalamus surveille constamment la température du sang : si tu as trop chaud, il élargit les vaisseaux sanguins de la peau et déclenche une sueur rafraîchissante ; si tu as trop froid, il déclenche de minuscules contractions musculaires (les frissons) pour produire de la chaleur !",
             ],
         ],
-        "quiz": [
-            ["Combien d'os un adulte a-t-il ?", ["206", "300", "100"], 0],
-            ["Combien de fois ton cœur bat-il en une journée ?", ["Environ 100 000", "Environ 100", "Environ un million"], 0],
-            ["Qu'est-ce qui constitue la plus grande partie de ce qu'on goûte en réalité ?", ["L'odorat", "Le toucher", "La vue"], 0],
-            ["Quelle est la substance la plus dure du corps humain ?", ["L'os", "L'émail des dents", "Les ongles"], 1],
-            ["Pourquoi ton poumon gauche est-il légèrement plus petit que ton poumon droit ?", ["Pour laisser de la place à ton cœur", "Parce qu'on ne respire qu'avec le poumon droit en courant", "Pour emmagasiner de l'eau en réserve"], 0],
-        ],
+        "quiz": [],
     },
     "plants": {
         "title": "Les plantes et leur croissance",

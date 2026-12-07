@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Art &amp; Sprite Studio — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="pixel-art-studio" data-emoji="🎨" data-title="Pixel Art &amp; Sprite Studio">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="fun">🎨 Fun, Facts &amp; Culture</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🎨 Pixel Art &amp; Sprite Studio</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>👾 How retro video games turned tiny colored squares into living characters!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">👾 Every screen you look at is made of millions of tiny squares called PIXELS (&#x27;picture elements&#x27;) — classic 1980s game characters like Mario were drawn on tiny 16×16 grids!</div>
+      <div class="fact">🎬 Animation works by flipping slightly different still pictures (&#x27;frames&#x27;) fast — even just 2 to 4 frames can make a spaceship flicker or an alien dance!</div>
+      <div class="fact">🪞 Mirror symmetry is a game artist&#x27;s secret weapon: drawing just the left half of a rocket, helmet, or robot automatically builds a crisp balanced sprite!</div>
+      <div class="fact">🎮 Early Nintendo NES sprites could only use 3 colors plus transparent per character — that&#x27;s why Mario wears overalls, a hat, and a mustache so his face and arms stayed readable!</div>
+      <div class="fact">💾 A 16×16 sprite has only 256 pixels total — tiny enough to fit in less than a single kilobyte of memory!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why do retro pixel games still look awesome today?</summary><p>Because working with a small grid forces super clear silhouettes and bold colors — your imagination fills in the rest!</p></details>
+    <details class="reveal"><summary>What does FPS mean in animation?</summary><p>Frames Per Second! Classic cartoons run at 12–24 FPS, modern video games run at 60 FPS, and cozy retro sprite loops look great at 4–8 FPS!</p></details>
+    <details class="reveal"><summary>Can you save your pixel art?</summary><p>YES! Click &#x27;💾 Save PNG&#x27; right below your preview to download your finished sprite directly to your computer or tablet!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Raster Pixels vs. Vector Graphics</summary><p>Pixel art is &#x27;raster&#x27; art (a fixed grid of colored squares that looks blocky when zoomed in). Logos and our interactive maps use &#x27;vector&#x27; math (lines &amp; curves that stay razor-sharp at ANY size)!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🎨 16×16 Pixel Art &amp; 4-Frame Sprite Studio</h2>
+    <div class="game-controls" id="px-frames" style="margin-bottom:6px"></div>
+    <div class="game-controls" id="px-palette" style="margin-bottom:8px"></div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0">
+      <canvas id="px-canvas" width="320" height="320" style="max-width:100%;border:3px solid var(--purple);border-radius:12px;cursor:crosshair;touch-action:none"></canvas>
+      <div style="text-align:center">
+        <canvas id="px-preview" width="128" height="128" style="border:3px solid var(--blue);border-radius:12px;image-rendering:pixelated"></canvas>
+        <div style="margin-top:6px"><button class="surprise-btn" id="px-play" type="button">▶️ Play Animation</button></div>
+      </div>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="game-pill active" id="px-mirror" type="button">🪞 Mirror: ON</button>
+      <button class="game-pill" id="px-erase" type="button">✏️ Draw Mode</button>
+      <button class="game-pill" id="px-copy" type="button">📋 Copy to Next Frame</button>
+      <button class="mini-btn" id="px-clear" type="button">🧹 Clear Frame</button>
+      <button class="game-pill" id="px-save" type="button">💾 Save PNG</button>
+    </div>
+    <div class="game-controls" style="margin-top:4px">
+      <button class="game-pill" id="px-p-alien" type="button">👾 Alien</button>
+      <button class="game-pill" id="px-p-rocket" type="button">🚀 Rocket</button>
+      <button class="game-pill" id="px-p-heart" type="button">❤️ Heart</button>
+    </div>
+    <div class="fact" id="px-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/pixel-art-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../chiptune-synth/index.html" data-nav-slug="chiptune-synth" data-nav-dir="prev" data-nav-emoji="🎹">⬅️ 🎹 8-Bit Chiptune Sequencer</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../feelings/index.html" data-nav-slug="feelings" data-nav-dir="next" data-nav-emoji="💗">💗 Big Feelings ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Studio d'art pixel et sprites", "intro_title": "Comment les jeux rétro transformaient des carrés colorés en personnages vivants !", "facts": ["👾 Chaque écran est fait de millions de minuscules carrés appelés PIXELS : les personnages rétro des années 1980 comme Mario étaient dessinés sur de petites grilles 16×16 !", "🎬 L'animation fonctionne en faisant défiler vite des images légèrement différentes (« cadres ») — même 2 à 4 cadres suffisent pour animer une fusée ou un alien !", "🪞 La symétrie miroir est le secret des artistes de jeux vidéo : dessiner juste la moitié gauche d'une fusée ou d'un robot crée automatiquement un sprite parfaitement équilibré !", "🎮 Les anciens sprites de la NES n'avaient droit qu'à 3 couleurs plus transparent : voilà pourquoi Mario porte une casquette, une salopette et une moustache pour rester lisible !", "💾 Un sprite 16×16 ne contient que 256 pixels en tout — assez petit pour tenir dans moins d'un seul kilooctet de mémoire !"], "reveals": [["Pourquoi les jeux en pixels rétro ont-ils encore l'air géniaux aujourd'hui ?", "Parce qu'une petite grille force des silhouettes super claires et des couleurs vives — et ton imagination complète le reste !"], ["Que veut dire FPS en animation ?", "Images par seconde (Frames Per Second) ! Les dessins animés classiques tournent à 12–24 FPS, les jeux modernes à 60 FPS et les animations rétro à 4–8 FPS !"], ["Peux-tu sauvegarder ton dessin en pixels ?", "OUI ! Clique sur « 💾 Enregistrer PNG » juste sous l'aperçu pour télécharger ton sprite directement sur ton ordinateur ou ta tablette !"]], "deep_dive": [["Pixels matriciels vs graphiques vectoriels", "L'art pixel est matriciel (une grille fixe de carrés colorés qui paraît en blocs quand on zoome). Les logos et nos cartes interactives utilisent des maths vectorielles qui restent nettes à N'IMPORTE QUELLE taille !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

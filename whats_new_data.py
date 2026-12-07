@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="pixel-moon-sound-colors-v2",
+        date="2026-12-06",
+        emoji="🎨",
+        title="3 New Labs (Pixel Art Studio, Moon Eclipses, Sound Oscilloscope) + Colors v2 & Random Lab!",
+        summary="Animate 16×16 sprites & save PNGs, trigger Total Solar & Blood Moon Eclipses, see & hear Sound Wave Beats on an oscilloscope, split white light with a Glass Prism, and launch a Random Lab in 1 tap!",
+        link="sites/pixel-art-studio/index.html",
+        link_label="Open Pixel Art Studio →",
+    ),
+    dict(
         id="body-weather-chem-em-v2",
         date="2026-12-06",
         emoji="🫀",

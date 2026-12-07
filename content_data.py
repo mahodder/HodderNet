@@ -433,68 +433,24 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌈 RGB Light Mixer &amp; Target Matcher</h2>
-    <p style="margin-bottom:10px">Slide Red, Green, and Blue light (0–255) like a computer screen — match <strong>3 Target Colours</strong> to earn a ⭐ star!</p>
-    <div class="rgb-swatches">
-      <div class="rgb-box"><div id="rgb-target-swatch" class="rgb-color"></div><strong id="rgb-target-label">Target</strong></div>
-      <div class="rgb-box"><div id="rgb-user-swatch" class="rgb-color"></div><strong id="rgb-user-label">#808080</strong></div>
+    <h2>🌈 Colors, Light &amp; Optical Prism Lab v2.0</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="clr-m-light" type="button">🔦 RGB Light (Additive)</button>
+      <button class="game-pill" id="clr-m-paint" type="button">🎨 CMY Paint (Subtractive)</button>
+      <button class="game-pill" id="clr-m-prism" type="button">🔺 Glass Prism Spectrum</button>
     </div>
-    <div class="rgb-sliders">
-      <label>🔴 Red: <span id="r-val">128</span><input id="sl-r" type="range" min="0" max="255" value="128"></label>
-      <label>🟢 Green: <span id="g-val">128</span><input id="sl-g" type="range" min="0" max="255" value="128"></label>
-      <label>🔵 Blue: <span id="b-val">128</span><input id="sl-b" type="range" min="0" max="255" value="128"></label>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="clr-canvas" width="620" height="290" style="max-width:100%;border:3px solid var(--purple);border-radius:16px"></canvas>
     </div>
-    <div class="game-controls" style="margin-top:10px">
-      <button class="surprise-btn" type="button" id="rgb-check">🎯 Check Match!</button>
-      <button class="mini-btn" type="button" id="rgb-next">🎲 New Target</button>
+    <div class="mastery-grid" style="max-width:520px;margin:8px auto">
+      <label class="mastery-row"><span id="clr-l1">🔴 Red Light:</span><input id="clr-s1" type="range" min="0" max="255" value="255"><span id="clr-v1">100%</span></label>
+      <label class="mastery-row" id="clr-r2"><span id="clr-l2">🟢 Green Light:</span><input id="clr-s2" type="range" min="0" max="255" value="255"><span id="clr-v2">100%</span></label>
+      <label class="mastery-row" id="clr-r3"><span id="clr-l3">🔵 Blue Light:</span><input id="clr-s3" type="range" min="0" max="255" value="255"><span id="clr-v3">100%</span></label>
     </div>
-    <div class="quiz-score" id="rgb-score" aria-live="polite">Matched: 0 / 3 (Match 3 for a ⭐ star!)</div>
+    <div class="fact" id="clr-info" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/colors-light-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var targets=[
-    {name:"☀️ Pure Yellow (Red + Green!)",r:255,g:230,b:20},
-    {name:"💎 Diamond Cyan (Green + Blue!)",r:30,g:220,b:235},
-    {name:"🔮 Neon Magenta (Red + Blue!)",r:235,g:40,b:220},
-    {name:"🍊 Bright Orange",r:250,g:130,b:20},
-    {name:"🌿 Emerald Green",r:40,g:200,b:90},
-    {name:"⬜ Pure White Light",r:250,g:250,b:250}
-  ];
-  var tIdx=0,matched=0;
-  var rIn=document.getElementById("sl-r"),gIn=document.getElementById("sl-g"),bIn=document.getElementById("sl-b");
-  var rV=document.getElementById("r-val"),gV=document.getElementById("g-val"),bV=document.getElementById("b-val");
-  var tSw=document.getElementById("rgb-target-swatch"),uSw=document.getElementById("rgb-user-swatch");
-  var tLb=document.getElementById("rgb-target-label"),uLb=document.getElementById("rgb-user-label"),sc=document.getElementById("rgb-score");
-
-  function hex(n){return ("0"+Number(n).toString(16)).slice(-2).toUpperCase();}
-  function renderTarget(){
-    var t=targets[tIdx%targets.length];
-    tSw.style.background="rgb("+t.r+","+t.g+","+t.b+")";
-    tLb.textContent="Target: "+t.name;
-  }
-  function renderUser(){
-    var r=rIn.value,g=gIn.value,b=bIn.value;
-    rV.textContent=r;gV.textContent=g;bV.textContent=b;
-    uSw.style.background="rgb("+r+","+g+","+b+")";
-    uLb.textContent="Your Light: #"+hex(r)+hex(g)+hex(b);
-  }
-  [rIn,gIn,bIn].forEach(function(el){el.addEventListener("input",renderUser);});
-  document.getElementById("rgb-next").addEventListener("click",function(){tIdx++;renderTarget();});
-  document.getElementById("rgb-check").addEventListener("click",function(){
-    var t=targets[tIdx%targets.length];
-    var diff=Math.abs(rIn.value-t.r)+Math.abs(gIn.value-t.g)+Math.abs(bIn.value-t.b);
-    var acc=Math.max(0,Math.round(100-(diff/765)*100));
-    if(acc>=82){
-      matched++;
-      var extra="";
-      if(matched===3&&window.HodderNet){window.HodderNet.markStar("colors-light");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
-      sc.textContent="🎉 "+acc+"% match! Nailed "+t.name+"! Matched: "+matched+extra;
-      tIdx++;renderTarget();
-    }else{
-      sc.textContent="🎨 "+acc+"% close! Hint: try tweaking Red ("+(rIn.value<t.r?"more":"less")+"), Green ("+(gIn.value<t.g?"more":"less")+"), or Blue ("+(bIn.value<t.b?"more":"less")+")!";
-    }
-  });
-  renderTarget();renderUser();
-})();'''
+        js=""
     ),
 ))
 
@@ -4668,6 +4624,164 @@ SITES.append(dict(
     </div>
     <div class="fact" id="can-info" style="margin-top:10px;text-align:center" aria-live="polite"></div>
     <script src="../../assets/canada-atlas-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="pixel-art-studio",
+    emoji="🎨",
+    title="Pixel Art & Sprite Studio",
+    category="fun",
+    tags="pixel art sprite animation drawing retro game art 8bit creative studio png",
+    intro_emoji="👾",
+    intro_title="How retro video games turned tiny colored squares into living characters!",
+    facts=[
+        "👾 Every screen you look at is made of millions of tiny squares called PIXELS ('picture elements') — classic 1980s game characters like Mario were drawn on tiny 16×16 grids!",
+        "🎬 Animation works by flipping slightly different still pictures ('frames') fast — even just 2 to 4 frames can make a spaceship flicker or an alien dance!",
+        "🪞 Mirror symmetry is a game artist's secret weapon: drawing just the left half of a rocket, helmet, or robot automatically builds a crisp balanced sprite!",
+        "🎮 Early Nintendo NES sprites could only use 3 colors plus transparent per character — that's why Mario wears overalls, a hat, and a mustache so his face and arms stayed readable!",
+        "💾 A 16×16 sprite has only 256 pixels total — tiny enough to fit in less than a single kilobyte of memory!",
+    ],
+    reveals=[
+        ("Why do retro pixel games still look awesome today?",
+         "Because working with a small grid forces super clear silhouettes and bold colors — your imagination fills in the rest!"),
+        ("What does FPS mean in animation?",
+         "Frames Per Second! Classic cartoons run at 12–24 FPS, modern video games run at 60 FPS, and cozy retro sprite loops look great at 4–8 FPS!"),
+        ("Can you save your pixel art?",
+         "YES! Click '💾 Save PNG' right below your preview to download your finished sprite directly to your computer or tablet!"),
+    ],
+    deep_dive=[
+        ("Raster Pixels vs. Vector Graphics",
+         "Pixel art is 'raster' art (a fixed grid of colored squares that looks blocky when zoomed in). Logos and our interactive maps use 'vector' math (lines & curves that stay razor-sharp at ANY size)!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎨 16×16 Pixel Art &amp; 4-Frame Sprite Studio</h2>
+    <div class="game-controls" id="px-frames" style="margin-bottom:6px"></div>
+    <div class="game-controls" id="px-palette" style="margin-bottom:8px"></div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0">
+      <canvas id="px-canvas" width="320" height="320" style="max-width:100%;border:3px solid var(--purple);border-radius:12px;cursor:crosshair;touch-action:none"></canvas>
+      <div style="text-align:center">
+        <canvas id="px-preview" width="128" height="128" style="border:3px solid var(--blue);border-radius:12px;image-rendering:pixelated"></canvas>
+        <div style="margin-top:6px"><button class="surprise-btn" id="px-play" type="button">▶️ Play Animation</button></div>
+      </div>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="game-pill active" id="px-mirror" type="button">🪞 Mirror: ON</button>
+      <button class="game-pill" id="px-erase" type="button">✏️ Draw Mode</button>
+      <button class="game-pill" id="px-copy" type="button">📋 Copy to Next Frame</button>
+      <button class="mini-btn" id="px-clear" type="button">🧹 Clear Frame</button>
+      <button class="game-pill" id="px-save" type="button">💾 Save PNG</button>
+    </div>
+    <div class="game-controls" style="margin-top:4px">
+      <button class="game-pill" id="px-p-alien" type="button">👾 Alien</button>
+      <button class="game-pill" id="px-p-rocket" type="button">🚀 Rocket</button>
+      <button class="game-pill" id="px-p-heart" type="button">❤️ Heart</button>
+    </div>
+    <div class="fact" id="px-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/pixel-art-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="moon-phases-lab",
+    emoji="🌘",
+    title="Moon Phases & Eclipses",
+    category="science",
+    tags="moon phases lunar solar eclipse blood moon corona orbit space astronomy simulator",
+    intro_emoji="🌕",
+    intro_title="Why the Moon changes shape every night — and how eclipses happen!",
+    facts=[
+        "🌕 The Moon doesn't make its own light — it shines like a giant mirror reflecting sunlight! Its phases change as we see different angles of its sunlit half during its 29.5-day orbit!",
+        "🌑 A New Moon happens when the Moon is between Earth and the Sun — its sunlit side faces away from us!",
+        "🌘 A TOTAL SOLAR ECLIPSE happens when the Moon lines up directly in front of the Sun: by an amazing cosmic coincidence, the Sun is 400× wider than the Moon AND 400× farther away, so they look the exact same size in our sky!",
+        "🩸 During a Total Lunar Eclipse ('Blood Moon'), Earth's atmosphere bends red sunset light into Earth's shadow — painting the Full Moon coppery red!",
+        "📐 Why don't we get eclipses every single month? Because the Moon's orbit is tilted about 5° compared to Earth's orbit, so most months its shadow misses Earth!",
+    ],
+    reveals=[
+        ("What does 'waxing' vs. 'waning' mean?",
+         "'Waxing' means the lit part of the Moon is GROWING bigger toward Full Moon; 'Waning' means the lit part is SHRINKING back toward New Moon!"),
+        ("Is there really a 'dark side of the Moon'?",
+         "Not permanently! The Moon's 'far side' (facing away from Earth) gets just as much sunlight as the near side — during a New Moon, the far side is in full bright daylight!"),
+        ("Why do we always see the same face of the Moon?",
+         "Because the Moon is 'tidally locked': it spins once on its axis in the exact same time (~27.3 days) it takes to orbit Earth!"),
+    ],
+    deep_dive=[
+        ("Umbra vs. Penumbra Shadows",
+         "During a solar eclipse, only observers inside the Moon's tiny central shadow cone (the UMBRA, ~150 km wide) see Totality and the glowing solar corona. Everyone in the wider outer shadow (the PENUMBRA) sees a partial crescent Sun!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌘 Moon Phases &amp; Solar/Lunar Eclipse Simulator</h2>
+    <div id="moon-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="moon-canvas" width="660" height="310" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#060b18"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="moon-day-l">🌙 Lunar Cycle Day:</span><input id="moon-day" type="range" min="0" max="29.5" step="0.1" value="4"><span id="moon-day-v">4.0 / 29.5</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" id="moon-play" type="button">▶️ Animate Orbit</button>
+      <button class="game-pill" id="moon-ecl" type="button">📐 Orbit Tilt: 5° (Normal)</button>
+      <button class="surprise-btn" id="moon-check" type="button">✅ Check Challenge!</button>
+    </div>
+    <div class="fact" id="moon-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/moon-phases-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="sound-waves-lab",
+    emoji="🔊",
+    title="Sound Waves & Oscilloscope",
+    category="science",
+    tags="sound waves acoustics frequency hertz pitch amplitude oscilloscope interference beats physics",
+    intro_emoji="〰️",
+    intro_title="See and hear the hidden math inside every sound wave!",
+    facts=[
+        "〰️ Sound is an invisible pressure wave vibrating through air, water, or solid objects — in air, sound travels at about 343 metres per second (~1,235 km/h)!",
+        "🎵 FREQUENCY (measured in Hertz, Hz) is how many waves vibrate every second: low frequencies like 110 Hz sound deep and bassy, while high frequencies like 880 Hz sound bright and squeaky!",
+        "🔊 AMPLITUDE is the height of a sound wave: taller waves carry more energy and sound LOUDER!",
+        "🎹 Doubling any frequency jumps up by exactly ONE MUSICAL OCTAVE — A4 is 440 Hz and A5 is 880 Hz!",
+        "🌊 When two slightly different frequencies play together (like 440 Hz and 445 Hz), they take turns boosting and canceling each other — creating rhythmic 'wobbles' called ACOUSTIC BEATS!",
+    ],
+    reveals=[
+        ("Why do a flute and a retro video game sound different on the exact same note?",
+         "Because of their WAVEFORM! A flute is close to a smooth Sine wave, while a retro NES synth uses a sharp-cornered Square wave packed with extra overtones (harmonics)!"),
+        ("What sounds can dogs and bats hear that humans can't?",
+         "Humans hear roughly 20 Hz to 20,000 Hz. Dogs hear up to 45,000 Hz, and bats use ultrasonic sonar squeaks above 100,000 Hz to hunt moths in the dark!"),
+        ("Can sound travel through outer space?",
+         "No! Sound waves need molecules to bump into each other. Since space is a near-vacuum, sound cannot travel there!"),
+    ],
+    deep_dive=[
+        ("Constructive & Destructive Wave Interference",
+         "Noise-canceling headphones work using destructive interference: tiny microphones listen to airplane engine noise, flip the sound wave upside-down (180° out of phase), and play the inverted wave so the peaks and valleys cancel out to silence!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔊 Sound Waves &amp; Live Oscilloscope Lab</h2>
+    <div class="game-controls" id="snd-wf" style="margin-bottom:6px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="snd-canvas" width="640" height="260" style="max-width:100%;border:3px solid var(--green);border-radius:16px;background:#06111c"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="snd-freq-l">🎵 Frequency (Pitch):</span><input id="snd-freq" type="range" min="110" max="880" step="2" value="440"><span id="snd-freq-v">440 Hz (A4)</span></label>
+      <label class="mastery-row"><span id="snd-amp-l">🔊 Amplitude (Loudness):</span><input id="snd-amp" type="range" min="10" max="100" value="50"><span id="snd-amp-v">50%</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="snd-play" type="button">🔊 Play Tone</button>
+      <button class="game-pill" id="snd-w2" type="button">🌊 Add Wave #2 (Beats)</button>
+      <button class="game-pill" id="snd-ch" type="button">🎯 Match Mystery Pitch!</button>
+      <button class="surprise-btn" id="snd-check" type="button" style="display:none">✅ Check Pitch Match!</button>
+    </div>
+    <div class="fact" id="snd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/sound-waves-lab.js"></script>
   </section>''',
         js=""
     ),

@@ -136,6 +136,24 @@
   }
 
   searchbox.addEventListener("input", applyFilter);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      e.preventDefault();
+      searchbox.focus();
+      searchbox.select();
+    }
+  });
+  var randomLabBtn = document.getElementById("random-lab-btn");
+  if (randomLabBtn) {
+    randomLabBtn.addEventListener("click", function () {
+      var labs = tiles.filter(function (t) { return t.dataset.lab === "1"; });
+      if (!labs.length) return;
+      var pick = labs[Math.floor(Math.random() * labs.length)];
+      if (pick && pick.href) window.location.href = pick.href;
+    });
+  }
   if (searchClear) {
     searchClear.addEventListener("click", function () {
       searchbox.value = "";

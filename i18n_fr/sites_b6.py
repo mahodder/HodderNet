@@ -968,4 +968,100 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "pixel-art-studio": {
+        "title": "Studio d'art pixel et sprites",
+        "intro_title": "Comment les jeux rétro transformaient des carrés colorés en personnages vivants !",
+        "facts": [
+            "👾 Chaque écran est fait de millions de minuscules carrés appelés PIXELS : les personnages rétro des années 1980 comme Mario étaient dessinés sur de petites grilles 16×16 !",
+            "🎬 L'animation fonctionne en faisant défiler vite des images légèrement différentes (« cadres ») — même 2 à 4 cadres suffisent pour animer une fusée ou un alien !",
+            "🪞 La symétrie miroir est le secret des artistes de jeux vidéo : dessiner juste la moitié gauche d'une fusée ou d'un robot crée automatiquement un sprite parfaitement équilibré !",
+            "🎮 Les anciens sprites de la NES n'avaient droit qu'à 3 couleurs plus transparent : voilà pourquoi Mario porte une casquette, une salopette et une moustache pour rester lisible !",
+            "💾 Un sprite 16×16 ne contient que 256 pixels en tout — assez petit pour tenir dans moins d'un seul kilooctet de mémoire !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi les jeux en pixels rétro ont-ils encore l'air géniaux aujourd'hui ?",
+                "Parce qu'une petite grille force des silhouettes super claires et des couleurs vives — et ton imagination complète le reste !",
+            ],
+            [
+                "Que veut dire FPS en animation ?",
+                "Images par seconde (Frames Per Second) ! Les dessins animés classiques tournent à 12–24 FPS, les jeux modernes à 60 FPS et les animations rétro à 4–8 FPS !",
+            ],
+            [
+                "Peux-tu sauvegarder ton dessin en pixels ?",
+                "OUI ! Clique sur « 💾 Enregistrer PNG » juste sous l'aperçu pour télécharger ton sprite directement sur ton ordinateur ou ta tablette !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Pixels matriciels vs graphiques vectoriels",
+                "L'art pixel est matriciel (une grille fixe de carrés colorés qui paraît en blocs quand on zoome). Les logos et nos cartes interactives utilisent des maths vectorielles qui restent nettes à N'IMPORTE QUELLE taille !",
+            ],
+        ],
+        "quiz": [],
+    },
+    "moon-phases-lab": {
+        "title": "Phases de la Lune et éclipses",
+        "intro_title": "Pourquoi la Lune change de forme chaque nuit — et comment naissent les éclipses !",
+        "facts": [
+            "🌕 La Lune ne produit pas sa propre lumière — elle brille comme un miroir géant qui reflète le Soleil ! Ses phases changent au fil de son orbite de 29,5 jours !",
+            "🌑 La Nouvelle Lune arrive quand la Lune passe entre la Terre et le Soleil — sa face éclairée est tournée vers le Soleil, loin de nous !",
+            "🌘 Une ÉCLIPSE SOLAIRE TOTALE survient quand la Lune s'aligne devant le Soleil : par une incroyable coïncidence cosmique, le Soleil est 400× plus grand ET 400× plus loin que la Lune, donc ils semblent de la même taille dans le ciel !",
+            "🩸 Lors d'une éclipse lunaire totale (« Lune de sang »), l'atmosphère de la Terre dévie la lumière rouge des couchers de soleil dans son ombre — peignant la Lune en rouge cuivré !",
+            "📐 Pourquoi n'y a-t-il pas d'éclipse chaque mois ? Parce que l'orbite de la Lune est inclinée d'environ 5°, si bien que son ombre passe habituellement au-dessus ou en dessous de la Terre !",
+        ],
+        "reveals": [
+            [
+                "Que signifient « croissante » et « décroissante » pour la Lune ?",
+                "Croissante veut dire que la partie éclairée grandit vers la Pleine Lune ; décroissante veut dire qu'elle rétrécit vers la Nouvelle Lune !",
+            ],
+            [
+                "Existe-t-il vraiment une « face sombre » de la Lune ?",
+                "Pas en permanence ! La face cachée de la Lune reçoit autant de soleil que la face visible — durant la Nouvelle Lune, la face cachée est en plein jour !",
+            ],
+            [
+                "Pourquoi voit-on toujours le même visage de la Lune ?",
+                "Parce que la Lune est en rotation synchrone : elle fait un tour sur elle-même exactement dans le même temps (~27,3 jours) qu'elle met à tourner autour de la Terre !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Ombre (Umbra) et pénombre (Penumbra)",
+                "Durant une éclipse solaire, seuls les observateurs situés dans le petit cône d'ombre central (l'OMBRE, ~150 km de large) voient la totalité et la couronne solaire brillante ; ceux dans la PÉNOMBRE voient un Soleil en croissant !",
+            ],
+        ],
+        "quiz": [],
+    },
+    "sound-waves-lab": {
+        "title": "Ondes sonores et oscilloscope",
+        "intro_title": "Vois et entends les maths cachées dans chaque onde sonore !",
+        "facts": [
+            "〰️ Le son est une onde de pression invisible qui vibre dans l'air, l'eau ou les solides — dans l'air, il voyage à environ 343 mètres par seconde (~1 235 km/h) !",
+            "🎵 La FRÉQUENCE (en Hertz, Hz) mesure combien de vagues vibrent chaque seconde : les basses fréquences (110 Hz) sont graves, les hautes fréquences (880 Hz) sont aiguës !",
+            "🔊 L'AMPLITUDE est la hauteur de l'onde sonore : des vagues plus hautes transportent plus d'énergie et sonnent PLUS FORT !",
+            "🎹 Doubler n'importe quelle fréquence fait monter exactement d'UNE OCTAVE musicale — La4 vaut 440 Hz et La5 vaut 880 Hz !",
+            "🌊 Quand deux fréquences très proches jouent ensemble (ex. 440 Hz et 445 Hz), elles se renforcent et s'annulent à tour de rôle, créant des BATTEMENTS ACOUSTIQUES !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi une flûte et un jeu vidéo rétro sonnent-ils différemment sur la même note ?",
+                "À cause de leur FORME D'ONDE ! Une flûte ressemble à une onde sinusoïdale douce, tandis qu'un synthé NES utilise une onde carrée remplie d'harmoniques !",
+            ],
+            [
+                "Quels sons les chiens et les chauves-souris entendent-ils que nous n'entendons pas ?",
+                "Les humains entendent d'environ 20 Hz à 20 000 Hz. Les chiens entendent jusqu'à 45 000 Hz et les chauves-souris utilisent des ultrasons au-delà de 100 000 Hz !",
+            ],
+            [
+                "Le son peut-il voyager dans l'espace ?",
+                "Non ! Les ondes sonores ont besoin de molécules qui s'entrechoquent. Comme l'espace est presque vide, le son ne peut pas s'y propager !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Interférence constructive et destructive",
+                "Les casques antibruit actifs utilisent l'interférence destructive : de minuscules micros écoutent le bruit d'avion, inversent l'onde sonore à l'envers (déphasée de 180°) et la rejouent pour que les crêtes et les creux s'annulent !",
+            ],
+        ],
+        "quiz": [],
+    },
 }

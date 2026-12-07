@@ -33,6 +33,15 @@ LAB_UI_FR = {
     "weather": {
         "h2": "⛈️ Simulateur de météo, d'éclairs et de tempêtes",
     },
+    "pixel-art-studio": {
+        "h2": "🎨 Studio d'art pixel 16×16 et animation 4 cadres",
+    },
+    "moon-phases-lab": {
+        "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
+    },
+    "sound-waves-lab": {
+        "h2": "🔊 Labo des ondes sonores et oscilloscope en direct",
+    },
     "turtle-fractals": {
         "h2": "🐢 Studio de tortue graphique et géométrie fractale",
     },
@@ -43,12 +52,7 @@ LAB_UI_FR = {
         "h2": "🌋 Labo tectonique des plaques, volcans et sismographe v2.0",
     },
     "colors-light": {
-        "h2": "🌈 Mélangeur de lumière RVB et défi couleurs",
-        "p": "Glisse la lumière Rouge, Verte et Bleue (0–255) comme sur un écran d'ordinateur — reproduis 3 couleurs cibles pour gagner une ⭐ étoile !",
-        "btns": {
-            "🎯 Check Match!": "🎯 Vérifier !",
-            "🎲 New Target": "🎲 Nouvelle cible",
-        },
+        "h2": "🌈 Labo couleurs, lumière et prisme optique v2.0",
     },
     "world-flags": {
         "h2": "🚩 Grand défi des 32 drapeaux du monde",

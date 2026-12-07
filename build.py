@@ -140,6 +140,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
+  <button class="surprise-btn" id="random-lab-btn" type="button">🎮 Random Lab</button>
 </div>
 
 <div id="empty-state" class="empty-state" hidden>

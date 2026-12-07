@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Waves &amp; Oscilloscope — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="sound-waves-lab" data-emoji="🔊" data-title="Sound Waves &amp; Oscilloscope">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="science">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🔊 Sound Waves &amp; Oscilloscope</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>〰️ See and hear the hidden math inside every sound wave!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">〰️ Sound is an invisible pressure wave vibrating through air, water, or solid objects — in air, sound travels at about 343 metres per second (~1,235 km/h)!</div>
+      <div class="fact">🎵 FREQUENCY (measured in Hertz, Hz) is how many waves vibrate every second: low frequencies like 110 Hz sound deep and bassy, while high frequencies like 880 Hz sound bright and squeaky!</div>
+      <div class="fact">🔊 AMPLITUDE is the height of a sound wave: taller waves carry more energy and sound LOUDER!</div>
+      <div class="fact">🎹 Doubling any frequency jumps up by exactly ONE MUSICAL OCTAVE — A4 is 440 Hz and A5 is 880 Hz!</div>
+      <div class="fact">🌊 When two slightly different frequencies play together (like 440 Hz and 445 Hz), they take turns boosting and canceling each other — creating rhythmic &#x27;wobbles&#x27; called ACOUSTIC BEATS!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why do a flute and a retro video game sound different on the exact same note?</summary><p>Because of their WAVEFORM! A flute is close to a smooth Sine wave, while a retro NES synth uses a sharp-cornered Square wave packed with extra overtones (harmonics)!</p></details>
+    <details class="reveal"><summary>What sounds can dogs and bats hear that humans can&#x27;t?</summary><p>Humans hear roughly 20 Hz to 20,000 Hz. Dogs hear up to 45,000 Hz, and bats use ultrasonic sonar squeaks above 100,000 Hz to hunt moths in the dark!</p></details>
+    <details class="reveal"><summary>Can sound travel through outer space?</summary><p>No! Sound waves need molecules to bump into each other. Since space is a near-vacuum, sound cannot travel there!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Constructive &amp; Destructive Wave Interference</summary><p>Noise-canceling headphones work using destructive interference: tiny microphones listen to airplane engine noise, flip the sound wave upside-down (180° out of phase), and play the inverted wave so the peaks and valleys cancel out to silence!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🔊 Sound Waves &amp; Live Oscilloscope Lab</h2>
+    <div class="game-controls" id="snd-wf" style="margin-bottom:6px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="snd-canvas" width="640" height="260" style="max-width:100%;border:3px solid var(--green);border-radius:16px;background:#06111c"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="snd-freq-l">🎵 Frequency (Pitch):</span><input id="snd-freq" type="range" min="110" max="880" step="2" value="440"><span id="snd-freq-v">440 Hz (A4)</span></label>
+      <label class="mastery-row"><span id="snd-amp-l">🔊 Amplitude (Loudness):</span><input id="snd-amp" type="range" min="10" max="100" value="50"><span id="snd-amp-v">50%</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="snd-play" type="button">🔊 Play Tone</button>
+      <button class="game-pill" id="snd-w2" type="button">🌊 Add Wave #2 (Beats)</button>
+      <button class="game-pill" id="snd-ch" type="button">🎯 Match Mystery Pitch!</button>
+      <button class="surprise-btn" id="snd-check" type="button" style="display:none">✅ Check Pitch Match!</button>
+    </div>
+    <div class="fact" id="snd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/sound-waves-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../moon-phases-lab/index.html" data-nav-slug="moon-phases-lab" data-nav-dir="prev" data-nav-emoji="🌘">⬅️ 🌘 Moon Phases &amp; Eclipses</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../ancient-egypt/index.html" data-nav-slug="ancient-egypt" data-nav-dir="next" data-nav-emoji="🐫">🐫 Ancient Egypt ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Ondes sonores et oscilloscope", "intro_title": "Vois et entends les maths cachées dans chaque onde sonore !", "facts": ["〰️ Le son est une onde de pression invisible qui vibre dans l'air, l'eau ou les solides — dans l'air, il voyage à environ 343 mètres par seconde (~1 235 km/h) !", "🎵 La FRÉQUENCE (en Hertz, Hz) mesure combien de vagues vibrent chaque seconde : les basses fréquences (110 Hz) sont graves, les hautes fréquences (880 Hz) sont aiguës !", "🔊 L'AMPLITUDE est la hauteur de l'onde sonore : des vagues plus hautes transportent plus d'énergie et sonnent PLUS FORT !", "🎹 Doubler n'importe quelle fréquence fait monter exactement d'UNE OCTAVE musicale — La4 vaut 440 Hz et La5 vaut 880 Hz !", "🌊 Quand deux fréquences très proches jouent ensemble (ex. 440 Hz et 445 Hz), elles se renforcent et s'annulent à tour de rôle, créant des BATTEMENTS ACOUSTIQUES !"], "reveals": [["Pourquoi une flûte et un jeu vidéo rétro sonnent-ils différemment sur la même note ?", "À cause de leur FORME D'ONDE ! Une flûte ressemble à une onde sinusoïdale douce, tandis qu'un synthé NES utilise une onde carrée remplie d'harmoniques !"], ["Quels sons les chiens et les chauves-souris entendent-ils que nous n'entendons pas ?", "Les humains entendent d'environ 20 Hz à 20 000 Hz. Les chiens entendent jusqu'à 45 000 Hz et les chauves-souris utilisent des ultrasons au-delà de 100 000 Hz !"], ["Le son peut-il voyager dans l'espace ?", "Non ! Les ondes sonores ont besoin de molécules qui s'entrechoquent. Comme l'espace est presque vide, le son ne peut pas s'y propager !"]], "deep_dive": [["Interférence constructive et destructive", "Les casques antibruit actifs utilisent l'interférence destructive : de minuscules micros écoutent le bruit d'avion, inversent l'onde sonore à l'envers (déphasée de 180°) et la rejouent pour que les crêtes et les creux s'annulent !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

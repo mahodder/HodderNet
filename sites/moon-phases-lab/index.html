@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon Phases &amp; Eclipses — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="moon-phases-lab" data-emoji="🌘" data-title="Moon Phases &amp; Eclipses">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="science">🔬 Science, Space &amp; Chemistry</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🌘 Moon Phases &amp; Eclipses</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🌕 Why the Moon changes shape every night — and how eclipses happen!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🌕 The Moon doesn&#x27;t make its own light — it shines like a giant mirror reflecting sunlight! Its phases change as we see different angles of its sunlit half during its 29.5-day orbit!</div>
+      <div class="fact">🌑 A New Moon happens when the Moon is between Earth and the Sun — its sunlit side faces away from us!</div>
+      <div class="fact">🌘 A TOTAL SOLAR ECLIPSE happens when the Moon lines up directly in front of the Sun: by an amazing cosmic coincidence, the Sun is 400× wider than the Moon AND 400× farther away, so they look the exact same size in our sky!</div>
+      <div class="fact">🩸 During a Total Lunar Eclipse (&#x27;Blood Moon&#x27;), Earth&#x27;s atmosphere bends red sunset light into Earth&#x27;s shadow — painting the Full Moon coppery red!</div>
+      <div class="fact">📐 Why don&#x27;t we get eclipses every single month? Because the Moon&#x27;s orbit is tilted about 5° compared to Earth&#x27;s orbit, so most months its shadow misses Earth!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What does &#x27;waxing&#x27; vs. &#x27;waning&#x27; mean?</summary><p>&#x27;Waxing&#x27; means the lit part of the Moon is GROWING bigger toward Full Moon; &#x27;Waning&#x27; means the lit part is SHRINKING back toward New Moon!</p></details>
+    <details class="reveal"><summary>Is there really a &#x27;dark side of the Moon&#x27;?</summary><p>Not permanently! The Moon&#x27;s &#x27;far side&#x27; (facing away from Earth) gets just as much sunlight as the near side — during a New Moon, the far side is in full bright daylight!</p></details>
+    <details class="reveal"><summary>Why do we always see the same face of the Moon?</summary><p>Because the Moon is &#x27;tidally locked&#x27;: it spins once on its axis in the exact same time (~27.3 days) it takes to orbit Earth!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Umbra vs. Penumbra Shadows</summary><p>During a solar eclipse, only observers inside the Moon&#x27;s tiny central shadow cone (the UMBRA, ~150 km wide) see Totality and the glowing solar corona. Everyone in the wider outer shadow (the PENUMBRA) sees a partial crescent Sun!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🌘 Moon Phases &amp; Solar/Lunar Eclipse Simulator</h2>
+    <div id="moon-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="moon-canvas" width="660" height="310" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#060b18"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+      <label class="mastery-row"><span id="moon-day-l">🌙 Lunar Cycle Day:</span><input id="moon-day" type="range" min="0" max="29.5" step="0.1" value="4"><span id="moon-day-v">4.0 / 29.5</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" id="moon-play" type="button">▶️ Animate Orbit</button>
+      <button class="game-pill" id="moon-ecl" type="button">📐 Orbit Tilt: 5° (Normal)</button>
+      <button class="surprise-btn" id="moon-check" type="button">✅ Check Challenge!</button>
+    </div>
+    <div class="fact" id="moon-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/moon-phases-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../energy-power-grid/index.html" data-nav-slug="energy-power-grid" data-nav-dir="prev" data-nav-emoji="⚡">⬅️ ⚡ Energy Sources &amp; Power Grid</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../sound-waves-lab/index.html" data-nav-slug="sound-waves-lab" data-nav-dir="next" data-nav-emoji="🔊">🔊 Sound Waves &amp; Oscilloscope ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Phases de la Lune et éclipses", "intro_title": "Pourquoi la Lune change de forme chaque nuit — et comment naissent les éclipses !", "facts": ["🌕 La Lune ne produit pas sa propre lumière — elle brille comme un miroir géant qui reflète le Soleil ! Ses phases changent au fil de son orbite de 29,5 jours !", "🌑 La Nouvelle Lune arrive quand la Lune passe entre la Terre et le Soleil — sa face éclairée est tournée vers le Soleil, loin de nous !", "🌘 Une ÉCLIPSE SOLAIRE TOTALE survient quand la Lune s'aligne devant le Soleil : par une incroyable coïncidence cosmique, le Soleil est 400× plus grand ET 400× plus loin que la Lune, donc ils semblent de la même taille dans le ciel !", "🩸 Lors d'une éclipse lunaire totale (« Lune de sang »), l'atmosphère de la Terre dévie la lumière rouge des couchers de soleil dans son ombre — peignant la Lune en rouge cuivré !", "📐 Pourquoi n'y a-t-il pas d'éclipse chaque mois ? Parce que l'orbite de la Lune est inclinée d'environ 5°, si bien que son ombre passe habituellement au-dessus ou en dessous de la Terre !"], "reveals": [["Que signifient « croissante » et « décroissante » pour la Lune ?", "Croissante veut dire que la partie éclairée grandit vers la Pleine Lune ; décroissante veut dire qu'elle rétrécit vers la Nouvelle Lune !"], ["Existe-t-il vraiment une « face sombre » de la Lune ?", "Pas en permanence ! La face cachée de la Lune reçoit autant de soleil que la face visible — durant la Nouvelle Lune, la face cachée est en plein jour !"], ["Pourquoi voit-on toujours le même visage de la Lune ?", "Parce que la Lune est en rotation synchrone : elle fait un tour sur elle-même exactement dans le même temps (~27,3 jours) qu'elle met à tourner autour de la Terre !"]], "deep_dive": [["Ombre (Umbra) et pénombre (Penumbra)", "Durant une éclipse solaire, seuls les observateurs situés dans le petit cône d'ombre central (l'OMBRE, ~150 km de large) voient la totalité et la couronne solaire brillante ; ceux dans la PÉNOMBRE voient un Soleil en croissant !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

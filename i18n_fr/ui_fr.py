@@ -44,6 +44,7 @@ UI_FR = {
     # Search & empty state
     "search_placeholder": "🔎 Chercher parmi {count} endroits amusants... (essaie « minecraft », « atomes », « lego »)",
     "surprise-btn": "🎲 Surprends-moi !",
+    "random-lab-btn": "🎮 Labo au hasard",
     "empty_text": "🔍 Oups, rien ne correspond à ta recherche ! Essaie un autre mot ou choisis une catégorie ci-dessus.",
     "reset-search": "✨ Tout afficher",
     "more_tools": "➕ Plus d'outils ({n})",
@@ -200,6 +201,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "pixel-moon-sound-colors-v2": {
+        "title": "3 nouveaux labos (Art pixel, Éclipses, Ondes sonores) + Prisme v2.0 et Labo au hasard !",
+        "summary": "Dessine et anime des sprites 16×16 en PNG, déclenche une éclipse solaire ou Lune de sang, vois et entends des battements sur oscilloscope, divise la lumière avec un prisme et lance un Labo au hasard !",
+        "link_label": "Ouvrir l'Art pixel →",
+    },
     "body-weather-chem-em-v2": {
         "title": "4 grands labos de sciences : Corps humain, Météo, Molécules v2 et Électroaimant v2 !",
         "summary": "Observe ton cœur battre plus vite du repos à la course, crée tempêtes de neige et tornades avec éclairs, assemble des molécules 2D liées et soulève des trombones avec un électroaimant et une boussole !",

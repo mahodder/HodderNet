@@ -4645,22 +4645,25 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌊 Deep-Sea Submersible &amp; Ocean Depth Explorer</h2>
+    <h2>🌊 Deep-Sea Submersible &amp; Ocean Depth Explorer v2.0</h2>
+    <div class="game-controls" id="oce-hulls" style="margin-bottom:6px"></div>
     <div class="game-controls" id="oce-zones" style="margin-bottom:6px"></div>
     <div id="oce-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
     <div style="text-align:center;margin:6px 0">
       <canvas id="oce-canvas" width="660" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
     </div>
     <div class="mastery-grid" style="max-width:540px;margin:6px auto">
-      <label class="mastery-row"><span id="oce-depth-lbl">🔽 Depth:</span><input id="oce-depth" type="range" min="0" max="11000" step="20" value="40"><span id="oce-depth-v">40 m</span></label>
+      <label class="mastery-row"><span id="oce-depth-lbl">🔽 Depth:</span><input id="oce-depth" type="range" min="0" max="11000" step="20" value="45"><span id="oce-depth-v">45 m</span></label>
     </div>
     <div class="game-controls">
       <button class="game-pill" id="oce-up" type="button">⬆️ Up</button>
       <button class="game-pill" id="oce-down" type="button">⬇️ Dive</button>
       <button class="game-pill active" id="oce-light" type="button">🔦 Spotlight: ON</button>
-      <button class="surprise-btn" id="oce-scan" type="button">📡 Scan Creature Here</button>
+      <button class="surprise-btn" id="oce-sonar" type="button">📡 Sonar Ping</button>
+      <button class="game-pill" id="oce-claw" type="button">🦾 Collect Sample</button>
     </div>
-    <div class="fact" id="oce-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <div class="fact" id="oce-info" style="text-align:center;margin:8px 0" aria-live="polite"></div>
+    <div class="game-controls" id="oce-guide" style="margin-top:4px"></div>
     <script src="../../assets/ocean-depth-lab.js"></script>
   </section>''',
         js=""

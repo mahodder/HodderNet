@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ocean-depth-v2",
+        date="2026-12-06",
+        emoji="🌊",
+        title="Deep-Sea Submersible Lab v2.0 (Hull Upgrades, Sonar Ping, Titanic & Claw!)",
+        summary="Upgrade from Aluminum (500 m) to Steel & Titanium Hulls (11,000 m), fire Web Audio Sonar Pings, toggle Bioluminescence View, spot the RMS Titanic & Mt. Everest landmarks, and collect 3 deep-sea samples with the Robotic Claw!",
+        link="sites/ocean-depth-lab/index.html",
+        link_label="Pilot the Sub v2.0 →",
+    ),
+    dict(
         id="ocean-turtle-canada-volcano-matter",
         date="2026-12-06",
         emoji="🌊",

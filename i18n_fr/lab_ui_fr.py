@@ -25,7 +25,7 @@ LAB_UI_FR = {
         "h2": "🗺️ Atlas mondial et explorateur de merveilles v2.0",
     },
     "ocean-depth-lab": {
-        "h2": "🌊 Explorateur sous-marin des profondeurs océaniques",
+        "h2": "🌊 Explorateur sous-marin des profondeurs océaniques v2.0",
     },
     "turtle-fractals": {
         "h2": "🐢 Studio de tortue graphique et géométrie fractale",

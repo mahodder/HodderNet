@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ocean-depth-v2": {
+        "title": "Labo Sous-marin abyssal v2.0 (Coques, Sonar Ping, Titanic et Bras robot !)",
+        "summary": "Améliore ta coque d'aluminium (500 m) vers l'acier puis le titane (11 000 m), lance des Sonar Pings sonores, active le mode Bioluminescence, repère le Titanic et récolte 3 échantillons abyssaux !",
+        "link_label": "Piloter le sous-marin →",
+    },
     "ocean-turtle-canada-volcano-matter": {
         "title": "3 nouveaux labos (Océan profond, Tortue fractale, Carte du Canada) + 2 mises à jour physique v2.0 !",
         "summary": "Plonge à 11 000 m dans la fosse des Mariannes, code des fractales lumineuses, explore les 13 provinces et territoires du Canada et teste les versions v2.0 du Sismographe volcanique et de la Chambre à piston !",

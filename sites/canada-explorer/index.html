@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Canada Map — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="canada-explorer" data-emoji="🍁" data-title="Interactive Canada Map">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="history">🏛️ History &amp; World</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🍁 Interactive Canada Map</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🍁 Explore all 10 Provinces and 3 Territories from coast to coast to coast!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🍁 Canada is the 2nd-largest country on Earth by land area (~9.98 million km²) and borders THREE oceans: Pacific, Atlantic, and Arctic!</div>
+      <div class="fact">🌊 Canada has the longest coastline of any country in the world (over 243,000 km) and holds MORE lakes than the rest of the world combined!</div>
+      <div class="fact">🏛️ Canada has 10 Provinces and 3 Northern Territories (Yukon, Northwest Territories, and Nunavut), with Ottawa as the national capital!</div>
+      <div class="fact">🗣️ Canada has two official languages — English and French — alongside more than 70 Indigenous languages spoken across First Nations, Inuit, and Métis communities!</div>
+      <div class="fact">🥞 Quebec produces more than 70% of the ENTIRE world&#x27;s maple syrup every spring!</div>
+      <div class="fact">🌊 The Bay of Fundy (between New Brunswick and Nova Scotia) has the highest ocean tides on Earth — rising up to 16 metres (as tall as a 5-storey building)!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>What is the difference between a Canadian province and a territory?</summary><p>Provinces have their own constitutional powers written directly into Canada&#x27;s Constitution, while Territories receive their powers from the federal Parliament of Canada!</p></details>
+    <details class="reveal"><summary>Which Canadian territory is the newest?</summary><p>Nunavut! It was officially created on April 1, 1999, and its name means &#x27;Our Land&#x27; in Inuktitut!</p></details>
+    <details class="reveal"><summary>Where did the name &#x27;Canada&#x27; come from?</summary><p>From the St. Lawrence Iroquoian word &#x27;kanata&#x27;, meaning &#x27;village&#x27; or &#x27;settlement&#x27; — shared with explorer Jacques Cartier in 1535!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 The Canadian Shield (Ancient 4-Billion-Year-Old Rock!)</summary><p>A gigantic horseshoe of exposed Precambrian bedrock called the Canadian Shield covers nearly half of Canada — containing some of the oldest known rocks on Earth (over 4 billion years old!) carved into thousands of lakes by Ice Age glaciers!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🍁 Interactive Canada Provinces &amp; Territories Map</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="can-mode-explore" type="button">🍁 Explore All 13 Regions</button>
+      <button class="game-pill" id="can-mode-quiz" type="button">🧭 Find the Province/Capital Quiz</button>
+    </div>
+    <div style="text-align:center">
+      <svg id="can-svg" viewBox="0 0 760 400" style="width:100%;max-width:700px;border:3px solid var(--red, #e03131);border-radius:16px;background:#dbeafe" role="img" aria-label="Clickable map of Canadian provinces and territories">
+        <!-- Territories (Top Row) -->
+        <g data-prov="yt" style="cursor:pointer">
+          <path d="M55,75 L135,55 L155,175 L85,175 Z" fill="#a78bfa" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-yt" x="112" y="135" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">YT</text>
+        </g>
+        <g data-prov="nt" style="cursor:pointer">
+          <path d="M135,55 L295,60 L295,185 L155,175 Z" fill="#60a5fa" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nt" x="220" y="135" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">NT</text>
+        </g>
+        <g data-prov="nu" style="cursor:pointer">
+          <path d="M295,40 L485,35 L505,120 L435,195 L295,185 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nu" x="392" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">NU</text>
+        </g>
+        <!-- Western & Prairie Provinces -->
+        <g data-prov="bc" style="cursor:pointer">
+          <path d="M75,175 L165,175 L155,320 L80,310 L55,245 Z" fill="#4ade80" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-bc" x="115" y="255" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">BC</text>
+        </g>
+        <g data-prov="ab" style="cursor:pointer">
+          <path d="M165,175 L235,180 L230,325 L155,320 Z" fill="#86efac" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-ab" x="195" y="255" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">AB</text>
+        </g>
+        <g data-prov="sk" style="cursor:pointer">
+          <path d="M235,180 L300,185 L300,328 L230,325 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-sk" x="266" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">SK</text>
+        </g>
+        <g data-prov="mb" style="cursor:pointer">
+          <path d="M300,185 L378,190 L372,332 L300,328 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-mb" x="338" y="262" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">MB</text>
+        </g>
+        <!-- Central Canada -->
+        <g data-prov="on" style="cursor:pointer">
+          <path d="M378,195 L488,225 L500,348 L455,372 L420,340 L372,332 Z" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-on" x="438" y="295" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">ON</text>
+        </g>
+        <g data-prov="qc" style="cursor:pointer">
+          <path d="M488,165 L590,155 L615,245 L575,335 L500,348 L488,225 Z" fill="#f87171" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-qc" x="546" y="262" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">QC</text>
+        </g>
+        <!-- Atlantic Canada -->
+        <g data-prov="nl" style="cursor:pointer">
+          <path d="M590,155 L665,148 L705,215 L655,245 L615,235 Z" fill="#c084fc" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nl" x="652" y="204" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">NL</text>
+        </g>
+        <g data-prov="nb" style="cursor:pointer">
+          <path d="M582,285 L635,280 L640,335 L588,338 Z" fill="#f472b6" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nb" x="611" y="314" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">NB</text>
+        </g>
+        <g data-prov="pe" style="cursor:pointer">
+          <rect x="642" y="268" width="44" height="26" rx="8" fill="#fb7185" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-pe" x="664" y="286" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">PE</text>
+        </g>
+        <g data-prov="ns" style="cursor:pointer">
+          <path d="M645,302 L718,295 L708,350 L646,348 Z" fill="#2dd4bf" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-ns" x="680" y="328" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">NS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fact" id="can-info" style="margin-top:10px;text-align:center" aria-live="polite"></div>
+    <script src="../../assets/canada-atlas-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../world-explorer/index.html" data-nav-slug="world-explorer" data-nav-dir="prev" data-nav-emoji="🌍">⬅️ 🌍 Interactive World Map</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../math-games/index.html" data-nav-slug="math-games" data-nav-dir="next" data-nav-emoji="🧮">🧮 Math Games Playground ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Carte interactive du Canada", "intro_title": "Explore les 10 provinces et 3 territoires d'un océan à l'autre !", "facts": ["🍁 Le Canada est le 2e plus grand pays du monde par sa superficie (~9,98 millions de km²) et touche TROIS océans : Pacifique, Atlantique et Arctique !", "🌊 Le Canada possède le plus long littoral du monde (plus de 243 000 km) et compte PLUS de lacs que tout le reste de la planète réuni !", "🏛️ Le Canada compte 10 provinces et 3 territoires nordiques (Yukon, Territoires du Nord-Ouest et Nunavut), avec Ottawa comme capitale nationale !", "🗣️ Le Canada a deux langues officielles — le français et l'anglais — ainsi que plus de 70 langues autochtones parlées par les Premières Nations, les Inuits et les Métis !", "🥞 Le Québec produit plus de 70 % de TOUT le sirop d'érable de la planète chaque printemps !", "🌊 La baie de Fundy (entre le Nouveau-Brunswick et la Nouvelle-Écosse) connaît les plus hautes marées du monde — jusqu'à 16 mètres (la hauteur d'un immeuble de 5 étages) !"], "reveals": [["Quelle est la différence entre une province et un territoire canadien ?", "Les provinces détiennent leurs propres pouvoirs directement dans la Constitution du Canada, tandis que les territoires reçoivent leurs pouvoirs du Parlement fédéral !"], ["Quel est le territoire canadien le plus récent ?", "Le Nunavut ! Il a été créé officiellement le 1er avril 1999 et son nom signifie « Notre terre » en inuktitut !"], ["D'où vient le nom « Canada » ?", "Du mot iroquoien du Saint-Laurent « kanata », qui signifie « village » ou « établissement » — partagé avec l'explorateur Jacques Cartier en 1535 !"]], "deep_dive": [["Le Bouclier canadien (de la roche vieille de 4 milliards d'années !)", "Un immense fer à cheval de roche précambrienne appelé le Bouclier canadien couvre près de la moitié du Canada — renfermant certaines des plus vieilles roches connues sur Terre (plus de 4 milliards d'années !), sculptées en milliers de lacs par les glaciers !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

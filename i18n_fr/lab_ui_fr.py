@@ -24,15 +24,17 @@ LAB_UI_FR = {
     "world-explorer": {
         "h2": "🗺️ Atlas mondial et explorateur de merveilles v2.0",
     },
+    "ocean-depth-lab": {
+        "h2": "🌊 Explorateur sous-marin des profondeurs océaniques",
+    },
+    "turtle-fractals": {
+        "h2": "🐢 Studio de tortue graphique et géométrie fractale",
+    },
+    "canada-explorer": {
+        "h2": "🍁 Carte interactive des provinces et territoires du Canada",
+    },
     "volcanoes": {
-        "h2": "🌋 Labo interactif de tectonique des plaques et volcans",
-        "p": "Choisis une limite de plaques tectoniques ci-dessous et clique sur 🌍 Bouger les plaques ! Teste les 3 types pour gagner une ⭐ étoile !",
-        "btns": {
-            "⛰️ Convergent (Collide)": "⛰️ Convergente (Collision)",
-            "🌊 Divergent (Pull Apart)": "🌊 Divergente (Écartement)",
-            "⚡ Transform (Slide Past)": "⚡ Transformante (Glissement)",
-            "🌍 Move Plates!": "🌍 Bouger les plaques !",
-        },
+        "h2": "🌋 Labo tectonique des plaques, volcans et sismographe v2.0",
     },
     "colors-light": {
         "h2": "🌈 Mélangeur de lumière RVB et défi couleurs",
@@ -187,13 +189,7 @@ LAB_UI_FR = {
         },
     },
     "states-of-matter": {
-        "h2": "🌡️ Chambre moléculaire des états de la matière",
-        "p": "Choisis une substance et glisse la température pour voir les molécules passer de Solide à Liquide puis Gaz !",
-        "btns": {
-            "💧 Water (H₂O)": "💧 Eau (H₂O)",
-            "✨ Neon (Ne)": "✨ Néon (Ne)",
-            "⚙️ Iron (Fe)": "⚙️ Fer (Fe)",
-        },
+        "h2": "🌡️ États de la matière et chambre à piston v2.0",
     },
     "logic-minesweeper": {
         "h2": "💣 Démineur logique",

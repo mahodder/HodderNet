@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Depth &amp; Deep-Sea Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="ocean-depth-lab" data-emoji="🌊" data-title="Ocean Depth &amp; Deep-Sea Lab">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🌊 Ocean Depth &amp; Deep-Sea Lab</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🦑 Dive 11,000 metres down into Earth&#x27;s mysterious deep ocean!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">☀️ The Sunlight Zone (0–200 m) is where 90% of marine life lives because sunlight lets ocean plants and phytoplankton grow!</div>
+      <div class="fact">🌅 Below 200 m is the Twilight Zone, where sunlight fades to deep blue and giant squid &amp; lanternfish swim up every night to feed!</div>
+      <div class="fact">🌑 Below 1,000 m is the Midnight Zone: ZERO sunlight ever reaches here, water is near-freezing (~2–4°C), and over 75% of deep-sea animals make their own glowing light (bioluminescence)!</div>
+      <div class="fact">📏 Water pressure increases by 1 full atmosphere every 10 metres you dive — at the bottom of the Mariana Trench (~10,935 m), pressure is over 1,080 times sea level!</div>
+      <div class="fact">🌋 Deep hydrothermal vents blast 350°C mineral-rich water out of the seafloor — giant tube worms thrive there using bacteria that eat chemicals instead of sunlight (chemosynthesis)!</div>
+      <div class="fact">🐟 The Mariana Snailfish has been filmed swimming peacefully at 8,336 metres down — the deepest fish ever discovered!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why don&#x27;t deep-sea fish get squished by 1,000× ocean pressure?</summary><p>They don&#x27;t have air-filled swim bladders or hollow lungs! Their bodies are filled with squishy water and special protective molecules (like TMAO) that balance the pressure inside and out!</p></details>
+    <details class="reveal"><summary>How do anglerfish glow in pitch-black water?</summary><p>Their dangling forehead lure is packed with millions of friendly bioluminescent bacteria that glow blue-green to attract curious prey!</p></details>
+    <details class="reveal"><summary>Is Mount Everest taller than the Mariana Trench is deep?</summary><p>Nope! If you dropped Mount Everest (8,849 m) into the Mariana Trench (10,935 m), its snowy peak would STILL be more than 2 kilometres underwater!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Chemosynthesis vs. Photosynthesis</summary><p>On land and in shallow seas, life runs on sunlight (photosynthesis). At deep-sea hydrothermal vents, zero sunlight exists — instead, specialized bacteria oxidize hydrogen sulfide gas pouring out of Earth&#x27;s crust to build food from scratch, proving life can exist on dark ocean moons like Europa &amp; Enceladus!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🌊 Deep-Sea Submersible &amp; Ocean Depth Explorer</h2>
+    <div class="game-controls" id="oce-zones" style="margin-bottom:6px"></div>
+    <div id="oce-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="oce-canvas" width="660" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:6px auto">
+      <label class="mastery-row"><span id="oce-depth-lbl">🔽 Depth:</span><input id="oce-depth" type="range" min="0" max="11000" step="20" value="40"><span id="oce-depth-v">40 m</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" id="oce-up" type="button">⬆️ Up</button>
+      <button class="game-pill" id="oce-down" type="button">⬇️ Dive</button>
+      <button class="game-pill active" id="oce-light" type="button">🔦 Spotlight: ON</button>
+      <button class="surprise-btn" id="oce-scan" type="button">📡 Scan Creature Here</button>
+    </div>
+    <div class="fact" id="oce-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/ocean-depth-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ecosystem-food-web/index.html" data-nav-slug="ecosystem-food-web" data-nav-dir="prev" data-nav-emoji="🌿">⬅️ 🌿 Ecosystem &amp; Food Web Lab</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="next" data-nav-emoji="🚂">🚂 Transport Machines ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Labo des profondeurs océaniques", "intro_title": "Plonge à 11 000 mètres au fond de l'océan mystérieux !", "facts": ["☀️ La zone ensoleillée (0–200 m) abrite 90 % de la vie marine parce que la lumière du soleil permet aux plantes marines et au phytoplancton de pousser !", "🌅 Sous 200 m se trouve la zone crépusculaire, où la lumière devient bleu profond et où les calmars géants remontent se nourrir chaque nuit !", "🌑 Sous 1 000 m commence la zone de minuit : ZÉRO lumière n'y arrive jamais, l'eau est glaciale (~2–4 °C) et plus de 75 % des animaux créent leur propre lumière (bioluminescence) !", "📏 La pression de l'eau augmente de 1 atmosphère tous les 10 mètres : au fond de la fosse des Mariannes (~10 935 m), la pression dépasse 1 080 fois celle de la surface !", "🌋 Les cheminées hydrothermales crachent de l'eau volcanique à 350 °C : des vers géants y vivent grâce à des bactéries qui mangent des produits chimiques au lieu du soleil (chimiosynthèse) !", "🐟 La limace de mer des Mariannes a été filmée en train de nager paisiblement à 8 336 mètres de profondeur — le poisson le plus profond jamais découvert !"], "reveals": [["Pourquoi les poissons des abysses ne sont-ils pas écrasés par 1 000× la pression ?", "Ils n'ont pas de vessie remplie d'air ni de poumons creux ! Leur corps est rempli d'eau et de molécules spéciales (comme la TMAO) qui équilibrent la pression à l'intérieur et à l'extérieur !"], ["Comment la baudroie abyssale brille-t-elle dans le noir total ?", "Sa canne à pêche lumineuse sur son front abrite des millions de bactéries bioluminescentes qui brillent en bleu-vert pour attirer ses proies curieuses !"], ["Le mont Everest est-il plus haut que la fosse des Mariannes n'est profonde ?", "Non ! Si on posait le mont Everest (8 849 m) au fond de la fosse des Mariannes (10 935 m), son sommet enneigé serait ENCORE sous plus de 2 kilomètres d'eau !"]], "deep_dive": [["Chimiosynthèse contre photosynthèse", "Sur Terre et en surface, la vie dépend du soleil (photosynthèse). Autour des cheminées hydrothermales sans aucune lumière, des bactéries oxydent le sulfure d'hydrogène sortant de la croûte terrestre pour fabriquer de la nourriture — prouvant que la vie pourrait exister sur des lunes océaniques sombres comme Europe et Encelade !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

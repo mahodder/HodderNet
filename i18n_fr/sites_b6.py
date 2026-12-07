@@ -869,4 +869,103 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "ocean-depth-lab": {
+        "title": "Labo des profondeurs océaniques",
+        "intro_title": "Plonge à 11 000 mètres au fond de l'océan mystérieux !",
+        "facts": [
+            "☀️ La zone ensoleillée (0–200 m) abrite 90 % de la vie marine parce que la lumière du soleil permet aux plantes marines et au phytoplancton de pousser !",
+            "🌅 Sous 200 m se trouve la zone crépusculaire, où la lumière devient bleu profond et où les calmars géants remontent se nourrir chaque nuit !",
+            "🌑 Sous 1 000 m commence la zone de minuit : ZÉRO lumière n'y arrive jamais, l'eau est glaciale (~2–4 °C) et plus de 75 % des animaux créent leur propre lumière (bioluminescence) !",
+            "📏 La pression de l'eau augmente de 1 atmosphère tous les 10 mètres : au fond de la fosse des Mariannes (~10 935 m), la pression dépasse 1 080 fois celle de la surface !",
+            "🌋 Les cheminées hydrothermales crachent de l'eau volcanique à 350 °C : des vers géants y vivent grâce à des bactéries qui mangent des produits chimiques au lieu du soleil (chimiosynthèse) !",
+            "🐟 La limace de mer des Mariannes a été filmée en train de nager paisiblement à 8 336 mètres de profondeur — le poisson le plus profond jamais découvert !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi les poissons des abysses ne sont-ils pas écrasés par 1 000× la pression ?",
+                "Ils n'ont pas de vessie remplie d'air ni de poumons creux ! Leur corps est rempli d'eau et de molécules spéciales (comme la TMAO) qui équilibrent la pression à l'intérieur et à l'extérieur !",
+            ],
+            [
+                "Comment la baudroie abyssale brille-t-elle dans le noir total ?",
+                "Sa canne à pêche lumineuse sur son front abrite des millions de bactéries bioluminescentes qui brillent en bleu-vert pour attirer ses proies curieuses !",
+            ],
+            [
+                "Le mont Everest est-il plus haut que la fosse des Mariannes n'est profonde ?",
+                "Non ! Si on posait le mont Everest (8 849 m) au fond de la fosse des Mariannes (10 935 m), son sommet enneigé serait ENCORE sous plus de 2 kilomètres d'eau !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Chimiosynthèse contre photosynthèse",
+                "Sur Terre et en surface, la vie dépend du soleil (photosynthèse). Autour des cheminées hydrothermales sans aucune lumière, des bactéries oxydent le sulfure d'hydrogène sortant de la croûte terrestre pour fabriquer de la nourriture — prouvant que la vie pourrait exister sur des lunes océaniques sombres comme Europe et Encelade !",
+            ],
+        ],
+        "quiz": [],
+    },
+    "turtle-fractals": {
+        "title": "Labo Tortue graphique et fractales",
+        "intro_title": "Transforme des angles, des boucles et la récursivité en art mathématique !",
+        "facts": [
+            "🐢 La tortue graphique a été inventée en 1967 pour le langage Logo par Wally Feurzeig, Seymour Papert et Cynthia Solomon afin que les enfants puissent VOIR les maths prendre vie !",
+            "📐 Théorème du tour complet : pour dessiner n'importe quel polygone régulier à N côtés, la tortue tourne exactement de 360° ÷ N à chaque coin (90° pour un carré, 120° pour un triangle, 60° pour un hexagone) !",
+            "⭐ Tourner de 144° cinq fois crée une parfaite étoile à 5 branches parce que 5 × 144° = 720° (deux tours complets) !",
+            "❄️ Une FRACTALE est un motif infini qui répète sa propre forme à des échelles de plus en plus petites — comme les flocons de neige, les fougères, le chou romanesco et les éclairs !",
+            "🌲 Les vrais arbres poussent comme du code fractal récursif : un tronc se sépare en 2 branches, chaque branche se sépare en 2 branches plus petites, et ainsi de suite !",
+            "🌀 Ajouter juste +3 ou +4 pixels à chaque pas transforme un simple polygone en spirale géométrique hypnotisante !",
+        ],
+        "reveals": [
+            [
+                "Pourquoi tourne-t-on de 120° et non 60° pour dessiner un triangle équilatéral ?",
+                "Parce que la tortue tourne selon l'angle EXTÉRIEUR ! À l'intérieur du triangle chaque coin mesure 60°, donc pour pivoter depuis la ligne droite (180°), la tortue tourne de 180° − 60° = 120° !",
+            ],
+            [
+                "Qu'est-ce que la récursivité en programmation et dans les fractales ?",
+                "C'est quand une règle s'appelle ELLE-MÊME sur une version plus petite du même problème — comme dessiner une branche qui dessine deux petites branches à son bout !",
+            ],
+            [
+                "Un flocon de Koch peut-il avoir un périmètre infini dans une surface finie ?",
+                "OUI ! À chaque étape, son contour devient 4/3 fois plus long (vers l'infini !), pourtant tout le flocon tient toujours proprement dans un petit cercle !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "La dimension fractale (entre 1D et 2D !)",
+                "Une ligne droite a 1 dimension et un carré plat a 2 dimensions — mais le mathématicien Benoît Mandelbrot a montré que des fractales dentelées comme la courbe de Koch ont une dimension fractionnaire de log(4)/log(3) ≈ 1,26D !",
+            ],
+        ],
+        "quiz": [],
+    },
+    "canada-explorer": {
+        "title": "Carte interactive du Canada",
+        "intro_title": "Explore les 10 provinces et 3 territoires d'un océan à l'autre !",
+        "facts": [
+            "🍁 Le Canada est le 2e plus grand pays du monde par sa superficie (~9,98 millions de km²) et touche TROIS océans : Pacifique, Atlantique et Arctique !",
+            "🌊 Le Canada possède le plus long littoral du monde (plus de 243 000 km) et compte PLUS de lacs que tout le reste de la planète réuni !",
+            "🏛️ Le Canada compte 10 provinces et 3 territoires nordiques (Yukon, Territoires du Nord-Ouest et Nunavut), avec Ottawa comme capitale nationale !",
+            "🗣️ Le Canada a deux langues officielles — le français et l'anglais — ainsi que plus de 70 langues autochtones parlées par les Premières Nations, les Inuits et les Métis !",
+            "🥞 Le Québec produit plus de 70 % de TOUT le sirop d'érable de la planète chaque printemps !",
+            "🌊 La baie de Fundy (entre le Nouveau-Brunswick et la Nouvelle-Écosse) connaît les plus hautes marées du monde — jusqu'à 16 mètres (la hauteur d'un immeuble de 5 étages) !",
+        ],
+        "reveals": [
+            [
+                "Quelle est la différence entre une province et un territoire canadien ?",
+                "Les provinces détiennent leurs propres pouvoirs directement dans la Constitution du Canada, tandis que les territoires reçoivent leurs pouvoirs du Parlement fédéral !",
+            ],
+            [
+                "Quel est le territoire canadien le plus récent ?",
+                "Le Nunavut ! Il a été créé officiellement le 1er avril 1999 et son nom signifie « Notre terre » en inuktitut !",
+            ],
+            [
+                "D'où vient le nom « Canada » ?",
+                "Du mot iroquoien du Saint-Laurent « kanata », qui signifie « village » ou « établissement » — partagé avec l'explorateur Jacques Cartier en 1535 !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Le Bouclier canadien (de la roche vieille de 4 milliards d'années !)",
+                "Un immense fer à cheval de roche précambrienne appelé le Bouclier canadien couvre près de la moitié du Canada — renfermant certaines des plus vieilles roches connues sur Terre (plus de 4 milliards d'années !), sculptées en milliers de lacs par les glaciers !",
+            ],
+        ],
+        "quiz": [],
+    },
 }

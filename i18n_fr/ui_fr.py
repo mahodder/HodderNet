@@ -200,6 +200,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ocean-turtle-canada-volcano-matter": {
+        "title": "3 nouveaux labos (Océan profond, Tortue fractale, Carte du Canada) + 2 mises à jour physique v2.0 !",
+        "summary": "Plonge à 11 000 m dans la fosse des Mariannes, code des fractales lumineuses, explore les 13 provinces et territoires du Canada et teste les versions v2.0 du Sismographe volcanique et de la Chambre à piston !",
+        "link_label": "Plonger dans l'océan →",
+    },
     "ecosystem-and-four-v2-labs": {
         "title": "Nouveau Labo Écosystème + 4 mises à jour v2.0 et labos bilingues !",
         "summary": "Équilibre l'herbe, les lapins, les renards et les loups sur 4 saisons dans le premier labo d'Animaux et nature ! Plus les versions v2.0 des Portes logiques (demi-additionneur CPU !), Orbite lunaire, Planétarium solaire, Atlas mondial et le français sur tous les labos !",

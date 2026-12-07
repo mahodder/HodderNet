@@ -360,85 +360,24 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌋 Interactive Plate Tectonics &amp; Volcano Lab</h2>
-    <p style="margin-bottom:10px">Pick a tectonic plate boundary below and hit <strong>🌍 Move Plates!</strong> Test all 3 boundary types to earn a ⭐ star!</p>
-    <div class="game-controls" id="tec-modes">
-      <button class="game-pill active" type="button" data-tmode="convergent">⛰️ Convergent (Collide)</button>
-      <button class="game-pill" type="button" data-tmode="divergent">🌊 Divergent (Pull Apart)</button>
-      <button class="game-pill" type="button" data-tmode="transform">⚡ Transform (Slide Past)</button>
-      <button class="surprise-btn" type="button" id="tec-go">🌍 Move Plates!</button>
+    <h2>🌋 Plate Tectonics, Volcano &amp; Seismograph Lab v2.0</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="volc-b-conv" type="button">⛰️ Convergent (Collide)</button>
+      <button class="game-pill" id="volc-b-div" type="button">🌊 Divergent (Pull Apart)</button>
+      <button class="game-pill" id="volc-b-trans" type="button">⚡ Transform (Slide Past)</button>
+      <button class="surprise-btn" id="volc-go" type="button">🌍 Move Tectonic Plates!</button>
     </div>
-    <div style="text-align:center;margin:8px 0"><canvas id="tec-canvas" width="460" height="210" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#e7f5ff"></canvas></div>
-    <div class="fact" id="tec-info" style="text-align:center"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="volc-canvas" width="640" height="270" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
+    </div>
+    <div id="volc-mag" style="text-align:center;font-weight:800;font-size:0.9rem;margin:4px 0">Seismograph · Magnitude: M 0.4</div>
+    <div style="text-align:center;margin:4px 0 8px">
+      <canvas id="volc-seis" width="640" height="76" style="max-width:100%;border-radius:12px;border:2px solid #334155"></canvas>
+    </div>
+    <div class="fact" id="volc-info" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/volcano-tectonics-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var cv=document.getElementById("tec-canvas"),ctx=cv.getContext("2d");
-  var infoEl=document.getElementById("tec-info"),mode="convergent",prog=0,anim=false,seen={convergent:true};
-  var descs={
-    convergent:"⛰️ Convergent: Two plates CRASH together — one dives underneath, melting into magma that erupts as a volcano and pushes up giant mountains like the Himalayas!",
-    divergent:"🌊 Divergent: Two plates PULL APART — glowing hot magma rises up from Earth's mantle to form brand-new ocean crust and mid-ocean ridges!",
-    transform:"⚡ Transform: Two plates GRIND sideways past each other — stress builds up until the rock snaps, unleashing a powerful earthquake (like California's San Andreas Fault)!"
-  };
-
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    /* Sky & Mantle */
-    ctx.fillStyle="#dbeafe";ctx.fillRect(0,0,460,105);
-    ctx.fillStyle="#ea580c";ctx.fillRect(0,145,460,65);
-    ctx.fillStyle="#facc15";ctx.fillRect(0,175,460,35);
-
-    var p=prog;
-    if(mode==="convergent"){
-      /* Left plate diving, right plate lifting mountain + magma plume */
-      ctx.fillStyle="#78716c";ctx.fillRect(0,105,220-p*10,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(220-p*18,105-p*26,250,42+p*26);
-      /* Volcano cone */
-      ctx.fillStyle="#44403c";
-      ctx.beginPath();ctx.moveTo(240,105);ctx.lineTo(290,105-p*62);ctx.lineTo(340,105);ctx.closePath();ctx.fill();
-      if(p>0.55){
-        ctx.fillStyle="#ef4444";
-        ctx.beginPath();ctx.arc(290,105-p*64,10+(p-0.55)*18,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#facc15";
-        ctx.beginPath();ctx.arc(290,105-p*64,5+(p-0.55)*8,0,Math.PI*2);ctx.fill();
-      }
-    }else if(mode==="divergent"){
-      var gap=p*48;
-      ctx.fillStyle="#78716c";ctx.fillRect(0,105,225-gap,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(235+gap,105,225,42);
-      ctx.fillStyle="#f97316";ctx.fillRect(225-gap,145-p*36,10+gap*2,40+p*36);
-      ctx.fillStyle="#38bdf8";ctx.fillRect(225-gap,105,10+gap*2,12);
-    }else{
-      var shake=anim?Math.sin(p*45)*5:0;
-      ctx.fillStyle="#78716c";ctx.fillRect(shake,105,228,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(232-shake,105,228,42);
-      ctx.strokeStyle="#ef4444";ctx.lineWidth=4;
-      ctx.beginPath();ctx.moveTo(230,100);ctx.lineTo(230+shake,152);ctx.stroke();
-      if(p>0.2){
-        ctx.strokeStyle="rgba(239,68,68,"+(1-p*0.7)+")";ctx.lineWidth=3;
-        ctx.beginPath();ctx.arc(230,126,p*90,0,Math.PI*2);ctx.stroke();
-      }
-    }
-    if(anim){
-      prog+=0.02;
-      if(prog>=1){prog=1;anim=false;}
-      requestAnimationFrame(draw);
-    }
-  }
-
-  document.getElementById("tec-modes").addEventListener("click",function(e){
-    var b=e.target.closest("[data-tmode]");
-    if(!b)return;
-    mode=b.dataset.tmode;seen[mode]=true;prog=0;anim=false;
-    document.querySelectorAll("#tec-modes [data-tmode]").forEach(function(x){x.classList.remove("active");});
-    b.classList.add("active");
-    infoEl.textContent=descs[mode];
-    if(Object.keys(seen).length>=3&&window.HodderNet)window.HodderNet.markStar("volcanoes");
-    draw();
-  });
-  document.getElementById("tec-go").addEventListener("click",function(){prog=0;anim=true;draw();});
-  infoEl.textContent=descs[mode];
-  draw();
-})();'''
+        js=""
     ),
     deep_dive=[
         ("Real-Life Obsidian!", "When silica-rich lava cools super fast — too fast for mineral crystals to form — it turns into real volcanic glass called obsidian. Unlike in Minecraft, real obsidian is super sharp (sharper than surgical steel!) and brittle, not blast-proof!"),
@@ -3260,113 +3199,24 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🌡️ Interactive Molecular Temperature Chamber</h2>
-    <p style="margin-bottom:10px">Pick a substance and drag the temperature slider to watch real molecules shift between <strong>Solid, Liquid, Gas, and Plasma</strong>! Reach all 4 states to earn a ⭐ star!</p>
-    <div class="game-controls" id="mat-presets">
-      <button class="game-pill active" type="button" data-sub="water">💧 Water (H₂O)</button>
-      <button class="game-pill" type="button" data-sub="neon">✨ Neon (Ne)</button>
-      <button class="game-pill" type="button" data-sub="iron">⚙️ Iron (Fe)</button>
+    <h2>🌡️ States of Matter &amp; Piston Pressure Chamber v2.0</h2>
+    <div class="game-controls" id="som-subs" style="margin-bottom:8px"></div>
+    <div id="som-phase" style="text-align:center;font-weight:800;margin-bottom:6px" aria-live="polite"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="som-canvas" width="620" height="300" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
     </div>
-    <div style="text-align:center;margin:8px 0">
-      <canvas id="mat-canvas" width="460" height="240" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
+    <div class="mastery-grid" style="max-width:520px;margin:8px auto">
+      <label class="mastery-row"><span id="som-temp-l">🌡️ Temperature:</span><input id="som-temp" type="range" min="-60" max="180" value="-20"><span id="som-temp-v">-20 °C</span></label>
+      <label class="mastery-row"><span id="som-vol-l">🗜️ Chamber Volume (Piston):</span><input id="som-vol" type="range" min="45" max="100" value="100"><span id="som-vol-v">100%</span></label>
     </div>
     <div class="game-controls">
-      <label style="font-weight:bold;width:min(420px,95%)">🌡️ Temp: <span id="mat-temp-val">20°C</span>
-        <input id="mat-slider" type="range" min="-273" max="3500" value="20" style="width:100%">
-      </label>
+      <button class="game-pill" id="som-cool" type="button">❄️ Cool</button>
+      <button class="game-pill" id="som-heat" type="button">🔥 Heat</button>
     </div>
-    <div class="quiz-score" id="mat-state" style="text-align:center" aria-live="polite"></div>
+    <div class="quiz-score" id="som-hud" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/states-matter-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var subs={
-    water:{name:"Water (H₂O)",melt:0,boil:100,plasma:2200,col:"#38bdf8"},
-    neon:{name:"Neon (Ne)",melt:-249,boil:-246,plasma:1800,col:"#fb7185"},
-    iron:{name:"Iron (Fe)",melt:1538,boil:2862,plasma:3300,col:"#cbd5e1"}
-  };
-  var sub="water",seen={};
-  var cv=document.getElementById("mat-canvas"),ctx=cv.getContext("2d");
-  var sl=document.getElementById("mat-slider"),tVal=document.getElementById("mat-temp-val"),stEl=document.getElementById("mat-state");
-  var pts=[];
-  for(var i=0;i<28;i++){
-    pts.push({
-      gx:110+(i%7)*40, gy:120+Math.floor(i/7)*28,
-      x:110+(i%7)*40, y:120+Math.floor(i/7)*28,
-      vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*3
-    });
-  }
-
-  function getState(temp){
-    var s=subs[sub];
-    if(temp>=s.plasma)return "plasma";
-    if(temp>=s.boil)return "gas";
-    if(temp>=s.melt)return "liquid";
-    return "solid";
-  }
-
-  function updateLabel(){
-    var temp=Number(sl.value),st=getState(temp);
-    seen[st]=true;
-    var k=(temp+273).toFixed(0);
-    tVal.textContent=temp+"°C ("+k+" K)";
-    var labels={
-      solid:"🧊 SOLID — Molecules locked in a vibrating crystal!",
-      liquid:"💧 LIQUID — Molecules flowing freely at the bottom!",
-      gas:"💨 GAS — High-speed molecules bouncing everywhere!",
-      plasma:"⚡ PLASMA — Super-heated ionized atoms & glowing electrons!"
-    };
-    var extra="";
-    if(Object.keys(seen).length>=4&&window.HodderNet){
-      window.HodderNet.markStar("states-of-matter");
-      extra=" 🌟 All 4 states unlocked!";
-    }
-    stEl.textContent=subs[sub].name+": "+labels[st]+extra;
-  }
-
-  function loop(){
-    var temp=Number(sl.value),st=getState(temp),s=subs[sub];
-    ctx.fillStyle=st==="plasma"?"#2e1065":"#0f172a";
-    ctx.fillRect(0,0,cv.width,cv.height);
-    var spd=Math.max(0.2,Math.min(10,(temp+273)/260));
-    pts.forEach(function(p){
-      if(st==="solid"){
-        var jit=Math.max(0.2,(temp+273)/180);
-        p.x=p.gx+(Math.random()-0.5)*jit*3;
-        p.y=p.gy+(Math.random()-0.5)*jit*3;
-      }else if(st==="liquid"){
-        p.x+=p.vx*(spd*0.6);p.y+=p.vy*(spd*0.5)+0.35;
-        if(p.x<16||p.x>cv.width-16)p.vx*=-1;
-        if(p.y<135){p.y=135;p.vy=Math.abs(p.vy);}
-        if(p.y>cv.height-16){p.y=cv.height-16;p.vy=-Math.abs(p.vy)*0.8;}
-      }else{
-        var boost=st==="plasma"?2.2:1.2;
-        p.x+=p.vx*spd*boost;p.y+=p.vy*spd*boost;
-        if(p.x<12||p.x>cv.width-12)p.vx*=-1;
-        if(p.y<12||p.y>cv.height-12)p.vy*=-1;
-        p.x=Math.max(12,Math.min(cv.width-12,p.x));
-        p.y=Math.max(12,Math.min(cv.height-12,p.y));
-      }
-      ctx.fillStyle=st==="plasma"?"#facc15":s.col;
-      ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();
-      if(st==="plasma"){
-        ctx.strokeStyle="#c084fc";ctx.lineWidth=2;
-        ctx.beginPath();ctx.arc(p.x,p.y,13,0,Math.PI*2);ctx.stroke();
-      }
-    });
-    requestAnimationFrame(loop);
-  }
-
-  sl.addEventListener("input",updateLabel);
-  document.getElementById("mat-presets").addEventListener("click",function(e){
-    var b=e.target.closest("[data-sub]");
-    if(!b)return;
-    sub=b.dataset.sub;
-    document.querySelectorAll("#mat-presets .game-pill").forEach(function(x){x.classList.remove("active");});
-    b.classList.add("active");
-    updateLabel();
-  });
-  updateLabel();
-  loop();
-})();'''
+        js=""
     ),
 ))
 
@@ -4760,6 +4610,220 @@ SITES.append(dict(
     </div>
     <div id="eco-inspect" class="fact" style="text-align:center;font-size:0.9rem">🔍 Tap any species above to see its role in the Food Web!</div>
     <script src="../../assets/ecosystem-sim.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="ocean-depth-lab",
+    emoji="🌊",
+    title="Ocean Depth & Deep-Sea Lab",
+    category="animals",
+    tags="ocean deep sea mariana trench submarine squid anglerfish bioluminescence pressure marine animals",
+    intro_emoji="🦑",
+    intro_title="Dive 11,000 metres down into Earth's mysterious deep ocean!",
+    facts=[
+        "☀️ The Sunlight Zone (0–200 m) is where 90% of marine life lives because sunlight lets ocean plants and phytoplankton grow!",
+        "🌅 Below 200 m is the Twilight Zone, where sunlight fades to deep blue and giant squid & lanternfish swim up every night to feed!",
+        "🌑 Below 1,000 m is the Midnight Zone: ZERO sunlight ever reaches here, water is near-freezing (~2–4°C), and over 75% of deep-sea animals make their own glowing light (bioluminescence)!",
+        "📏 Water pressure increases by 1 full atmosphere every 10 metres you dive — at the bottom of the Mariana Trench (~10,935 m), pressure is over 1,080 times sea level!",
+        "🌋 Deep hydrothermal vents blast 350°C mineral-rich water out of the seafloor — giant tube worms thrive there using bacteria that eat chemicals instead of sunlight (chemosynthesis)!",
+        "🐟 The Mariana Snailfish has been filmed swimming peacefully at 8,336 metres down — the deepest fish ever discovered!",
+    ],
+    reveals=[
+        ("Why don't deep-sea fish get squished by 1,000× ocean pressure?",
+         "They don't have air-filled swim bladders or hollow lungs! Their bodies are filled with squishy water and special protective molecules (like TMAO) that balance the pressure inside and out!"),
+        ("How do anglerfish glow in pitch-black water?",
+         "Their dangling forehead lure is packed with millions of friendly bioluminescent bacteria that glow blue-green to attract curious prey!"),
+        ("Is Mount Everest taller than the Mariana Trench is deep?",
+         "Nope! If you dropped Mount Everest (8,849 m) into the Mariana Trench (10,935 m), its snowy peak would STILL be more than 2 kilometres underwater!"),
+    ],
+    deep_dive=[
+        ("Chemosynthesis vs. Photosynthesis",
+         "On land and in shallow seas, life runs on sunlight (photosynthesis). At deep-sea hydrothermal vents, zero sunlight exists — instead, specialized bacteria oxidize hydrogen sulfide gas pouring out of Earth's crust to build food from scratch, proving life can exist on dark ocean moons like Europa & Enceladus!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌊 Deep-Sea Submersible &amp; Ocean Depth Explorer</h2>
+    <div class="game-controls" id="oce-zones" style="margin-bottom:6px"></div>
+    <div id="oce-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="oce-canvas" width="660" height="360" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;cursor:pointer"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:540px;margin:6px auto">
+      <label class="mastery-row"><span id="oce-depth-lbl">🔽 Depth:</span><input id="oce-depth" type="range" min="0" max="11000" step="20" value="40"><span id="oce-depth-v">40 m</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="game-pill" id="oce-up" type="button">⬆️ Up</button>
+      <button class="game-pill" id="oce-down" type="button">⬇️ Dive</button>
+      <button class="game-pill active" id="oce-light" type="button">🔦 Spotlight: ON</button>
+      <button class="surprise-btn" id="oce-scan" type="button">📡 Scan Creature Here</button>
+    </div>
+    <div class="fact" id="oce-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/ocean-depth-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="turtle-fractals",
+    emoji="🐢",
+    title="Turtle Graphics & Fractals Lab",
+    category="math",
+    tags="turtle logo coding geometry angles polygons stars fractals koch sierpinski math art",
+    intro_emoji="❄️",
+    intro_title="Turn angles, loops, and recursion into glowing mathematical art!",
+    facts=[
+        "🐢 Turtle Graphics was invented in 1967 by Wally Feurzeig, Seymour Papert, and Cynthia Solomon for the Logo programming language so kids could SEE math come alive!",
+        "📐 Total Turtle Trip Theorem: To draw ANY closed regular polygon with N sides, the turtle turns by exactly 360° ÷ N at each corner (90° for a square, 120° for a triangle, 60° for a hexagon)!",
+        "⭐ Turning 144° five times makes a perfect 5-pointed star because 5 × 144° = 720° (two full 360° spins)!",
+        "❄️ A FRACTAL is a never-ending pattern that repeats its own shape at smaller and smaller scales — like snowflakes, ferns, broccoli (Romanesco), lightning bolts, and coastlines!",
+        "🌲 Real trees grow like recursive fractal code: a trunk splits into 2 branches, each branch splits into 2 smaller branches, and so on!",
+        "🌀 Adding just +3 or +4 pixels to the forward step on every turn transforms a simple polygon into a mesmerizing geometric spiral!",
+    ],
+    reveals=[
+        ("Why do you turn 120° instead of 60° to draw an equilateral triangle?",
+         "Because the turtle turns the EXTERIOR angle! Inside the triangle each corner is 60°, so to swing around from straight ahead (180°), the turtle turns 180° − 60° = 120°!"),
+        ("What is recursion in coding and fractals?",
+         "Recursion is when a rule calls ITSELF on a smaller version of the same problem — like drawing a tree branch that draws two smaller tree branches at its tip!"),
+        ("Can a Koch Snowflake have infinite perimeter inside a finite area?",
+         "YES! Every time you add bumps to the snowflake, its outer edge gets 4/3 times longer (heading toward infinity!), yet the whole snowflake still fits neatly inside a circle!"),
+    ],
+    deep_dive=[
+        ("Fractal Dimension (Between 1D and 2D!)",
+         "A straight line is 1-dimensional and a flat square is 2-dimensional — but mathematician Benoit Mandelbrot showed that crinkly fractals like the Koch Curve actually have a fractional dimension of log(4)/log(3) ≈ 1.26D!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio</h2>
+    <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
+    <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f"></canvas>
+    </div>
+    <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
+    <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
+      <label class="mastery-row"><span id="tur-rep-l">🔁 Repeat:</span><input id="tur-rep" type="range" min="1" max="72" value="4"><span id="tur-rep-v">4</span></label>
+      <label class="mastery-row"><span id="tur-len-l">📏 Forward:</span><input id="tur-len" type="range" min="10" max="150" value="90"><span id="tur-len-v">90 px</span></label>
+      <label class="mastery-row"><span id="tur-ang-l">↪️ Turn Angle:</span><input id="tur-ang" type="range" min="1" max="179" value="90"><span id="tur-ang-v">90°</span></label>
+      <label class="mastery-row"><span id="tur-grow-l">🌀 Spiral Grow:</span><input id="tur-grow" type="range" min="-2" max="8" value="0"><span id="tur-grow-v">+0</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="tur-run" type="button">▶️ Draw Shape!</button>
+      <button class="game-pill" id="tur-rainbow" type="button">🌈 Rainbow: ON</button>
+      <button class="mini-btn" id="tur-clear" type="button">🧹 Clear</button>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="game-pill" id="tur-p-koch" type="button">❄️ Koch Snowflake</button>
+      <button class="game-pill" id="tur-p-tree" type="button">🌳 Fractal Tree</button>
+      <button class="game-pill" id="tur-p-sierp" type="button">🔺 Sierpinski</button>
+      <button class="game-pill" id="tur-p-spiro" type="button">🌀 Spirograph</button>
+    </div>
+    <script src="../../assets/turtle-fractal-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="canada-explorer",
+    emoji="🍁",
+    title="Interactive Canada Map",
+    category="history",
+    tags="canada provinces territories capitals ottawa quebec ontario atlantic arctic geography map",
+    intro_emoji="🍁",
+    intro_title="Explore all 10 Provinces and 3 Territories from coast to coast to coast!",
+    facts=[
+        "🍁 Canada is the 2nd-largest country on Earth by land area (~9.98 million km²) and borders THREE oceans: Pacific, Atlantic, and Arctic!",
+        "🌊 Canada has the longest coastline of any country in the world (over 243,000 km) and holds MORE lakes than the rest of the world combined!",
+        "🏛️ Canada has 10 Provinces and 3 Northern Territories (Yukon, Northwest Territories, and Nunavut), with Ottawa as the national capital!",
+        "🗣️ Canada has two official languages — English and French — alongside more than 70 Indigenous languages spoken across First Nations, Inuit, and Métis communities!",
+        "🥞 Quebec produces more than 70% of the ENTIRE world's maple syrup every spring!",
+        "🌊 The Bay of Fundy (between New Brunswick and Nova Scotia) has the highest ocean tides on Earth — rising up to 16 metres (as tall as a 5-storey building)!",
+    ],
+    reveals=[
+        ("What is the difference between a Canadian province and a territory?",
+         "Provinces have their own constitutional powers written directly into Canada's Constitution, while Territories receive their powers from the federal Parliament of Canada!"),
+        ("Which Canadian territory is the newest?",
+         "Nunavut! It was officially created on April 1, 1999, and its name means 'Our Land' in Inuktitut!"),
+        ("Where did the name 'Canada' come from?",
+         "From the St. Lawrence Iroquoian word 'kanata', meaning 'village' or 'settlement' — shared with explorer Jacques Cartier in 1535!"),
+    ],
+    deep_dive=[
+        ("The Canadian Shield (Ancient 4-Billion-Year-Old Rock!)",
+         "A gigantic horseshoe of exposed Precambrian bedrock called the Canadian Shield covers nearly half of Canada — containing some of the oldest known rocks on Earth (over 4 billion years old!) carved into thousands of lakes by Ice Age glaciers!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🍁 Interactive Canada Provinces &amp; Territories Map</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="can-mode-explore" type="button">🍁 Explore All 13 Regions</button>
+      <button class="game-pill" id="can-mode-quiz" type="button">🧭 Find the Province/Capital Quiz</button>
+    </div>
+    <div style="text-align:center">
+      <svg id="can-svg" viewBox="0 0 760 400" style="width:100%;max-width:700px;border:3px solid var(--red, #e03131);border-radius:16px;background:#dbeafe" role="img" aria-label="Clickable map of Canadian provinces and territories">
+        <!-- Territories (Top Row) -->
+        <g data-prov="yt" style="cursor:pointer">
+          <path d="M55,75 L135,55 L155,175 L85,175 Z" fill="#a78bfa" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-yt" x="112" y="135" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">YT</text>
+        </g>
+        <g data-prov="nt" style="cursor:pointer">
+          <path d="M135,55 L295,60 L295,185 L155,175 Z" fill="#60a5fa" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nt" x="220" y="135" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">NT</text>
+        </g>
+        <g data-prov="nu" style="cursor:pointer">
+          <path d="M295,40 L485,35 L505,120 L435,195 L295,185 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nu" x="392" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">NU</text>
+        </g>
+        <!-- Western & Prairie Provinces -->
+        <g data-prov="bc" style="cursor:pointer">
+          <path d="M75,175 L165,175 L155,320 L80,310 L55,245 Z" fill="#4ade80" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-bc" x="115" y="255" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">BC</text>
+        </g>
+        <g data-prov="ab" style="cursor:pointer">
+          <path d="M165,175 L235,180 L230,325 L155,320 Z" fill="#86efac" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-ab" x="195" y="255" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">AB</text>
+        </g>
+        <g data-prov="sk" style="cursor:pointer">
+          <path d="M235,180 L300,185 L300,328 L230,325 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-sk" x="266" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">SK</text>
+        </g>
+        <g data-prov="mb" style="cursor:pointer">
+          <path d="M300,185 L378,190 L372,332 L300,328 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-mb" x="338" y="262" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e293b">MB</text>
+        </g>
+        <!-- Central Canada -->
+        <g data-prov="on" style="cursor:pointer">
+          <path d="M378,195 L488,225 L500,348 L455,372 L420,340 L372,332 Z" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-on" x="438" y="295" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">ON</text>
+        </g>
+        <g data-prov="qc" style="cursor:pointer">
+          <path d="M488,165 L590,155 L615,245 L575,335 L500,348 L488,225 Z" fill="#f87171" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-qc" x="546" y="262" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e293b">QC</text>
+        </g>
+        <!-- Atlantic Canada -->
+        <g data-prov="nl" style="cursor:pointer">
+          <path d="M590,155 L665,148 L705,215 L655,245 L615,235 Z" fill="#c084fc" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nl" x="652" y="204" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">NL</text>
+        </g>
+        <g data-prov="nb" style="cursor:pointer">
+          <path d="M582,285 L635,280 L640,335 L588,338 Z" fill="#f472b6" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-nb" x="611" y="314" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">NB</text>
+        </g>
+        <g data-prov="pe" style="cursor:pointer">
+          <rect x="642" y="268" width="44" height="26" rx="8" fill="#fb7185" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-pe" x="664" y="286" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">PE</text>
+        </g>
+        <g data-prov="ns" style="cursor:pointer">
+          <path d="M645,302 L718,295 L708,350 L646,348 Z" fill="#2dd4bf" stroke="#1e293b" stroke-width="2.5"/>
+          <text id="can-lbl-ns" x="680" y="328" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">NS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fact" id="can-info" style="margin-top:10px;text-align:center" aria-live="polite"></div>
+    <script src="../../assets/canada-atlas-lab.js"></script>
   </section>''',
         js=""
     ),

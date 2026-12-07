@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turtle Graphics &amp; Fractals Lab — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="turtle-fractals" data-emoji="🐢" data-title="Turtle Graphics &amp; Fractals Lab">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="math">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🐢 Turtle Graphics &amp; Fractals Lab</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>❄️ Turn angles, loops, and recursion into glowing mathematical art!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🐢 Turtle Graphics was invented in 1967 by Wally Feurzeig, Seymour Papert, and Cynthia Solomon for the Logo programming language so kids could SEE math come alive!</div>
+      <div class="fact">📐 Total Turtle Trip Theorem: To draw ANY closed regular polygon with N sides, the turtle turns by exactly 360° ÷ N at each corner (90° for a square, 120° for a triangle, 60° for a hexagon)!</div>
+      <div class="fact">⭐ Turning 144° five times makes a perfect 5-pointed star because 5 × 144° = 720° (two full 360° spins)!</div>
+      <div class="fact">❄️ A FRACTAL is a never-ending pattern that repeats its own shape at smaller and smaller scales — like snowflakes, ferns, broccoli (Romanesco), lightning bolts, and coastlines!</div>
+      <div class="fact">🌲 Real trees grow like recursive fractal code: a trunk splits into 2 branches, each branch splits into 2 smaller branches, and so on!</div>
+      <div class="fact">🌀 Adding just +3 or +4 pixels to the forward step on every turn transforms a simple polygon into a mesmerizing geometric spiral!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>Why do you turn 120° instead of 60° to draw an equilateral triangle?</summary><p>Because the turtle turns the EXTERIOR angle! Inside the triangle each corner is 60°, so to swing around from straight ahead (180°), the turtle turns 180° − 60° = 120°!</p></details>
+    <details class="reveal"><summary>What is recursion in coding and fractals?</summary><p>Recursion is when a rule calls ITSELF on a smaller version of the same problem — like drawing a tree branch that draws two smaller tree branches at its tip!</p></details>
+    <details class="reveal"><summary>Can a Koch Snowflake have infinite perimeter inside a finite area?</summary><p>YES! Every time you add bumps to the snowflake, its outer edge gets 4/3 times longer (heading toward infinity!), yet the whole snowflake still fits neatly inside a circle!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Fractal Dimension (Between 1D and 2D!)</summary><p>A straight line is 1-dimensional and a flat square is 2-dimensional — but mathematician Benoit Mandelbrot showed that crinkly fractals like the Koch Curve actually have a fractional dimension of log(4)/log(3) ≈ 1.26D!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio</h2>
+    <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
+    <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f"></canvas>
+    </div>
+    <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
+    <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
+      <label class="mastery-row"><span id="tur-rep-l">🔁 Repeat:</span><input id="tur-rep" type="range" min="1" max="72" value="4"><span id="tur-rep-v">4</span></label>
+      <label class="mastery-row"><span id="tur-len-l">📏 Forward:</span><input id="tur-len" type="range" min="10" max="150" value="90"><span id="tur-len-v">90 px</span></label>
+      <label class="mastery-row"><span id="tur-ang-l">↪️ Turn Angle:</span><input id="tur-ang" type="range" min="1" max="179" value="90"><span id="tur-ang-v">90°</span></label>
+      <label class="mastery-row"><span id="tur-grow-l">🌀 Spiral Grow:</span><input id="tur-grow" type="range" min="-2" max="8" value="0"><span id="tur-grow-v">+0</span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="tur-run" type="button">▶️ Draw Shape!</button>
+      <button class="game-pill" id="tur-rainbow" type="button">🌈 Rainbow: ON</button>
+      <button class="mini-btn" id="tur-clear" type="button">🧹 Clear</button>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="game-pill" id="tur-p-koch" type="button">❄️ Koch Snowflake</button>
+      <button class="game-pill" id="tur-p-tree" type="button">🌳 Fractal Tree</button>
+      <button class="game-pill" id="tur-p-sierp" type="button">🔺 Sierpinski</button>
+      <button class="game-pill" id="tur-p-spiro" type="button">🌀 Spirograph</button>
+    </div>
+    <script src="../../assets/turtle-fractal-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../tower-of-hanoi/index.html" data-nav-slug="tower-of-hanoi" data-nav-dir="prev" data-nav-emoji="🗼">⬅️ 🗼 Tower of Hanoi</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../farm-animals/index.html" data-nav-slug="farm-animals" data-nav-dir="next" data-nav-emoji="🚜">🚜 Farm Animals ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Labo Tortue graphique et fractales", "intro_title": "Transforme des angles, des boucles et la récursivité en art mathématique !", "facts": ["🐢 La tortue graphique a été inventée en 1967 pour le langage Logo par Wally Feurzeig, Seymour Papert et Cynthia Solomon afin que les enfants puissent VOIR les maths prendre vie !", "📐 Théorème du tour complet : pour dessiner n'importe quel polygone régulier à N côtés, la tortue tourne exactement de 360° ÷ N à chaque coin (90° pour un carré, 120° pour un triangle, 60° pour un hexagone) !", "⭐ Tourner de 144° cinq fois crée une parfaite étoile à 5 branches parce que 5 × 144° = 720° (deux tours complets) !", "❄️ Une FRACTALE est un motif infini qui répète sa propre forme à des échelles de plus en plus petites — comme les flocons de neige, les fougères, le chou romanesco et les éclairs !", "🌲 Les vrais arbres poussent comme du code fractal récursif : un tronc se sépare en 2 branches, chaque branche se sépare en 2 branches plus petites, et ainsi de suite !", "🌀 Ajouter juste +3 ou +4 pixels à chaque pas transforme un simple polygone en spirale géométrique hypnotisante !"], "reveals": [["Pourquoi tourne-t-on de 120° et non 60° pour dessiner un triangle équilatéral ?", "Parce que la tortue tourne selon l'angle EXTÉRIEUR ! À l'intérieur du triangle chaque coin mesure 60°, donc pour pivoter depuis la ligne droite (180°), la tortue tourne de 180° − 60° = 120° !"], ["Qu'est-ce que la récursivité en programmation et dans les fractales ?", "C'est quand une règle s'appelle ELLE-MÊME sur une version plus petite du même problème — comme dessiner une branche qui dessine deux petites branches à son bout !"], ["Un flocon de Koch peut-il avoir un périmètre infini dans une surface finie ?", "OUI ! À chaque étape, son contour devient 4/3 fois plus long (vers l'infini !), pourtant tout le flocon tient toujours proprement dans un petit cercle !"]], "deep_dive": [["La dimension fractale (entre 1D et 2D !)", "Une ligne droite a 1 dimension et un carré plat a 2 dimensions — mais le mathématicien Benoît Mandelbrot a montré que des fractales dentelées comme la courbe de Koch ont une dimension fractionnaire de log(4)/log(3) ≈ 1,26D !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ocean-turtle-canada-volcano-matter",
+        date="2026-12-06",
+        emoji="🌊",
+        title="3 Brand-New Labs (Deep Ocean, Turtle Fractals, Canada Map) + 2 Physics v2.0 Upgrades!",
+        summary="Dive 11,000 m to the Mariana Trench, code glowing Turtle Fractals, explore all 13 Canadian provinces & territories, and test upgraded v2.0 Volcano Seismograph & States of Matter Piston Physics labs!",
+        link="sites/ocean-depth-lab/index.html",
+        link_label="Dive into Deep Ocean →",
+    ),
+    dict(
         id="ecosystem-and-four-v2-labs",
         date="2026-12-06",
         emoji="🌿",

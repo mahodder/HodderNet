@@ -72,16 +72,22 @@
     <details class="reveal deep-reveal"><summary>🧠 P-Waves vs. S-Waves (How Earthquakes X-Ray Earth&#x27;s Core)</summary><p>Earthquakes send out two main seismic waves: fast P-waves that squeeze rock like a spring and pass through solids and liquids, and slower S-waves that wiggle sideways and CANNOT travel through liquids. Because S-waves vanish on the far side of Earth, scientists proved Earth has a liquid outer core!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🌋 Interactive Plate Tectonics &amp; Volcano Lab</h2>
-    <p style="margin-bottom:10px">Pick a tectonic plate boundary below and hit <strong>🌍 Move Plates!</strong> Test all 3 boundary types to earn a ⭐ star!</p>
-    <div class="game-controls" id="tec-modes">
-      <button class="game-pill active" type="button" data-tmode="convergent">⛰️ Convergent (Collide)</button>
-      <button class="game-pill" type="button" data-tmode="divergent">🌊 Divergent (Pull Apart)</button>
-      <button class="game-pill" type="button" data-tmode="transform">⚡ Transform (Slide Past)</button>
-      <button class="surprise-btn" type="button" id="tec-go">🌍 Move Plates!</button>
+    <h2>🌋 Plate Tectonics, Volcano &amp; Seismograph Lab v2.0</h2>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="game-pill active" id="volc-b-conv" type="button">⛰️ Convergent (Collide)</button>
+      <button class="game-pill" id="volc-b-div" type="button">🌊 Divergent (Pull Apart)</button>
+      <button class="game-pill" id="volc-b-trans" type="button">⚡ Transform (Slide Past)</button>
+      <button class="surprise-btn" id="volc-go" type="button">🌍 Move Tectonic Plates!</button>
     </div>
-    <div style="text-align:center;margin:8px 0"><canvas id="tec-canvas" width="460" height="210" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#e7f5ff"></canvas></div>
-    <div class="fact" id="tec-info" style="text-align:center"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="volc-canvas" width="640" height="270" style="max-width:100%;border:3px solid var(--blue);border-radius:16px"></canvas>
+    </div>
+    <div id="volc-mag" style="text-align:center;font-weight:800;font-size:0.9rem;margin:4px 0">Seismograph · Magnitude: M 0.4</div>
+    <div style="text-align:center;margin:4px 0 8px">
+      <canvas id="volc-seis" width="640" height="76" style="max-width:100%;border-radius:12px;border:2px solid #334155"></canvas>
+    </div>
+    <div class="fact" id="volc-info" style="text-align:center" aria-live="polite"></div>
+    <script src="../../assets/volcano-tectonics-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../plants/index.html" data-nav-slug="plants" data-nav-dir="prev" data-nav-emoji="🌱">⬅️ 🌱 Plants &amp; Growing</a>
@@ -94,75 +100,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Les volcans et tremblements de terre", "intro_title": "Quand le sol gronde", "facts": ["🌋 Il y a environ 1 350 volcans potentiellement actifs sur Terre, et environ 50 entrent en éruption chaque année.", "🔥 La lave peut atteindre près de 1 200 °C — bien plus chaude que n'importe quel four.", "🏝️ Une nouvelle île volcanique appelée Surtsey a surgi de la mer près de l'Islande en 1963 et a continué de grandir !", "🌍 Les tremblements de terre arrivent quand d'immenses plaques de roche sous terre frottent et glissent l'une contre l'autre.", "⛰️ Le mont Everest était autrefois sous la mer — ses roches contiennent des fossiles de créatures marines !", "🌫️ La cendre volcanique rend le sol si riche que les agriculteurs l'adorent.", "🪨 La pierre ponce est une roche volcanique tellement remplie de bulles de gaz piégées provenant d'une lave mousseuse qu'elle est moins dense que l'eau et flotte vraiment !", "🌊 La plupart des éruptions volcaniques sur Terre se produisent cachées au fond des océans le long de géantes dorsales médio-océaniques où les plaques tectoniques s'écartent !", "💎 Les diamants se forment à plus de 140 kilomètres sous terre sous une chaleur et une pression extrêmes, et ont été propulsés vers la surface par d'anciennes cheminées volcaniques !", "⚡ De gigantesques éruptions volcaniques peuvent déclencher des « orages sales » — de vrais éclairs crépitant droit dans des nuages tourbillonnants de cendres chaudes !", "🏝️ Les îles d'Hawaï se sont formées une par une à mesure que la plaque tectonique du Pacifique dérivait lentement au-dessus d'un panache fixe de roche surchauffée appelé point chaud !"], "reveals": [["Qu'y a-t-il à l'intérieur d'un volcan ?", "Une chambre magmatique ! De la roche fondue brûlante est poussée vers le haut par un conduit — une fois qu'elle jaillit dehors, on l'appelle lave."], ["Peut-on prédire un tremblement de terre ?", "Pas exactement — les scientifiques peuvent mesurer où la tension s'accumule, mais le moment précis reste encore une surprise."], ["Les volcans sont-ils parfois utiles ?", "Oui ! La cendre rend la terre agricole très riche, et d'anciens volcans laissent derrière eux de chaleureuses sources thermales."], ["Pourquoi certains volcans laissent-ils couler de douces rivières de lave alors que d'autres explosent violemment ?", "Tout dépend de l'épaisseur du magma et de la quantité de gaz piégée à l'intérieur ! Un magma fluide laisse les bulles de gaz s'échapper calmement, tandis qu'un magma épais et collant emprisonne le gaz jusqu'à ce que la pression le propulse dans les airs."], ["Comment un geyser comme Old Faithful entre-t-il en éruption ?", "L'eau souterraine descend profondément près de roches volcaniques brûlantes, chauffe sous une lourde pression souterraine et se transforme soudainement en vapeur — projetant un jet géant d'eau chaude dans les airs !"]], "deep_dive": [["De la vraie obsidienne !", "Quand une lave riche en silice refroidit super vite — trop vite pour que des cristaux minéraux se forment — elle devient du vrai verre volcanique appelé obsidienne. Contrairement à Minecraft, la vraie obsidienne est super coupante (plus tranchante que l'acier chirurgical !) et cassante, pas à l'épreuve des explosions !"], ["Olympus Mons sur Mars", "Le plus grand volcan de notre Système solaire n'est pas sur Terre — c'est Olympus Mons sur Mars, presque 3 fois plus haut que le mont Everest !"], ["Zones de subduction et ceinture de feu du Pacifique", "Tout autour de l'océan Pacifique, des plaques tectoniques océaniques denses glissent sous des plaques continentales plus légères dans un processus appelé subduction. L'eau entraînée par la plaque qui s'enfonce abaisse le point de fusion du manteau brûlant au-dessus, créant du magma qui alimente la plupart des volcans explosifs de la Terre !"], ["Ondes P et ondes S (comment les séismes passent le noyau de la Terre aux rayons X)", "Les tremblements de terre envoient deux grandes ondes sismiques : des ondes P rapides qui compriment la roche comme un ressort et traversent les solides et les liquides, et des ondes S plus lentes qui ondulent sur les côtés et NE PEUVENT PAS traverser les liquides. Comme les ondes S disparaissent de l'autre côté de la Terre, les scientifiques ont prouvé que la Terre possède un noyau externe liquide !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var cv=document.getElementById("tec-canvas"),ctx=cv.getContext("2d");
-  var infoEl=document.getElementById("tec-info"),mode="convergent",prog=0,anim=false,seen={convergent:true};
-  var descs={
-    convergent:"⛰️ Convergent: Two plates CRASH together — one dives underneath, melting into magma that erupts as a volcano and pushes up giant mountains like the Himalayas!",
-    divergent:"🌊 Divergent: Two plates PULL APART — glowing hot magma rises up from Earth's mantle to form brand-new ocean crust and mid-ocean ridges!",
-    transform:"⚡ Transform: Two plates GRIND sideways past each other — stress builds up until the rock snaps, unleashing a powerful earthquake (like California's San Andreas Fault)!"
-  };
-
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    /* Sky & Mantle */
-    ctx.fillStyle="#dbeafe";ctx.fillRect(0,0,460,105);
-    ctx.fillStyle="#ea580c";ctx.fillRect(0,145,460,65);
-    ctx.fillStyle="#facc15";ctx.fillRect(0,175,460,35);
-
-    var p=prog;
-    if(mode==="convergent"){
-      /* Left plate diving, right plate lifting mountain + magma plume */
-      ctx.fillStyle="#78716c";ctx.fillRect(0,105,220-p*10,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(220-p*18,105-p*26,250,42+p*26);
-      /* Volcano cone */
-      ctx.fillStyle="#44403c";
-      ctx.beginPath();ctx.moveTo(240,105);ctx.lineTo(290,105-p*62);ctx.lineTo(340,105);ctx.closePath();ctx.fill();
-      if(p>0.55){
-        ctx.fillStyle="#ef4444";
-        ctx.beginPath();ctx.arc(290,105-p*64,10+(p-0.55)*18,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#facc15";
-        ctx.beginPath();ctx.arc(290,105-p*64,5+(p-0.55)*8,0,Math.PI*2);ctx.fill();
-      }
-    }else if(mode==="divergent"){
-      var gap=p*48;
-      ctx.fillStyle="#78716c";ctx.fillRect(0,105,225-gap,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(235+gap,105,225,42);
-      ctx.fillStyle="#f97316";ctx.fillRect(225-gap,145-p*36,10+gap*2,40+p*36);
-      ctx.fillStyle="#38bdf8";ctx.fillRect(225-gap,105,10+gap*2,12);
-    }else{
-      var shake=anim?Math.sin(p*45)*5:0;
-      ctx.fillStyle="#78716c";ctx.fillRect(shake,105,228,42);
-      ctx.fillStyle="#57534e";ctx.fillRect(232-shake,105,228,42);
-      ctx.strokeStyle="#ef4444";ctx.lineWidth=4;
-      ctx.beginPath();ctx.moveTo(230,100);ctx.lineTo(230+shake,152);ctx.stroke();
-      if(p>0.2){
-        ctx.strokeStyle="rgba(239,68,68,"+(1-p*0.7)+")";ctx.lineWidth=3;
-        ctx.beginPath();ctx.arc(230,126,p*90,0,Math.PI*2);ctx.stroke();
-      }
-    }
-    if(anim){
-      prog+=0.02;
-      if(prog>=1){prog=1;anim=false;}
-      requestAnimationFrame(draw);
-    }
-  }
-
-  document.getElementById("tec-modes").addEventListener("click",function(e){
-    var b=e.target.closest("[data-tmode]");
-    if(!b)return;
-    mode=b.dataset.tmode;seen[mode]=true;prog=0;anim=false;
-    document.querySelectorAll("#tec-modes [data-tmode]").forEach(function(x){x.classList.remove("active");});
-    b.classList.add("active");
-    infoEl.textContent=descs[mode];
-    if(Object.keys(seen).length>=3&&window.HodderNet)window.HodderNet.markStar("volcanoes");
-    draw();
-  });
-  document.getElementById("tec-go").addEventListener("click",function(){prog=0;anim=true;draw();});
-  infoEl.textContent=descs[mode];
-  draw();
-})();
-</script>
 </body>
 </html>

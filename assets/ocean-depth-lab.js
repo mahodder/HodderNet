@@ -157,7 +157,8 @@
       upBtn: "⬆️ Up",
       downBtn: "⬇️ Dive",
       hud: "{zone} · {d} m · {p} atm · {t}°C · Species {n}/10 · Samples {s}/3",
-      intro: "🌊 Pilot with ↑/↓ keys or slider! Scan 2 shallow species to unlock Mk II Steel Hull (3,500 m) and 5 species for Mk III Titanium (11,000 m)!",
+      intro: "👆 Tap any sea creature swimming in the water to SCAN it! Scan 2 shallow species to unlock Mk II Steel Hull (3,500 m) and 5 for Titanium (11,000 m)!",
+      tapScan: "👆 Tap to Scan!",
       hullWarn: "⚠️ HULL LIMIT ({max} m)! Your {hull} can't safely dive deeper! Scan {need} species total to unlock the next Hull upgrade!",
       hullUnlocked: "🛠️ NEW HULL UNLOCKED! Tap {hull} above to dive deeper!",
       sonarFound: "📡 SONAR PING! Undiscovered creature detected near {d} m!",
@@ -176,7 +177,8 @@
       upBtn: "⬆️ Monter",
       downBtn: "⬇️ Plonger",
       hud: "{zone} · {d} m · {p} atm · {t} °C · Espèces {n}/10 · Échantillons {s}/3",
-      intro: "🌊 Pilote avec les flèches ↑/↓ ou le curseur ! Scanne 2 espèces pour débloquer la coque Acier (3 500 m) et 5 espèces pour le Titane (11 000 m) !",
+      intro: "👆 Touche une créature qui nage dans l'eau pour la SCANNER ! Scanne 2 espèces pour débloquer la coque Acier (3 500 m) et 5 pour le Titane (11 000 m) !",
+      tapScan: "👆 Scanner !",
       hullWarn: "⚠️ LIMITE DE COQUE ({max} m) ! Ta coque {hull} ne peut pas plonger plus bas ! Scanne {need} espèces au total pour débloquer la coque suivante !",
       hullUnlocked: "🛠️ NOUVELLE COQUE DÉBLOQUÉE ! Clique sur {hull} ci-dessus pour plonger plus profond !",
       sonarFound: "📡 SONAR PING ! Créature non découverte détectée près de {d} m !",
@@ -448,7 +450,7 @@
     for (var i = 0; i < visibleHitboxes.length; i++) {
       var hb = visibleHitboxes[i];
       var dx = mx - hb.x, dy = my - hb.y;
-      if (dx * dx + dy * dy <= 36 * 36) {
+      if (dx * dx + dy * dy <= 52 * 52) {
         scanCreature(hb.creature);
         return;
       }
@@ -570,11 +572,24 @@
       var diff = c.depth - state.depth;
       if (Math.abs(diff) > viewSpan) return;
       var cy = H / 2 + (diff / viewSpan) * (H * 0.42);
-      var cx = 365 + Math.sin(state.t * 0.65 + idx * 1.9) * 165;
+      var cx = 395 + Math.sin(state.t * 0.14 + idx * 1.9) * 85;
       var hiddenInDark = (state.depth > 1000 && !state.light && !c.glow && state.sonarFlash <= 0);
       if (hiddenInDark) return;
 
       visibleHitboxes.push({ x: cx, y: cy, creature: c });
+      var isScanned = !!state.scanned[c.id];
+
+      /* Pulsing target reticle around unscanned creatures so clicking is unmistakable */
+      if (!isScanned) {
+        var pulseR = 28 + Math.sin(state.t * 2.5 + idx) * 3.5;
+        ctx.save();
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, pulseR, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
 
       if (c.glow || state.sonarFlash > 0) {
         ctx.save();
@@ -584,14 +599,21 @@
         ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
-      ctx.font = "30px system-ui, sans-serif";
+      ctx.font = "32px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(c.emo, cx, cy);
 
-      ctx.font = "bold 12px system-ui, sans-serif";
-      ctx.fillStyle = state.scanned[c.id] ? "#86efac" : "#fef08a";
-      ctx.fillText((state.scanned[c.id] ? "✅ " : "📡 ") + c[lang].name, cx, cy + 26);
+      /* Clear clickable pill badge below creature */
+      var badgeTxt = isScanned ? ("✅ " + c[lang].name) : (T().tapScan + " " + c[lang].name);
+      ctx.font = "bold 11.5px system-ui, sans-serif";
+      var bw = Math.max(92, ctx.measureText(badgeTxt).width + 16);
+      ctx.fillStyle = isScanned ? "rgba(22, 101, 52, 0.82)" : "rgba(202, 138, 4, 0.92)";
+      ctx.beginPath();
+      ctx.roundRect(cx - bw / 2, cy + 20, bw, 20, 10);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(badgeTxt, cx, cy + 30);
     });
 
     /* Robotic Claw extension animation */

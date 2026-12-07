@@ -107,6 +107,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <div class="hero-top-bar">
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
+    <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/4)</button>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -438,6 +439,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <h2 id="profile-title">👤 Explorer Profile, Trophies &amp; Certificate</h2>
     <p class="modal-sub">Track your Explorer Rank &amp; Trophies, customise your avatar, and print your Achievement Certificate!</p>
     <div id="profile-switcher-bar" class="display-group" style="padding:8px 10px;margin-bottom:10px"></div>
+    <div id="profile-passport-slot" style="margin-bottom:10px"></div>
     <div id="profile-trophies-slot" class="profile-trophies-box"></div>
     <form class="msgform" id="profile-form">
       <div class="game-controls" id="avatar-picker"></div>
@@ -451,6 +453,17 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
       </div>
     </form>
     <div id="prof-cert-preview" class="cert-card"></div>
+  </div>
+</div>
+
+<!-- Mission Campaigns Modal -->
+<div class="modal" id="modal-campaigns" role="dialog" aria-modal="true" aria-labelledby="campaigns-title">
+  <div class="modal-panel modal-panel-wide">
+    <button class="modal-close" type="button" aria-label="Close">✖</button>
+    <h2 id="campaigns-title">🗺️ Mission Campaigns (4-Step Story Quests!)</h2>
+    <p class="modal-sub" id="campaigns-sub">Follow a guided 4-lab adventure to earn ⭐ stars and stamp official Campaign Medals onto your Explorer Passport!</p>
+    <div id="campaigns-summary" class="periodic-detail" style="text-align:center;font-weight:bold;margin-bottom:12px"></div>
+    <div id="campaigns-list" class="campaigns-list"></div>
   </div>
 </div>
 
@@ -472,6 +485,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <script src="assets/quiz-bank.js"></script>
 <script src="assets/i18n-fr.js"></script>
 <script src="assets/portal.js"></script>
+<script src="assets/campaigns-passport.js"></script>
 <script src="assets/i18n.js"></script>
 </body>
 </html>

@@ -1634,6 +1634,101 @@ footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(-
 .chip-cell.on { border-color: var(--ink); }
 .chip-cell.now { box-shadow: 0 0 0 3px var(--yellow); transform: scale(1.08); }
 
+/* ---------- Mission Campaigns & Explorer Passport v3.0 ---------- */
+.campaigns-list {
+  display: grid;
+  gap: 12px;
+}
+.campaign-card {
+  background: var(--surface-alt);
+  border: 3px solid var(--blue);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.campaign-card.complete {
+  border-color: var(--green-dark);
+  background: var(--green-soft);
+}
+.campaign-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.02rem;
+}
+.campaign-badge {
+  font-size: 0.84rem;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+  color: var(--ink);
+}
+.campaign-desc {
+  margin: 4px 0 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.campaign-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.campaign-step {
+  font-size: 0.82rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--blue);
+  background: var(--surface);
+  color: var(--ink);
+}
+.campaign-step.done {
+  background: var(--green-soft);
+  border-color: var(--green-dark);
+}
+.campaign-arrow {
+  font-weight: bold;
+  color: var(--muted);
+}
+.passport-rank-box {
+  background: var(--blue-soft);
+  border: 3px solid var(--blue);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.passport-rank-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.passport-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.passport-stamp {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px dashed var(--muted);
+  opacity: 0.6;
+}
+.passport-stamp.earned {
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+  opacity: 1;
+}
+
 /* ---------- Tablet & Touch Responsive Polish ---------- */
 #blockcanvas, #gol-canvas, #bridge-canvas, #drawcanvas, #px-canvas { touch-action: none; }
 .card canvas {

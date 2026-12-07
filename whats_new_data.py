@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="hoddernet-v3-campaigns-passport",
+        date="2026-12-06",
+        emoji="🗺️",
+        title="HodderNet v3.0: Mission Campaigns (4 Story Quests) & Explorer Passport Ranks!",
+        summary="Follow 4 guided 4-lab adventures (Mars Colony, Deep-Ocean Expedition, Retro Game Creator, Brain Superpower Academy), level up from Curious Cadet to Galactic Polymath, and stamp Campaign Medals onto your printable Explorer Passport!",
+        link="",
+        link_label="",
+    ),
+    dict(
         id="dna-fractions-creative-saves-qa",
         date="2026-12-06",
         emoji="🧬",

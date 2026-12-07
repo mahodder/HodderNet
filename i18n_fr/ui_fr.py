@@ -62,7 +62,9 @@ UI_FR = {
     "timer-title": "⏱️ Minuterie focus de quête",
     "calc-title": "🧮 Calculatrice",
     "msg-title": "💌 Boîte à messages HodderNet",
-    "profile-title": "👤 Profil d'explorateur, trophées et certificat",
+    "profile-title": "👤 Profil, passeport, trophées et certificat",
+    "campaigns-title": "🗺️ Campagnes de mission (Quêtes en 4 étapes !)",
+    "campaigns-sub": "Suis une aventure guidée sur 4 labos pour gagner des ⭐ étoiles et tamponner tes médailles dans ton Passeport d'explorateur !",
     "draw-title": "🎨 Table à dessin",
     # Display modal controls
     "display_sub": "Personnalise l'apparence, les sons et le confort de HodderNet — sauvegardé automatiquement sur cet appareil.",
@@ -201,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "hoddernet-v3-campaigns-passport": {
+        "title": "HodderNet v3.0 : Campagnes de mission (4 aventures) et Passeport d'explorateur !",
+        "summary": "Lance 4 grandes campagnes guidées (Colonie sur Mars, Expédition Océan, Créateur rétro, Académie du cerveau), monte en grade de Cadet à Polymathe galactique et tamponne tes médailles dans ton Passeport imprimable !",
+        "link_label": "",
+    },
     "dna-fractions-creative-saves-qa": {
         "title": "Labo ADN, Fractions Pizza, Sauvegardes créatives (3 emplacements) et polish tactile !",
         "summary": "Fais éclore des créatures avec l'échiquier de Punnett, compare des fractions pizza équivalentes, sauvegarde jusqu'à 3 créations dans Art pixel, Chiptune et Piano synthé, et profite de contrôles tactiles améliorés !",

@@ -201,6 +201,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "dna-fractions-creative-saves-qa": {
+        "title": "Labo ADN, Fractions Pizza, Sauvegardes créatives (3 emplacements) et polish tactile !",
+        "summary": "Fais éclore des créatures avec l'échiquier de Punnett, compare des fractions pizza équivalentes, sauvegarde jusqu'à 3 créations dans Art pixel, Chiptune et Piano synthé, et profite de contrôles tactiles améliorés !",
+        "link_label": "Ouvrir le Labo ADN →",
+    },
     "pixel-moon-sound-colors-v2": {
         "title": "3 nouveaux labos (Art pixel, Éclipses, Ondes sonores) + Prisme v2.0 et Labo au hasard !",
         "summary": "Dessine et anime des sprites 16×16 en PNG, déclenche une éclipse solaire ou Lune de sang, vois et entends des battements sur oscilloscope, divise la lumière avec un prisme et lance un Labo au hasard !",

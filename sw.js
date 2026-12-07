@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v32";
+var CACHE_NAME = "hoddernet-offline-v33";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -40,7 +40,9 @@ var CORE_ASSETS = [
   "./assets/pixel-art-lab.js",
   "./assets/moon-phases-lab.js",
   "./assets/sound-waves-lab.js",
-  "./assets/colors-light-lab.js"
+  "./assets/colors-light-lab.js",
+  "./assets/dna-genetics-lab.js",
+  "./assets/fractions-pizza-lab.js"
 ];
 
 self.addEventListener("install", function (event) {

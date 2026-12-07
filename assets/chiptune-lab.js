@@ -231,6 +231,64 @@
     b.addEventListener("click", function () { loadPreset(b.dataset.chipPreset); });
   });
 
+  /* 3-Slot Offline Save / Load Beat Gallery */
+  var CHIP_SAVE_KEY = "hoddernet-chiptune-slots-v1";
+  var isFrChip = function () { return window.HodderNetI18n && window.HodderNetI18n.getLang() === "fr"; };
+  function readChipSlots() {
+    try { return JSON.parse(localStorage.getItem(CHIP_SAVE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function writeChipSlots(obj) {
+    try { localStorage.setItem(CHIP_SAVE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  var chipSlotBar = document.createElement("div");
+  chipSlotBar.className = "game-controls";
+  chipSlotBar.style.marginTop = "8px";
+  if (statusEl && statusEl.parentNode) statusEl.parentNode.insertBefore(chipSlotBar, statusEl);
+
+  function renderChipSlots() {
+    var slots = readChipSlots();
+    var fr = isFrChip();
+    chipSlotBar.innerHTML = "";
+    [1, 2, 3].forEach(function (n) {
+      var has = !!slots["s" + n];
+      var bSave = document.createElement("button");
+      bSave.type = "button";
+      bSave.className = "mini-btn";
+      bSave.textContent = (fr ? "💾 Sauv. #" : "💾 Save #") + n;
+      bSave.addEventListener("click", function () {
+        var cur = readChipSlots();
+        cur["s" + n] = { pattern: pattern.map(function (r) { return r.slice(); }), bpm: bpmInput ? Number(bpmInput.value) : 120 };
+        writeChipSlots(cur);
+        renderChipSlots();
+        if (statusEl) statusEl.textContent = fr ? ("✅ Rythme sauvegardé dans #" + n + " !") : ("✅ Beat saved offline to Slot #" + n + "!");
+      });
+      var bLoad = document.createElement("button");
+      bLoad.type = "button";
+      bLoad.className = "game-pill" + (has ? " active" : "");
+      bLoad.disabled = !has;
+      bLoad.style.opacity = has ? "1" : "0.5";
+      bLoad.textContent = (fr ? "📂 Ouvrir #" : "📂 Load #") + n;
+      bLoad.addEventListener("click", function () {
+        var cur = readChipSlots();
+        var s = cur["s" + n];
+        if (!s || !s.pattern) return;
+        for (var r = 0; r < ROWS.length; r++) {
+          if (s.pattern[r]) pattern[r] = s.pattern[r].slice();
+        }
+        if (bpmInput && s.bpm) {
+          bpmInput.value = s.bpm;
+          if (bpmOut) bpmOut.textContent = s.bpm + " BPM";
+        }
+        syncGrid();
+        if (statusEl) statusEl.textContent = fr ? ("📂 Rythme #" + n + " chargé !") : ("📂 Loaded saved beat from Slot #" + n + "!");
+      });
+      chipSlotBar.appendChild(bSave);
+      chipSlotBar.appendChild(bLoad);
+    });
+  }
+  window.addEventListener("hoddernet:langchange", renderChipSlots);
+
   buildGrid();
   loadPreset("chill");
+  renderChipSlots();
 })();

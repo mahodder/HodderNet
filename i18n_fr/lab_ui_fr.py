@@ -42,6 +42,12 @@ LAB_UI_FR = {
     "sound-waves-lab": {
         "h2": "🔊 Labo des ondes sonores et oscilloscope en direct",
     },
+    "dna-genetics-lab": {
+        "h2": "🧬 Labo d'ADN, génétique et échiquier de Punnett",
+    },
+    "fractions-pizza-lab": {
+        "h2": "🍕 Labo visuel des fractions et équivalence pizza",
+    },
     "turtle-fractals": {
         "h2": "🐢 Studio de tortue graphique et géométrie fractale",
     },

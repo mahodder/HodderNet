@@ -1635,11 +1635,22 @@ footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(-
 .chip-cell.now { box-shadow: 0 0 0 3px var(--yellow); transform: scale(1.08); }
 
 /* ---------- Tablet & Touch Responsive Polish ---------- */
-#blockcanvas, #gol-canvas, #bridge-canvas, #drawcanvas { touch-action: none; }
+#blockcanvas, #gol-canvas, #bridge-canvas, #drawcanvas, #px-canvas { touch-action: none; }
+.card canvas {
+  height: auto;
+  touch-action: manipulation;
+}
+.game-pill, .mini-btn, .surprise-btn, .piano-key {
+  touch-action: manipulation;
+}
+.game-pill:focus-visible, .mini-btn:focus-visible, .surprise-btn:focus-visible, .filterbtn:focus-visible, .toolbtn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
 
 @media (pointer: coarse) {
   .theme-btn, .status-pill, .filterbtn, .toolbtn, .jump-pill, .mini-btn, .game-pill {
-    min-height: 38px;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

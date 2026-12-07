@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA &amp; Creature Genetics — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="dna-genetics-lab" data-emoji="🧬" data-title="DNA &amp; Creature Genetics">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="animals">🦁 Animals &amp; Nature</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🧬 DNA &amp; Creature Genetics</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🧬 How tiny genetic recipes decide wings, fur, eyes, and traits!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🧬 DNA (Deoxyribonucleic Acid) is the coiled double-helix instruction book inside almost every living cell — written using just 4 chemical letters: A, T, C, and G!</div>
+      <div class="fact">👪 You inherit TWO copies of each gene (called alleles): one copy from Mom and one copy from Dad!</div>
+      <div class="fact">💪 A DOMINANT allele (written as a capital letter like &#x27;B&#x27;) shows up even if you only inherit ONE copy — while a RECESSIVE allele (lowercase &#x27;b&#x27;) only shows up if you inherit TWO copies (&#x27;bb&#x27;)!</div>
+      <div class="fact">📊 Scientist Reginald Punnett invented the 2×2 Punnett Square in 1905 to predict the exact probability (25%, 50%, 75%, or 100%) of traits in offspring!</div>
+      <div class="fact">🍌 Amazing fact: Humans share about 99.9% of their DNA with every other human — and even about 50–60% of our basic cell-building genes with bananas!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>How can two blue creatures hatch a golden baby?</summary><p>If BOTH parents are heterozygous (&#x27;Bb&#x27;), each carries a hidden recessive gold allele (&#x27;b&#x27;). There is a 1-in-4 (25%) chance the baby inherits &#x27;b&#x27; from both parents and hatches Golden (&#x27;bb&#x27;)!</p></details>
+    <details class="reveal"><summary>What is the difference between genotype and phenotype?</summary><p>GENOTYPE is the hidden letter code in your DNA (like &#x27;Bb&#x27;). PHENOTYPE is the trait you actually see on the outside (like Blue fur)!</p></details>
+    <details class="reveal"><summary>Why did Gregor Mendel study 28,000 pea plants?</summary><p>In the 1860s, scientist Gregor Mendel carefully tracked tall vs. short and yellow vs. green pea plants — discovering the fundamental laws of dominant and recessive inheritance!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Base-Pairing &amp; DNA Replication</summary><p>Inside the DNA double helix, Adenine (A) always pairs with Thymine (T), and Cytosine (C) always pairs with Guanine (G). Because each side is an exact mirror template of the other, cells can unzip the helix and copy 3 billion base pairs accurately every time a cell divides!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🧬 DNA &amp; Creature Genetics Punnett Lab</h2>
+    <div class="game-controls" id="dna-missions" style="margin-bottom:6px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="dna-canvas" width="640" height="290" style="max-width:100%;border:3px solid var(--green);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0">
+      <strong id="dna-p1-l">Parent 1 DNA:</strong>
+      <div class="game-controls" id="dna-p1" style="margin:0"></div>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0">
+      <strong id="dna-p2-l">Parent 2 DNA:</strong>
+      <div class="game-controls" id="dna-p2" style="margin:0"></div>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="surprise-btn" id="dna-hatch" type="button">🥚 Hatch Baby Creature!</button>
+    </div>
+    <div class="fact" id="dna-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/dna-genetics-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../ocean-depth-lab/index.html" data-nav-slug="ocean-depth-lab" data-nav-dir="prev" data-nav-emoji="🌊">⬅️ 🌊 Ocean Depth &amp; Deep-Sea Lab</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="next" data-nav-emoji="🚂">🚂 Transport Machines ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "ADN et génétique des créatures", "intro_title": "Comment de minuscules recettes génétiques décident des ailes, couleurs et traits !", "facts": ["🧬 L'ADN (acide désoxyribonucléique) est le manuel d'instructions en double hélice dans presque chaque cellule vivante — écrit avec seulement 4 lettres chimiques : A, T, C et G !", "👪 Tu hérites de DEUX copies de chaque gène (appelées allèles) : une copie de maman et une copie de papa !", "💪 Un allèle DOMINANT (lettre majuscule comme « B ») s'exprime même avec UNE seule copie — tandis qu'un allèle RÉCESSIF (minuscule « b ») n'apparaît que si tu reçois DEUX copies (« bb ») !", "📊 Le scientifique Reginald Punnett a inventé l'échiquier de Punnett 2×2 en 1905 pour prédire la probabilité exacte (25 %, 50 %, 75 % ou 100 %) des traits des bébés !", "🍌 Fait étonnant : les humains partagent environ 99,9 % de leur ADN entre eux — et même environ 50 à 60 % de leurs gènes cellulaires de base avec les bananes !"], "reveals": [["Comment deux créatures bleues peuvent-elles avoir un bébé doré ?", "Si LES DEUX parents sont hétérozygotes (« Bb »), chacun porte un allèle doré caché (« b »). Il y a 1 chance sur 4 (25 %) que le bébé reçoive « b » des deux parents et naisse Doré (« bb ») !"], ["Quelle est la différence entre génotype et phénotype ?", "Le GÉNOTYPE est le code de lettres caché dans ton ADN (comme « Bb »). Le PHÉNOTYPE est le trait visible à l'extérieur (comme la couleur Bleue) !"], ["Pourquoi Gregor Mendel a-t-il étudié 28 000 plants de pois ?", "Dans les années 1860, Gregor Mendel a suivi des plants grands/petits et jaunes/verts — découvrant les lois fondamentales de l'hérédité dominante et récessive !"]], "deep_dive": [["L'appariement des bases et la copie de l'ADN", "Dans la double hélice d'ADN, l'Adénine (A) s'associe toujours avec la Thymine (T), et la Cytosine (C) avec la Guanine (G). Comme chaque brin est le miroir exact de l'autre, tes cellules peuvent dézipper l'hélice et recopier 3 milliards de paires de bases à chaque division !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

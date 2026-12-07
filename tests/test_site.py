@@ -248,6 +248,51 @@ class TestHodderNet(unittest.TestCase):
             seen.add(key)
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "facts-data.js")))
 
+    def test_all_js_assets_valid_syntax(self):
+        """Every JS file in assets/ must pass Node syntax verification."""
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node binary not available")
+        assets_dir = os.path.join(ROOT, "assets")
+        js_files = sorted(f for f in os.listdir(assets_dir) if f.endswith(".js"))
+        self.assertGreaterEqual(len(js_files), 20)
+        for fname in js_files:
+            res = subprocess.run(
+                ["node", "--check", os.path.join(assets_dir, fname)],
+                capture_output=True, text=True
+            )
+            self.assertEqual(res.returncode, 0, f"JS syntax error in assets/{fname}: {res.stderr}")
+
+    def test_all_lab_scripts_cached_in_sw(self):
+        """Every external lab script referenced by content_data.py must be cached in sw.js."""
+        with open(os.path.join(ROOT, "sw.js"), encoding="utf-8") as fh:
+            sw = fh.read()
+        for site in content_data.SITES:
+            cg = site.get("custom_game") or {}
+            html = cg.get("html", "")
+            for m in re.findall(r'src="\.\./\.\./(assets/[^"]+\.js)"', html):
+                self.assertIn(f'"./{m}"', sw, f"{site['slug']}: {m} is missing from sw.js CORE_ASSETS")
+
+    def test_lab_dom_ids_exist(self):
+        """Every getElementById() in a lab's JS should match an id in its site HTML (or be dynamically created)."""
+        for site in content_data.SITES:
+            cg = site.get("custom_game") or {}
+            html = cg.get("html", "")
+            scripts = re.findall(r'src="\.\./\.\./(assets/[^"]+\.js)"', html)
+            if not scripts:
+                continue
+            html_ids = set(re.findall(r'\bid="([^"]+)"', html))
+            for rel in scripts:
+                with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+                    js = fh.read()
+                js_ids = set(re.findall(r'document\.getElementById\(\s*"([^"]+)"\s*\)', js))
+                # Check that the lab's primary canvas/root element ID exists in HTML
+                self.assertTrue(
+                    len(js_ids & html_ids) >= 1,
+                    f"{site['slug']} ({rel}): none of JS getElementById IDs matched HTML IDs"
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -371,5 +371,59 @@
     });
   }
 
+  /* 3-Slot Offline Melody Save / Load Gallery */
+  var PIANO_SAVE_KEY = "hoddernet-piano-slots-v1";
+  function readPianoSlots() {
+    try { return JSON.parse(localStorage.getItem(PIANO_SAVE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function writePianoSlots(obj) {
+    try { localStorage.setItem(PIANO_SAVE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  var pSlotBar = document.createElement("div");
+  pSlotBar.className = "game-controls";
+  pSlotBar.style.marginTop = "6px";
+  if (statusEl && statusEl.parentNode) statusEl.parentNode.insertBefore(pSlotBar, statusEl);
+
+  function renderPianoSlots() {
+    var slots = readPianoSlots();
+    var fr = isFr();
+    pSlotBar.innerHTML = "";
+    [1, 2, 3].forEach(function (n) {
+      var has = !!(slots["s" + n] && slots["s" + n].length);
+      var bSave = document.createElement("button");
+      bSave.type = "button";
+      bSave.className = "mini-btn";
+      bSave.textContent = (fr ? "💾 Sauv. #" : "💾 Save #") + n;
+      bSave.addEventListener("click", function () {
+        if (!recEvents.length) {
+          if (statusEl) statusEl.textContent = fr ? "🔴 Enregistre d'abord une mélodie avant de sauvegarder !" : "🔴 Record a melody first, then save it to a slot!";
+          return;
+        }
+        var cur = readPianoSlots();
+        cur["s" + n] = recEvents.slice();
+        writePianoSlots(cur);
+        renderPianoSlots();
+        if (statusEl) statusEl.textContent = fr ? ("✅ Mélodie sauvegardée dans #" + n + " !") : ("✅ Saved recorded melody to Slot #" + n + "!");
+      });
+      var bLoad = document.createElement("button");
+      bLoad.type = "button";
+      bLoad.className = "game-pill" + (has ? " active" : "");
+      bLoad.disabled = !has;
+      bLoad.style.opacity = has ? "1" : "0.5";
+      bLoad.textContent = (fr ? "📂 Ouvrir #" : "📂 Load #") + n;
+      bLoad.addEventListener("click", function () {
+        var cur = readPianoSlots();
+        if (!cur["s" + n] || !cur["s" + n].length) return;
+        recEvents = cur["s" + n].slice();
+        if (playRecBtn) playRecBtn.hidden = false;
+        if (statusEl) statusEl.textContent = fr ? ("📂 Mélodie #" + n + " chargée (" + recEvents.length + " notes) ! Clique sur ▶️ Réécouter !") : ("📂 Loaded Slot #" + n + " (" + recEvents.length + " notes)! Hit ▶️ Play Recording!");
+      });
+      pSlotBar.appendChild(bSave);
+      pSlotBar.appendChild(bLoad);
+    });
+  }
+  window.addEventListener("hoddernet:langchange", renderPianoSlots);
+  renderPianoSlots();
+
   drawWave(261.63, "#38bdf8");
 })();

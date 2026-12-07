@@ -278,9 +278,62 @@
     drawPreview(active[state.playIdx]);
   }, 240);
 
+  /* 3-Slot Offline Save / Load Gallery */
+  var PX_SAVE_KEY = "hoddernet-pixel-slots-v1";
+  function readPxSlots() {
+    try { return JSON.parse(localStorage.getItem(PX_SAVE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function writePxSlots(obj) {
+    try { localStorage.setItem(PX_SAVE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  var slotBar = document.createElement("div");
+  slotBar.className = "game-controls";
+  slotBar.style.marginTop = "6px";
+  if (infoEl && infoEl.parentNode) infoEl.parentNode.insertBefore(slotBar, infoEl);
+
+  function renderPxSlots() {
+    var slots = readPxSlots();
+    var fr = isFr();
+    slotBar.innerHTML = "";
+    [1, 2, 3].forEach(function (n) {
+      var has = !!slots["s" + n];
+      var bSave = document.createElement("button");
+      bSave.type = "button";
+      bSave.className = "mini-btn";
+      bSave.textContent = (fr ? "💾 Sauv. #" : "💾 Save #") + n;
+      bSave.addEventListener("click", function () {
+        var cur = readPxSlots();
+        cur["s" + n] = state.frames;
+        writePxSlots(cur);
+        renderPxSlots();
+        if (infoEl) infoEl.textContent = fr ? ("✅ Sprite sauvegardé dans l'emplacement #" + n + " !") : ("✅ Saved your 4-frame sprite to Slot #" + n + "!");
+      });
+      var bLoad = document.createElement("button");
+      bLoad.type = "button";
+      bLoad.className = "game-pill" + (has ? " active" : "");
+      bLoad.disabled = !has;
+      bLoad.style.opacity = has ? "1" : "0.5";
+      bLoad.textContent = (fr ? "📂 Ouvrir #" : "📂 Load #") + n;
+      bLoad.addEventListener("click", function () {
+        var cur = readPxSlots();
+        if (!cur["s" + n]) return;
+        state.frames = cur["s" + n].map(function (f) { return f.slice(); });
+        state.curFrame = 0;
+        drawEditor();
+        drawPreview(0);
+        updateUI();
+        if (infoEl) infoEl.textContent = fr ? ("📂 Emplacement #" + n + " chargé !") : ("📂 Loaded sprite from Slot #" + n + "!");
+      });
+      slotBar.appendChild(bSave);
+      slotBar.appendChild(bLoad);
+    });
+  }
+  window.addEventListener("hoddernet:langchange", renderPxSlots);
+
   /* Load friendly alien starter in Frame 1 */
   loadPreset([
     "........","........","....#...",".....#..","....####","...##@##","..######","..#.####","..#.#...",".....##."
   ], "#22c55e", "#facc15");
+  renderPxSlots();
   updateUI();
 })();

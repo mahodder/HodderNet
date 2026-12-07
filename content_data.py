@@ -4786,3 +4786,105 @@ SITES.append(dict(
         js=""
     ),
 ))
+
+SITES.append(dict(
+    slug="dna-genetics-lab",
+    emoji="🧬",
+    title="DNA & Creature Genetics",
+    category="animals",
+    tags="dna genetics genes punnett square heredity dominant recessive biology traits creature evolution",
+    intro_emoji="🧬",
+    intro_title="How tiny genetic recipes decide wings, fur, eyes, and traits!",
+    facts=[
+        "🧬 DNA (Deoxyribonucleic Acid) is the coiled double-helix instruction book inside almost every living cell — written using just 4 chemical letters: A, T, C, and G!",
+        "👪 You inherit TWO copies of each gene (called alleles): one copy from Mom and one copy from Dad!",
+        "💪 A DOMINANT allele (written as a capital letter like 'B') shows up even if you only inherit ONE copy — while a RECESSIVE allele (lowercase 'b') only shows up if you inherit TWO copies ('bb')!",
+        "📊 Scientist Reginald Punnett invented the 2×2 Punnett Square in 1905 to predict the exact probability (25%, 50%, 75%, or 100%) of traits in offspring!",
+        "🍌 Amazing fact: Humans share about 99.9% of their DNA with every other human — and even about 50–60% of our basic cell-building genes with bananas!",
+    ],
+    reveals=[
+        ("How can two blue creatures hatch a golden baby?",
+         "If BOTH parents are heterozygous ('Bb'), each carries a hidden recessive gold allele ('b'). There is a 1-in-4 (25%) chance the baby inherits 'b' from both parents and hatches Golden ('bb')!"),
+        ("What is the difference between genotype and phenotype?",
+         "GENOTYPE is the hidden letter code in your DNA (like 'Bb'). PHENOTYPE is the trait you actually see on the outside (like Blue fur)!"),
+        ("Why did Gregor Mendel study 28,000 pea plants?",
+         "In the 1860s, scientist Gregor Mendel carefully tracked tall vs. short and yellow vs. green pea plants — discovering the fundamental laws of dominant and recessive inheritance!"),
+    ],
+    deep_dive=[
+        ("Base-Pairing & DNA Replication",
+         "Inside the DNA double helix, Adenine (A) always pairs with Thymine (T), and Cytosine (C) always pairs with Guanine (G). Because each side is an exact mirror template of the other, cells can unzip the helix and copy 3 billion base pairs accurately every time a cell divides!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧬 DNA &amp; Creature Genetics Punnett Lab</h2>
+    <div class="game-controls" id="dna-missions" style="margin-bottom:6px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="dna-canvas" width="640" height="290" style="max-width:100%;border:3px solid var(--green);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0">
+      <strong id="dna-p1-l">Parent 1 DNA:</strong>
+      <div class="game-controls" id="dna-p1" style="margin:0"></div>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0">
+      <strong id="dna-p2-l">Parent 2 DNA:</strong>
+      <div class="game-controls" id="dna-p2" style="margin:0"></div>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="surprise-btn" id="dna-hatch" type="button">🥚 Hatch Baby Creature!</button>
+    </div>
+    <div class="fact" id="dna-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/dna-genetics-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))
+
+SITES.append(dict(
+    slug="fractions-pizza-lab",
+    emoji="🍕",
+    title="Visual Fractions & Pizza Math",
+    category="math",
+    tags="fractions pizza math equivalent numerator denominator percent decimal ratios slices",
+    intro_emoji="🍕",
+    intro_title="See why 1/2, 2/4, and 4/8 are secretly the exact same amount of pizza!",
+    facts=[
+        "🍕 Every fraction has two numbers: the NUMERATOR on top (how many slices you have) and the DENOMINATOR on the bottom (how many equal slices the whole pizza is cut into)!",
+        "✨ EQUIVALENT FRACTIONS look different on paper (like 1/2, 2/4, 3/6, and 4/8) but cover the EXACT SAME area of the pizza!",
+        "📏 Making the denominator BIGGER cuts the pizza into SMALLER slices — that's why 1/8 of a pizza is much smaller than 1/3!",
+        "💯 Fractions, decimals, and percentages are three languages for the exact same number: 1/4 = 0.25 = 25%, and 3/4 = 0.75 = 75%!",
+        "🎵 Musicians use fractions every single second: quarter notes (1/4), eighth notes (1/8), and half notes (1/2) divide every musical bar!",
+    ],
+    reveals=[
+        ("How do you check if two fractions are equivalent without drawing?",
+         "Multiply or divide BOTH the top and bottom by the same number! For example, 1/3 × (2/2) = 2/6 — same value, twice as many slices!"),
+        ("What happens when the numerator equals the denominator (like 4/4 or 6/6)?",
+         "You have EVERY slice — which equals 1 WHOLE pizza (100%)!"),
+        ("Why do you need a common denominator to add fractions?",
+         "Because you can only add slices that are the SAME size! To add 1/2 + 1/4, slice the 1/2 into 2/4 first, then 2/4 + 1/4 = 3/4!"),
+    ],
+    deep_dive=[
+        ("Egyptian Unit Fractions (4,000 Years Ago!)",
+         "Ancient Egyptian mathematicians almost exclusively wrote fractions with '1' on top (unit fractions like 1/2, 1/3, 1/6)! Instead of writing 5/6, they wrote 1/2 + 1/3 — a clever trick that actually made sharing loaves of bread super fair!"),
+    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🍕 Visual Fractions &amp; Pizza Equivalence Lab</h2>
+    <div id="frc-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:800"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="frc-canvas" width="640" height="270" style="max-width:100%;border:3px solid var(--yellow);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:560px;margin:8px auto">
+      <label class="mastery-row"><span>🍕 A Slices:</span><input id="frc-an" type="range" min="0" max="12" value="1"><span id="frc-va">1 / 2</span></label>
+      <label class="mastery-row"><span>🔪 A Cut Into:</span><input id="frc-ad" type="range" min="2" max="12" value="2"><span></span></label>
+      <label class="mastery-row"><span>🍕 B Slices:</span><input id="frc-bn" type="range" min="0" max="12" value="2"><span id="frc-vb">2 / 4</span></label>
+      <label class="mastery-row"><span>🔪 B Cut Into:</span><input id="frc-bd" type="range" min="2" max="12" value="4"><span></span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="frc-check" type="button">✅ Serve Order!</button>
+    </div>
+    <div class="fact" id="frc-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/fractions-pizza-lab.js"></script>
+  </section>''',
+        js=""
+    ),
+))

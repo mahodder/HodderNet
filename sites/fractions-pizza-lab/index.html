@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Fractions &amp; Pizza Math — HodderNet</title>
+<link rel="stylesheet" href="../../assets/kidnet.css">
+</head>
+<body data-slug="fractions-pizza-lab" data-emoji="🍕" data-title="Visual Fractions &amp; Pizza Math">
+<header class="site-header">
+  <div class="site-header-top">
+    <a class="back-home" href="../../index.html">🏠 Home</a>
+    <span class="cat-chip" data-cat-id="math">🔢 Math &amp; Logic Games</span>
+    <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
+    <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
+    <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
+  </div>
+  <div class="site-display-drawer" id="site-display-drawer" hidden>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
+      <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
+      <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+    </div>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
+    <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
+  </div>
+  <h1>🍕 Visual Fractions &amp; Pizza Math</h1>
+</header>
+<main class="container">
+  <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
+    <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
+    <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
+    <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
+  </nav>
+  <section class="card" id="sec-facts">
+    <div class="card-head">
+      <h2>🍕 See why 1/2, 2/4, and 4/8 are secretly the exact same amount of pizza!</h2>
+      <button class="mini-btn" type="button" data-read-aloud>🗣️ Read Aloud</button>
+    </div>
+    <div class="factgrid">
+      <div class="fact">🍕 Every fraction has two numbers: the NUMERATOR on top (how many slices you have) and the DENOMINATOR on the bottom (how many equal slices the whole pizza is cut into)!</div>
+      <div class="fact">✨ EQUIVALENT FRACTIONS look different on paper (like 1/2, 2/4, 3/6, and 4/8) but cover the EXACT SAME area of the pizza!</div>
+      <div class="fact">📏 Making the denominator BIGGER cuts the pizza into SMALLER slices — that&#x27;s why 1/8 of a pizza is much smaller than 1/3!</div>
+      <div class="fact">💯 Fractions, decimals, and percentages are three languages for the exact same number: 1/4 = 0.25 = 25%, and 3/4 = 0.75 = 75%!</div>
+      <div class="fact">🎵 Musicians use fractions every single second: quarter notes (1/4), eighth notes (1/8), and half notes (1/2) divide every musical bar!</div>
+    </div>
+  </section>
+  <section class="card" id="sec-reveals">
+    <div class="card-head">
+      <h2>🤔 Click to reveal a fun fact!</h2>
+      <button class="mini-btn" type="button" data-toggle-reveals>👀 Reveal All</button>
+    </div>
+    <details class="reveal"><summary>How do you check if two fractions are equivalent without drawing?</summary><p>Multiply or divide BOTH the top and bottom by the same number! For example, 1/3 × (2/2) = 2/6 — same value, twice as many slices!</p></details>
+    <details class="reveal"><summary>What happens when the numerator equals the denominator (like 4/4 or 6/6)?</summary><p>You have EVERY slice — which equals 1 WHOLE pizza (100%)!</p></details>
+    <details class="reveal"><summary>Why do you need a common denominator to add fractions?</summary><p>Because you can only add slices that are the SAME size! To add 1/2 + 1/4, slice the 1/2 into 2/4 first, then 2/4 + 1/4 = 3/4!</p></details>
+  </section>
+  <section class="card card-deep" id="sec-deep">
+    <h2>🚀 Genius Deep Dive</h2>
+    <details class="reveal deep-reveal"><summary>🧠 Egyptian Unit Fractions (4,000 Years Ago!)</summary><p>Ancient Egyptian mathematicians almost exclusively wrote fractions with &#x27;1&#x27; on top (unit fractions like 1/2, 1/3, 1/6)! Instead of writing 5/6, they wrote 1/2 + 1/3 — a clever trick that actually made sharing loaves of bread super fair!</p></details>
+  </section>
+  <section id="sec-lab" class="card">
+    <h2>🍕 Visual Fractions &amp; Pizza Equivalence Lab</h2>
+    <div id="frc-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:800"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="frc-canvas" width="640" height="270" style="max-width:100%;border:3px solid var(--yellow);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:560px;margin:8px auto">
+      <label class="mastery-row"><span>🍕 A Slices:</span><input id="frc-an" type="range" min="0" max="12" value="1"><span id="frc-va">1 / 2</span></label>
+      <label class="mastery-row"><span>🔪 A Cut Into:</span><input id="frc-ad" type="range" min="2" max="12" value="2"><span></span></label>
+      <label class="mastery-row"><span>🍕 B Slices:</span><input id="frc-bn" type="range" min="0" max="12" value="2"><span id="frc-vb">2 / 4</span></label>
+      <label class="mastery-row"><span>🔪 B Cut Into:</span><input id="frc-bd" type="range" min="2" max="12" value="4"><span></span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="frc-check" type="button">✅ Serve Order!</button>
+    </div>
+    <div class="fact" id="frc-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/fractions-pizza-lab.js"></script>
+  </section>
+  <nav class="site-nav" aria-label="Explore more sites">
+    <a class="nav-pill" href="../turtle-fractals/index.html" data-nav-slug="turtle-fractals" data-nav-dir="prev" data-nav-emoji="🐢">⬅️ 🐢 Turtle Graphics &amp; Fractals Lab</a>
+    <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
+    <a class="nav-pill" href="../farm-animals/index.html" data-nav-slug="farm-animals" data-nav-dir="next" data-nav-emoji="🚜">🚜 Farm Animals ➡️</a>
+  </nav>
+</main>
+<script src="../../assets/sites-index.js"></script>
+<script src="../../assets/i18n-fr.js"></script>
+<script>window.HODDERNET_SITE_FR = {"title": "Fractions visuelles et maths pizza", "intro_title": "Vois pourquoi 1/2, 2/4 et 4/8 représentent exactement la même quantité de pizza !", "facts": ["🍕 Chaque fraction a deux nombres : le NUMÉRATEUR en haut (combien de pointes tu as) et le DÉNOMINATEUR en bas (en combien de pointes égales la pizza est coupée) !", "✨ Les FRACTIONS ÉQUIVALENTES semblent différentes sur papier (1/2, 2/4, 3/6, 4/8), mais couvrent EXACTEMENT la même surface de pizza !", "📏 Rendre le dénominateur PLUS GRAND coupe la pizza en pointes PLUS PETITES — voilà pourquoi 1/8 est beaucoup plus petit que 1/3 !", "💯 Les fractions, les nombres décimaux et les pourcentages sont trois façons d'écrire le même nombre : 1/4 = 0,25 = 25 %, et 3/4 = 0,75 = 75 % !", "🎵 Les musiciens utilisent des fractions chaque seconde : noires (1/4), croches (1/8) et blanches (1/2) découpent chaque mesure !"], "reveals": [["Comment vérifier si deux fractions sont équivalentes sans dessiner ?", "Multiplie ou divise le haut ET le bas par le même nombre ! Par exemple, 1/3 × (2/2) = 2/6 — même valeur, deux fois plus de pointes !"], ["Que se passe-t-il quand le numérateur égale le dénominateur (comme 4/4 ou 6/6) ?", "Tu as TOUTES les pointes — ce qui vaut 1 pizza ENTIÈRE (100 %) !"], ["Pourquoi faut-il un dénominateur commun pour additionner des fractions ?", "Parce qu'on ne peut additionner que des pointes de MÊME taille ! Pour faire 1/2 + 1/4, coupe d'abord 1/2 en 2/4, puis 2/4 + 1/4 = 3/4 !"]], "deep_dive": [["Les fractions unitaires égyptiennes (il y a 4 000 ans !)", "Les mathématiciens de l'Égypte antique écrivaient presque toutes les fractions avec « 1 » au numérateur (1/2, 1/3, 1/6) ! Au lieu de 5/6, ils écrivaient 1/2 + 1/3 — une astuce géniale pour partager le pain équitablement !"]], "quiz": []};</script>
+<script src="../../assets/kidnet.js"></script>
+<script src="../../assets/i18n.js"></script>
+</body>
+</html>

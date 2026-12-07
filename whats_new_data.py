@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="dna-fractions-creative-saves-qa",
+        date="2026-12-06",
+        emoji="🧬",
+        title="DNA Genetics Lab, Visual Pizza Fractions, 3-Slot Creative Saves & Touch Polish!",
+        summary="Hatch creatures with live Punnett Squares, slice & match equivalent Pizza Fractions, save up to 3 creations offline in Pixel Art, Chiptune & Synth Piano, plus smoother iPad touch controls!",
+        link="sites/dna-genetics-lab/index.html",
+        link_label="Open DNA Genetics Lab →",
+    ),
+    dict(
         id="pixel-moon-sound-colors-v2",
         date="2026-12-06",
         emoji="🎨",

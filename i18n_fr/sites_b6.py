@@ -1064,4 +1064,68 @@ SITES_FR = {
         ],
         "quiz": [],
     },
+    "dna-genetics-lab": {
+        "title": "ADN et génétique des créatures",
+        "intro_title": "Comment de minuscules recettes génétiques décident des ailes, couleurs et traits !",
+        "facts": [
+            "🧬 L'ADN (acide désoxyribonucléique) est le manuel d'instructions en double hélice dans presque chaque cellule vivante — écrit avec seulement 4 lettres chimiques : A, T, C et G !",
+            "👪 Tu hérites de DEUX copies de chaque gène (appelées allèles) : une copie de maman et une copie de papa !",
+            "💪 Un allèle DOMINANT (lettre majuscule comme « B ») s'exprime même avec UNE seule copie — tandis qu'un allèle RÉCESSIF (minuscule « b ») n'apparaît que si tu reçois DEUX copies (« bb ») !",
+            "📊 Le scientifique Reginald Punnett a inventé l'échiquier de Punnett 2×2 en 1905 pour prédire la probabilité exacte (25 %, 50 %, 75 % ou 100 %) des traits des bébés !",
+            "🍌 Fait étonnant : les humains partagent environ 99,9 % de leur ADN entre eux — et même environ 50 à 60 % de leurs gènes cellulaires de base avec les bananes !",
+        ],
+        "reveals": [
+            [
+                "Comment deux créatures bleues peuvent-elles avoir un bébé doré ?",
+                "Si LES DEUX parents sont hétérozygotes (« Bb »), chacun porte un allèle doré caché (« b »). Il y a 1 chance sur 4 (25 %) que le bébé reçoive « b » des deux parents et naisse Doré (« bb ») !",
+            ],
+            [
+                "Quelle est la différence entre génotype et phénotype ?",
+                "Le GÉNOTYPE est le code de lettres caché dans ton ADN (comme « Bb »). Le PHÉNOTYPE est le trait visible à l'extérieur (comme la couleur Bleue) !",
+            ],
+            [
+                "Pourquoi Gregor Mendel a-t-il étudié 28 000 plants de pois ?",
+                "Dans les années 1860, Gregor Mendel a suivi des plants grands/petits et jaunes/verts — découvrant les lois fondamentales de l'hérédité dominante et récessive !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "L'appariement des bases et la copie de l'ADN",
+                "Dans la double hélice d'ADN, l'Adénine (A) s'associe toujours avec la Thymine (T), et la Cytosine (C) avec la Guanine (G). Comme chaque brin est le miroir exact de l'autre, tes cellules peuvent dézipper l'hélice et recopier 3 milliards de paires de bases à chaque division !",
+            ],
+        ],
+        "quiz": [],
+    },
+    "fractions-pizza-lab": {
+        "title": "Fractions visuelles et maths pizza",
+        "intro_title": "Vois pourquoi 1/2, 2/4 et 4/8 représentent exactement la même quantité de pizza !",
+        "facts": [
+            "🍕 Chaque fraction a deux nombres : le NUMÉRATEUR en haut (combien de pointes tu as) et le DÉNOMINATEUR en bas (en combien de pointes égales la pizza est coupée) !",
+            "✨ Les FRACTIONS ÉQUIVALENTES semblent différentes sur papier (1/2, 2/4, 3/6, 4/8), mais couvrent EXACTEMENT la même surface de pizza !",
+            "📏 Rendre le dénominateur PLUS GRAND coupe la pizza en pointes PLUS PETITES — voilà pourquoi 1/8 est beaucoup plus petit que 1/3 !",
+            "💯 Les fractions, les nombres décimaux et les pourcentages sont trois façons d'écrire le même nombre : 1/4 = 0,25 = 25 %, et 3/4 = 0,75 = 75 % !",
+            "🎵 Les musiciens utilisent des fractions chaque seconde : noires (1/4), croches (1/8) et blanches (1/2) découpent chaque mesure !",
+        ],
+        "reveals": [
+            [
+                "Comment vérifier si deux fractions sont équivalentes sans dessiner ?",
+                "Multiplie ou divise le haut ET le bas par le même nombre ! Par exemple, 1/3 × (2/2) = 2/6 — même valeur, deux fois plus de pointes !",
+            ],
+            [
+                "Que se passe-t-il quand le numérateur égale le dénominateur (comme 4/4 ou 6/6) ?",
+                "Tu as TOUTES les pointes — ce qui vaut 1 pizza ENTIÈRE (100 %) !",
+            ],
+            [
+                "Pourquoi faut-il un dénominateur commun pour additionner des fractions ?",
+                "Parce qu'on ne peut additionner que des pointes de MÊME taille ! Pour faire 1/2 + 1/4, coupe d'abord 1/2 en 2/4, puis 2/4 + 1/4 = 3/4 !",
+            ],
+        ],
+        "deep_dive": [
+            [
+                "Les fractions unitaires égyptiennes (il y a 4 000 ans !)",
+                "Les mathématiciens de l'Égypte antique écrivaient presque toutes les fractions avec « 1 » au numérateur (1/2, 1/3, 1/6) ! Au lieu de 5/6, ils écrivaient 1/2 + 1/3 — une astuce géniale pour partager le pain équitablement !",
+            ],
+        ],
+        "quiz": [],
+    },
 }

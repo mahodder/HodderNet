@@ -366,7 +366,14 @@ SITES_FR = {
                 "Dans Minecraft, la lave se déplace simplement plus lentement que l'eau, mais la viscosité du vrai magma dépend des chaînes de silice ! La lave basaltique (pauvre en silice) coule vite comme du sirop à Hawaï, tandis que le magma rhyolitique (riche en silice) est collant comme du beurre d'arachide et piège les gaz jusqu'à ce que le volcan explose.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Comment le Creeper de Minecraft a-t-il été inventé au départ ?', ["Une erreur de code qui a inversé la hauteur et la longueur d'un cochon", 'Inspiré par un vrai lézard', "Créé pour un concours d'Halloween"], 0],
+            ['De quel élément les vrais diamants sont-ils faits ?', ['De carbone pur', 'De fer compressé', 'De quartz gelé'], 0],
+            ['Environ combien de fois un monde Minecraft est-il plus grand que la surface de la Terre ?', ['Environ 7 fois plus grand', 'Environ la moitié', 'Exactement la même taille'], 0],
+            ['Quelle propriété réelle distingue la vraie obsidienne de celle de Minecraft ?', ["C'est un verre volcanique très coupant, mais cassant", "Elle flotte sur l'eau", 'Elle est magnétique'], 0],
+            ['Que sont les « fulgurites » dans la vraie géologie ?', ['Des tubes de verre creux formés quand la foudre fait fondre le sable', 'Des cristaux mauves trouvés dans les grottes', "Des bulles de lave gelées dans l'océan"], 0],
+            ["Quelle technique mathématique permet à Minecraft de recréer des paysages identiques à partir d'une même graine (seed) ?", ['Le bruit de Perlin', 'Les chiffres romains', 'La division binaire'], 0],
+        ],
     },
     "lego-engineering": {
         "title": "LEGO et génie mécanique",
@@ -540,7 +547,14 @@ SITES_FR = {
                 "Les isotopes instables comme l'uranium-238 se désintègrent à un rythme statistique exact : après une « demi-vie » (4,47 milliards d'années pour l'U-238), la moitié des atomes s'est transformée en plomb. Mesurer le rapport uranium/plomb révèle aux géologues que la Terre a environ 4,54 milliards d'années !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Quel métal brillant fond directement dans la paume de ta main ?', ['Le gallium', 'Le tungstène', 'Le fer'], 0],
+            ["Pourquoi le symbole chimique de l'or est-il « Au » ?", ['Du mot latin « aurum »', "Parce qu'il a été trouvé en Australie", 'Du mot « automne »'], 0],
+            ['Quel élément forme des cristaux arc-en-ciel en escalier ?', ['Le bismuth', "L'hélium", 'Le carbone'], 0],
+            ['Quel métal pur possède le point de fusion le plus élevé (3 422 °C) ?', ['Le tungstène', 'Le gallium', 'Le sodium'], 0],
+            ["Quel élément a été découvert dans la lumière du Soleil pendant une éclipse avant d'être trouvé sur Terre ?", ["L'hélium", "L'oxygène", 'Le néon'], 0],
+            ['Quels trois éléments voisins sont les seuls à être fortement magnétiques à température ambiante ?', ['Le fer, le cobalt et le nickel', "L'or, l'argent et le cuivre", 'Le sodium, le potassium et le lithium'], 0],
+        ],
     },
     "redstone-logic": {
         "title": "Portes logiques et ordinateurs",
@@ -656,7 +670,14 @@ SITES_FR = {
                 "Les bits classiques valent strictement 0 ou 1, tandis qu'un bit quantique (« qubit ») utilise la superposition pour contenir une combinaison de 0 et de 1 en même temps — permettant aux algorithmes quantiques de s'attaquer à certains énormes casse-tête de maths et de chimie bien plus vite que les puces ordinaires.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Comment les astronomes appellent-ils l'effet d'étirement près d'un trou noir ?", ['La spaghettification', 'Le nouillage', 'La traction-gravité'], 0],
+            ["Combien pèserait une seule cuillère à thé d'une étoile à neutrons ?", ['Environ un milliard de tonnes', 'Environ 10 kilogrammes', "Environ autant qu'une voiture"], 0],
+            ["Qu'arrive-t-il au temps près d'une gravité extrêmement forte ?", ['Le temps ralentit', 'Le temps accélère', 'Le temps recule'], 0],
+            ["Quel est le nom du point de non-retour autour d'un trou noir ?", ["L'horizon des événements", "L'anneau sombre", 'Le mur de gravité'], 0],
+            ["Comment l'observatoire LIGO est-il entré dans l'histoire en 2015 ?", ['Il a détecté des ondes gravitationnelles de deux trous noirs en collision', 'Il a posé une sonde dans un trou noir', 'Il a construit le premier trou de ver'], 0],
+            ['À quelle taille environ faudrait-il compresser toute la Terre pour la transformer en trou noir ?', ["À peu près la taille d'une bille (9 mm de rayon)", 'À peu près la taille de la Lune', "À peu près la taille d'un autobus scolaire"], 0],
+        ],
     },
     "ancient-greece": {
         "title": "Grèce antique et grands penseurs",

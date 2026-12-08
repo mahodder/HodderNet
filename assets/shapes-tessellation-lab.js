@@ -9,13 +9,13 @@
   var T = {
     en: {
       sq: "🟦 Square Grid", hex: "⬡ Honeycomb", tri: "🔺 Triangles",
-      sym: "🪞 Mirror: ", on: "ON", off: "OFF", clear: "🧹 Clear",
+      sym: "🪞 Mirror: ", on: "ON", off: "OFF", clear: "🧹 Clear", save: "📸 Save PNG",
       hint: "Tap tiles on the canvas to build a repeating tessellation pattern!",
       star: "⭐ Awesome tessellation! You painted {n} tiles with zero gaps!"
     },
     fr: {
       sq: "🟦 Grille carrée", hex: "⬡ Nid d'abeille", tri: "🔺 Triangles",
-      sym: "🪞 Miroir : ", on: "OUI", off: "NON", clear: "🧹 Effacer",
+      sym: "🪞 Miroir : ", on: "OUI", off: "NON", clear: "🧹 Effacer", save: "📸 Enregistrer PNG",
       hint: "Touche les tuiles sur la toile pour créer un pavage géométrique !",
       star: "⭐ Superbe pavage ! Tu as peint {n} tuiles sans aucun espace vide !"
     }
@@ -34,6 +34,7 @@
     });
     h += '<button class="game-pill' + (mirror ? " active" : "") + '" type="button" data-sym="1">' + t.sym + (mirror ? t.on : t.off) + "</button>";
     h += '<button class="game-pill" type="button" data-clr="1">' + t.clear + "</button>";
+    h += '<button class="game-pill active" type="button" data-save="1">' + t.save + "</button>";
     toolsEl.innerHTML = h;
     toolsEl.querySelectorAll("[data-m]").forEach(function (b) {
       b.addEventListener("click", function () { mode = b.getAttribute("data-m"); grid = {}; renderTools(); draw(); });
@@ -45,6 +46,15 @@
     if (sb) sb.addEventListener("click", function () { mirror = !mirror; renderTools(); });
     var cb = toolsEl.querySelector("[data-clr]");
     if (cb) cb.addEventListener("click", function () { grid = {}; draw(); });
+    var sv = toolsEl.querySelector("[data-save]");
+    if (sv) sv.addEventListener("click", function () {
+      try {
+        var a = document.createElement("a");
+        a.download = "hoddernet-tessellation.png";
+        a.href = cvs.toDataURL("image/png");
+        a.click();
+      } catch (e) {}
+    });
   }
 
   function cells() {

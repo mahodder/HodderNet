@@ -3,6 +3,7 @@
 
 CATS_SHORT_FR = {
     "all": "✨ Tout",
+    "unstarred": "⭐ À explorer",
     "favorites": "❤️ Favoris",
     "builders": "🧱 Construire et coder",
     "science": "🔬 Sciences",
@@ -201,6 +202,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "polish-campaigns8-trivia216-mute-png": {
+        "title": "8 campagnes, 216 questions de quiz, bouton Muet, Enregistrer PNG et suggestions !",
+        "summary": "4 nouvelles campagnes (Voyageur du temps, Garde-parc, Géologue, Héros), Labo du jour, bouton Muet 1-clic, filtre ⭐ À explorer, export PNG dans 4 studios créatifs, sites similaires suggérés et 216 questions bilingues au Défi quiz !",
+        "link_label": "Essayer Cartouche PNG →",
+    },
     "all-90-sites-100pct-interactive-labs": {
         "title": "EXPLOIT : Les 90 mini-sites d'HodderNet ont maintenant TOUS un labo interactif (100 %) !",
         "summary": "16 nouveaux labos Histoire et Plaisir complètent la collection : Cartouche hiéroglyphe, Chiffres romains, Blason de chevalier, Runes vikings, Levier d'Archimède, Roue à eau, Merveilles antiques, Course de vitesse, Carte d'Australie, Créatures mythiques, Palindromes, Usine, Fuseaux horaires et Buzzer Vrai ou Mythe !",

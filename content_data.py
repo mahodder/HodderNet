@@ -28,6 +28,11 @@ SITES.append(dict(
         ("How do cows say hello?", "Cows have regional 'accents' in their moos! Cows in different countries actually sound a little bit different."),
         ("Do farm animals have feelings?", "Yes! Sheep feel scared or happy, pigs laugh and play, and cows enjoy being brushed like a giant hairbrush."),
     ],
+    quiz=[
+        ('What do cows say?', ['Moo', 'Meow', 'Quack'], 0),
+        ('What is a baby sheep called?', ['A calf', 'A lamb', 'A foal'], 1),
+        ('Which animal has rectangular pupils?', ['Horse', 'Pig', 'Goat'], 2),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🚜 Farmyard Care &amp; Soundboard</h2>
@@ -55,6 +60,11 @@ SITES.append(dict(
         ("What do whales eat?", "Baleen whales eat tiny animals called krill — they gulp huge mouthfuls of water and strain out the food with plates in their mouths."),
         ("Why do fish not get wet?", "Fish are covered in slimy scales that keep water off their skin and help them swim smoothly."),
         ("How deep is the ocean?", "The deepest part, the Mariana Trench, is deeper than Mount Everest is tall. A submarine could sit at the bottom and Everest's peak would still be far away above!"),
+    ],
+    quiz=[
+        ('What is the biggest animal in the world?', ['Elephant', 'Blue whale', 'Giraffe'], 1),
+        ('How many hearts does an octopus have?', ['One', 'Two', 'Three'], 2),
+        ('What do we call a group of fish?', ['A school', 'A herd', 'A flock'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -87,6 +97,12 @@ SITES.append(dict(
         ("What did Triceratops eat?", "Triceratops was a plant-muncher! Its parrot-like beak was perfect for snipping ferns and tough plants."),
         ("How big was a dinosaur?", "Some were longer than three tennis courts. Others, like Microraptor, were only the size of a crow!"),
         ("Why did the dinosaurs die out?", "About 66 million years ago a giant asteroid hit Earth. Dust in the sky made it cold and dark, and most dinosaurs vanished — but birds survived."),
+    ],
+    quiz=[
+        ("What does 'dinosaur' mean?", ['Fearfully great lizard', 'Giant bird', 'Old dragon'], 0),
+        ('What did Triceratops eat?', ['Meat', 'Plants', 'Rocks'], 1),
+        ("Which modern animal is a dinosaur's relative?", ['Frog', 'Snake', 'Bird'], 2),
+        ('How long ago did the Chicxulub asteroid hit Earth?', ['About 66 million years ago', 'About 1 million years ago', 'About 10,000 years ago'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -121,6 +137,11 @@ SITES.append(dict(
         ("Why are ladybirds red and black?", "Bright colours are a 'keep away' sign — bugs think red and black means I might taste yucky!"),
         ("What is a dragonfly's superpower?", "Dragonflies fly backwards, upside down and hover — and they spot movement from every direction!"),
     ],
+    quiz=[
+        ('How many legs does an insect have?', ['Six', 'Eight', 'Four'], 0),
+        ('Who can carry 50 times its body weight?', ['Spider', 'Ant', 'Butterfly'], 1),
+        ('Who tastes with its feet?', ['Beetle', 'Bee', 'Grasshopper'], 2),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🦋 Butterfly Metamorphosis Explorer</h2>
@@ -151,6 +172,11 @@ SITES.append(dict(
         ("Why don't birds fall off branches when they sleep?", "Special tendons in their feet lock their toes around the branch automatically — no muscles needed!"),
         ("How high can birds fly?", "A bar-headed goose once flew over Mount Everest — 8,800 metres up, higher than most planes fly!"),
         ("Can all birds fly?", "No! Penguins, kiwis and ostriches can't fly, but they are brilliant swimmers or runners."),
+    ],
+    quiz=[
+        ('Which bird flies backwards?', ['Owl', 'Hummingbird', 'Eagle'], 1),
+        ('What do male emperor penguins give their mate?', ['A fish', 'A pebble', 'A leaf'], 1),
+        ('Which bird has an eye bigger than its brain?', ['Ostrich', 'Parrot', 'Penguin'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -184,6 +210,11 @@ SITES.append(dict(
         ("Why does a dog curl up in a ball?", "It's an old instinct — ancestors slept curled up to keep warm and protect their tummies."),
         ("Why do goldfish keep eating?", "Goldfish have no stomachs, so they nibble tiny bits almost constantly — they feel hungry often."),
     ],
+    quiz=[
+        ('What is like a fingerprint for a dog?', ['Its ear', 'Its nose', 'Its paw'], 1),
+        ('How do rabbits show happiness?', ['By binky-leaping', 'By sleeping', 'By growling'], 0),
+        ("What helps a cat's bones heal?", ['Its whiskers', 'Its purr', 'Its tail'], 1),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🐾 Dog &amp; Cat Body-Language Translator</h2>
@@ -211,6 +242,11 @@ SITES.append(dict(
         ("What does 'extinct' mean?", "Extinct means the last one of its kind has died. The dodo bird went extinct in the 1600s — we only know it from pictures and bones."),
         ("How can kids help endangered animals?", "By protecting habitats, not littering, and spreading the word — just like you're doing right now!"),
         ("Why are panda babies so tiny?", "A newborn panda is about the size of a stick of butter — roughly 1/900th of its mum's size!"),
+    ],
+    quiz=[
+        ('Which animal is about the size of a stick of butter at birth?', ['Tiger', 'Panda', 'Elephant'], 1),
+        ('How much DNA do orangutans share with us?', ['97%', '50%', '10%'], 0),
+        ("What does 'endangered' mean?", ['Very rare and needing protection', 'Very fast', 'Very hungry'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -240,6 +276,11 @@ SITES.append(dict(
         ("Was the Loch Ness Monster real?", "Probably a seal! But the famous 1933 photo showed something long and humped — scientists still debate it."),
         ("What did mosasaurs eat?", "Almost anything! Fossils show them munching fish, smaller reptiles and even other mosasaurs."),
         ("What happened to the sea monsters?", "About 66 million years ago, the same asteroid disaster that ended the dinosaurs wiped out the big sea reptiles too."),
+    ],
+    quiz=[
+        ('What kind of animal was a mosasaur?', ['A giant sea lizard', 'A whale', 'A shark'], 0),
+        ("How big were megalodon's teeth?", ['About the size of your hand', 'Tiny', 'Bigger than a car'], 0),
+        ('What do plesiosaur fossils remind people of?', ['The Loch Ness Monster', 'Dragons', 'Cats'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -397,6 +438,11 @@ SITES.append(dict(
         ("Why do plants bend towards light?", "A hormone called auxin makes the shaded side of the stem grow faster, so the plant bends towards the light."),
         ("What is a seed?", "A seed is like a lunchbox with a baby plant inside and packed food for the journey up to the sun."),
     ],
+    quiz=[
+        ('Where do peanuts grow?', ['Underground', 'On trees', 'In the sea'], 0),
+        ('What is the fastest growing plant?', ['Bamboo', 'Sunflower', 'Rose'], 0),
+        ('What do plants breathe out that we need?', ['Oxygen', 'Carbon dioxide', 'Nitrogen'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🌱 Photosynthesis &amp; Plant Growth Lab</h2>
@@ -519,6 +565,11 @@ SITES.append(dict(
         ("Which sense is strongest?", "It differs for everyone! Some people are 'super-tasters', and some dogs have 300 million smell receptors — humans only have about 6 million."),
         ("Why do you get goosebumps?", "Tiny muscles pull each hair upright — an old reflex from when our furry ancestors fluffed up to look bigger and stay warm."),
         ("What is synaesthesia?", "A rare treat where one sense triggers another — like hearing colours or tasting words! About 4% of people have it."),
+    ],
+    quiz=[
+        ('Which sense is linked most strongly to memory?', ['Sight', 'Smell', 'Hearing'], 1),
+        ('What is the biggest organ of your body?', ['Your heart', 'Your skin', 'Your brain'], 1),
+        ('What does your inner ear help with?', ['Balance', 'Taste', 'Colour'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1119,6 +1170,11 @@ SITES.append(dict(
         ("What is symmetry?", "Symmetry is when one half is the mirror image of the other. Butterfly wings, your own face and most masks are symmetrical!"),
         ("Why do snakes and worms look like curves?", "Circles and curves roll — and rolling is the easiest way to move when you don't have legs!"),
     ],
+    quiz=[
+        ('Which shape is honeycomb?', ['Hexagon', 'Square', 'Circle'], 0),
+        ('What is the strongest shape for bridges?', ['Triangle', 'Circle', 'Heart'], 0),
+        ('What is a pattern with no gaps called?', ['A tessellation', 'A mosaic', 'A maze'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🔷 Tessellation &amp; Pattern Tile Studio</h2>
@@ -1151,6 +1207,11 @@ SITES.append(dict(
         ("What building has the most stories?", "A library! Full of stories — and it never needs a lift."),
         ("What can travel around the world while staying in a corner?", "A stamp! It stays in the corner of an envelope but travels everywhere the letter goes."),
     ],
+    quiz=[
+        ('What has keys but no locks?', ['A piano', 'A keychain', 'A map'], 0),
+        ('What building has the most stories?', ['A library', 'A skyscraper', 'A castle'], 0),
+        ('What gets wetter the more it dries?', ['A towel', 'A sponge', 'A fish'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>⚖️ Balance Scale Coin Detective</h2>
@@ -1180,6 +1241,11 @@ SITES.append(dict(
         ("What is a light-year?", "A distance, not a time! It's how far light travels in one year — about 9.5 trillion kilometres. Stars are measured in light-years because numbers get too big otherwise!"),
         ("Why did people invent standard measures?", "Because trading went badly when everyone used their own hand and arm! Kings and queens made standard weights so markets could trust each other."),
         ("How big is a millimetre?", "Tiny — about the width of a pencil tip. There are 10 millimetres in a centimetre, and 100 centimetres in a metre!"),
+    ],
+    quiz=[
+        ("What was a 'foot' originally?", ['A real foot', 'A shoe', 'A step'], 0),
+        ('What is a light-year?', ['A distance', 'A time', 'A speed'], 0),
+        ('How many millimetres in a centimetre?', ['10', '100', '1000'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1295,6 +1361,11 @@ SITES.append(dict(
         ("How can you tell if a friend is feeling left out?", "Look for clues like standing off to the side or looking down. Inviting them to join your game can turn their whole day around!"),
         ("Why does reading books help build empathy?", "When you read a story, your brain lights up as if you're experiencing the character's adventure yourself — it's like a workout for understanding others."),
     ],
+    quiz=[
+        ('What does empathy mean?', ['Imagining how someone else feels', 'Always agreeing with everyone', "Ignoring people's feelings"], 0),
+        ('Which hobby is proven to boost empathy?', ['Reading stories', 'Staring at a wall', 'Forgetting names'], 0),
+        ('What is a great way to show active listening?', ['Letting someone finish and asking a kind question', 'Interrupting with your own story', 'Walking away'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>👟 Perspective-Switcher &amp; Empathy Lens</h2>
@@ -1324,6 +1395,11 @@ SITES.append(dict(
         ("What is the tallest structure ever built by ants?", "An ant hill in Brazil that was 8 metres tall — that's like a 3-storey house made of tiny ants!"),
         ("Why do wolves hunt in packs?", "Because a pack can take down animals much bigger than a single wolf — teamwork makes the dream work, even for wolves!"),
         ("What is the best way to learn teamwork?", "Practice! Every group game, every shared task, every 'we did it together' makes the next team mission easier."),
+    ],
+    quiz=[
+        ('Why do geese fly in a V?', ['To take turns leading and save energy', 'Because it looks cool', 'To stay in line'], 0),
+        ('What is synergy?', ['Teamwork beats individual effort', 'A type of dance', 'A feeling'], 0),
+        ('What chemical does cooperation release?', ['Oxytocin', 'Adrenaline', 'Cortisol'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1424,6 +1500,11 @@ SITES.append(dict(
         ("Why do some people change jobs?", "Because interests change! A scientist might become a teacher, or a pilot might become an author — life is long and interesting."),
         ("What is the oldest job in the world?", "Farming! People have been growing food for about 10,000 years — longer than any other job."),
     ],
+    quiz=[
+        ('What does a marine biologist study?', ['Sea creatures', 'Stars', 'Rocks'], 0),
+        ('How long does an astronaut train?', ['Years', 'Days', 'Hours'], 0),
+        ('What is the oldest job?', ['Farming', 'Doctor', 'Teacher'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>🚨 Community Helper Dispatch Center</h2>
@@ -1452,6 +1533,11 @@ SITES.append(dict(
         ("What is the golden rule?", "Treat other people the way you'd like to be treated. Almost every culture in the world has a version of this rule!"),
         ("Why do people help each other?", "Because helping feels good — your brain gives you a little reward when you help. We're built to be kind!"),
         ("Can kindness be learned?", "Yes! Every small act of kindness is like a practice rep — the more you do it, the more natural it becomes."),
+    ],
+    quiz=[
+        ('What is the golden rule?', ['Treat others as you want to be treated', 'Eat your vegetables', 'Go to bed early'], 0),
+        ('What chemical does a hug release?', ['Oxytocin', 'Adrenaline', 'Melatonin'], 0),
+        ('How old are the earliest helpers?', ['1 year old', '5 years old', '10 years old'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1485,6 +1571,11 @@ SITES.append(dict(
         ("Why do we get butterflies in our tummy when nervous?", "Your brain and gut are connected by a superhighway called the vagus nerve — nervous feelings travel straight to your stomach!"),
         ("What are the 'five basic feelings'?", "Scientists often list happy, sad, angry, scared and surprised — though feelings mix together in lots of ways!"),
         ("Can you catch yawns and feelings?", "Sort of! Mirror neurons in your brain make you feel what you see — that's why watching someone yawn makes you want to yawn too."),
+    ],
+    quiz=[
+        ('What does a hug release?', ['Oxytocin', 'Adrenaline', 'Melatonin'], 0),
+        ('What is it called to name your feelings?', ['Name it to tame it', 'Feel it to feel it', 'Say it to slay it'], 0),
+        ('Why do we get butterflies when nervous?', ['Brain-gut connection', 'Eating too much', 'Being cold'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1525,6 +1616,11 @@ SITES.append(dict(
         ("Why is food waste a problem?", "Because wasted food also wastes the water, land and energy used to grow it — plus it sends methane to landfill where it traps heat."),
         ("What can you do to help the planet today?", "Small things add up! Pick up litter, reuse something, walk or cycle, and tell a friend about it."),
     ],
+    quiz=[
+        ('How long does a glass bottle take to break down?', ['Over a million years', '100 years', '10 years'], 0),
+        ('What do sea turtles mistake for jellyfish?', ['Plastic bags', 'Fish', 'Rocks'], 0),
+        ('What does recycling one aluminium can save?', ['Enough energy to power a TV for 3 hours', "A whole day's electricity", 'Nothing'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>♻️ Recycling &amp; Compost Conveyor Sorter</h2>
@@ -1555,6 +1651,11 @@ SITES.append(dict(
         ("Why do we celebrate the same holidays in different ways?", "Because each country adds its own traditions — holidays are like recipes that families pass down and change over time."),
         ("What is the most celebrated holiday in the world?", "Christmas is celebrated by over 2 billion people — but there are hundreds of other holidays too, from Ramadan to Diwali to Nowruz."),
         ("What do different cultures do to welcome the new year?", "Japan rings a bell 108 times, Spain eats 12 grapes at midnight, and Denmark throws plates at your front door!"),
+    ],
+    quiz=[
+        ('What festival lights up millions of lanterns?', ['Lantern Festival', 'Christmas', 'Easter'], 0),
+        ("What does 'Diwali' mean?", ['Festival of lights', 'Winter feast', 'Spring picnic'], 0),
+        ('Where do people have barbecue at Christmas?', ['Australia', 'Norway', 'Russia'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1589,6 +1690,11 @@ SITES.append(dict(
         ("What is abstract art?", "Art that doesn't try to look exactly like real life — it uses shapes and colours to express feelings. Does it make you feel something? Then it's working!"),
         ("Why did Michelangelo paint the ceiling upside down?", "Actually, he stood and bent his neck back — he painted looking UP at the ceiling. His neck still hurts from the memory of it!"),
         ("Is art supposed to be 'good'?", "Art is supposed to be honest. The best art isn't the most perfect — it's the most brave. So grab a pencil and make something only you could make."),
+    ],
+    quiz=[
+        ('How many paintings did Van Gogh sell in his lifetime?', ['One', 'Ten', 'A hundred'], 0),
+        ('What is abstract art?', ['Art that expresses feelings with shapes and colours', 'A type of painting', 'A famous artist'], 0),
+        ('How old are the earliest cave paintings?', ['Over 40,000 years', '1,000 years', '100 years'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -1843,6 +1949,12 @@ SITES.append(dict(
         ("Turing Completeness in Redstone", "Because Redstone can build NOT and OR gates (plus memory latches), Minecraft is mathematically 'Turing complete' — meaning anything a real computer can calculate, a giant Redstone machine can theoretically calculate too!"),
         ("Biome Science", "Minecraft's biomes (taiga, savanna, mesa/badlands, mangrove swamp) mirror real climate zones driven by latitude, rainfall, and elevation — real 'mesa' stripes are sedimentary rock layers millions of years old."),
     ],
+    quiz=[
+        ('How was the Minecraft Creeper originally invented?', ["A coding typo swapping a pig's height and length", 'Inspired by a real lizard', 'Designed for a Halloween contest'], 0),
+        ('What element are real diamonds made of?', ['Pure carbon', 'Compressed iron', 'Frozen quartz'], 0),
+        ("Roughly how many times bigger than Earth's surface is a Minecraft world?", ['About 7 times bigger', 'About half as big', 'The exact same size'], 0),
+        ('Which real-world property makes real obsidian different from Minecraft obsidian?', ['It is super sharp volcanic glass, but brittle', 'It floats on water', 'It is magnetic'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>⛏️ Minecraft vs. Real-World Physics Lab</h2>
@@ -1988,6 +2100,12 @@ SITES.append(dict(
         ("Island of Stability", "Scientists have created synthetic elements all the way up to #118 (Oganesson), though most decay in milliseconds. Nuclear physicists predict an 'Island of Stability' around elements 120–126 where superheavy atoms might last much longer!"),
         ("Check the Portal Tool!", "Head back to the HodderNet Home page and click '⚛️ Periodic Table' under Fun Tools to click and explore 45 elements interactively!"),
     ],
+    quiz=[
+        ('Which shiny metal melts right in the palm of your hand?', ['Gallium', 'Tungsten', 'Iron'], 0),
+        ("Why is Gold's chemical symbol 'Au'?", ["From the Latin word 'aurum'", 'Because it was found in Australia', "From the word 'autumn'"], 0),
+        ('Which element grows rainbow staircase-shaped crystals?', ['Bismuth', 'Helium', 'Carbon'], 0),
+        ('Which pure metal has the highest melting point (3,422°C)?', ['Tungsten', 'Gallium', 'Sodium'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>⚛️ Extreme Elements Reactivity &amp; Melting Lab</h2>
@@ -2082,6 +2200,12 @@ SITES.append(dict(
     deep_dive=[
         ("Sagittarius A*", "Right at the centre of our Milky Way galaxy sits a supermassive black hole called Sagittarius A* with the mass of about 4 million Suns — don't worry, we're safely 26,000 light-years away!"),
         ("Double-Slit Experiment", "When scientists fire single electrons one at a time through two tiny slits, they still create a wave interference pattern on the screen — as if each single electron went through BOTH slits at once!"),
+    ],
+    quiz=[
+        ('What do astronomers call the stretching effect near a black hole?', ['Spaghettification', 'Noodling', 'Gravity-tug'], 0),
+        ('How much would a single teaspoon of a neutron star weigh?', ['About a billion tonnes', 'About 10 kilograms', 'About as much as a car'], 0),
+        ('What happens to time near super-strong gravity?', ['Time slows down', 'Time speeds up', 'Time runs backwards'], 0),
+        ('What is the name of the point of no return around a black hole?', ['The event horizon', 'The dark ring', 'The gravity wall'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">
@@ -2868,6 +2992,12 @@ SITES.append(dict(
     deep_dive=[
         ("Why Mohs Isn't Linear", "Diamond (Mohs 10) isn't just slightly harder than Corundum (Mohs 9) — on an absolute hardness scale, diamond is roughly FOUR TIMES harder than corundum and over 1,500 times harder than talc!"),
     ],
+    quiz=[
+        ('Which mineral sits at the very top (10) of the Mohs hardness scale?', ['Diamond', 'Quartz', 'Talc'], 0),
+        ('Which volcanic rock is so full of gas bubbles that it floats on water?', ['Pumice', 'Granite', 'Obsidian'], 0),
+        ('Rubies and sapphires are both varieties of which mineral?', ['Corundum', 'Quartz', 'Pyrite'], 0),
+        ('What are rocks formed from cooled magma or lava called?', ['Igneous rocks', 'Sedimentary rocks', 'Metamorphic rocks'], 0),
+    ],
     custom_game=dict(
         html='''<section class="card">
     <h2>💎 Mohs Hardness Scratch Tester &amp; Rock Lab</h2>
@@ -2900,6 +3030,11 @@ SITES.append(dict(
     ],
     deep_dive=[
         ("Bacteriophages: Tiny Lunar Landers", "Bacteriophages are viruses that hunt ONLY bacteria (never humans!). Under an electron microscope, they look astonishingly like miniature alien spider-robots or Apollo lunar landers!"),
+    ],
+    quiz=[
+        ("Roughly how much of Earth's oxygen is made by microscopic ocean phytoplankton?", ['About half (50%)', 'About 1%', 'Zero'], 0),
+        ('What helpful microbe makes bread dough rise with tiny CO₂ bubbles?', ['Yeast', 'Algae', 'Moss'], 0),
+        ('What do we call living microbes that glow in the dark?', ['Bioluminescent', 'Magnetic', 'Volcanic'], 0),
     ],
     custom_game=dict(
         html='''<section class="card">

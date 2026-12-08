@@ -324,8 +324,19 @@
       }
     }
 
-    // Prev / Next nav titles
+    // Related mini-sites ("If you liked this, try next...")
     var titles = (fr && fr.siteTitles) || {};
+    var relH2 = document.querySelector("#sec-related h2");
+    if (relH2) applyText(relH2, "✨ Si tu as aimé ceci, essaie ensuite…", isFr);
+    document.querySelectorAll("#sec-related a.related-link[data-rel-slug]").forEach(function (a) {
+      var slug = a.dataset.relSlug;
+      var frT = titles[slug];
+      if (!frT) return;
+      rememberEl(a);
+      a.textContent = isFr ? ((a.dataset.relEmoji || "✨") + " " + frT) : a.dataset.enText;
+    });
+
+    // Prev / Next nav titles
     document.querySelectorAll(".site-nav a.nav-pill[data-nav-slug]").forEach(function (a) {
       var slug = a.dataset.navSlug;
       var frT = titles[slug];

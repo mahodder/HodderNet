@@ -57,12 +57,22 @@
     EMBLEMS.forEach(function (e, i) {
       h += '<button class="game-pill' + (emb === i ? " active" : "") + '" type="button" data-e="' + i + '">' + e + "</button>";
     });
+    h += '<button class="game-pill active" type="button" id="knt-save">' + (fr ? "📸 Enregistrer PNG" : "📸 Save PNG") + "</button>";
     ctrlEl.innerHTML = h;
     document.getElementById("knt-c1").addEventListener("click", function () { c1 = (c1 + 1) % COLORS.length; bump(); });
     document.getElementById("knt-c2").addEventListener("click", function () { c2 = (c2 + 1) % COLORS.length; bump(); });
     document.getElementById("knt-pat").addEventListener("click", function () { pat = (pat + 1) % PATS.length; bump(); });
     ctrlEl.querySelectorAll("[data-e]").forEach(function (b) {
       b.addEventListener("click", function () { emb = +b.getAttribute("data-e"); bump(); });
+    });
+    var sv = document.getElementById("knt-save");
+    if (sv) sv.addEventListener("click", function () {
+      try {
+        var a = document.createElement("a");
+        a.download = "hoddernet-coat-of-arms.png";
+        a.href = cvs.toDataURL("image/png");
+        a.click();
+      } catch (e) {}
     });
     infoEl.textContent = fr
       ? ("🛡️ Personnalise ton blason de chevalier (couleurs, motif et emblème) !" + (starred ? " ⭐" : ""))

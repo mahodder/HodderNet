@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="polish-campaigns8-trivia216-mute-png",
+        date="2026-12-08",
+        emoji="✨",
+        title="8 Story Campaigns, 216-Question Trivia Bank, 1-Tap Mute, Save PNG & Related Labs!",
+        summary="4 new Mission Campaigns (Time Traveler, Wildlife Ranger, Earth Explorer, Community Hero), Daily Featured Lab, 1-tap global Mute button, ⭐ To Explore filter, Save PNG on 4 creator labs, Related Mini-Sites on every page, and 216 bilingual Trivia Boss questions!",
+        link="sites/ancient-egypt/index.html",
+        link_label="Try Cartouche + PNG →",
+    ),
+    dict(
         id="all-90-sites-100pct-interactive-labs",
         date="2026-12-08",
         emoji="🎉",

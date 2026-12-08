@@ -92,6 +92,86 @@
         { slug: "focus-executive-skills", en: "3. Mission Control", fr: "3. Contrôle quêtes" },
         { slug: "friendship-decoder", en: "4. Friendship", fr: "4. Décodeur social" }
       ]
+    },
+    {
+      id: "time",
+      emoji: "⏳",
+      en: {
+        title: "Time Traveler's Quest",
+        medal: "⏳ Time Traveler",
+        desc: "Carve a Pharaoh's Cartouche in Egypt, master Roman numerals, engrave Viking runes, and scale the Ancient Wonders!"
+      },
+      fr: {
+        title: "Quête du voyageur dans le temps",
+        medal: "⏳ Voyageur du temps",
+        desc: "Grave un cartouche en Égypte, maîtrise les chiffres romains, grave des runes vikings et mesure les merveilles antiques !"
+      },
+      steps: [
+        { slug: "ancient-egypt", en: "1. Hieroglyphs", fr: "1. Hiéroglyphes" },
+        { slug: "ancient-rome", en: "2. Roman Numerals", fr: "2. Chiffres romains" },
+        { slug: "vikings", en: "3. Viking Runes", fr: "3. Runes vikings" },
+        { slug: "ancient-wonders", en: "4. Ancient Wonders", fr: "4. Merveilles" }
+      ]
+    },
+    {
+      id: "wildlife",
+      emoji: "🦖",
+      en: {
+        title: "Wildlife Ranger Expedition",
+        medal: "🦖 Wildlife Ranger",
+        desc: "Dig up Dinosaur fossils, build a living Coral Reef, watch Butterfly Metamorphosis, and protect Endangered species!"
+      },
+      fr: {
+        title: "Expédition Garde-parc de la nature",
+        medal: "🦖 Garde-parc",
+        desc: "Déterre des fossiles de dinosaures, bâtis un récif corallien, observe le monarque et protège les espèces menacées !"
+      },
+      steps: [
+        { slug: "dinosaurs", en: "1. Fossil Dig", fr: "1. Fossiles" },
+        { slug: "ocean-creatures", en: "2. Coral Reef", fr: "2. Récif corallien" },
+        { slug: "bugs", en: "3. Metamorphosis", fr: "3. Métamorphose" },
+        { slug: "endangered", en: "4. Ranger Mission", fr: "4. Espèces menacées" }
+      ]
+    },
+    {
+      id: "earth",
+      emoji: "🔬",
+      en: {
+        title: "Earth & Elements Explorer",
+        medal: "🔬 Master Geologist",
+        desc: "Trigger volcanic eruptions, test Mohs mineral hardness, melt extreme elements, and zoom into invisible microbes!"
+      },
+      fr: {
+        title: "Explorateur de la Terre et des éléments",
+        medal: "🔬 Maître géologue",
+        desc: "Déclenche des volcans, teste la dureté de Mohs, fais fondre des éléments extrêmes et zoome au microscope !"
+      },
+      steps: [
+        { slug: "volcanoes", en: "1. Volcano Lab", fr: "1. Volcans" },
+        { slug: "rocks-minerals", en: "2. Mohs Scale", fr: "2. Échelle Mohs" },
+        { slug: "periodic-elements", en: "3. Extreme Elements", fr: "3. Éléments" },
+        { slug: "microbes-worlds", en: "4. Microscope", fr: "4. Microscope" }
+      ]
+    },
+    {
+      id: "hero",
+      emoji: "💛",
+      en: {
+        title: "Community Kindness Hero",
+        medal: "💛 Community Hero",
+        desc: "Switch perspectives with the Empathy Lens, bloom a Kindness Garden, build a super-team, and sort recycling!"
+      },
+      fr: {
+        title: "Héros de la communauté",
+        medal: "💛 Héros gentillesse",
+        desc: "Change de point de vue en Empathie, fais fleurir la Gentillesse, forme une équipe et trie le recyclage !"
+      },
+      steps: [
+        { slug: "empathy", en: "1. Empathy Lens", fr: "1. Empathie" },
+        { slug: "kindness", en: "2. Kindness Garden", fr: "2. Gentillesse" },
+        { slug: "teamwork", en: "3. Teamwork Crew", fr: "3. Équipe" },
+        { slug: "recycling", en: "4. Recycling Belt", fr: "4. Recyclage" }
+      ]
     }
   ];
 
@@ -105,8 +185,15 @@
   ];
 
   function getProgress() {
+    var progObj = readJson("hoddernet-progress", { visited: [], stars: [] });
     var stars = readJson("hoddernet-stars", {});
     var visited = readJson("hoddernet-visited", {});
+    if (progObj && Array.isArray(progObj.stars)) {
+      progObj.stars.forEach(function (s) { stars[s] = true; });
+    }
+    if (progObj && Array.isArray(progObj.visited)) {
+      progObj.visited.forEach(function (v) { visited[v] = true; });
+    }
     var starCount = Object.keys(stars).filter(function (k) { return stars[k]; }).length;
     var visCount = Object.keys(visited).filter(function (k) { return visited[k]; }).length;
     var totalSites = document.querySelectorAll(".tile[data-slug]").length || 90;
@@ -155,6 +242,27 @@
     }
 
     listEl.innerHTML = "";
+    /* Daily Featured Lab Spotlight (100% offline, deterministic by calendar date) */
+    var allSites = window.HODDERNET_SITES || [];
+    if (allSites.length) {
+      var d = new Date();
+      var daySeed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+      var spot = allSites[daySeed % allSites.length];
+      var frTitles = (window.HODDERNET_FR && window.HODDERNET_FR.siteTitles) || {};
+      var spotTitle = (fr && frTitles[spot.slug]) ? frTitles[spot.slug] : spot.title;
+      var spotDone = !!prog.stars[spot.slug];
+      var dailyCard = document.createElement("div");
+      dailyCard.className = "campaign-card" + (spotDone ? " complete" : "");
+      dailyCard.innerHTML =
+        '<div class="campaign-head">' +
+          '<strong>📅 ' + (fr ? "Labo vedette du jour : " : "Featured Lab of the Day: ") + spot.emoji + " " + spotTitle + '</strong>' +
+          '<span class="campaign-badge">' + (spotDone ? "⭐ " + (fr ? "Réussi !" : "Completed!") : (fr ? "Défi du jour" : "Daily Pick")) + '</span>' +
+        '</div>' +
+        '<div style="margin-top:8px;text-align:right">' +
+          '<a class="surprise-btn wn-link" href="sites/' + spot.slug + '/index.html">' + (fr ? "▶️ Ouvrir le labo du jour →" : "▶️ Try Today's Lab →") + '</a>' +
+        '</div>';
+      listEl.appendChild(dailyCard);
+    }
     CAMPAIGNS.forEach(function (c) {
       var doneCount = c.steps.filter(function (st) { return !!prog.stars[st.slug]; }).length;
       var complete = doneCount === c.steps.length;
@@ -261,7 +369,7 @@
     var prog = getProgress();
     if (campBtn) {
       var fr = isFr();
-      campBtn.textContent = (fr ? "🗺️ Campagnes (" : "🗺️ Campaigns (") + prog.medals.length + "/4)";
+      campBtn.textContent = (fr ? "🗺️ Campagnes (" : "🗺️ Campaigns (") + prog.medals.length + "/" + CAMPAIGNS.length + ")";
     }
   }
 

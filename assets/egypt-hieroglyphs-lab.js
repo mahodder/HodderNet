@@ -46,6 +46,24 @@
       : ("🏺 Your royal Pharaoh Cartouche for \"" + txt + "\" (" + n + " hieroglyphs)!" + (starred ? " ⭐" : ""));
   }
 
+  var saveWrap = document.createElement("div");
+  saveWrap.className = "game-controls";
+  saveWrap.style.marginBottom = "8px";
+  var saveBtn = document.createElement("button");
+  saveBtn.className = "game-pill active";
+  saveBtn.type = "button";
+  saveWrap.appendChild(saveBtn);
+  cvs.parentNode.insertBefore(saveWrap, infoEl);
+  saveBtn.addEventListener("click", function () {
+    try {
+      var a = document.createElement("a");
+      a.download = "hoddernet-cartouche.png";
+      a.href = cvs.toDataURL("image/png");
+      a.click();
+    } catch (e) {}
+  });
+  function syncSaveLabel() { saveBtn.textContent = lang() === "fr" ? "📸 Enregistrer le cartouche PNG" : "📸 Save Cartouche PNG"; }
+
   inp.addEventListener("input", function () {
     if ((inp.value || "").replace(/[^A-Za-z]/g, "").length >= 3 && !starred) {
       starred = true;
@@ -53,7 +71,8 @@
     }
     draw();
   });
-  document.addEventListener("hoddernet:langchange", draw);
-  window.addEventListener("hoddernet:langchange", draw);
+  document.addEventListener("hoddernet:langchange", function () { syncSaveLabel(); draw(); });
+  window.addEventListener("hoddernet:langchange", function () { syncSaveLabel(); draw(); });
+  syncSaveLabel();
   draw();
 })();

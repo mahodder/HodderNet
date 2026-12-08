@@ -38,20 +38,23 @@
   /* ---------- Global SFX Toggle ---------- */
   var sfxOn = true;
   try { if (localStorage.getItem(SFX_KEY) === "off") sfxOn = false; } catch (e) { /* ignore */ }
-  document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
-    function renderSfx() {
+  var sfxBtns = Array.prototype.slice.call(document.querySelectorAll("[data-sfx-toggle]"));
+  function renderAllPortalSfx() {
+    sfxBtns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
       if (isFr()) btn.textContent = sfxOn ? (frUi().sfx_on || "🔊 Sons : OUI") : (frUi().sfx_off || "🔇 Sons : NON");
       else btn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-    }
+    });
+  }
+  sfxBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       sfxOn = !sfxOn;
       try { localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) { /* ignore */ }
-      renderSfx();
+      renderAllPortalSfx();
     });
-    document.addEventListener("hoddernet:langchange", renderSfx);
-    renderSfx();
   });
+  document.addEventListener("hoddernet:langchange", renderAllPortalSfx);
+  renderAllPortalSfx();
 
   /* ---------- Theme Switcher ---------- */
   function applyTheme(name) {
@@ -109,11 +112,17 @@
     var activeBtn = filterbar.querySelector(".filterbtn.active");
     var cat = activeBtn ? activeBtn.dataset.cat : "all";
     var favs = loadFavs();
+    var starsArr = [];
+    try {
+      var pr = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (pr && Array.isArray(pr.stars)) starsArr = pr.stars;
+    } catch (e) {}
     var visibleCount = 0;
 
     tiles.forEach(function (t) {
       var matchCat = cat === "all"
-        || (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat);
+        || (cat === "unstarred" ? starsArr.indexOf(t.dataset.slug) === -1
+        : (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat));
       var tags = (t.dataset.tags || "").toLowerCase();
       var matchQ = !q || t.textContent.toLowerCase().indexOf(q) !== -1 || tags.indexOf(q) !== -1;
       var show = matchCat && matchQ;
@@ -217,6 +226,14 @@
       var total = tiles.length;
       var visited = data.visited.length;
       var stars = data.stars.length;
+      var unstarredBtn = document.getElementById("unstarred-filter-btn");
+      if (unstarredBtn) {
+        var rem = Math.max(0, total - stars);
+        var uLbl = isFr() ? "⭐ À explorer" : "⭐ To Explore";
+        unstarredBtn.textContent = uLbl + " (" + rem + ")";
+        unstarredBtn.dataset.enText = "⭐ To Explore (" + rem + ")";
+        unstarredBtn.hidden = rem === 0;
+      }
       var factsSeen = 0;
       try { factsSeen = Number(localStorage.getItem(FACTS_COUNT_KEY) || "0"); } catch (e) { /* ignore */ }
 

@@ -12,6 +12,7 @@
 <header class="portal-hero">
   <div class="portal-corner-bar" role="region" aria-label="Language, Profile, Display and Calm Corner">
     <button class="theme-btn" type="button" data-lang-toggle aria-pressed="false" title="Switch between English and Canadian French">🌐 EN / FR</button>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Mute or unmute all sounds">🔊 SFX</button>
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
     <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
@@ -21,7 +22,7 @@
   <div class="hero-top-bar">
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
-    <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/4)</button>
+    <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/8)</button>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -29,6 +30,7 @@
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
   <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All (90)</button>
+  <button class="filterbtn" type="button" data-cat="unstarred" id="unstarred-filter-btn" aria-pressed="false">⭐ To Explore (90)</button>
   <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
   <button class="filterbtn" type="button" data-cat="builders" aria-pressed="false">🧱 Build &amp; Code</button>
   <button class="filterbtn" type="button" data-cat="science" aria-pressed="false">🔬 Science</button>
@@ -185,15 +187,16 @@
   <a class="tile" href="sites/focus-executive-skills/index.html" data-slug="focus-executive-skills" data-cat="people" data-lab="1" data-tags="executive function focus time blindness planning side quests adhd audhd organization procrastination"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Brain Mission Control</span></a>
 </div>
 
-  <section class="whats-new-card" id="whats-new-card" data-latest-id="all-90-sites-100pct-interactive-labs" aria-label="What's New in HodderNet">
+  <section class="whats-new-card" id="whats-new-card" data-latest-id="polish-campaigns8-trivia216-mute-png" aria-label="What's New in HodderNet">
     <div class="wn-head">
       <h3>🆕 What's New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>
-      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (34)</button>
+      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (35)</button>
     </div>
     <div class="wn-list">
+      <div class="wn-item" data-wn-id="polish-campaigns8-trivia216-mute-png"><div class="wn-body"><strong>✨ <span class="wn-title-text">8 Story Campaigns, 216-Question Trivia Bank, 1-Tap Mute, Save PNG &amp; Related Labs!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">4 new Mission Campaigns (Time Traveler, Wildlife Ranger, Earth Explorer, Community Hero), Daily Featured Lab, 1-tap global Mute button, ⭐ To Explore filter, Save PNG on 4 creator labs, Related Mini-Sites on every page, and 216 bilingual Trivia Boss questions!</div></div><a class="mini-btn wn-link" href="sites/ancient-egypt/index.html">Try Cartouche + PNG →</a></div>
       <div class="wn-item" data-wn-id="all-90-sites-100pct-interactive-labs"><div class="wn-body"><strong>🎉 <span class="wn-title-text">MILESTONE: ALL 90 HodderNet Mini-Sites Now Have Interactive Labs (100% Coverage!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">16 brand-new History &amp; Fun labs complete the collection: Hieroglyph Cartouche, Roman Numerals, Knight Shield Designer, Viking Runes, Archimedes Lever, Waterwheel, Ancient Wonders Scale, Transport Drag Race, Australia Map, Mythical Mashup, Palindromes, Mini Factory, World Time Zones &amp; Fact-or-Myth Buzzer!</div></div><a class="mini-btn wn-link" href="sites/ancient-egypt/index.html">Carve Hieroglyphs →</a></div>
       <div class="wn-item" data-wn-id="batch2-eleven-labs-math-animals-100pct"><div class="wn-body"><strong>🦖 <span class="wn-title-text">11 New Labs! Math &amp; Animals Categories Are Now 100% Interactive!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Dig up Dinosaur fossils, build a Coral Reef &amp; play Whale Calls, translate Dog &amp; Cat body language, solve the 8-Coin Balance Scale riddle, paint Tessellations, measure with a Virtual Ruler, match Bird Beaks, compare Megalodon size &amp; more!</div></div><a class="mini-btn wn-link" href="sites/dinosaurs/index.html">Dig Up Fossils →</a></div>
-      <div class="wn-item" data-wn-id="batch1-seven-labs-100pct-3-cats"><div class="wn-body"><strong>🔬 <span class="wn-title-text">7 New Labs! Builders, Science &amp; People Categories Now 100% Interactive!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Test Minecraft vs. Real-World Physics, explore our Virtual Microscope, scratch minerals on the Mohs Scale, melt Gallium &amp; drop Sodium in water, grow plants with Photosynthesis, switch perspectives in Empathy, and dispatch Community Helpers!</div></div><a class="mini-btn wn-link" href="sites/microbes-worlds/index.html">Open Virtual Microscope →</a></div>
+      <div class="wn-item wn-extra" data-wn-id="batch1-seven-labs-100pct-3-cats" hidden><div class="wn-body"><strong>🔬 <span class="wn-title-text">7 New Labs! Builders, Science &amp; People Categories Now 100% Interactive!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Test Minecraft vs. Real-World Physics, explore our Virtual Microscope, scratch minerals on the Mohs Scale, melt Gallium &amp; drop Sodium in water, grow plants with Photosynthesis, switch perspectives in Empathy, and dispatch Community Helpers!</div></div><a class="mini-btn wn-link" href="sites/microbes-worlds/index.html">Open Virtual Microscope →</a></div>
       <div class="wn-item wn-extra" data-wn-id="people-feelings-5-new-labs" hidden><div class="wn-body"><strong>💛 <span class="wn-title-text">5 Brand-New Interactive Labs in People &amp; Feelings (Recycling, Emotions, Kindness, Teamwork &amp; Holidays!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Sort items on a live Recycling &amp; Compost Conveyor Belt, build faces &amp; play Emotion Detective, bloom a Kindness Ripple Garden, match Teamwork Brain Superpowers, and spin the Global Holidays Wheel!</div></div><a class="mini-btn wn-link" href="sites/recycling/index.html">Play Recycling Sorter →</a></div>
       <div class="wn-item wn-extra" data-wn-id="black-hole-quantum-3-lab" hidden><div class="wn-body"><strong>🕳️ <span class="wn-title-text">New 3-Experiment Lab in Black Holes &amp; Quantum (Lensing, Time Dilation &amp; Double-Slit!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Bend light beams around a swirling Black Hole, slow down an Astronaut&#x27;s clock near the Event Horizon, collapse waves in the Quantum Double-Slit Experiment, and test Schrödinger&#x27;s Cat &amp; Earth-to-Mars Entanglement!</div></div><a class="mini-btn wn-link" href="sites/black-holes-quantum/index.html">Open Black Hole Lab →</a></div>
       <div class="wn-item wn-extra" data-wn-id="five-senses-4-station-lab" hidden><div class="wn-body"><strong>👁️ <span class="wn-title-text">New 4-Station Lab in The Five Senses (Illusions, Reflexes, Flavor &amp; Animal Eyes!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Test your own brain with Müller-Lyer, Ebbinghaus &amp; Stroop illusions, time your Sight vs. Sound reflexes in milliseconds, mix Taste + Smell (with Stuffy Nose toggle!), and see the world through Dog, Honeybee UV, Pit Viper Heat &amp; Bat Sonar!</div></div><a class="mini-btn wn-link" href="sites/five-senses/index.html">Test Your 5 Senses →</a></div>

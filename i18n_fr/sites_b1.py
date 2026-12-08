@@ -50,7 +50,13 @@ SITES_FR = {
                 "Les prédateurs comme les chats ont les yeux tournés vers l'avant pour bien percevoir la profondeur, tandis que les proies comme les chèvres, les moutons et les chevaux ont les yeux sur les côtés de la tête. Cela leur donne une vision panoramique de presque 360 degrés pour repérer un danger qui approche de presque n'importe quel angle !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Quel bruit fait la vache ?', ['Meuh', 'Miaou', 'Coin-coin'], 0],
+            ["Comment s'appelle un bébé mouton ?", ['Un veau', 'Un agneau', 'Un poulain'], 1],
+            ['Quel animal a des pupilles rectangulaires ?', ['Le cheval', 'Le cochon', 'La chèvre'], 2],
+            ["Combien de compartiments l'estomac d'une vache possède-t-il ?", ['Deux', 'Quatre', 'Six'], 1],
+            ['Pourquoi les cochons se roulent-ils dans la boue ?', ['Pour se rafraîchir et protéger leur peau', 'Pour creuser et chercher des vers', 'Pour polir leurs sabots'], 0],
+        ],
     },
     "ocean-creatures": {
         "title": "Les créatures de l'océan",
@@ -104,7 +110,13 @@ SITES_FR = {
                 "Comme la lumière du soleil disparaît vite sous l'eau alors que le son voyage quatre fois plus vite dans l'eau que dans l'air, les baleines à dents envoient des clics rapides et écoutent les échos qui rebondissent — construisant une image sonore en 3D très précise des poissons cachés même sous le sable !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Quel est le plus gros animal du monde ?', ["L'éléphant", 'Le rorqual bleu', 'La girafe'], 1],
+            ['Combien de cœurs une pieuvre a-t-elle ?', ['Un', 'Deux', 'Trois'], 2],
+            ['Comment appelle-t-on un groupe de poissons ?', ['Un banc', 'Un troupeau', 'Une nuée'], 0],
+            ["Qu'est-ce qui donne au sang de la pieuvre sa couleur bleue ?", ["L'hémocyanine à base de cuivre", 'Des algues bleues avalées', "Des bulles d'oxygène en trop"], 0],
+            ["Avec quoi les poissons-globes remplissent-ils leur estomac pour se gonfler sous l'eau ?", ["Des bulles d'air", 'Du sable', "De l'eau"], 2],
+        ],
     },
     "dinosaurs": {
         "title": "Les dinosaures",
@@ -162,7 +174,14 @@ SITES_FR = {
                 "Pendant des décennies, on imaginait les dinosaures comme des lézards lents à sang froid. Aujourd'hui, les anneaux de croissance dans les os et des indices chimiques suggèrent que beaucoup de dinosaures étaient « mésothermes » — capables de produire de la chaleur interne comme les thons ou les tortues luths, ce qui leur permettait de rester actifs et de grandir vite !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Que signifie « dinosaure » ?', ['Lézard terriblement grand', 'Oiseau géant', 'Vieux dragon'], 0],
+            ['Que mangeait le Tricératops ?', ['De la viande', 'Des plantes', 'Des roches'], 1],
+            ['Quel animal moderne est un parent des dinosaures ?', ['La grenouille', 'Le serpent', "L'oiseau"], 2],
+            ["Il y a combien de temps l'astéroïde de Chicxulub a-t-il frappé la Terre ?", ["Il y a environ 66 millions d'années", "Il y a environ 1 million d'années", 'Il y a environ 10 000 ans'], 0],
+            ['À peu près quelle taille avait un vrai Velociraptor ?', ["Aussi grand qu'une girafe", "Environ la taille d'un dindon", "Aussi petit qu'une souris"], 1],
+            ['Comment appelle-t-on des empreintes de dinosaures fossilisées ?', ['Des traces fossiles', "Des roches d'ambre", 'Des empreintes de cristal'], 0],
+        ],
     },
     "bugs": {
         "title": "Les bestioles et insectes",
@@ -216,7 +235,13 @@ SITES_FR = {
                 "Les papillons et les coléoptères passent par une métamorphose complète (œuf, larve, pupe/chrysalide, adulte), dissolvant la plupart des tissus de la larve en cellules souches à l'intérieur de la pupe pour rebâtir un tout nouveau corps ! Les sauterelles et les libellules sautent l'étape de la pupe et muent leur exosquelette plusieurs fois en grandissant comme nymphes.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Combien de pattes un insecte a-t-il ?', ['Six', 'Huit', 'Quatre'], 0],
+            ['Qui peut porter 50 fois son propre poids ?', ["L'araignée", 'La fourmi', 'Le papillon'], 1],
+            ['Qui goûte avec ses pattes ?', ['Le coléoptère', "L'abeille", 'La sauterelle'], 2],
+            ['Pourquoi les mouches esquivent-elles les tapettes si facilement ?', ['Elles perçoivent le mouvement beaucoup plus vite que les humains', 'Elles ont des oreilles sur les ailes', 'Elles peuvent devenir invisibles'], 0],
+            ['De quoi les moustiques mâles se nourrissent-ils ?', ['De sang', 'De nectar de fleurs et de jus de plantes', "D'écorce d'arbre"], 1],
+        ],
     },
     "birds": {
         "title": "Les oiseaux extraordinaires",
@@ -270,7 +295,13 @@ SITES_FR = {
                 "L'aile d'un oiseau n'est pas plate — elle est bombée sur le dessus et plus plate en dessous (un profil aérodynamique). Quand l'air file au-dessus du dessus courbé et que l'aile s'incline légèrement vers le haut, une pression plus faible au-dessus et plus forte en dessous créent la portance qui maintient les oiseaux en vol !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Quel oiseau vole à reculons ?', ['Le hibou', 'Le colibri', "L'aigle"], 1],
+            ["Qu'est-ce que les manchots empereurs mâles offrent à leur partenaire ?", ['Un poisson', 'Un caillou', 'Une feuille'], 1],
+            ['Quel oiseau a un œil plus gros que son cerveau ?', ["L'autruche", 'Le perroquet', 'Le manchot'], 0],
+            ['Pourquoi les flamants roses sont-ils roses ?', ["À cause des pigments dans la nourriture qu'ils mangent", 'À cause des coups de soleil', "Parce qu'ils se roulent dans de la boue rose"], 0],
+            ["Qu'est-ce qui aide les hiboux à voler presque sans bruit ?", ['De minuscules ailes sans plumes', 'Des franges spéciales en forme de peigne sur leurs plumes', 'Des os pleins très lourds'], 1],
+        ],
     },
     "pets": {
         "title": "Les animaux de compagnie et comment ils pensent",
@@ -320,7 +351,13 @@ SITES_FR = {
                 "As-tu déjà remarqué que les yeux d'un chat brillent en vert ou en or dans une pièce sombre ? Derrière leur rétine se trouve une couche miroir appelée tapetum lucidum qui renvoie la lumière non absorbée une deuxième fois sur les capteurs — donnant aux chats une vision nocturne environ six fois meilleure que celle des humains !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Qu'est-ce qui est comme une empreinte digitale chez le chien ?", ['Son oreille', 'Sa truffe (son nez)', 'Sa patte'], 1],
+            ["Comment les lapins montrent-ils qu'ils sont heureux ?", ['En faisant des bonds joyeux (binky)', 'En dormant', 'En grognant'], 0],
+            ["Qu'est-ce qui aide les os d'un chat à guérir ?", ['Ses moustaches', 'Son ronronnement', 'Sa queue'], 1],
+            ['Quelle saveur les chats NE peuvent-ils PAS goûter ?', ['Le salé', 'Le sucré', 'Le savoureux'], 1],
+            ["À quoi la carapace d'une tortue est-elle reliée dans son corps ?", ['À sa colonne vertébrale et à ses côtes', 'Seulement à sa queue', 'À rien — elle est juste posée dessus'], 0],
+        ],
     },
     "endangered": {
         "title": "Les animaux en danger",
@@ -370,7 +407,13 @@ SITES_FR = {
                 "Lorsque les loups sont revenus au parc national de Yellowstone, les wapitis ont cessé de trop brouter les plantes des berges. Les arbres ont repoussé, les castors sont revenus bâtir des barrages, et même les courbes des rivières se sont stabilisées — montrant comment protéger ou rétablir une seule espèce soutient tout un écosystème !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Quel animal a environ la taille d'un bâton de beurre à la naissance ?", ['Le tigre', 'Le panda', "L'éléphant"], 1],
+            ["Combien d'ADN les orangs-outans partagent-ils avec nous ?", ['97 %', '50 %', '10 %'], 0],
+            ['Que signifie « en danger » ?', ['Très rare et ayant besoin de protection', 'Très rapide', 'Très affamé'], 0],
+            ['Quel oiseau est le seul perroquet au monde qui ne sait pas voler ?', ['Le kakapo', 'Le manchot', 'Le toucan'], 0],
+            ["Qu'est-ce qui a aidé les pygargues à tête blanche à se rétablir après les années 1960 ?", ['Les déplacer en Antarctique', 'Interdire le produit chimique DDT et protéger leurs nids', "Peindre leurs coquilles d'œufs"], 1],
+        ],
     },
     "sea-monsters": {
         "title": "Les monstres marins préhistoriques",
@@ -420,7 +463,13 @@ SITES_FR = {
                 "Le squelette d'un requin est fait de cartilage mou, qui ne se fossilise presque jamais, donc on retrouve surtout les dents d'émail dur et de rares vertèbres du mégalodon. En comparant la taille et la forme des dents à celles des grands requins blancs modernes, les scientifiques estiment que le mégalodon mesurait environ 15 à 20 mètres de long !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Quel genre d'animal était un mosasaure ?", ['Un lézard marin géant', 'Une baleine', 'Un requin'], 0],
+            ['Quelle taille avaient les dents du mégalodon ?', ['À peu près la taille de ta main', 'Minuscules', "Plus grandes qu'une auto"], 0],
+            ['À quoi les fossiles de plésiosaure font-ils penser aux gens ?', ['Au monstre du Loch Ness', 'À des dragons', 'À des chats'], 0],
+            ['Pourquoi trouve-t-on surtout des dents de mégalodon au lieu de squelettes complets ?', ['Son squelette était fait de cartilage mou qui se fossilise rarement', "Le mégalodon n'avait aucun os dans sa mâchoire", "D'autres requins dissolvaient ses os"], 0],
+            ['Les plésiosaures et les mosasaures étaient-ils de vrais dinosaures ?', ["Oui, c'étaient des dinosaures nageurs", "Non, c'étaient des reptiles marins de groupes distincts", "C'étaient des amphibiens géants préhistoriques"], 1],
+        ],
     },
     "solar-system": {
         "title": "Le Système solaire",
@@ -640,7 +689,13 @@ SITES_FR = {
                 "La lumière du soleil mélange toutes les couleurs de l'arc-en-ciel ensemble. Les molécules de chlorophylle dans les cellules végétales absorbent les longueurs d'onde rouges et bleues pour fabriquer du sucre, tout en réfléchissant la lumière verte directement vers nos yeux — rendant les forêts d'un vert luxuriant !",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Où poussent les arachides ?', ['Sous terre', 'Dans les arbres', 'Dans la mer'], 0],
+            ['Quelle est la plante qui pousse le plus vite ?', ['Le bambou', 'Le tournesol', 'La rose'], 0],
+            ["Qu'est-ce que les plantes rejettent dont nous avons besoin ?", ["De l'oxygène", 'Du dioxyde de carbone', "De l'azote"], 0],
+            ["Combien de fois un insecte doit-il toucher les poils déclencheurs d'une dionée attrape-mouche en environ 20 secondes pour qu'elle se referme ?", ['Une fois', 'Deux fois', 'Cinq fois'], 1],
+            ['Pourquoi la plupart des feuilles de plantes sont-elles vertes ?', ['La chlorophylle absorbe la lumière rouge et bleue et réfléchit la lumière verte', 'Les plantes absorbent de la peinture verte du sol', 'La lumière verte est la seule couleur dans la lumière du soleil'], 0],
+        ],
     },
     "volcanoes": {
         "title": "Les volcans et tremblements de terre",

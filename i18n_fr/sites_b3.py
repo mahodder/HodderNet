@@ -58,7 +58,13 @@ SITES_FR = {
                 "Les scientifiques vérifient leurs formules grâce à « l'analyse dimensionnelle », en gardant les unités collées aux nombres comme en algèbre! Si ton calcul de vitesse donne des mètres × secondes au lieu de mètres ÷ secondes, tu repères tout de suite une erreur dans ton équation.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Qu'est-ce qu'un « pied » était à l'origine?", ['Un vrai pied', 'Un soulier', 'Un pas'], 0],
+            ["Qu'est-ce qu'une année-lumière?", ['Une distance', 'Une durée', 'Une vitesse'], 0],
+            ['Combien y a-t-il de millimètres dans un centimètre?', ['10', '100', '1000'], 0],
+            ["Que s'est-il passé en 1999 quand deux équipes ont mélangé les unités métriques et impériales lors d'une mission vers Mars?", ['Le vaisseau a volé deux fois plus vite', 'La NASA a perdu la sonde Mars Climate Orbiter', 'Les astronautes ont atterri sur la mauvaise lune'], 1],
+            ["Qu'était la norme officielle de 1 kilogramme jusqu'en 2019?", ['Un litre de glace', "Un cylindre de platine et d'iridium en France", "Une pièce d'or à Londres"], 1],
+        ],
     },
     "feelings": {
         "title": "Les grandes émotions",
@@ -158,7 +164,13 @@ SITES_FR = {
                 "Contrairement aux chimpanzés ou aux gorilles, dont les yeux ont une sclère foncée qui cache où ils regardent, les humains ont développé un grand blanc autour de l'iris. Les scientifiques pensent que ça a évolué pour que les membres d'un groupe puissent suivre silencieusement le regard des autres pendant la chasse, le partage et la communication!",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Que veut dire l'empathie?", ["Imaginer ce que quelqu'un d'autre ressent", "Toujours être d'accord avec tout le monde", 'Ignorer les émotions des gens'], 0],
+            ["Quel passe-temps est reconnu pour stimuler l'empathie?", ['Lire des histoires', 'Fixer un mur', 'Oublier les prénoms'], 0],
+            ['Quelle est une excellente façon de montrer une écoute active?', ["Laisser quelqu'un finir et poser une question gentille", 'Couper la parole avec sa propre histoire', 'Partir en marchant'], 0],
+            ["Pourquoi le blanc (la sclère) de l'œil humain aide-t-il à l'empathie et au travail d'équipe?", ["Ça rend facile de voir où quelqu'un regarde", 'Ça aide à voir dans le noir complet', 'Ça bloque la lumière trop vive du soleil'], 0],
+            ["Qu'est-ce que l'« empathie cognitive »?", ["Comprendre ce qu'une autre personne pense ou vit", 'Oublier son propre prénom', "Copier les devoirs de quelqu'un"], 0],
+        ],
     },
     "teamwork": {
         "title": "Travail d'équipe et coopération",
@@ -208,7 +220,13 @@ SITES_FR = {
                 "Quand des milliers d'étourneaux plongent ensemble dans d'immenses nuages tournoyants appelés murmurations, il n'y a aucun oiseau chef! Chaque oiseau suit simplement trois règles locales — garder la même vitesse que ses plus proches voisins, se diriger vers eux et ne pas se cogner — et une chorégraphie éblouissante apparaît toute seule.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Pourquoi les oies volent-elles en V?', ["Pour mener à tour de rôle et économiser de l'énergie", "Parce que ça a l'air cool", 'Pour rester bien alignées'], 0],
+            ["Qu'est-ce que la synergie?", ["Le travail d'équipe dépasse les efforts individuels", 'Un style de danse', 'Une émotion'], 0],
+            ['Quelle substance chimique la coopération libère-t-elle?', ["L'ocytocine", "L'adrénaline", 'Le cortisol'], 0],
+            ["Dans les études du MIT et de Carnegie Mellon, qu'est-ce qui rendait les équipes les plus performantes?", ['Prendre la parole à tour de rôle de façon égale et écouter les autres', 'Avoir une seule personne qui parle tout le temps', "Travailler en silence complet sans partager d'idées"], 0],
+            ["Comment des milliers d'étourneaux coordonnent-ils leurs immenses vols tourbillonnants?", ['Chaque oiseau suit des règles simples selon ses voisins les plus proches', "Un seul oiseau chef crie les directions depuis l'avant", 'Ils suivent des flèches peintes sur le sol'], 0],
+        ],
     },
     "transport": {
         "title": "Les machines de transport",
@@ -454,7 +472,13 @@ SITES_FR = {
                 "Les satellites météo géostationnaires orbitent à 35 786 kilomètres au-dessus de l'équateur, à la même vitesse que la rotation de la Terre pour rester au-dessus exactement de la même région 24 heures sur 24. Les météorologues combinent leurs cartes infrarouges de chaleur avec le radar Doppler (qui mesure le mouvement des gouttes de pluie) pour suivre les ouragans et les orages en temps réel.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Qu'étudie une biologiste marine?", ['Les créatures marines', 'Les étoiles', 'Les roches'], 0],
+            ["Combien de temps un astronaute s'entraîne-t-il?", ['Des années', 'Des jours', 'Des heures'], 0],
+            ['Quel est le plus vieux métier?', ["L'agriculture", 'Médecin', 'Enseignant'], 0],
+            ["Quel est le travail d'un bruiteur (artiste Foley) au cinéma?", ["Créer des effets sonores sur mesure en studio pour suivre l'action à l'écran", "Peindre d'immenses affiches devant les cinémas", 'Dessiner des costumes pour les astronautes'], 0],
+            ["Quel spécialiste utilise la chimie et des microscopes pour réparer d'anciens objets sans les endommager?", ['Un restaurateur de musée', 'Un météorologue', 'Un contrôleur aérien'], 0],
+        ],
     },
     "kindness": {
         "title": "Le coin de la gentillesse",
@@ -504,7 +528,13 @@ SITES_FR = {
                 "Les premiers humains ne pouvaient pas courir plus vite que les lions ni chasser des mammouths tout seuls. Les anthropologues soulignent que partager la nourriture, soigner les membres blessés du groupe et transmettre des savoirs ont aidé des communautés entières à survivre aux hivers rudes — faisant de la gentillesse l'un des plus grands outils de survie de l'humanité.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Qu'est-ce que la règle d'or?", ['Traiter les autres comme tu veux être traité', 'Manger ses légumes', 'Aller au lit tôt'], 0],
+            ['Quelle substance chimique un câlin libère-t-il?', ["L'ocytocine", "L'adrénaline", 'La mélatonine'], 0],
+            ['Quel âge ont les plus jeunes petits assistants?', ['1 an', '5 ans', '10 ans'], 0],
+            ['Que se passe-t-il dans les expériences sociales quand les gens échangent une jasette amicale avec un employé de boutique ou un voisin au lieu de se presser en silence?', ['Les deux personnes disent se sentir plus heureuses et plus connectées', 'Tout le monde reste coincé dans le trafic', 'Les gens oublient immédiatement leur prénom'], 0],
+            ['Que veut dire « donner au suivant »?', ["Transmettre la gentillesse reçue en aidant quelqu'un d'autre", 'Payer un montant en trop à la bibliothèque', 'Marcher à reculons dans un couloir'], 0],
+        ],
     },
     "emotions": {
         "title": "Sentiments et émotions",
@@ -554,7 +584,13 @@ SITES_FR = {
                 "Dans une étude de 2014 menée auprès de plus de 700 volontaires en Finlande, en Suède et à Taïwan, les participants ont colorié des silhouettes pour montrer où les émotions semblaient plus fortes ou plus faibles. Fait remarquable : partout dans les différentes cultures, ils ont tracé des cartes presque identiques — prouvant que nos corps partagent un langage émotionnel universel!",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ["Qu'est-ce qu'un câlin libère?", ["L'ocytocine", "L'adrénaline", 'La mélatonine'], 0],
+            ['Comment appelle-t-on le fait de mettre un mot sur ses émotions?', ['Nommer pour apprivoiser', 'Sentir pour sentir', 'Dire pour rire'], 0],
+            ['Pourquoi a-t-on des papillons quand on est nerveux?', ['À cause du lien cerveau-ventre', "Parce qu'on a trop mangé", "Parce qu'on a froid"], 0],
+            ["Qu'est-ce que la « granularité émotionnelle »?", ['Utiliser des mots précis et justes pour distinguer différentes émotions', 'Dessiner des images de grains de sable', 'Essayer de ne jamais montrer aucune expression du visage'], 0],
+            ['Selon les psychologues, pourquoi les gens pleurent-ils parfois des « larmes de joie »?', ['Les larmes servent de soupape quand les émotions positives deviennent immenses', 'Parce que leurs yeux manquent de liquide à cligner', 'Parce que la musique joyeuse fait toujours mal aux oreilles'], 0],
+        ],
     },
     "recycling": {
         "title": "Recyclage et notre planète",
@@ -604,7 +640,13 @@ SITES_FR = {
                 "Dans le recyclage en « boucle fermée », une canette d'aluminium redevient une autre canette d'aluminium indéfiniment. Beaucoup de plastiques subissent plutôt un « décyclage » : fondre le plastique raccourcit ses chaînes de polymères, transformant une bouteille rigide en fibres de polar ou en bancs de parc moins résistants qui, un jour, ne pourront plus être recyclés.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Combien de temps une bouteille en verre prend-elle pour se décomposer?', ["Plus d'un million d'années", '100 ans', '10 ans'], 0],
+            ['Avec quoi les tortues marines confondent-elles les méduses?', ['Les sacs en plastique', 'Les poissons', 'Les roches'], 0],
+            ["Qu'est-ce que recycler une canette en aluminium permet d'économiser?", ["Assez d'énergie pour alimenter une télé pendant 3 heures", "L'électricité de toute une journée", 'Rien du tout'], 0],
+            ["Environ combien d'énergie le recyclage de l'aluminium économise-t-il par rapport à en fabriquer à partir de minerai brut?", ["Environ 95 % moins d'énergie", "Environ 5 % moins d'énergie", 'Zéro énergie économisée'], 0],
+            ["Qu'est-ce que le « recyclage par espoir » (wishcycling)?", ["Mettre des objets non recyclables dans le bac de recyclage en espérant qu'ils le soient", "Aller à vélo jusqu'à un puits à souhaits", 'Peindre de vieilles bouteilles en verre en bleu'], 0],
+        ],
     },
     "holidays": {
         "title": "Fêtes autour du monde",
@@ -654,7 +696,13 @@ SITES_FR = {
                 "Des lampes d'argile de Diwali et de la ménorah de Hanoucca jusqu'aux couronnes de chandelles de la Sainte-Lucie en Suède et à la Fête des lanternes en Chine, des cultures sur chaque continent partagent des traditions de lumière. Les anthropologues remarquent que se rassembler autour des flammes et des lanternes pendant les longues nuits d'hiver ou sous la pleine lune crée de la chaleur, de la sécurité et un sentiment de communauté.",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Quelle fête illumine le ciel de millions de lanternes?', ['La Fête des lanternes', 'Noël', 'Pâques'], 0],
+            ['Que signifie « Diwali »?', ['La fête des lumières', "Le festin d'hiver", 'Le pique-nique du printemps'], 0],
+            ['Où fait-on souvent un barbecue à Noël?', ['En Australie', 'En Norvège', 'En Russie'], 0],
+            ["Quelle fête du Nouvel An commence exactement le jour de l'équinoxe du printemps en mars?", ['Norouz', "L'Action de grâce", 'Hanami'], 0],
+            ['Pourquoi les fêtes lunaires tombent-elles à des dates différentes chaque année sur un calendrier ordinaire?', ["Douze cycles lunaires durent environ 11 jours de moins qu'une année solaire", 'La Lune arrête de tourner autour de la Terre en février', 'Les gens choisissent une fin de semaine au hasard chaque automne'], 0],
+        ],
     },
     "art": {
         "title": "L'art pour les jeunes",
@@ -704,7 +752,13 @@ SITES_FR = {
                 "Vers 1415 à Florence, l'architecte Filippo Brunelleschi utilisa un miroir et un panneau peint d'un bâtiment pour démontrer mathématiquement la perspective linéaire. En rétrécissant les objets proportionnellement vers un point à l'horizon, des tableaux plats ont soudain pris l'allure de vraies fenêtres ouvertes sur un espace en 3D!",
             ],
         ],
-        "quiz": [],
+        "quiz": [
+            ['Combien de tableaux Van Gogh a-t-il vendus de son vivant?', ['Un seul', 'Dix', 'Une centaine'], 0],
+            ["Qu'est-ce que l'art abstrait?", ["De l'art qui exprime des émotions avec des formes et des couleurs", 'Un type de pinceau', 'Un artiste célèbre'], 0],
+            ['Quel âge ont les plus anciennes peintures rupestres?', ['Plus de 40 000 ans', '1 000 ans', '100 ans'], 0],
+            ['Quelle pierre bleue rare a été broyée pendant des siècles pour fabriquer la coûteuse peinture outremer?', ['Le lapis-lazuli', 'Le calcaire', "L'obsidienne"], 0],
+            ['Quelle couleur obtiens-tu quand tu mélanges des faisceaux de LUMIÈRE rouge, verte et bleue sur un écran?', ['Blanc', 'Brun boueux', 'Noir complet'], 0],
+        ],
     },
     "music": {
         "title": "Les bases de la musique",

@@ -34,6 +34,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
     <span class="cat-chip" data-cat-id="{cat_id}">{cat_emoji} {cat_label}</span>
     <button class="fav-toggle" type="button" data-fav-toggle aria-pressed="false">🤍 Favorite</button>
     <button class="fav-toggle" type="button" data-lang-toggle aria-pressed="false" title="Switch English / Français (Canada)">🌐 EN/FR</button>
+    <button class="fav-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Mute or unmute all sounds">🔊 SFX</button>
     <button class="fav-toggle" type="button" data-site-display aria-expanded="false" title="Theme, Sound &amp; Reading Comfort">⚙️ Display</button>
     <a class="fav-toggle calm-anchor-btn" href="../sensory-superpowers/index.html#sec-lab" data-site-calm title="Instant Box Breathing &amp; Calm Lab" style="text-decoration:none">🌬️ Calm</a>
   </div>
@@ -68,7 +69,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
     </div>
 {reveals}
   </section>
-{deep_dive}{activity}
+{deep_dive}{activity}{related_card}
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../{prev_slug}/index.html" data-nav-slug="{prev_slug}" data-nav-dir="prev" data-nav-emoji="{prev_emoji}">⬅️ {prev_emoji} {prev_title}</a>
     <button class="nav-pill nav-random" type="button" data-random-site>🎲 Surprise Me!</button>
@@ -98,6 +99,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <header class="portal-hero">
   <div class="portal-corner-bar" role="region" aria-label="Language, Profile, Display and Calm Corner">
     <button class="theme-btn" type="button" data-lang-toggle aria-pressed="false" title="Switch between English and Canadian French">🌐 EN / FR</button>
+    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Mute or unmute all sounds">🔊 SFX</button>
     <button class="theme-btn" type="button" id="tool-profile" title="Explorer Profile, Trophies &amp; Certificate">👤 Profile</button>
     <button class="theme-btn" type="button" id="tool-display" title="Theme, Sound, Reading Comfort &amp; Save Backup">⚙️ Display</button>
     <button class="theme-btn calm-anchor-btn" type="button" id="tool-calm" title="Instant Box Breathing &amp; Calm Reset">🌬️ Calm Corner</button>
@@ -107,7 +109,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <div class="hero-top-bar">
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
-    <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/4)</button>
+    <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/8)</button>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -115,6 +117,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
   <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All ({site_count})</button>
+  <button class="filterbtn" type="button" data-cat="unstarred" id="unstarred-filter-btn" aria-pressed="false">⭐ To Explore ({site_count})</button>
   <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
 {filter_buttons}
 </div>
@@ -593,7 +596,36 @@ def build_deep_dive_card(site):
     )
 
 
-def build_site(site, prev_site, next_site, cat_map, sites_fr=None):
+def build_related_card(site, all_sites):
+    my_tags = set(str(site.get("tags", "")).lower().split())
+    my_cat = site.get("category")
+    scored = []
+    for other in all_sites:
+        if other["slug"] == site["slug"]:
+            continue
+        o_tags = set(str(other.get("tags", "")).lower().split())
+        score = len(my_tags & o_tags) * 3 + (2 if other.get("category") == my_cat else 0)
+        scored.append((score, other["title"], other))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    picks = [x[2] for x in scored[:3]]
+    if not picks:
+        return ""
+    links = "\n".join(
+        f'      <a class="nav-pill related-link" href="../{esc(p["slug"])}/index.html" '
+        f'data-rel-slug="{esc(p["slug"])}" data-rel-emoji="{p["emoji"]}">{p["emoji"]} {esc(p["title"])}</a>'
+        for p in picks
+    )
+    return (
+        '\n  <section class="card card-related" id="sec-related">\n'
+        '    <h2>✨ If you liked this, try next…</h2>\n'
+        '    <div class="game-controls">\n'
+        f'{links}\n'
+        '    </div>\n'
+        '  </section>'
+    )
+
+
+def build_site(site, prev_site, next_site, cat_map, sites_fr=None, all_sites=None):
     facts = "\n".join(f'      <div class="fact">{esc(f)}</div>' for f in site["facts"])
     reveals = "\n".join(
         f'    <details class="reveal"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
@@ -640,6 +672,7 @@ def build_site(site, prev_site, next_site, cat_map, sites_fr=None):
         reveals=reveals,
         deep_dive=deep_dive,
         activity=activity,
+        related_card=build_related_card(site, all_sites or []),
         site_fr_json=site_fr_json,
         custom_script=custom_script,
         prev_slug=esc(prev_site["slug"]),
@@ -893,7 +926,7 @@ def main():
     for i, site in enumerate(ordered):
         prev_site = ordered[(i - 1) % len(ordered)]
         next_site = ordered[(i + 1) % len(ordered)]
-        build_site(site, prev_site, next_site, cat_map, i18n_fr.SITES_FR)
+        build_site(site, prev_site, next_site, cat_map, i18n_fr.SITES_FR, ordered)
 
     print(
         f"Built index.html, assets/sites-index.js, assets/facts-data.js "

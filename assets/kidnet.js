@@ -41,6 +41,32 @@
     if (savedSfx === "off") sfxOn = false;
   } catch (e) { /* ignore */ }
 
+  /* Global Web Audio mute guard: tracks all lab AudioContexts so 🔇 silences every lab synth */
+  var _audioContexts = [];
+  (function wrapAudioContext() {
+    var NativeAC = window.AudioContext || window.webkitAudioContext;
+    if (!NativeAC || NativeAC._hodderWrapped) return;
+    function WrappedAC() {
+      var inst = arguments.length ? new NativeAC(arguments[0]) : new NativeAC();
+      _audioContexts.push(inst);
+      if (!sfxOn && inst.suspend) { try { inst.suspend(); } catch (e) {} }
+      return inst;
+    }
+    WrappedAC.prototype = NativeAC.prototype;
+    WrappedAC._hodderWrapped = true;
+    try { window.AudioContext = WrappedAC; } catch (e) {}
+    try { if (window.webkitAudioContext) window.webkitAudioContext = WrappedAC; } catch (e) {}
+  })();
+
+  function syncAudioMute() {
+    _audioContexts.forEach(function (ctx) {
+      try {
+        if (!sfxOn && ctx.state === "running") ctx.suspend();
+        else if (sfxOn && ctx.state === "suspended") ctx.resume();
+      } catch (e) {}
+    });
+  }
+
   var sfxCtx = null;
   function getSfxCtx() {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -48,7 +74,7 @@
     if (!sfxCtx) {
       try { sfxCtx = new Ctx({ latencyHint: "interactive" }); } catch (e) { sfxCtx = new Ctx(); }
     }
-    if (sfxCtx.state === "suspended") sfxCtx.resume();
+    if (sfxOn && sfxCtx.state === "suspended") sfxCtx.resume();
     return sfxCtx;
   }
   document.addEventListener("pointerdown", function () {
@@ -83,21 +109,25 @@
 
   function isFr() { return window.HODDERNET_LANG === "fr"; }
 
-  document.querySelectorAll("[data-sfx-toggle]").forEach(function (btn) {
-    function renderSfx() {
+  var sfxBtns = Array.prototype.slice.call(document.querySelectorAll("[data-sfx-toggle]"));
+  function renderAllSfx() {
+    sfxBtns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
       if (isFr()) btn.textContent = sfxOn ? "🔊 Sons" : "🔇 Sons";
       else btn.textContent = sfxOn ? "🔊 SFX" : "🔇 SFX";
-    }
+    });
+  }
+  sfxBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       sfxOn = !sfxOn;
       try { localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) { /* ignore */ }
-      renderSfx();
+      syncAudioMute();
+      renderAllSfx();
       if (sfxOn) playChime([523, 659], 0.14);
     });
-    document.addEventListener("hoddernet:langchange", renderSfx);
-    renderSfx();
   });
+  document.addEventListener("hoddernet:langchange", renderAllSfx);
+  renderAllSfx();
 
   /* ---------- Theme persistence ---------- */
   function applyTheme(name) {

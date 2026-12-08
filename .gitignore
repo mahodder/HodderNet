@@ -4,3 +4,6 @@ __pycache__/
 
 # macOS Finder metadata
 .DS_Store
+
+# Local explainer video (kept local so git repo stays lean)
+hoddernet-tour.mp4

@@ -14,6 +14,13 @@
 
 WHATS_NEW = [
     dict(
+        id="in-app-animated-tour",
+        date="2026-12-08",
+        emoji="🎬",
+        title="New In-App Animated Tour (Voiceover, Gentle Music & Captions!)",
+        summary="Tap 🎬 Watch Tour at the top of the portal for a playful, 100% offline 8-chapter animated walkthrough with optional voiceover, gentle chimes, and live EN / FR-CA captions!",
+    ),
+    dict(
         id="polish-campaigns8-trivia216-mute-png",
         date="2026-12-08",
         emoji="✨",

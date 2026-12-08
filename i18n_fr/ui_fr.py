@@ -29,6 +29,8 @@ UI_FR = {
     "tool-display": "⚙️ Affichage",
     "tool-profile": "👤 Profil",
     "tool-calm": "🌬️ Coin calme",
+    "tool-tour": "🎬 Visite guidée",
+    "tour-modal-title": "🎬 Visite animée d'HodderNet",
     # Tools dock
     "tool-periodic": "⚛️ Tableau périodique",
     "tool-blocks": "🧱 Constructeur de blocs",
@@ -202,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "in-app-animated-tour": {
+        "title": "Nouvelle 🎬 Visite animée interactive (Voix, musique douce et sous-titres !)",
+        "summary": "Touche 🎬 Visite guidée en haut de l'accueil pour lancer une présentation animée 100 % hors ligne en 8 chapitres avec narration vocale, musique douce et sous-titres bilingues EN / FR-CA !",
+        "link_label": "",
+    },
     "polish-campaigns8-trivia216-mute-png": {
         "title": "8 campagnes, 216 questions de quiz, bouton Muet, Enregistrer PNG et suggestions !",
         "summary": "4 nouvelles campagnes (Voyageur du temps, Garde-parc, Géologue, Héros), Labo du jour, bouton Muet 1-clic, filtre ⭐ À explorer, export PNG dans 4 studios créatifs, sites similaires suggérés et 216 questions bilingues au Défi quiz !",

@@ -36,6 +36,9 @@ LAB_UI_FR = {
     "pixel-art-studio": {
         "h2": "🎨 Studio d'art pixel 16×16 et animation 12 cadres v2.0",
     },
+    "art": {
+        "h2": "🎨 Studio d'art magique : Kaléidoscope, Pinceaux célèbres et Pop-Art Warhol",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

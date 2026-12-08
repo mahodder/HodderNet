@@ -1322,11 +1322,31 @@ SITES.append(dict(
         ("Why did Michelangelo paint the ceiling upside down?", "Actually, he stood and bent his neck back — he painted looking UP at the ceiling. His neck still hurts from the memory of it!"),
         ("Is art supposed to be 'good'?", "Art is supposed to be honest. The best art isn't the most perfect — it's the most brave. So grab a pencil and make something only you could make."),
     ],
-    quiz=[
-        ("How many paintings did Van Gogh sell in his lifetime?", ["One", "Ten", "A hundred"], 0),
-        ("What is abstract art?", ["Art that expresses feelings with shapes and colours", "A type of painting", "A famous artist"], 0),
-        ("How old are the earliest cave paintings?", ["Over 40,000 years", "1,000 years", "100 years"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎨 Magic Art Studio: Kaleidoscope, Famous Brushes &amp; Warhol Pop-Art</h2>
+    <div class="game-controls" id="art-syms" style="margin-bottom:6px"></div>
+    <div class="game-controls" id="art-brushes" style="margin-bottom:6px"></div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="game-controls" id="art-palette" style="margin:0"></div>
+      <input id="art-custom-col" type="color" value="#38bdf8" aria-label="Custom paint color" style="width:32px;height:28px;border:2px solid var(--blue);border-radius:6px;cursor:pointer">
+      <label style="font-weight:bold;font-size:0.86rem"><span id="art-size-l">🖌️ Size:</span> <input id="art-size" type="range" min="2" max="24" value="8" style="width:86px;vertical-align:middle"> <span id="art-size-v">8 px</span></label>
+    </div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="art-canvas" width="580" height="370" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;cursor:crosshair;touch-action:none"></canvas>
+    </div>
+    <div class="game-controls" style="margin-top:6px">
+      <button class="surprise-btn" id="art-pop" type="button">💥 Warhol Pop-Art 4-Panel!</button>
+      <button class="game-pill" id="art-paper" type="button">🌙 Paper: Night</button>
+      <button class="mini-btn" id="art-undo" type="button">↩️ Undo</button>
+      <button class="mini-btn" id="art-clear" type="button">🧹 Clear</button>
+      <button class="game-pill" id="art-save" type="button">💾 Save PNG</button>
+    </div>
+    <div class="fact" id="art-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/art-studio-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="music", emoji="🎵", title="Music Basics",

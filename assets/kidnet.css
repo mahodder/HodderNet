@@ -1730,7 +1730,7 @@ footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(-
 }
 
 /* ---------- Tablet & Touch Responsive Polish ---------- */
-#blockcanvas, #gol-canvas, #bridge-canvas, #drawcanvas, #px-canvas { touch-action: none; }
+#blockcanvas, #gol-canvas, #bridge-canvas, #drawcanvas, #px-canvas, #art-canvas { touch-action: none; }
 .card canvas {
   height: auto;
   touch-action: manipulation;

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="magic-art-studio-warhol",
+        date="2026-12-08",
+        emoji="🎨",
+        title="New Lab in Art for Kids: Kaleidoscope Symmetry, Famous Brushes & Warhol Pop-Art!",
+        summary="Paint with 6× Snowflake, 8× Mandala & 12× Kaleidoscope symmetry, Van Gogh Starry Swirls, Seurat Pointillism Dots, Neon Glow, and remix any painting into a 4-Panel Andy Warhol Pop-Art quad in 1 tap!",
+        link="sites/art/index.html",
+        link_label="Open Magic Art Studio →",
+    ),
+    dict(
         id="pixel-art-studio-v2",
         date="2026-12-08",
         emoji="🎨",

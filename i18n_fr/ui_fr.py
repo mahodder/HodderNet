@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "magic-art-studio-warhol": {
+        "title": "Nouveau labo dans L'art pour les jeunes : Kaléidoscope, Pinceaux célèbres et Pop-Art Warhol !",
+        "summary": "Peins en symétrie Flocon 6×, Mandala 8× ou Kaléidoscope 12×, essaie les pinceaux Nuit étoilée, Pointillisme et Néon, et transforme ton œuvre en quad Pop-Art Andy Warhol en 1 clic !",
+        "link_label": "Ouvrir le Studio d'art →",
+    },
     "pixel-art-studio-v2": {
         "title": "Studio d'art pixel v2.0 (12 cadres, Pot, Pelure d'oignon et Mini-jeu !)",
         "summary": "Anime jusqu'à 12 cadres avec Pelure d'oignon, Annuler/Refaire, Pot de peinture, Pipette, flèches de décalage, export en Planche de sprites PNG et un mini-jeu 🕹️ pour piloter ton propre sprite !",

@@ -1072,53 +1072,7 @@ SITES_FR = {
                 "Vers 1415 à Florence, l'architecte Filippo Brunelleschi utilisa un miroir et un panneau peint d'un bâtiment pour démontrer mathématiquement la perspective linéaire. En rétrécissant les objets proportionnellement vers un point à l'horizon, des tableaux plats ont soudain pris l'allure de vraies fenêtres ouvertes sur un espace en 3D!",
             ],
         ],
-        "quiz": [
-            [
-                "Combien de tableaux Van Gogh a-t-il vendus de son vivant?",
-                [
-                    "Un seul",
-                    "Dix",
-                    "Une centaine",
-                ],
-                0,
-            ],
-            [
-                "Qu'est-ce que l'art abstrait?",
-                [
-                    "De l'art qui exprime des émotions avec des formes et des couleurs",
-                    "Un type de pinceau",
-                    "Un artiste célèbre",
-                ],
-                0,
-            ],
-            [
-                "Quel âge ont les plus anciennes peintures rupestres?",
-                [
-                    "Plus de 40 000 ans",
-                    "1 000 ans",
-                    "100 ans",
-                ],
-                0,
-            ],
-            [
-                "Quelle pierre bleue rare a été broyée pendant des siècles pour fabriquer la coûteuse peinture outremer?",
-                [
-                    "Le lapis-lazuli",
-                    "Le calcaire",
-                    "L'obsidienne",
-                ],
-                0,
-            ],
-            [
-                "Quelle couleur obtiens-tu quand tu mélanges des faisceaux de LUMIÈRE rouge, verte et bleue sur un écran?",
-                [
-                    "Blanc",
-                    "Brun boueux",
-                    "Noir complet",
-                ],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "music": {
         "title": "Les bases de la musique",

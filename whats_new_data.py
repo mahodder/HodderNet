@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="pixel-art-studio-v2",
+        date="2026-12-08",
+        emoji="🎨",
+        title="Pixel Art & Sprite Studio v2.0 (12 Frames, Bucket, Onion Skin & Test-Drive Mini-Game!)",
+        summary="Animate up to 12 frames with Onion Skinning, 20-step Undo/Redo, Paint Bucket, Eyedropper, 1-tap Nudge arrows, Sprite Sheet PNG export, and 🕹️ Test-Drive your animated sprite in a live mini-game!",
+        link="sites/pixel-art-studio/index.html",
+        link_label="Open Pixel Art v2.0 →",
+    ),
+    dict(
         id="hoddernet-v3-campaigns-passport",
         date="2026-12-06",
         emoji="🗺️",

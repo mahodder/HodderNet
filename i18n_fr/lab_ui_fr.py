@@ -34,7 +34,7 @@ LAB_UI_FR = {
         "h2": "⛈️ Simulateur de météo, d'éclairs et de tempêtes",
     },
     "pixel-art-studio": {
-        "h2": "🎨 Studio d'art pixel 16×16 et animation 4 cadres",
+        "h2": "🎨 Studio d'art pixel 16×16 et animation 12 cadres v2.0",
     },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",

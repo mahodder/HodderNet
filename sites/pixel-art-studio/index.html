@@ -61,27 +61,57 @@
     <details class="reveal deep-reveal"><summary>🧠 Raster Pixels vs. Vector Graphics</summary><p>Pixel art is &#x27;raster&#x27; art (a fixed grid of colored squares that looks blocky when zoomed in). Logos and our interactive maps use &#x27;vector&#x27; math (lines &amp; curves that stay razor-sharp at ANY size)!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🎨 16×16 Pixel Art &amp; 4-Frame Sprite Studio</h2>
-    <div class="game-controls" id="px-frames" style="margin-bottom:6px"></div>
-    <div class="game-controls" id="px-palette" style="margin-bottom:8px"></div>
+    <h2>🎨 16×16 Pixel Art &amp; 12-Frame Sprite Studio v2.0</h2>
+    <div class="game-controls" style="margin-bottom:6px">
+      <button class="game-pill active" id="px-t-draw" type="button">✏️ Draw</button>
+      <button class="game-pill" id="px-t-fill" type="button">🪣 Bucket</button>
+      <button class="game-pill" id="px-t-pick" type="button">💉 Pick</button>
+      <button class="game-pill" id="px-t-erase" type="button">🧽 Erase</button>
+      <button class="game-pill active" id="px-mirror" type="button">🪞 Mirror: ON</button>
+      <button class="game-pill active" id="px-onion" type="button">👻 Onion Skin: ON</button>
+      <button class="mini-btn" id="px-undo" type="button">↩️ Undo</button>
+      <button class="mini-btn" id="px-redo" type="button">↪️ Redo</button>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="game-controls" id="px-palette" style="margin:0"></div>
+      <input id="px-custom-col" type="color" value="#3b82f6" aria-label="Custom color" style="width:32px;height:28px;border:2px solid var(--blue);border-radius:6px;cursor:pointer">
+    </div>
     <div style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0">
       <canvas id="px-canvas" width="320" height="320" style="max-width:100%;border:3px solid var(--purple);border-radius:12px;cursor:crosshair;touch-action:none"></canvas>
       <div style="text-align:center">
         <canvas id="px-preview" width="128" height="128" style="border:3px solid var(--blue);border-radius:12px;image-rendering:pixelated"></canvas>
-        <div style="margin-top:6px"><button class="surprise-btn" id="px-play" type="button">▶️ Play Animation</button></div>
+        <div class="game-controls" style="margin-top:6px">
+          <button class="surprise-btn" id="px-play" type="button">⏸️ Pause</button>
+          <button class="mini-btn" id="px-fps" type="button">⚡ 6 FPS</button>
+        </div>
+        <div class="game-controls" style="margin-top:4px">
+          <button class="mini-btn" type="button" data-px-nudge="-1,0" aria-label="Shift Left">⬅️</button>
+          <button class="mini-btn" type="button" data-px-nudge="0,-1" aria-label="Shift Up">⬆️</button>
+          <button class="mini-btn" type="button" data-px-nudge="0,1" aria-label="Shift Down">⬇️</button>
+          <button class="mini-btn" type="button" data-px-nudge="1,0" aria-label="Shift Right">➡️</button>
+        </div>
+        <div style="margin-top:6px">
+          <button class="game-pill" id="px-test-btn" type="button">🕹️ Test-Drive Sprite!</button>
+        </div>
       </div>
     </div>
-    <div class="game-controls" style="margin-top:6px">
-      <button class="game-pill active" id="px-mirror" type="button">🪞 Mirror: ON</button>
-      <button class="game-pill" id="px-erase" type="button">✏️ Draw Mode</button>
-      <button class="game-pill" id="px-copy" type="button">📋 Copy to Next Frame</button>
-      <button class="mini-btn" id="px-clear" type="button">🧹 Clear Frame</button>
-      <button class="game-pill" id="px-save" type="button">💾 Save PNG</button>
+    <div id="px-game-wrap" style="display:none;text-align:center;margin:10px 0;padding:10px;border:3px dashed var(--yellow);border-radius:14px">
+      <div id="px-game-score" style="font-weight:800;margin-bottom:6px">⭐ Stars Collected: 0</div>
+      <canvas id="px-game-canvas" width="340" height="210" style="max-width:100%;border:3px solid var(--green);border-radius:12px;touch-action:none"></canvas>
+    </div>
+    <div class="game-controls" id="px-frames" style="margin:6px 0"></div>
+    <div class="game-controls" style="margin-top:4px">
+      <button class="game-pill" id="px-add-fr" type="button">➕ Add Frame</button>
+      <button class="game-pill" id="px-copy" type="button">📋 Duplicate</button>
+      <button class="mini-btn" id="px-del-fr" type="button">🗑️ Delete</button>
+      <button class="mini-btn" id="px-clear" type="button">🧹 Clear</button>
+      <button class="game-pill" id="px-save" type="button">💾 PNG</button>
+      <button class="game-pill" id="px-sheet" type="button">🎞️ Sprite Sheet</button>
     </div>
     <div class="game-controls" style="margin-top:4px">
-      <button class="game-pill" id="px-p-alien" type="button">👾 Alien</button>
-      <button class="game-pill" id="px-p-rocket" type="button">🚀 Rocket</button>
-      <button class="game-pill" id="px-p-heart" type="button">❤️ Heart</button>
+      <button class="game-pill" id="px-p-alien" type="button">👾 Dancing Alien (4f)</button>
+      <button class="game-pill" id="px-p-rocket" type="button">🚀 Blasting Rocket (4f)</button>
+      <button class="game-pill" id="px-p-heart" type="button">❤️ Beating Heart (4f)</button>
     </div>
     <div class="fact" id="px-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
     <script src="../../assets/pixel-art-lab.js"></script>

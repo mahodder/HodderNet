@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "pixel-art-studio-v2": {
+        "title": "Studio d'art pixel v2.0 (12 cadres, Pot, Pelure d'oignon et Mini-jeu !)",
+        "summary": "Anime jusqu'à 12 cadres avec Pelure d'oignon, Annuler/Refaire, Pot de peinture, Pipette, flèches de décalage, export en Planche de sprites PNG et un mini-jeu 🕹️ pour piloter ton propre sprite !",
+        "link_label": "Ouvrir Art pixel v2.0 →",
+    },
     "hoddernet-v3-campaigns-passport": {
         "title": "HodderNet v3.0 : Campagnes de mission (4 aventures) et Passeport d'explorateur !",
         "summary": "Lance 4 grandes campagnes guidées (Colonie sur Mars, Expédition Océan, Créateur rétro, Académie du cerveau), monte en grade de Cadet à Polymathe galactique et tamponne tes médailles dans ton Passeport imprimable !",

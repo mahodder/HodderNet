@@ -104,53 +104,7 @@ SITES_FR = {
                 "Ton cerveau accorde beaucoup plus de place de traitement au bout de tes doigts, à tes lèvres et à ta langue qu'à ton dos ou à tes jambes. Comme les capteurs du dos sont espacés de plusieurs centimètres alors que ceux des doigts sont à quelques millimètres, tes doigts sentent deux pointes de crayon rapprochées là où ton dos n'en sent qu'une!",
             ],
         ],
-        "quiz": [
-            [
-                "Quel sens est le plus fortement lié à la mémoire?",
-                [
-                    "La vue",
-                    "L'odorat",
-                    "L'ouïe",
-                ],
-                1,
-            ],
-            [
-                "Quel est le plus grand organe de ton corps?",
-                [
-                    "Ton cœur",
-                    "Ta peau",
-                    "Ton cerveau",
-                ],
-                1,
-            ],
-            [
-                "À quoi sert ton oreille interne?",
-                [
-                    "À l'équilibre",
-                    "Au goût",
-                    "Aux couleurs",
-                ],
-                0,
-            ],
-            [
-                "Quelle est la cinquième grande saveur aux côtés du sucré, du salé, de l'acide et de l'amer?",
-                [
-                    "Épicé",
-                    "Umami",
-                    "Mentholé",
-                ],
-                1,
-            ],
-            [
-                "Où se trouvent les trois plus petits os du corps humain?",
-                [
-                    "Dans tes doigts",
-                    "Dans ton nez",
-                    "Dans ton oreille moyenne",
-                ],
-                2,
-            ],
-        ],
+        "quiz": [],
     },
     "ancient-egypt": {
         "title": "L'Égypte ancienne",

@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="five-senses-4-station-lab",
+        date="2026-12-08",
+        emoji="👁️",
+        title="New 4-Station Lab in The Five Senses (Illusions, Reflexes, Flavor & Animal Eyes!)",
+        summary="Test your own brain with Müller-Lyer, Ebbinghaus & Stroop illusions, time your Sight vs. Sound reflexes in milliseconds, mix Taste + Smell (with Stuffy Nose toggle!), and see the world through Dog, Honeybee UV, Pit Viper Heat & Bat Sonar!",
+        link="sites/five-senses/index.html",
+        link_label="Test Your 5 Senses →",
+    ),
+    dict(
         id="magic-art-studio-warhol",
         date="2026-12-08",
         emoji="🎨",

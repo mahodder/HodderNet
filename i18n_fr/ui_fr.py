@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "five-senses-4-station-lab": {
+        "title": "Nouveau labo 4 stations dans Les 5 sens (Illusions, Réflexes, Saveurs et Yeux d'animaux !)",
+        "summary": "Teste ton cerveau avec des illusions optiques et le test de Stroop, chronomètre tes réflexes Vue vs Ouïe en millisecondes, mélange Goût + Odorat et vois le monde en UV d'abeille, infrarouge de vipère et sonar de chauve-souris !",
+        "link_label": "Tester mes 5 sens →",
+    },
     "magic-art-studio-warhol": {
         "title": "Nouveau labo dans L'art pour les jeunes : Kaléidoscope, Pinceaux célèbres et Pop-Art Warhol !",
         "summary": "Peins en symétrie Flocon 6×, Mandala 8× ou Kaléidoscope 12×, essaie les pinceaux Nuit étoilée, Pointillisme et Néon, et transforme ton œuvre en quad Pop-Art Andy Warhol en 1 clic !",

@@ -39,6 +39,9 @@ LAB_UI_FR = {
     "art": {
         "h2": "🎨 Studio d'art magique : Kaléidoscope, Pinceaux célèbres et Pop-Art Warhol",
     },
+    "five-senses": {
+        "h2": "👁️ Labo des 5 sens et tours du cerveau (4 stations !)",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

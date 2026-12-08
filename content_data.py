@@ -471,11 +471,63 @@ SITES.append(dict(
         ("Why do you get goosebumps?", "Tiny muscles pull each hair upright — an old reflex from when our furry ancestors fluffed up to look bigger and stay warm."),
         ("What is synaesthesia?", "A rare treat where one sense triggers another — like hearing colours or tasting words! About 4% of people have it."),
     ],
-    quiz=[
-        ("Which sense is linked most strongly to memory?", ["Sight", "Smell", "Hearing"], 1),
-        ("What is the biggest organ of your body?", ["Your heart", "Your skin", "Your brain"], 1),
-        ("What does your inner ear help with?", ["Balance", "Taste", "Colour"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>👁️ Five Senses &amp; Brain-Trick Experiment Lab (4 Stations!)</h2>
+    <div class="game-controls" id="fs-tabs" style="margin-bottom:10px"></div>
+
+    <!-- Station 1: Optical Illusions & Stroop -->
+    <div id="fs-pane-0">
+      <div class="game-controls" id="fs-ill-modes" style="margin-bottom:8px"></div>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="fs-ill-canvas" width="600" height="240" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
+      </div>
+      <div id="fs-ill-sl-wrap" class="game-controls" style="margin:6px 0">
+        <label style="font-weight:bold"><span id="fs-ill-sl-l">Adjust right side until both look EQUAL:</span> <input id="fs-ill-sl" type="range" min="90" max="210" value="130"></label>
+        <button class="surprise-btn" id="fs-ill-reveal" type="button">👀 Reveal Truth!</button>
+      </div>
+      <div id="fs-stroop-wrap" style="display:none;text-align:center;margin:12px 0">
+        <div id="fs-stroop-word" style="font-size:3rem;font-weight:900;letter-spacing:3px;margin-bottom:10px">BLUE</div>
+        <div class="game-controls" id="fs-stroop-btns"></div>
+      </div>
+      <div class="fact" id="fs-ill-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <!-- Station 2: Sight vs Sound Reaction Timer -->
+    <div id="fs-pane-1" style="display:none">
+      <div class="game-controls" style="margin-bottom:10px">
+        <button class="game-pill active" id="fs-rx-sight" type="button">👁️ Sight Flash Test</button>
+        <button class="game-pill" id="fs-rx-sound" type="button">👂 Sound Beep Test</button>
+      </div>
+      <div style="text-align:center;margin:10px 0">
+        <button id="fs-rx-pad" type="button" style="width:min(460px,95%);height:140px;font-size:1.45rem;font-weight:900;border-radius:18px;border:4px solid var(--blue);cursor:pointer;transition:background 0.08s">▶️ Start Reaction Test</button>
+      </div>
+      <div class="fact" id="fs-rx-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <!-- Station 3: Taste + Smell Flavor Mixer -->
+    <div id="fs-pane-2" style="display:none">
+      <div class="game-controls" id="fs-tastes" style="margin-bottom:8px"></div>
+      <div class="game-controls" id="fs-aromas" style="margin-bottom:8px"></div>
+      <div class="game-controls" style="margin-bottom:8px">
+        <button class="surprise-btn" id="fs-plug" type="button">👃 Nose: OPEN (Smelling!)</button>
+      </div>
+      <div class="fact" id="fs-flav-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <!-- Station 4: Animal Super-Senses Vision -->
+    <div id="fs-pane-3" style="display:none">
+      <div class="game-controls" id="fs-ani-bar" style="margin-bottom:8px"></div>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="fs-ani-canvas" width="600" height="250" style="max-width:100%;border:3px solid var(--green);border-radius:16px"></canvas>
+      </div>
+      <div class="fact" id="fs-ani-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <script src="../../assets/five-senses-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="ancient-egypt", emoji="🐫", title="Ancient Egypt",

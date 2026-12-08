@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="people-feelings-5-new-labs",
+        date="2026-12-08",
+        emoji="💛",
+        title="5 Brand-New Interactive Labs in People & Feelings (Recycling, Emotions, Kindness, Teamwork & Holidays!)",
+        summary="Sort items on a live Recycling & Compost Conveyor Belt, build faces & play Emotion Detective, bloom a Kindness Ripple Garden, match Teamwork Brain Superpowers, and spin the Global Holidays Wheel!",
+        link="sites/recycling/index.html",
+        link_label="Play Recycling Sorter →",
+    ),
+    dict(
         id="black-hole-quantum-3-lab",
         date="2026-12-08",
         emoji="🕳️",

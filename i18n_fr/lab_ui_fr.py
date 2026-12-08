@@ -45,6 +45,21 @@ LAB_UI_FR = {
     "black-holes-quantum": {
         "h2": "🕳️ Labo Trous noirs, Relativité et Physique quantique (3 expériences !)",
     },
+    "teamwork": {
+        "h2": "🤝 Équipe de mission et superpouvoirs du cerveau",
+    },
+    "kindness": {
+        "h2": "💛 Jardin des ondes de gentillesse",
+    },
+    "emotions": {
+        "h2": "🎭 Détective des émotions et studio d'expressions",
+    },
+    "recycling": {
+        "h2": "♻️ Tapis roulant de tri : Recyclage et Compost",
+    },
+    "holidays": {
+        "h2": "🎆 Roue des fêtes et célébrations du monde",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

@@ -1182,11 +1182,16 @@ SITES.append(dict(
         ("Why do wolves hunt in packs?", "Because a pack can take down animals much bigger than a single wolf — teamwork makes the dream work, even for wolves!"),
         ("What is the best way to learn teamwork?", "Practice! Every group game, every shared task, every 'we did it together' makes the next team mission easier."),
     ],
-    quiz=[
-        ("Why do geese fly in a V?", ["To take turns leading and save energy", "Because it looks cool", "To stay in line"], 0),
-        ("What is synergy?", ["Teamwork beats individual effort", "A type of dance", "A feeling"], 0),
-        ("What chemical does cooperation release?", ["Oxytocin", "Adrenaline", "Cortisol"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🤝 Teamwork Crew &amp; Brain Superpower Matcher</h2>
+    <div id="tm-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="tm-crew" style="margin-bottom:8px"></div>
+    <div class="fact" id="tm-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/teamwork-crew-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1280,11 +1285,21 @@ SITES.append(dict(
         ("Why do people help each other?", "Because helping feels good — your brain gives you a little reward when you help. We're built to be kind!"),
         ("Can kindness be learned?", "Yes! Every small act of kindness is like a practice rep — the more you do it, the more natural it becomes."),
     ],
-    quiz=[
-        ("What is the golden rule?", ["Treat others as you want to be treated", "Eat your vegetables", "Go to bed early"], 0),
-        ("What chemical does a hug release?", ["Oxytocin", "Adrenaline", "Melatonin"], 0),
-        ("How old are the earliest helpers?", ["1 year old", "5 years old", "10 years old"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>💛 Kindness Ripple Effect Garden</h2>
+    <div class="game-controls" id="kind-actions" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="kind-canvas" width="600" height="240" style="max-width:100%;border:3px solid var(--pink, #f06595);border-radius:16px"></canvas>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="kind-quest" type="button">🎲 Real-Life Kindness Quest!</button>
+    </div>
+    <div class="fact" id="kind-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/kindness-ripple-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="emotions", emoji="😊", title="Feelings & Emotions",
@@ -1303,11 +1318,26 @@ SITES.append(dict(
         ("What are the 'five basic feelings'?", "Scientists often list happy, sad, angry, scared and surprised — though feelings mix together in lots of ways!"),
         ("Can you catch yawns and feelings?", "Sort of! Mirror neurons in your brain make you feel what you see — that's why watching someone yawn makes you want to yawn too."),
     ],
-    quiz=[
-        ("What does a hug release?", ["Oxytocin", "Adrenaline", "Melatonin"], 0),
-        ("What is it called to name your feelings?", ["Name it to tame it", "Feel it to feel it", "Say it to slay it"], 0),
-        ("Why do we get butterflies when nervous?", ["Brain-gut connection", "Eating too much", "Being cold"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎭 Emotion Detective &amp; Face Expression Studio</h2>
+    <div class="game-controls" id="emo-presets" style="margin-bottom:8px"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="emo-canvas" width="420" height="230" style="max-width:100%;border:3px solid var(--yellow);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="mastery-grid" style="max-width:500px;margin:8px auto">
+      <label class="mastery-row"><span id="emo-brow-l">🤨 Eyebrows:</span><input id="emo-brow" type="range" min="-25" max="25" value="10"><span></span></label>
+      <label class="mastery-row"><span id="emo-eye-l">👀 Eyes:</span><input id="emo-eye" type="range" min="4" max="22" value="12"><span></span></label>
+      <label class="mastery-row"><span id="emo-mouth-l">👄 Mouth:</span><input id="emo-mouth" type="range" min="-25" max="30" value="26"><span></span></label>
+    </div>
+    <div class="game-controls">
+      <button class="surprise-btn" id="emo-quiz" type="button">🕵️ Play Emotion Detective!</button>
+    </div>
+    <div class="fact" id="emo-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/emotion-studio-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1327,11 +1357,19 @@ SITES.append(dict(
         ("Why is food waste a problem?", "Because wasted food also wastes the water, land and energy used to grow it — plus it sends methane to landfill where it traps heat."),
         ("What can you do to help the planet today?", "Small things add up! Pick up litter, reuse something, walk or cycle, and tell a friend about it."),
     ],
-    quiz=[
-        ("How long does a glass bottle take to break down?", ["Over a million years", "100 years", "10 years"], 0),
-        ("What do sea turtles mistake for jellyfish?", ["Plastic bags", "Fish", "Rocks"], 0),
-        ("What does recycling one aluminium can save?", ["Enough energy to power a TV for 3 hours", "A whole day's electricity", "Nothing"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>♻️ Recycling &amp; Compost Conveyor Sorter</h2>
+    <div id="rec-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:800"></div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="rec-canvas" width="600" height="220" style="max-width:100%;border:3px solid var(--green);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="game-controls" id="rec-bins" style="margin-top:8px"></div>
+    <div class="fact" id="rec-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/recycling-sorter-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="holidays", emoji="🎊", title="Holidays Around the World",
@@ -1350,11 +1388,21 @@ SITES.append(dict(
         ("What is the most celebrated holiday in the world?", "Christmas is celebrated by over 2 billion people — but there are hundreds of other holidays too, from Ramadan to Diwali to Nowruz."),
         ("What do different cultures do to welcome the new year?", "Japan rings a bell 108 times, Spain eats 12 grapes at midnight, and Denmark throws plates at your front door!"),
     ],
-    quiz=[
-        ("What festival lights up millions of lanterns?", ["Lantern Festival", "Christmas", "Easter"], 0),
-        ("What does 'Diwali' mean?", ["Festival of lights", "Winter feast", "Spring picnic"], 0),
-        ("Where do people have barbecue at Christmas?", ["Australia", "Norway", "Russia"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🎆 Global Holidays &amp; Celebrations Wheel</h2>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="hol-canvas" width="440" height="270" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#0f172a"></canvas>
+    </div>
+    <div class="game-controls" style="margin-bottom:8px">
+      <button class="surprise-btn" id="hol-spin" type="button">🎡 Spin the Celebrations Wheel!</button>
+    </div>
+    <div class="game-controls" id="hol-list"></div>
+    <div class="fact" id="hol-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/holidays-wheel-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(

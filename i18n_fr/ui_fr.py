@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "people-feelings-5-new-labs": {
+        "title": "5 nouveaux labos dans Gens et émotions (Recyclage, Émotions, Gentillesse, Équipe et Fêtes !)",
+        "summary": "Trie sur un tapis roulant Recyclage et Compost, joue au Détective des émotions, fais fleurir le Jardin de gentillesse, forme une équipe de superpouvoirs et tourne la Roue des fêtes du monde !",
+        "link_label": "Jouer au tri Recyclage →",
+    },
     "black-hole-quantum-3-lab": {
         "title": "Nouveau labo 3 expériences dans Trous noirs et Quantique (Lentille, Temps et Fentes de Young !)",
         "summary": "Courbe des faisceaux lumineux autour d'un trou noir, ralentis l'horloge d'un astronaute près de l'horizon, observe les interférences quantiques des fentes de Young et teste l'intrication Terre-Mars !",

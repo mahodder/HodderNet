@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -71,54 +71,17 @@
     <details class="reveal deep-reveal"><summary>🧠 The 2019 SI Redefinition: No More Metal Weights</summary><p>In 2019, scientists retired the physical metal kilogram &#x27;Le Grand K&#x27; forever! Today all seven base SI units (metre, second, kilogram, ampere, kelvin, mole, candela) are defined using unchanging constants of nature like the speed of light and Planck&#x27;s constant.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Dimensional Analysis: Catching Maths Bugs</summary><p>Scientists check formulas using &#x27;dimensional analysis&#x27; — keeping units attached to numbers like algebra! If your speed calculation spits out metres × seconds instead of metres ÷ seconds, you instantly spot an error in your equation.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What was a &#x27;foot&#x27; originally?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A real foot</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A shoe</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A step</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a light-year?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A distance</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A time</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A speed</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many millimetres in a centimetre?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>10</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">100</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">1000</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What happened in 1999 when two teams mixed up metric and imperial units on a Mars mission?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">The spacecraft flew twice as fast</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>NASA lost the Mars Climate Orbiter</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Astronauts landed on the wrong moon</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What did the official 1 kilogram standard used to be until 2019?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">A litre of frozen ice</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>A platinum-iridium metal cylinder in France</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A gold coin in London</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>📏 Virtual Ruler &amp; Metric Lab</h2>
+    <div class="game-controls" id="msr-objs" style="margin-bottom:8px"></div>
+    <canvas id="msr-canvas" width="560" height="215" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="max-width:520px;margin:0 auto 10px;text-align:center">
+      <div id="msr-val" style="font-weight:800;margin-bottom:4px">10 cm</div>
+      <input id="msr-slide" type="range" min="1" max="30" value="10" style="width:100%">
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill active" id="msr-check" type="button">📏 Check Measurement</button></div>
+    <div class="fact" id="msr-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/measuring-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../riddles/index.html" data-nav-slug="riddles" data-nav-dir="prev" data-nav-emoji="🤔">⬅️ 🤔 Riddles &amp; Puzzles</a>
@@ -128,7 +91,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Les bases de la mesure", "intro_title": "C'est long comment? C'est lourd comment? Il y en a combien?", "facts": ["👣 Pendant des siècles, les gens ont mesuré avec leur corps : un « pied » était vraiment la longueur d'un pied, et une « coudée » allait du coude au bout des doigts!", "⚖️ Une tonne métrique pèse exactement 1 000 kilogrammes : c'est aussi lourd qu'un petit éléphant.", "📏 Un mètre est un peu plus long qu'une verge, à peu près la longueur d'une grande enjambée.", "🕐 Le mot « seconde » pour le temps vient du latin « secunda minuta », ce qui veut dire une petite minute à l'intérieur d'une minute!", "🐘 La langue d'une baleine bleue pèse à peu près autant qu'un éléphant : c'est comme ça qu'on se représente des choses gigantesques.", "🌡️ La température normale du corps humain est de 37 °C, et on commence à faire de la fièvre autour de 38 °C.", "🔭 Les astronomes mesurent les distances dans notre système solaire en « unités astronomiques » (UA) : 1 UA est la distance moyenne entre la Terre et le Soleil, soit environ 150 millions de kilomètres!", "🌡️ En 1742, Anders Celsius avait d'abord mis 0° pour l'eau bouillante et 100° pour la glace qui gèle : quelques années plus tard, d'autres scientifiques ont inversé son thermomètre à l'endroit!", "🚀 En 1999, la NASA a perdu une sonde martienne de 125 millions de dollars parce qu'une équipe d'ingénieurs a envoyé la poussée en livres-secondes impériales alors que l'équipe de navigation attendait des newtons-secondes métriques!", "⏱️ Les horloges atomiques ne font pas tic-tac avec des engrenages ou des pendules : elles comptent 9 192 631 770 vibrations naturelles d'atomes de césium chaque seconde, et perdent moins d'une seconde sur des millions d'années!", "⚖️ Pendant 130 ans, jusqu'en 2019, la définition officielle de 1 kilogramme était un vrai cylindre de platine et d'iridium enfermé sous des cloches de verre en France, surnommé « Le Grand K »!"], "reveals": [["Qu'est-ce qu'une année-lumière?", "C'est une distance, pas un temps! C'est la distance que la lumière parcourt en un an, soit environ 9 500 milliards de kilomètres. On mesure les étoiles en années-lumière parce que sinon, les nombres seraient beaucoup trop grands!"], ["Pourquoi a-t-on inventé des mesures standard?", "Parce que le commerce tournait mal quand chacun utilisait sa propre main ou son propre bras! Les rois et les reines ont créé des poids officiels pour que les marchés puissent se faire confiance."], ["C'est grand comment, un millimètre?", "Minuscule : environ la largeur de la pointe d'un crayon. Il y a 10 millimètres dans un centimètre, et 100 centimètres dans un mètre!"], ["Pourquoi les préfixes métriques comme kilo, centi et milli sont-ils si rapides à convertir?", "Tout fonctionne par puissances de 10! « Kilo » veut dire 1 000, « centi » veut dire 1/100 et « milli » veut dire 1/1 000 : il suffit donc de déplacer la virgule!"], ["Comment les scientifiques pèsent-ils quelque chose d'aussi minuscule qu'un seul atome?", "Avec un spectromètre de masse! Ils transforment les atomes en ions chargés et font courber leur trajectoire dans un champ magnétique : les atomes plus lourds dévient moins que les plus légers, ce qui révèle leur masse."], ["Qu'est-ce que le zéro absolu?", "La température la plus froide possible dans l'univers : −273,15 °C (0 kelvin), là où les atomes ont leur minimum absolu d'énergie thermique et vibrent à peine."]], "deep_dive": [["Comment le mètre est défini aujourd'hui", "Aujourd'hui, 1 mètre n'est plus une barre de métal dans un coffre-fort : il est défini par la vitesse de la lumière, soit la distance exacte parcourue par la lumière dans le vide en 1 / 299 792 458 de seconde!"], ["La redéfinition du SI en 2019 : fini les poids en métal", "En 2019, les scientifiques ont mis à la retraite pour toujours le kilogramme de métal « Le Grand K »! Aujourd'hui, les sept unités de base du SI (mètre, seconde, kilogramme, ampère, kelvin, mole, candela) sont définies grâce à des constantes immuables de la nature, comme la vitesse de la lumière et la constante de Planck."], ["L'analyse dimensionnelle : repérer les erreurs en maths", "Les scientifiques vérifient leurs formules grâce à « l'analyse dimensionnelle », en gardant les unités collées aux nombres comme en algèbre! Si ton calcul de vitesse donne des mètres × secondes au lieu de mètres ÷ secondes, tu repères tout de suite une erreur dans ton équation."]], "quiz": [["Qu'est-ce qu'un « pied » était à l'origine?", ["Un vrai pied", "Un soulier", "Un pas"], 0], ["Qu'est-ce qu'une année-lumière?", ["Une distance", "Une durée", "Une vitesse"], 0], ["Combien y a-t-il de millimètres dans un centimètre?", ["10", "100", "1000"], 0], ["Que s'est-il passé en 1999 quand deux équipes ont mélangé les unités métriques et impériales lors d'une mission vers Mars?", ["Le vaisseau a volé deux fois plus vite", "La NASA a perdu la sonde Mars Climate Orbiter", "Les astronautes ont atterri sur la mauvaise lune"], 1], ["Qu'était la norme officielle de 1 kilogramme jusqu'en 2019?", ["Un litre de glace", "Un cylindre de platine et d'iridium en France", "Une pièce d'or à Londres"], 1]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les bases de la mesure", "intro_title": "C'est long comment? C'est lourd comment? Il y en a combien?", "facts": ["👣 Pendant des siècles, les gens ont mesuré avec leur corps : un « pied » était vraiment la longueur d'un pied, et une « coudée » allait du coude au bout des doigts!", "⚖️ Une tonne métrique pèse exactement 1 000 kilogrammes : c'est aussi lourd qu'un petit éléphant.", "📏 Un mètre est un peu plus long qu'une verge, à peu près la longueur d'une grande enjambée.", "🕐 Le mot « seconde » pour le temps vient du latin « secunda minuta », ce qui veut dire une petite minute à l'intérieur d'une minute!", "🐘 La langue d'une baleine bleue pèse à peu près autant qu'un éléphant : c'est comme ça qu'on se représente des choses gigantesques.", "🌡️ La température normale du corps humain est de 37 °C, et on commence à faire de la fièvre autour de 38 °C.", "🔭 Les astronomes mesurent les distances dans notre système solaire en « unités astronomiques » (UA) : 1 UA est la distance moyenne entre la Terre et le Soleil, soit environ 150 millions de kilomètres!", "🌡️ En 1742, Anders Celsius avait d'abord mis 0° pour l'eau bouillante et 100° pour la glace qui gèle : quelques années plus tard, d'autres scientifiques ont inversé son thermomètre à l'endroit!", "🚀 En 1999, la NASA a perdu une sonde martienne de 125 millions de dollars parce qu'une équipe d'ingénieurs a envoyé la poussée en livres-secondes impériales alors que l'équipe de navigation attendait des newtons-secondes métriques!", "⏱️ Les horloges atomiques ne font pas tic-tac avec des engrenages ou des pendules : elles comptent 9 192 631 770 vibrations naturelles d'atomes de césium chaque seconde, et perdent moins d'une seconde sur des millions d'années!", "⚖️ Pendant 130 ans, jusqu'en 2019, la définition officielle de 1 kilogramme était un vrai cylindre de platine et d'iridium enfermé sous des cloches de verre en France, surnommé « Le Grand K »!"], "reveals": [["Qu'est-ce qu'une année-lumière?", "C'est une distance, pas un temps! C'est la distance que la lumière parcourt en un an, soit environ 9 500 milliards de kilomètres. On mesure les étoiles en années-lumière parce que sinon, les nombres seraient beaucoup trop grands!"], ["Pourquoi a-t-on inventé des mesures standard?", "Parce que le commerce tournait mal quand chacun utilisait sa propre main ou son propre bras! Les rois et les reines ont créé des poids officiels pour que les marchés puissent se faire confiance."], ["C'est grand comment, un millimètre?", "Minuscule : environ la largeur de la pointe d'un crayon. Il y a 10 millimètres dans un centimètre, et 100 centimètres dans un mètre!"], ["Pourquoi les préfixes métriques comme kilo, centi et milli sont-ils si rapides à convertir?", "Tout fonctionne par puissances de 10! « Kilo » veut dire 1 000, « centi » veut dire 1/100 et « milli » veut dire 1/1 000 : il suffit donc de déplacer la virgule!"], ["Comment les scientifiques pèsent-ils quelque chose d'aussi minuscule qu'un seul atome?", "Avec un spectromètre de masse! Ils transforment les atomes en ions chargés et font courber leur trajectoire dans un champ magnétique : les atomes plus lourds dévient moins que les plus légers, ce qui révèle leur masse."], ["Qu'est-ce que le zéro absolu?", "La température la plus froide possible dans l'univers : −273,15 °C (0 kelvin), là où les atomes ont leur minimum absolu d'énergie thermique et vibrent à peine."]], "deep_dive": [["Comment le mètre est défini aujourd'hui", "Aujourd'hui, 1 mètre n'est plus une barre de métal dans un coffre-fort : il est défini par la vitesse de la lumière, soit la distance exacte parcourue par la lumière dans le vide en 1 / 299 792 458 de seconde!"], ["La redéfinition du SI en 2019 : fini les poids en métal", "En 2019, les scientifiques ont mis à la retraite pour toujours le kilogramme de métal « Le Grand K »! Aujourd'hui, les sept unités de base du SI (mètre, seconde, kilogramme, ampère, kelvin, mole, candela) sont définies grâce à des constantes immuables de la nature, comme la vitesse de la lumière et la constante de Planck."], ["L'analyse dimensionnelle : repérer les erreurs en maths", "Les scientifiques vérifient leurs formules grâce à « l'analyse dimensionnelle », en gardant les unités collées aux nombres comme en algèbre! Si ton calcul de vitesse donne des mètres × secondes au lieu de mètres ÷ secondes, tu repères tout de suite une erreur dans ton équation."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

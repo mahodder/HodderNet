@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="batch2-eleven-labs-math-animals-100pct",
+        date="2026-12-08",
+        emoji="🦖",
+        title="11 New Labs! Math & Animals Categories Are Now 100% Interactive!",
+        summary="Dig up Dinosaur fossils, build a Coral Reef & play Whale Calls, translate Dog & Cat body language, solve the 8-Coin Balance Scale riddle, paint Tessellations, measure with a Virtual Ruler, match Bird Beaks, compare Megalodon size & more!",
+        link="sites/dinosaurs/index.html",
+        link_label="Dig Up Fossils →",
+    ),
+    dict(
         id="batch1-seven-labs-100pct-3-cats",
         date="2026-12-08",
         emoji="🔬",

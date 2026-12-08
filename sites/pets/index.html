@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,12 @@
     <details class="reveal deep-reveal"><summary>🧠 How Dogs Co-Evolved With Humans (The Oxytocin Loop)</summary><p>Over thousands of years living beside people, dogs evolved an extra eyebrow muscle that wolves lack, making expressive &#x27;puppy-dog eyes&#x27;. When a dog and its owner gaze softly at each other, both brains release oxytocin — the same bonding hormone shared between parents and babies!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How a Cat&#x27;s Tapetum Lucidum Works</summary><p>Ever notice a cat&#x27;s eyes glowing green or gold in a dim room? Behind their retina sits a mirror-like layer called the tapetum lucidum that bounces unabsorbed light back across the light sensors a second time — giving cats roughly six times better night vision than humans!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What is like a fingerprint for a dog?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Its ear</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Its nose</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Its paw</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How do rabbits show happiness?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>By binky-leaping</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">By sleeping</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">By growling</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What helps a cat&#x27;s bones heal?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Its whiskers</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Its purr</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Its tail</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which flavour can cats NOT taste?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Salty</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Sweet</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Savoury</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a tortoise&#x27;s shell connected to inside its body?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Its spine and ribs</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Only its tail</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Nothing — it rests loosely on top</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🐾 Dog &amp; Cat Body-Language Translator</h2>
+    <div id="pet-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="pet-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="pet-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/pets-translator-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../birds/index.html" data-nav-slug="birds" data-nav-dir="prev" data-nav-emoji="🦅">⬅️ 🦅 Amazing Birds</a>
@@ -126,7 +84,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Les animaux de compagnie et comment ils pensent", "intro_title": "Nos compagnons tout doux à la maison", "facts": ["🐶 La truffe d'un chien est comme une empreinte digitale — chaque nez a un motif unique de petites bosses !", "🐱 Les chats dorment de 16 à 18 heures par jour. C'est pour ça qu'ils sont si doués pour la sieste !", "🐹 Les joues d'un hamster s'appellent des « abajoues » — il y cache sa nourriture pour la rapporter chez lui.", "🐰 Les lapins montrent qu'ils sont heureux en faisant un « binky » — ils bondissent et tournent dans les airs !", "🐕 Les chiens remuent la queue quand ils sont excités — et ils la remuent davantage vers la DROITE quand ils sont vraiment contents.", "🐈 Le ronronnement d'un chat peut même aider à guérir les os — il vibre à une fréquence spéciale de guérison.", "🐱 Les chats ne peuvent pas goûter le sucré ! Contrairement aux humains et aux chiens, il leur manque un gène actif pour les récepteurs du sucré sur la langue.", "🐶 Les chiens ont un deuxième organe d'odorat dans le palais, appelé l'organe de Jacobson, conçu exprès pour lire les signaux chimiques !", "🦜 Les perruches domestiques apprennent des cris de leur groupe et peuvent même adopter des « accents » propres à leur quartier !", "🐢 Les tortues de compagnie sentent les caresses douces sur leur carapace parce que celle-ci est faite d'os vivant soudé directement à leur colonne vertébrale et à leurs côtes !", "🐕 Les oreilles d'un chien sont contrôlées par plus de 18 muscles, ce qui leur permet de les incliner, pivoter et capter des sons de différentes directions séparément !"], "reveals": [["Les chiens voient-ils en couleur ?", "Pas comme nous — les chiens voient surtout les bleus et les jaunes, donc leur monde est moins coloré que le tien !"], ["Pourquoi un chien se roule-t-il en boule ?", "C'est un vieil instinct — leurs ancêtres dormaient en boule pour garder la chaleur et protéger leur ventre."], ["Pourquoi les poissons rouges mangent-ils sans arrêt ?", "Les poissons rouges n'ont pas d'estomac, alors ils grignotent de minuscules bouchées presque constamment — ils ont souvent faim."], ["Pourquoi les chats ont-ils une langue râpeuse comme du papier sablé ?", "La langue d'un chat est couverte de centaines de minuscules crochets tournés vers l'arrière faits de kératine — la même protéine que tes ongles ! Ces crochets démêlent les nœuds du pelage et agissent comme de minuscules cuillères."], ["Pourquoi les cochons d'Inde font-ils un sifflement « ouiik-ouiik » ?", "Les cochons d'Inde sauvages font rarement ce son — les cochons d'Inde domestiques ont développé ce grand « ouiik » spécialement pour communiquer avec les humains, surtout quand ils attendent de bons légumes !"]], "deep_dive": [["Comment les chiens ont co-évolué avec les humains (la boucle d'ocytocine)", "Au fil de milliers d'années passées auprès des gens, les chiens ont développé un muscle supplémentaire au sourcil que les loups n'ont pas, créant les fameux « yeux de chiot » expressifs. Quand un chien et son humain se regardent doucement, leurs deux cerveaux libèrent de l'ocytocine — la même hormone d'attachement partagée entre parents et bébés !"], ["Comment fonctionne le tapis clair (tapetum lucidum) d'un chat", "As-tu déjà remarqué que les yeux d'un chat brillent en vert ou en or dans une pièce sombre ? Derrière leur rétine se trouve une couche miroir appelée tapetum lucidum qui renvoie la lumière non absorbée une deuxième fois sur les capteurs — donnant aux chats une vision nocturne environ six fois meilleure que celle des humains !"]], "quiz": [["Qu'est-ce qui est comme une empreinte digitale chez le chien ?", ["Son oreille", "Sa truffe (son nez)", "Sa patte"], 1], ["Comment les lapins montrent-ils qu'ils sont heureux ?", ["En faisant des bonds joyeux (binky)", "En dormant", "En grognant"], 0], ["Qu'est-ce qui aide les os d'un chat à guérir ?", ["Ses moustaches", "Son ronronnement", "Sa queue"], 1], ["Quelle saveur les chats NE peuvent-ils PAS goûter ?", ["Le salé", "Le sucré", "Le savoureux"], 1], ["À quoi la carapace d'une tortue est-elle reliée dans son corps ?", ["À sa colonne vertébrale et à ses côtes", "Seulement à sa queue", "À rien — elle est juste posée dessus"], 0]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les animaux de compagnie et comment ils pensent", "intro_title": "Nos compagnons tout doux à la maison", "facts": ["🐶 La truffe d'un chien est comme une empreinte digitale — chaque nez a un motif unique de petites bosses !", "🐱 Les chats dorment de 16 à 18 heures par jour. C'est pour ça qu'ils sont si doués pour la sieste !", "🐹 Les joues d'un hamster s'appellent des « abajoues » — il y cache sa nourriture pour la rapporter chez lui.", "🐰 Les lapins montrent qu'ils sont heureux en faisant un « binky » — ils bondissent et tournent dans les airs !", "🐕 Les chiens remuent la queue quand ils sont excités — et ils la remuent davantage vers la DROITE quand ils sont vraiment contents.", "🐈 Le ronronnement d'un chat peut même aider à guérir les os — il vibre à une fréquence spéciale de guérison.", "🐱 Les chats ne peuvent pas goûter le sucré ! Contrairement aux humains et aux chiens, il leur manque un gène actif pour les récepteurs du sucré sur la langue.", "🐶 Les chiens ont un deuxième organe d'odorat dans le palais, appelé l'organe de Jacobson, conçu exprès pour lire les signaux chimiques !", "🦜 Les perruches domestiques apprennent des cris de leur groupe et peuvent même adopter des « accents » propres à leur quartier !", "🐢 Les tortues de compagnie sentent les caresses douces sur leur carapace parce que celle-ci est faite d'os vivant soudé directement à leur colonne vertébrale et à leurs côtes !", "🐕 Les oreilles d'un chien sont contrôlées par plus de 18 muscles, ce qui leur permet de les incliner, pivoter et capter des sons de différentes directions séparément !"], "reveals": [["Les chiens voient-ils en couleur ?", "Pas comme nous — les chiens voient surtout les bleus et les jaunes, donc leur monde est moins coloré que le tien !"], ["Pourquoi un chien se roule-t-il en boule ?", "C'est un vieil instinct — leurs ancêtres dormaient en boule pour garder la chaleur et protéger leur ventre."], ["Pourquoi les poissons rouges mangent-ils sans arrêt ?", "Les poissons rouges n'ont pas d'estomac, alors ils grignotent de minuscules bouchées presque constamment — ils ont souvent faim."], ["Pourquoi les chats ont-ils une langue râpeuse comme du papier sablé ?", "La langue d'un chat est couverte de centaines de minuscules crochets tournés vers l'arrière faits de kératine — la même protéine que tes ongles ! Ces crochets démêlent les nœuds du pelage et agissent comme de minuscules cuillères."], ["Pourquoi les cochons d'Inde font-ils un sifflement « ouiik-ouiik » ?", "Les cochons d'Inde sauvages font rarement ce son — les cochons d'Inde domestiques ont développé ce grand « ouiik » spécialement pour communiquer avec les humains, surtout quand ils attendent de bons légumes !"]], "deep_dive": [["Comment les chiens ont co-évolué avec les humains (la boucle d'ocytocine)", "Au fil de milliers d'années passées auprès des gens, les chiens ont développé un muscle supplémentaire au sourcil que les loups n'ont pas, créant les fameux « yeux de chiot » expressifs. Quand un chien et son humain se regardent doucement, leurs deux cerveaux libèrent de l'ocytocine — la même hormone d'attachement partagée entre parents et bébés !"], ["Comment fonctionne le tapis clair (tapetum lucidum) d'un chat", "As-tu déjà remarqué que les yeux d'un chat brillent en vert ou en or dans une pièce sombre ? Derrière leur rétine se trouve une couche miroir appelée tapetum lucidum qui renvoie la lumière non absorbée une deuxième fois sur les capteurs — donnant aux chats une vision nocturne environ six fois meilleure que celle des humains !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

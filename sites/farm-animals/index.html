@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,11 @@
     <details class="reveal deep-reveal"><summary>🧠 Ruminant Digestion &amp; Symbiotic Microbes</summary><p>Grass is packed with tough cellulose that mammals can&#x27;t digest on their own. Inside a cow&#x27;s largest stomach chamber (the rumen), billions of helpful bacteria and microbes break cellulose down into nutrients — and the cow even brings up and chews its &#x27;cud&#x27; a second time to help them!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Binocular vs. Panoramic Vision</summary><p>Predators like cats have forward-facing eyes for sharp depth perception, while prey animals like goats, sheep, and horses have eyes on the sides of their heads. This gives them nearly 360-degree panoramic vision to spot danger approaching from almost any angle!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What do cows say?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Moo</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Meow</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Quack</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a baby sheep called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">A calf</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>A lamb</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A foal</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which animal has rectangular pupils?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Horse</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Pig</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Goat</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many compartments does a cow&#x27;s stomach have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Two</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Four</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Six</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why do pigs roll in mud?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>To cool down and protect their skin</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">To dig for worms</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">To polish their hooves</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🚜 Farmyard Care &amp; Soundboard</h2>
+    <div class="game-controls" id="frm-grid" style="margin-bottom:8px"></div>
+    <div class="fact" id="frm-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/farm-animals-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../fractions-pizza-lab/index.html" data-nav-slug="fractions-pizza-lab" data-nav-dir="prev" data-nav-emoji="🍕">⬅️ 🍕 Visual Fractions &amp; Pizza Math</a>
@@ -126,7 +83,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Les animaux de la ferme", "intro_title": "Rencontre les animaux", "facts": ["🐄 Les vaches sont très sociables : elles ont des meilleures amies et deviennent grognonnes quand on les sépare !", "🐖 Les cochons sont super intelligents — plus intelligents que la plupart des chiens — et ce sont des animaux très propres.", "🐑 Un groupe de moutons s'appelle un « troupeau », et un bébé mouton s'appelle un agneau.", "🐓 Les poules peuvent reconnaître plus de 100 visages différents, y compris leurs propres poussins !", "🐎 Les chevaux peuvent dormir debout parce que leurs pattes ont un mécanisme spécial qui se verrouille.", "🐐 Les chèvres ont des pupilles rectangulaires qui leur donnent une vision de presque 360 degrés !", "🦆 Les canards ont des plumes imperméables parce qu'ils étalent avec leur bec de l'huile provenant d'une glande près de leur queue — une habitude de toilettage appelée le lissage !", "🐄 Une vache possède un grand estomac divisé en quatre compartiments différents pour l'aider à digérer l'herbe coriace !", "🐑 Les moutons ont une mémoire incroyable et peuvent reconnaître jusqu'à 50 visages de moutons et d'humains pendant plus de deux ans !", "🫏 Les ânes ont d'immenses oreilles non seulement pour entendre les prédateurs à des kilomètres, mais aussi pour évacuer la chaleur et se rafraîchir par temps chaud !", "🦃 Les dindons mâles ont un repli charnu sur le bec appelé caroncule qui change de couleur, passant de pâle à rouge vif selon leur humeur !"], "reveals": [["Pourquoi les poules picorent-elles le sol ?", "Les poules picorent pour explorer le monde — leur bec est comme leurs doigts ! Elles avalent aussi de petits cailloux pour les aider à broyer leur nourriture."], ["Comment les vaches se disent-elles bonjour ?", "Les vaches ont des « accents » régionaux dans leurs meuglements ! Les vaches de différents pays sonnent vraiment un peu différemment."], ["Les animaux de la ferme ont-ils des sentiments ?", "Oui ! Les moutons ressentent la peur ou la joie, les cochons s'amusent et jouent, et les vaches adorent se faire brosser comme avec une brosse géante."], ["Comment les chevaux peuvent-ils courir si vite sur ce qui ressemble à un seul orteil ?", "Chaque sabot de cheval est en fait un seul gros ongle géant ! Au fil des millions d'années, les chevaux ont évolué pour marcher sur le bout d'un seul orteil central très fort, ce qui rend leurs pattes légères et agiles."], ["Pourquoi les cochons se roulent-ils dans la boue s'ils sont en réalité des animaux propres ?", "Les cochons n'ont pas beaucoup de glandes sudoripares, donc ils ne peuvent pas transpirer pour se rafraîchir ! Se rouler dans la boue fraîche fait baisser leur température corporelle et agit comme une crème solaire naturelle."]], "deep_dive": [["La digestion des ruminants et les microbes symbiotiques", "L'herbe est remplie de cellulose coriace que les mammifères ne peuvent pas digérer tout seuls. À l'intérieur de la plus grande poche de l'estomac de la vache (le rumen), des milliards de bactéries et de microbes utiles décomposent la cellulose en nutriments — et la vache fait même remonter et mâche son bol alimentaire une deuxième fois pour les aider !"], ["Vision binoculaire vs vision panoramique", "Les prédateurs comme les chats ont les yeux tournés vers l'avant pour bien percevoir la profondeur, tandis que les proies comme les chèvres, les moutons et les chevaux ont les yeux sur les côtés de la tête. Cela leur donne une vision panoramique de presque 360 degrés pour repérer un danger qui approche de presque n'importe quel angle !"]], "quiz": [["Quel bruit fait la vache ?", ["Meuh", "Miaou", "Coin-coin"], 0], ["Comment s'appelle un bébé mouton ?", ["Un veau", "Un agneau", "Un poulain"], 1], ["Quel animal a des pupilles rectangulaires ?", ["Le cheval", "Le cochon", "La chèvre"], 2], ["Combien de compartiments l'estomac d'une vache possède-t-il ?", ["Deux", "Quatre", "Six"], 1], ["Pourquoi les cochons se roulent-ils dans la boue ?", ["Pour se rafraîchir et protéger leur peau", "Pour creuser et chercher des vers", "Pour polir leurs sabots"], 0]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les animaux de la ferme", "intro_title": "Rencontre les animaux", "facts": ["🐄 Les vaches sont très sociables : elles ont des meilleures amies et deviennent grognonnes quand on les sépare !", "🐖 Les cochons sont super intelligents — plus intelligents que la plupart des chiens — et ce sont des animaux très propres.", "🐑 Un groupe de moutons s'appelle un « troupeau », et un bébé mouton s'appelle un agneau.", "🐓 Les poules peuvent reconnaître plus de 100 visages différents, y compris leurs propres poussins !", "🐎 Les chevaux peuvent dormir debout parce que leurs pattes ont un mécanisme spécial qui se verrouille.", "🐐 Les chèvres ont des pupilles rectangulaires qui leur donnent une vision de presque 360 degrés !", "🦆 Les canards ont des plumes imperméables parce qu'ils étalent avec leur bec de l'huile provenant d'une glande près de leur queue — une habitude de toilettage appelée le lissage !", "🐄 Une vache possède un grand estomac divisé en quatre compartiments différents pour l'aider à digérer l'herbe coriace !", "🐑 Les moutons ont une mémoire incroyable et peuvent reconnaître jusqu'à 50 visages de moutons et d'humains pendant plus de deux ans !", "🫏 Les ânes ont d'immenses oreilles non seulement pour entendre les prédateurs à des kilomètres, mais aussi pour évacuer la chaleur et se rafraîchir par temps chaud !", "🦃 Les dindons mâles ont un repli charnu sur le bec appelé caroncule qui change de couleur, passant de pâle à rouge vif selon leur humeur !"], "reveals": [["Pourquoi les poules picorent-elles le sol ?", "Les poules picorent pour explorer le monde — leur bec est comme leurs doigts ! Elles avalent aussi de petits cailloux pour les aider à broyer leur nourriture."], ["Comment les vaches se disent-elles bonjour ?", "Les vaches ont des « accents » régionaux dans leurs meuglements ! Les vaches de différents pays sonnent vraiment un peu différemment."], ["Les animaux de la ferme ont-ils des sentiments ?", "Oui ! Les moutons ressentent la peur ou la joie, les cochons s'amusent et jouent, et les vaches adorent se faire brosser comme avec une brosse géante."], ["Comment les chevaux peuvent-ils courir si vite sur ce qui ressemble à un seul orteil ?", "Chaque sabot de cheval est en fait un seul gros ongle géant ! Au fil des millions d'années, les chevaux ont évolué pour marcher sur le bout d'un seul orteil central très fort, ce qui rend leurs pattes légères et agiles."], ["Pourquoi les cochons se roulent-ils dans la boue s'ils sont en réalité des animaux propres ?", "Les cochons n'ont pas beaucoup de glandes sudoripares, donc ils ne peuvent pas transpirer pour se rafraîchir ! Se rouler dans la boue fraîche fait baisser leur température corporelle et agit comme une crème solaire naturelle."]], "deep_dive": [["La digestion des ruminants et les microbes symbiotiques", "L'herbe est remplie de cellulose coriace que les mammifères ne peuvent pas digérer tout seuls. À l'intérieur de la plus grande poche de l'estomac de la vache (le rumen), des milliards de bactéries et de microbes utiles décomposent la cellulose en nutriments — et la vache fait même remonter et mâche son bol alimentaire une deuxième fois pour les aider !"], ["Vision binoculaire vs vision panoramique", "Les prédateurs comme les chats ont les yeux tournés vers l'avant pour bien percevoir la profondeur, tandis que les proies comme les chèvres, les moutons et les chevaux ont les yeux sur les côtés de la tête. Cela leur donne une vision panoramique de presque 360 degrés pour repérer un danger qui approche de presque n'importe quel angle !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

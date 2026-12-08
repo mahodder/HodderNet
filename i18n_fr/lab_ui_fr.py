@@ -81,6 +81,39 @@ LAB_UI_FR = {
     "microbes-worlds": {
         "h2": "🔬 Microscope virtuel et explorateur de microbes",
     },
+    "shapes-patterns": {
+        "h2": "🔷 Studio de pavages et de motifs géométriques",
+    },
+    "riddles": {
+        "h2": "⚖️ Détective de la balance et des pièces d'or",
+    },
+    "measuring": {
+        "h2": "📏 Règle virtuelle et labo de mesure métrique",
+    },
+    "dinosaurs": {
+        "h2": "🦴 Site de fouilles de fossiles et comparateur de dinosaures",
+    },
+    "ocean-creatures": {
+        "h2": "🪸 Constructeur de récif corallien et chants de baleines",
+    },
+    "bugs": {
+        "h2": "🦋 Explorateur de la métamorphose du papillon",
+    },
+    "birds": {
+        "h2": "🦅 Labo d'association des becs et adaptations d'oiseaux",
+    },
+    "farm-animals": {
+        "h2": "🚜 Ferme interactive et table de sons des animaux",
+    },
+    "pets": {
+        "h2": "🐾 Traducteur du langage corporel des chiens et chats",
+    },
+    "endangered": {
+        "h2": "🌍 Mission de garde-parc pour espèces menacées",
+    },
+    "sea-monsters": {
+        "h2": "🦈 Échelle de taille des monstres marins préhistoriques",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

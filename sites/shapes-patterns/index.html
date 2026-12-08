@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -71,54 +71,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Penrose Tilings: Patterns That Never Repeat</summary><p>In the 1970s, mathematician Roger Penrose discovered pairs of tile shapes (&#x27;kites&#x27; and &#x27;darts&#x27;) that cover an infinite floor with zero gaps — yet the pattern NEVER repeats itself identically anywhere, unlike ordinary wallpaper!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Euler&#x27;s Formula (V − E + F = 2) Check</summary><p>Test a cube: 8 corners (Vertices) − 12 edges + 6 faces = 2. Test a square pyramid: 5 corners − 8 edges + 5 faces = 2! Leonhard Euler proved this holds true for every convex polyhedron.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Which shape is honeycomb?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Hexagon</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Square</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Circle</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the strongest shape for bridges?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Triangle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Circle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Heart</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a pattern with no gaps called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A tessellation</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A mosaic</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A maze</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many sides does a twisted Möbius strip have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>One side</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Two sides</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Three sides</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which three regular polygons can tile a flat floor by themselves with no gaps?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Pentagons, hexagons, and octagons</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Triangles, squares, and hexagons</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Circles, ovals, and stars</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🔷 Tessellation &amp; Pattern Tile Studio</h2>
+    <div class="game-controls" id="shp-tools" style="margin-bottom:8px"></div>
+    <canvas id="shp-canvas" width="560" height="240" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border);touch-action:none"></canvas>
+    <div class="fact" id="shp-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/shapes-tessellation-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../memory-match/index.html" data-nav-slug="memory-match" data-nav-dir="prev" data-nav-emoji="🃏">⬅️ 🃏 Memory Matching Game</a>
@@ -128,7 +86,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Formes et motifs", "intro_title": "La géométrie cachée partout", "facts": ["🐝 Les alvéoles des ruches d'abeilles sont des hexagones — la forme qui utilise le moins de cire pour contenir le plus de miel!", "🔺 Le triangle est la forme la plus solide — les ingénieurs utilisent des triangles dans les ponts et les tours parce qu'ils ne peuvent pas s'écraser à plat.", "⚙️ Les engrenages sont des cercles dentés qui transforment la force en mouvement — les horlogers s'en servent depuis des siècles.", "🎨 L'artiste M. C. Escher dessinait des formes qui s'emboîtent sans aucun espace libre — comme un casse-tête infini.", "❄️ Les flocons de neige ont une symétrie hexagonale — six pointes ou six côtés, chacun d'eux!", "🏗️ Les pavages (ou tessellations) sont des motifs de formes qui recouvrent une surface sans trous — pense aux carreaux de salle de bain ou aux courtepointes!", "⚽ Un ballon de soccer classique noir et blanc n'est pas une sphère lisse — c'est un « icosaèdre tronqué » cousu à partir de 12 pentagones et 20 hexagones pour devenir rond une fois gonflé!", "🌿 Observe de près une feuille de fougère ou un chou romanesco : les petites branches ressemblent à des copies miniatures de toute la plante! Les mathématiciens appellent ces formes qui se répètent à l'infini des « fractales ».", "🌀 Prends une bande de papier, fais-lui faire un demi-tour à un bout, puis colle les deux extrémités ensemble : tu viens de fabriquer un ruban de Möbius — une boucle 3D étonnante qui n'a qu'UNE seule face et UN seul bord!", "🔷 Seulement TROIS polygones réguliers peuvent paver un plancher plat tout seuls sans aucun trou ni chevauchement : les triangles équilatéraux, les carrés et les hexagones réguliers!", "💎 Pour n'importe quel solide à faces plates (comme un cube, une pyramide ou un polyèdre en ballon de soccer), la formule d'Euler donne toujours le même nombre magique : Sommets − Arêtes + Faces = 2!"], "reveals": [["Combien de triangles équilatéraux tiennent dans un hexagone régulier?", "Six! Découpe un hexagone à partir de son centre et tu obtiens six triangles — les abeilles le savent sans même aller à l'école."], ["Qu'est-ce que la symétrie?", "Il y a symétrie quand une moitié est l'image miroir de l'autre. Les ailes de papillon, ton propre visage et la plupart des masques sont symétriques!"], ["Pourquoi les serpents et les vers ondulent-ils en courbes?", "Les courbes et les cercles permettent de glisser et de pivoter en douceur — onduler en vagues est l'une des meilleures façons d'avancer quand on n'a pas de pattes!"], ["Que se passe-t-il si tu coupes un ruban de Möbius tout droit en son milieu?", "Au lieu de se séparer en deux anneaux, il forme UNE seule grande boucle deux fois plus longue avec deux torsions! Essaie avec du papier, du ruban adhésif et des ciseaux pour voir la surprise."], ["Pourquoi les couvercles de bouches d'égout sont-ils généralement ronds plutôt que carrés?", "Un cercle a exactement la même largeur dans toutes les directions, donc un couvercle rond ne peut JAMAIS tomber en diagonale dans son propre trou — contrairement à un couvercle carré!"], ["Combien de solides de Platon existent en géométrie?", "Seulement cinq! Ce sont le tétraèdre (4 triangles), le cube (6 carrés), l'octaèdre (8 triangles), le dodécaèdre (12 pentagones) et l'icosaèdre (20 triangles) — les Grecs anciens ont prouvé qu'aucun sixième solide régulier 3D ne peut exister."]], "deep_dive": [["La preuve de la conjecture du nid d'abeille", "Le mathématicien Thomas Hales a finalement prouvé en 1999 ce que les abeilles savaient depuis des millions d'années : une grille d'hexagones réguliers divise une surface plane en aires égales en utilisant le périmètre total de cire le plus MINIMAL possible!"], ["Les pavages de Penrose : des motifs qui ne se répètent jamais", "Dans les années 1970, le mathématicien Roger Penrose a découvert des paires de tuiles (« cerfs-volants » et « fléchettes ») qui recouvrent un plancher infini sans aucun trou — mais dont le motif ne se répète JAMAIS à l'identique nulle part, contrairement à un papier peint ordinaire!"], ["Vérifier la formule d'Euler (S − A + F = 2)", "Teste un cube : 8 coins (Sommets) − 12 arêtes + 6 faces = 2. Teste une pyramide à base carrée : 5 sommets − 8 arêtes + 5 faces = 2! Leonhard Euler a prouvé que cela reste vrai pour chaque polyèdre convexe."]], "quiz": [["Quelle forme ont les alvéoles des ruches d'abeilles?", ["Hexagone", "Carré", "Cercle"], 0], ["Quelle est la forme la plus solide pour construire des ponts?", ["Le triangle", "Le cercle", "Le cœur"], 0], ["Comment appelle-t-on un motif de formes qui s'emboîtent sans aucun espace vide?", ["Un pavage (ou tessellation)", "Une mosaïque", "Un labyrinthe"], 0], ["Combien de faces (côtés) possède un ruban de Möbius torsadé?", ["Une seule face", "Deux faces", "Trois faces"], 0], ["Quels trois polygones réguliers peuvent paver un plancher plat tout seuls sans trous?", ["Pentagones, hexagones et octogones", "Triangles, carrés et hexagones", "Cercles, ovales et étoiles"], 1]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Formes et motifs", "intro_title": "La géométrie cachée partout", "facts": ["🐝 Les alvéoles des ruches d'abeilles sont des hexagones — la forme qui utilise le moins de cire pour contenir le plus de miel!", "🔺 Le triangle est la forme la plus solide — les ingénieurs utilisent des triangles dans les ponts et les tours parce qu'ils ne peuvent pas s'écraser à plat.", "⚙️ Les engrenages sont des cercles dentés qui transforment la force en mouvement — les horlogers s'en servent depuis des siècles.", "🎨 L'artiste M. C. Escher dessinait des formes qui s'emboîtent sans aucun espace libre — comme un casse-tête infini.", "❄️ Les flocons de neige ont une symétrie hexagonale — six pointes ou six côtés, chacun d'eux!", "🏗️ Les pavages (ou tessellations) sont des motifs de formes qui recouvrent une surface sans trous — pense aux carreaux de salle de bain ou aux courtepointes!", "⚽ Un ballon de soccer classique noir et blanc n'est pas une sphère lisse — c'est un « icosaèdre tronqué » cousu à partir de 12 pentagones et 20 hexagones pour devenir rond une fois gonflé!", "🌿 Observe de près une feuille de fougère ou un chou romanesco : les petites branches ressemblent à des copies miniatures de toute la plante! Les mathématiciens appellent ces formes qui se répètent à l'infini des « fractales ».", "🌀 Prends une bande de papier, fais-lui faire un demi-tour à un bout, puis colle les deux extrémités ensemble : tu viens de fabriquer un ruban de Möbius — une boucle 3D étonnante qui n'a qu'UNE seule face et UN seul bord!", "🔷 Seulement TROIS polygones réguliers peuvent paver un plancher plat tout seuls sans aucun trou ni chevauchement : les triangles équilatéraux, les carrés et les hexagones réguliers!", "💎 Pour n'importe quel solide à faces plates (comme un cube, une pyramide ou un polyèdre en ballon de soccer), la formule d'Euler donne toujours le même nombre magique : Sommets − Arêtes + Faces = 2!"], "reveals": [["Combien de triangles équilatéraux tiennent dans un hexagone régulier?", "Six! Découpe un hexagone à partir de son centre et tu obtiens six triangles — les abeilles le savent sans même aller à l'école."], ["Qu'est-ce que la symétrie?", "Il y a symétrie quand une moitié est l'image miroir de l'autre. Les ailes de papillon, ton propre visage et la plupart des masques sont symétriques!"], ["Pourquoi les serpents et les vers ondulent-ils en courbes?", "Les courbes et les cercles permettent de glisser et de pivoter en douceur — onduler en vagues est l'une des meilleures façons d'avancer quand on n'a pas de pattes!"], ["Que se passe-t-il si tu coupes un ruban de Möbius tout droit en son milieu?", "Au lieu de se séparer en deux anneaux, il forme UNE seule grande boucle deux fois plus longue avec deux torsions! Essaie avec du papier, du ruban adhésif et des ciseaux pour voir la surprise."], ["Pourquoi les couvercles de bouches d'égout sont-ils généralement ronds plutôt que carrés?", "Un cercle a exactement la même largeur dans toutes les directions, donc un couvercle rond ne peut JAMAIS tomber en diagonale dans son propre trou — contrairement à un couvercle carré!"], ["Combien de solides de Platon existent en géométrie?", "Seulement cinq! Ce sont le tétraèdre (4 triangles), le cube (6 carrés), l'octaèdre (8 triangles), le dodécaèdre (12 pentagones) et l'icosaèdre (20 triangles) — les Grecs anciens ont prouvé qu'aucun sixième solide régulier 3D ne peut exister."]], "deep_dive": [["La preuve de la conjecture du nid d'abeille", "Le mathématicien Thomas Hales a finalement prouvé en 1999 ce que les abeilles savaient depuis des millions d'années : une grille d'hexagones réguliers divise une surface plane en aires égales en utilisant le périmètre total de cire le plus MINIMAL possible!"], ["Les pavages de Penrose : des motifs qui ne se répètent jamais", "Dans les années 1970, le mathématicien Roger Penrose a découvert des paires de tuiles (« cerfs-volants » et « fléchettes ») qui recouvrent un plancher infini sans aucun trou — mais dont le motif ne se répète JAMAIS à l'identique nulle part, contrairement à un papier peint ordinaire!"], ["Vérifier la formule d'Euler (S − A + F = 2)", "Teste un cube : 8 coins (Sommets) − 12 arêtes + 6 faces = 2. Teste une pyramide à base carrée : 5 sommets − 8 arêtes + 5 faces = 2! Leonhard Euler a prouvé que cela reste vrai pour chaque polyèdre convexe."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

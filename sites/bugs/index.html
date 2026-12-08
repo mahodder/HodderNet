@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Tracheal Breathing (Why Insects Can&#x27;t Grow Giant Today)</summary><p>Insects don&#x27;t have lungs or carry oxygen in blood like we do. Instead, tiny holes along their sides called spiracles lead to branching air tubes (tracheae) that deliver oxygen straight to cells — which only works well at small sizes unless Earth&#x27;s air holds much more oxygen, like 300 million years ago!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Complete vs. Incomplete Metamorphosis</summary><p>Butterflies and beetles go through complete metamorphosis (egg, larva, pupa, adult), dissolving most larval tissues into stem cells inside the pupa to rebuild a brand-new body! Grasshoppers and dragonflies skip the pupa stage and shed their exoskeleton repeatedly as growing nymphs.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many legs does an insect have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Six</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Eight</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Four</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Who can carry 50 times its body weight?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Spider</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Ant</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Butterfly</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Who tastes with its feet?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Beetle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Bee</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Grasshopper</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why do houseflies dodge fly swatters so easily?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>They process movement much faster than humans</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">They have ears on their wings</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They can turn invisible</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What do male mosquitoes feed on?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Blood</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Flower nectar and plant juices</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Tree bark</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🦋 Butterfly Metamorphosis Explorer</h2>
+    <div class="game-controls" id="bug-stages" style="margin-bottom:8px"></div>
+    <canvas id="bug-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="bug-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/bugs-metamorphosis-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../dinosaurs/index.html" data-nav-slug="dinosaurs" data-nav-dir="prev" data-nav-emoji="🦖">⬅️ 🦖 Dinosaurs</a>
@@ -127,7 +85,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Les bestioles et insectes", "intro_title": "Six pattes, plein de surprises", "facts": ["🦋 Une chenille se transforme complètement à l'intérieur d'une chrysalide et en ressort papillon !", "🐜 Les fourmis peuvent porter jusqu'à 50 fois leur propre poids.", "🐝 Une abeille mellifère visite jusqu'à 5 000 fleurs en une journée — elle fait même une danse frétillante pour partager les directions !", "🪲 Les coléoptères forment le plus grand groupe d'animaux sur Terre — il y a plus d'espèces de coléoptères que de tout autre animal.", "🦗 Les sauterelles goûtent leur nourriture avec leurs PATTES !", "🕷️ Les araignées ne sont pas des insectes — elles ont huit pattes, alors que les insectes n'en ont que six.", "🪰 Les mouches domestiques voient le monde au ralenti — leurs yeux traitent les éclairs de mouvement environ quatre fois plus vite que les yeux humains, c'est pourquoi elles esquivent si facilement les tapettes !", "🦋 Les papillons monarques migrent jusqu'à 4 800 kilomètres du Canada jusqu'au Mexique chaque automne, en utilisant le Soleil et le champ magnétique terrestre pour s'orienter !", "🐛 Les chenilles du ver à soie filent un seul fil de soie ininterrompu pouvant atteindre 900 mètres de long pour bâtir leur cocon !", "🪲 Les coléoptères bombardiers se défendent en mélangeant deux produits chimiques dans leur abdomen pour projeter un jet brûlant sur leurs attaquants !", "🦟 Seules les moustiques femelles piquent les animaux — elles ont besoin des protéines du sang pour fabriquer leurs œufs, tandis que les mâles sirotent uniquement du nectar de fleurs et de la sève !"], "reveals": [["Les insectes dorment-ils ?", "Oui ! Les lucioles font même clignoter doucement leur lumière quand elles s'assoupissent."], ["Pourquoi les coccinelles sont-elles rouges et noires ?", "Les couleurs vives sont un panneau « reste loin ! » — les prédateurs pensent que rouge et noir veut dire « j'ai peut-être un goût dégoûtant ! »"], ["Quel est le superpouvoir d'une libellule ?", "Les libellules peuvent voler à reculons, à l'envers et faire du surplace — et elles repèrent les mouvements dans toutes les directions !"], ["Comment les grillons produisent-ils leur chant ?", "Seuls les grillons mâles chantent ! Ils frottent un grattoir sur une aile contre une rangée de minuscules dents sur l'autre aile, un peu comme on passe un ongle sur un peigne."], ["Comment les patineurs d'eau marchent-ils sur un étang sans couler ?", "Les molécules d'eau s'agrippent fortement les unes aux autres à la surface comme une peau élastique appelée tension superficielle, et les patineurs d'eau ont des milliers de minuscules poils hydrofuges sur leurs pattes !"]], "deep_dive": [["La loi du carré-cube (pourquoi les fourmis sont si fortes)", "La force d'un muscle augmente selon sa surface en coupe (largeur²), tandis que le poids augmente selon le volume (largeur³). Rapetisser à la taille d'une fourmi fait exploser le rapport force-poids — si une fourmi avait la taille d'un éléphant, ses pattes s'effondreraient !"], ["La respiration trachéenne (pourquoi les insectes ne peuvent pas devenir géants aujourd'hui)", "Les insectes n'ont pas de poumons et ne transportent pas l'oxygène dans le sang comme nous. À la place, de minuscules trous le long de leurs flancs appelés stigmates mènent à des tubes d'air ramifiés (les trachées) qui livrent l'oxygène directement aux cellules — ce qui ne fonctionne bien qu'à petite taille, sauf si l'air contient beaucoup plus d'oxygène, comme il y a 300 millions d'années !"], ["Métamorphose complète vs incomplète", "Les papillons et les coléoptères passent par une métamorphose complète (œuf, larve, pupe/chrysalide, adulte), dissolvant la plupart des tissus de la larve en cellules souches à l'intérieur de la pupe pour rebâtir un tout nouveau corps ! Les sauterelles et les libellules sautent l'étape de la pupe et muent leur exosquelette plusieurs fois en grandissant comme nymphes."]], "quiz": [["Combien de pattes un insecte a-t-il ?", ["Six", "Huit", "Quatre"], 0], ["Qui peut porter 50 fois son propre poids ?", ["L'araignée", "La fourmi", "Le papillon"], 1], ["Qui goûte avec ses pattes ?", ["Le coléoptère", "L'abeille", "La sauterelle"], 2], ["Pourquoi les mouches esquivent-elles les tapettes si facilement ?", ["Elles perçoivent le mouvement beaucoup plus vite que les humains", "Elles ont des oreilles sur les ailes", "Elles peuvent devenir invisibles"], 0], ["De quoi les moustiques mâles se nourrissent-ils ?", ["De sang", "De nectar de fleurs et de jus de plantes", "D'écorce d'arbre"], 1]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les bestioles et insectes", "intro_title": "Six pattes, plein de surprises", "facts": ["🦋 Une chenille se transforme complètement à l'intérieur d'une chrysalide et en ressort papillon !", "🐜 Les fourmis peuvent porter jusqu'à 50 fois leur propre poids.", "🐝 Une abeille mellifère visite jusqu'à 5 000 fleurs en une journée — elle fait même une danse frétillante pour partager les directions !", "🪲 Les coléoptères forment le plus grand groupe d'animaux sur Terre — il y a plus d'espèces de coléoptères que de tout autre animal.", "🦗 Les sauterelles goûtent leur nourriture avec leurs PATTES !", "🕷️ Les araignées ne sont pas des insectes — elles ont huit pattes, alors que les insectes n'en ont que six.", "🪰 Les mouches domestiques voient le monde au ralenti — leurs yeux traitent les éclairs de mouvement environ quatre fois plus vite que les yeux humains, c'est pourquoi elles esquivent si facilement les tapettes !", "🦋 Les papillons monarques migrent jusqu'à 4 800 kilomètres du Canada jusqu'au Mexique chaque automne, en utilisant le Soleil et le champ magnétique terrestre pour s'orienter !", "🐛 Les chenilles du ver à soie filent un seul fil de soie ininterrompu pouvant atteindre 900 mètres de long pour bâtir leur cocon !", "🪲 Les coléoptères bombardiers se défendent en mélangeant deux produits chimiques dans leur abdomen pour projeter un jet brûlant sur leurs attaquants !", "🦟 Seules les moustiques femelles piquent les animaux — elles ont besoin des protéines du sang pour fabriquer leurs œufs, tandis que les mâles sirotent uniquement du nectar de fleurs et de la sève !"], "reveals": [["Les insectes dorment-ils ?", "Oui ! Les lucioles font même clignoter doucement leur lumière quand elles s'assoupissent."], ["Pourquoi les coccinelles sont-elles rouges et noires ?", "Les couleurs vives sont un panneau « reste loin ! » — les prédateurs pensent que rouge et noir veut dire « j'ai peut-être un goût dégoûtant ! »"], ["Quel est le superpouvoir d'une libellule ?", "Les libellules peuvent voler à reculons, à l'envers et faire du surplace — et elles repèrent les mouvements dans toutes les directions !"], ["Comment les grillons produisent-ils leur chant ?", "Seuls les grillons mâles chantent ! Ils frottent un grattoir sur une aile contre une rangée de minuscules dents sur l'autre aile, un peu comme on passe un ongle sur un peigne."], ["Comment les patineurs d'eau marchent-ils sur un étang sans couler ?", "Les molécules d'eau s'agrippent fortement les unes aux autres à la surface comme une peau élastique appelée tension superficielle, et les patineurs d'eau ont des milliers de minuscules poils hydrofuges sur leurs pattes !"]], "deep_dive": [["La loi du carré-cube (pourquoi les fourmis sont si fortes)", "La force d'un muscle augmente selon sa surface en coupe (largeur²), tandis que le poids augmente selon le volume (largeur³). Rapetisser à la taille d'une fourmi fait exploser le rapport force-poids — si une fourmi avait la taille d'un éléphant, ses pattes s'effondreraient !"], ["La respiration trachéenne (pourquoi les insectes ne peuvent pas devenir géants aujourd'hui)", "Les insectes n'ont pas de poumons et ne transportent pas l'oxygène dans le sang comme nous. À la place, de minuscules trous le long de leurs flancs appelés stigmates mènent à des tubes d'air ramifiés (les trachées) qui livrent l'oxygène directement aux cellules — ce qui ne fonctionne bien qu'à petite taille, sauf si l'air contient beaucoup plus d'oxygène, comme il y a 300 millions d'années !"], ["Métamorphose complète vs incomplète", "Les papillons et les coléoptères passent par une métamorphose complète (œuf, larve, pupe/chrysalide, adulte), dissolvant la plupart des tissus de la larve en cellules souches à l'intérieur de la pupe pour rebâtir un tout nouveau corps ! Les sauterelles et les libellules sautent l'étape de la pupe et muent leur exosquelette plusieurs fois en grandissant comme nymphes."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

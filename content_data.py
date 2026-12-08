@@ -28,11 +28,15 @@ SITES.append(dict(
         ("How do cows say hello?", "Cows have regional 'accents' in their moos! Cows in different countries actually sound a little bit different."),
         ("Do farm animals have feelings?", "Yes! Sheep feel scared or happy, pigs laugh and play, and cows enjoy being brushed like a giant hairbrush."),
     ],
-    quiz=[
-        ("What do cows say?", ["Moo", "Meow", "Quack"], 0),
-        ("What is a baby sheep called?", ["A calf", "A lamb", "A foal"], 1),
-        ("Which animal has rectangular pupils?", ["Horse", "Pig", "Goat"], 2),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🚜 Farmyard Care &amp; Soundboard</h2>
+    <div class="game-controls" id="frm-grid" style="margin-bottom:8px"></div>
+    <div class="fact" id="frm-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/farm-animals-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -52,11 +56,17 @@ SITES.append(dict(
         ("Why do fish not get wet?", "Fish are covered in slimy scales that keep water off their skin and help them swim smoothly."),
         ("How deep is the ocean?", "The deepest part, the Mariana Trench, is deeper than Mount Everest is tall. A submarine could sit at the bottom and Everest's peak would still be far away above!"),
     ],
-    quiz=[
-        ("What is the biggest animal in the world?", ["Elephant", "Blue whale", "Giraffe"], 1),
-        ("How many hearts does an octopus have?", ["One", "Two", "Three"], 2),
-        ("What do we call a group of fish?", ["A school", "A herd", "A flock"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🪸 Coral Reef Builder &amp; Whale Call Synth</h2>
+    <canvas id="ocn-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="ocn-add" style="margin-bottom:8px"></div>
+    <div class="game-controls" id="ocn-calls" style="margin-bottom:8px"></div>
+    <div class="fact" id="ocn-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/ocean-reef-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("Hydrothermal Vents & Chemosynthesis", "Miles below sunlight, giant tube worms and yeti crabs thrive around 400°C volcanic sea-floor vents using bacteria that turn hydrogen sulfide into food — proving life doesn't even need sunlight!"),
     ],
@@ -78,12 +88,16 @@ SITES.append(dict(
         ("How big was a dinosaur?", "Some were longer than three tennis courts. Others, like Microraptor, were only the size of a crow!"),
         ("Why did the dinosaurs die out?", "About 66 million years ago a giant asteroid hit Earth. Dust in the sky made it cold and dark, and most dinosaurs vanished — but birds survived."),
     ],
-    quiz=[
-        ("What does 'dinosaur' mean?", ["Fearfully great lizard", "Giant bird", "Old dragon"], 0),
-        ("What did Triceratops eat?", ["Meat", "Plants", "Rocks"], 1),
-        ("Which modern animal is a dinosaur's relative?", ["Frog", "Snake", "Bird"], 2),
-        ("How long ago did the Chicxulub asteroid hit Earth?", ["About 66 million years ago", "About 1 million years ago", "About 10,000 years ago"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦴 Fossil Dig Site &amp; Dinosaur Size Comparator</h2>
+    <div class="game-controls" id="dino-btns" style="margin-bottom:8px"></div>
+    <canvas id="dino-canvas" width="560" height="240" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border);touch-action:none"></canvas>
+    <div class="fact" id="dino-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/dinosaurs-fossil-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("Stegosaurus vs. T. rex Time Gap", "Stegosaurus lived about 150 million years ago, and T. rex lived about 66 million years ago — which means T. rex lived closer in time to US than to Stegosaurus!"),
         ("Iridium Clues in the Rock", "Scientists proved an asteroid ended the dinosaur era by finding a thin worldwide layer of iridium — a rare metal that is super common in asteroids!"),
@@ -107,11 +121,16 @@ SITES.append(dict(
         ("Why are ladybirds red and black?", "Bright colours are a 'keep away' sign — bugs think red and black means I might taste yucky!"),
         ("What is a dragonfly's superpower?", "Dragonflies fly backwards, upside down and hover — and they spot movement from every direction!"),
     ],
-    quiz=[
-        ("How many legs does an insect have?", ["Six", "Eight", "Four"], 0),
-        ("Who can carry 50 times its body weight?", ["Spider", "Ant", "Butterfly"], 1),
-        ("Who tastes with its feet?", ["Beetle", "Bee", "Grasshopper"], 2),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦋 Butterfly Metamorphosis Explorer</h2>
+    <div class="game-controls" id="bug-stages" style="margin-bottom:8px"></div>
+    <canvas id="bug-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="bug-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/bugs-metamorphosis-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("The Square-Cube Law (Why Ants Are So Strong)", "Muscle strength scales with cross-sectional area (width²), while weight scales with volume (width³). Shrinking down to ant-size makes strength-to-weight ratio skyrocket — if an ant were elephant-sized, its legs would collapse!"),
     ],
@@ -133,11 +152,16 @@ SITES.append(dict(
         ("How high can birds fly?", "A bar-headed goose once flew over Mount Everest — 8,800 metres up, higher than most planes fly!"),
         ("Can all birds fly?", "No! Penguins, kiwis and ostriches can't fly, but they are brilliant swimmers or runners."),
     ],
-    quiz=[
-        ("Which bird flies backwards?", ["Owl", "Hummingbird", "Eagle"], 1),
-        ("What do male emperor penguins give their mate?", ["A fish", "A pebble", "A leaf"], 1),
-        ("Which bird has an eye bigger than its brain?", ["Ostrich", "Parrot", "Penguin"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦅 Bird Beak &amp; Adaptation Matcher</h2>
+    <div id="brd-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="brd-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="brd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/birds-beak-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("Hollow Bones & One-Way Lungs", "Flying birds have hollow bones reinforced with internal criss-cross struts (just like airplane wings!) AND a super-efficient one-way air-sac lung system that lets geese fly over Mount Everest!"),
     ],
@@ -160,11 +184,16 @@ SITES.append(dict(
         ("Why does a dog curl up in a ball?", "It's an old instinct — ancestors slept curled up to keep warm and protect their tummies."),
         ("Why do goldfish keep eating?", "Goldfish have no stomachs, so they nibble tiny bits almost constantly — they feel hungry often."),
     ],
-    quiz=[
-        ("What is like a fingerprint for a dog?", ["Its ear", "Its nose", "Its paw"], 1),
-        ("How do rabbits show happiness?", ["By binky-leaping", "By sleeping", "By growling"], 0),
-        ("What helps a cat's bones heal?", ["Its whiskers", "Its purr", "Its tail"], 1),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🐾 Dog &amp; Cat Body-Language Translator</h2>
+    <div id="pet-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="pet-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="pet-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/pets-translator-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="endangered", emoji="🐼", title="Endangered Animals",
@@ -183,11 +212,16 @@ SITES.append(dict(
         ("How can kids help endangered animals?", "By protecting habitats, not littering, and spreading the word — just like you're doing right now!"),
         ("Why are panda babies so tiny?", "A newborn panda is about the size of a stick of butter — roughly 1/900th of its mum's size!"),
     ],
-    quiz=[
-        ("Which animal is about the size of a stick of butter at birth?", ["Tiger", "Panda", "Elephant"], 1),
-        ("How much DNA do orangutans share with us?", ["97%", "50%", "10%"], 0),
-        ("What does 'endangered' mean?", ["Very rare and needing protection", "Very fast", "Very hungry"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌍 Wildlife Conservation Ranger Mission</h2>
+    <div id="end-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="end-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="end-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/endangered-ranger-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -207,11 +241,16 @@ SITES.append(dict(
         ("What did mosasaurs eat?", "Almost anything! Fossils show them munching fish, smaller reptiles and even other mosasaurs."),
         ("What happened to the sea monsters?", "About 66 million years ago, the same asteroid disaster that ended the dinosaurs wiped out the big sea reptiles too."),
     ],
-    quiz=[
-        ("What kind of animal was a mosasaur?", ["A giant sea lizard", "A whale", "A shark"], 0),
-        ("How big were megalodon's teeth?", ["About the size of your hand", "Tiny", "Bigger than a car"], 0),
-        ("What do plesiosaur fossils remind people of?", ["The Loch Ness Monster", "Dragons", "Cats"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦈 Prehistoric Sea Monsters Size Scale</h2>
+    <div class="game-controls" id="sm-btns" style="margin-bottom:8px"></div>
+    <canvas id="sm-canvas" width="560" height="215" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="sm-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/sea-monsters-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 SITES.append(dict(
     slug="solar-system", emoji="🪐", title="The Solar System",
@@ -1013,11 +1052,16 @@ SITES.append(dict(
         ("What is symmetry?", "Symmetry is when one half is the mirror image of the other. Butterfly wings, your own face and most masks are symmetrical!"),
         ("Why do snakes and worms look like curves?", "Circles and curves roll — and rolling is the easiest way to move when you don't have legs!"),
     ],
-    quiz=[
-        ("Which shape is honeycomb?", ["Hexagon", "Square", "Circle"], 0),
-        ("What is the strongest shape for bridges?", ["Triangle", "Circle", "Heart"], 0),
-        ("What is a pattern with no gaps called?", ["A tessellation", "A mosaic", "A maze"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔷 Tessellation &amp; Pattern Tile Studio</h2>
+    <div class="game-controls" id="shp-tools" style="margin-bottom:8px"></div>
+    <canvas id="shp-canvas" width="560" height="240" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border);touch-action:none"></canvas>
+    <div class="fact" id="shp-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/shapes-tessellation-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("The Honeycomb Conjecture Proof", "Mathematician Thomas Hales finally proved in 1999 what bees knew for millions of years: a regular hexagonal grid divides a flat plane into equal areas using the absolute MINIMUM total perimeter of wax!"),
     ],
@@ -1040,11 +1084,17 @@ SITES.append(dict(
         ("What building has the most stories?", "A library! Full of stories — and it never needs a lift."),
         ("What can travel around the world while staying in a corner?", "A stamp! It stays in the corner of an envelope but travels everywhere the letter goes."),
     ],
-    quiz=[
-        ("What has keys but no locks?", ["A piano", "A keychain", "A map"], 0),
-        ("What building has the most stories?", ["A library", "A skyscraper", "A castle"], 0),
-        ("What gets wetter the more it dries?", ["A towel", "A sponge", "A fish"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚖️ Balance Scale Coin Detective</h2>
+    <canvas id="rid-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="rid-coins" style="margin-bottom:8px"></div>
+    <div class="game-controls" id="rid-actions" style="margin-bottom:8px"></div>
+    <div class="fact" id="rid-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/riddles-scale-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1064,11 +1114,21 @@ SITES.append(dict(
         ("Why did people invent standard measures?", "Because trading went badly when everyone used their own hand and arm! Kings and queens made standard weights so markets could trust each other."),
         ("How big is a millimetre?", "Tiny — about the width of a pencil tip. There are 10 millimetres in a centimetre, and 100 centimetres in a metre!"),
     ],
-    quiz=[
-        ("What was a 'foot' originally?", ["A real foot", "A shoe", "A step"], 0),
-        ("What is a light-year?", ["A distance", "A time", "A speed"], 0),
-        ("How many millimetres in a centimetre?", ["10", "100", "1000"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>📏 Virtual Ruler &amp; Metric Lab</h2>
+    <div class="game-controls" id="msr-objs" style="margin-bottom:8px"></div>
+    <canvas id="msr-canvas" width="560" height="215" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="max-width:520px;margin:0 auto 10px;text-align:center">
+      <div id="msr-val" style="font-weight:800;margin-bottom:4px">10 cm</div>
+      <input id="msr-slide" type="range" min="1" max="30" value="10" style="width:100%">
+    </div>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill active" id="msr-check" type="button">📏 Check Measurement</button></div>
+    <div class="fact" id="msr-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/measuring-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("How the Metre Is Defined Today", "Today, 1 metre isn't a metal bar in a vault — it is defined by the speed of light: the exact distance light travels in a vacuum in 1 / 299,792,458th of a second!"),
     ],

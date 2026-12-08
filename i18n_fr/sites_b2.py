@@ -964,53 +964,7 @@ SITES_FR = {
                 "Teste un cube : 8 coins (Sommets) − 12 arêtes + 6 faces = 2. Teste une pyramide à base carrée : 5 sommets − 8 arêtes + 5 faces = 2! Leonhard Euler a prouvé que cela reste vrai pour chaque polyèdre convexe.",
             ],
         ],
-        "quiz": [
-            [
-                "Quelle forme ont les alvéoles des ruches d'abeilles?",
-                [
-                    "Hexagone",
-                    "Carré",
-                    "Cercle",
-                ],
-                0,
-            ],
-            [
-                "Quelle est la forme la plus solide pour construire des ponts?",
-                [
-                    "Le triangle",
-                    "Le cercle",
-                    "Le cœur",
-                ],
-                0,
-            ],
-            [
-                "Comment appelle-t-on un motif de formes qui s'emboîtent sans aucun espace vide?",
-                [
-                    "Un pavage (ou tessellation)",
-                    "Une mosaïque",
-                    "Un labyrinthe",
-                ],
-                0,
-            ],
-            [
-                "Combien de faces (côtés) possède un ruban de Möbius torsadé?",
-                [
-                    "Une seule face",
-                    "Deux faces",
-                    "Trois faces",
-                ],
-                0,
-            ],
-            [
-                "Quels trois polygones réguliers peuvent paver un plancher plat tout seuls sans trous?",
-                [
-                    "Pentagones, hexagones et octogones",
-                    "Triangles, carrés et hexagones",
-                    "Cercles, ovales et étoiles",
-                ],
-                1,
-            ],
-        ],
+        "quiz": [],
     },
     "riddles": {
         "title": "Devinettes et casse-têtes",
@@ -1068,52 +1022,6 @@ SITES_FR = {
                 "Les poètes nordiques anciens cachaient de minuscules devinettes dans des surnoms à deux mots appelés « kennings » — surnommant l'océan « la route des baleines », un navire « le destrier des vagues » et le Soleil « la chandelle du ciel ». Chaque poème devenait un jeu de décodage pour les auditeurs!",
             ],
         ],
-        "quiz": [
-            [
-                "Qu'est-ce qui a des « clés » (ou touches), mais aucune serrure?",
-                [
-                    "Un piano",
-                    "Un porte-clés",
-                    "Une carte",
-                ],
-                0,
-            ],
-            [
-                "Quel bâtiment renferme le plus d'histoires?",
-                [
-                    "Une bibliothèque",
-                    "Un gratte-ciel",
-                    "Un château",
-                ],
-                0,
-            ],
-            [
-                "Qu'est-ce qui devient de plus en plus mouillé en séchant?",
-                [
-                    "Une serviette",
-                    "Une éponge",
-                    "Un poisson",
-                ],
-                0,
-            ],
-            [
-                "Plus on lui en enlève, plus il grandit. Qu'est-ce que c'est?",
-                [
-                    "Une boule de neige",
-                    "Un trou",
-                    "Un ballon",
-                ],
-                1,
-            ],
-            [
-                "Qu'est-ce qui a des villes sans maisons, des montagnes sans arbres et de l'eau sans poissons?",
-                [
-                    "Une carte",
-                    "Un désert",
-                    "Un nuage",
-                ],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
 }

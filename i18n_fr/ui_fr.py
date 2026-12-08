@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "batch2-eleven-labs-math-animals-100pct": {
+        "title": "11 nouveaux labos ! Maths et Animaux sont maintenant 100 % interactifs !",
+        "summary": "Déterre des fossiles de dinosaures, bâtis un récif corallien et écoute les baleines, traduis le langage des chiens et chats, résous la balance des 8 pièces, crée des pavages, mesure à la règle virtuelle et compare le Mégalodon !",
+        "link_label": "Déterrer des fossiles →",
+    },
     "batch1-seven-labs-100pct-3-cats": {
         "title": "7 nouveaux labos ! Construction, Sciences et Émotions sont maintenant 100 % interactifs !",
         "summary": "Teste la physique Minecraft vs réel, règle notre Microscope virtuel, raye des minéraux sur l'échelle de Mohs, fais fondre du gallium, cultive par photosynthèse, change de point de vue en Empathie et répartis les aides communautaires !",

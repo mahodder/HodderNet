@@ -58,53 +58,7 @@ SITES_FR = {
                 "Les scientifiques vérifient leurs formules grâce à « l'analyse dimensionnelle », en gardant les unités collées aux nombres comme en algèbre! Si ton calcul de vitesse donne des mètres × secondes au lieu de mètres ÷ secondes, tu repères tout de suite une erreur dans ton équation.",
             ],
         ],
-        "quiz": [
-            [
-                "Qu'est-ce qu'un « pied » était à l'origine?",
-                [
-                    "Un vrai pied",
-                    "Un soulier",
-                    "Un pas",
-                ],
-                0,
-            ],
-            [
-                "Qu'est-ce qu'une année-lumière?",
-                [
-                    "Une distance",
-                    "Une durée",
-                    "Une vitesse",
-                ],
-                0,
-            ],
-            [
-                "Combien y a-t-il de millimètres dans un centimètre?",
-                [
-                    "10",
-                    "100",
-                    "1000",
-                ],
-                0,
-            ],
-            [
-                "Que s'est-il passé en 1999 quand deux équipes ont mélangé les unités métriques et impériales lors d'une mission vers Mars?",
-                [
-                    "Le vaisseau a volé deux fois plus vite",
-                    "La NASA a perdu la sonde Mars Climate Orbiter",
-                    "Les astronautes ont atterri sur la mauvaise lune",
-                ],
-                1,
-            ],
-            [
-                "Qu'était la norme officielle de 1 kilogramme jusqu'en 2019?",
-                [
-                    "Un litre de glace",
-                    "Un cylindre de platine et d'iridium en France",
-                    "Une pièce d'or à Londres",
-                ],
-                1,
-            ],
-        ],
+        "quiz": [],
     },
     "feelings": {
         "title": "Les grandes émotions",

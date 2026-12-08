@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "black-hole-quantum-3-lab": {
+        "title": "Nouveau labo 3 expériences dans Trous noirs et Quantique (Lentille, Temps et Fentes de Young !)",
+        "summary": "Courbe des faisceaux lumineux autour d'un trou noir, ralentis l'horloge d'un astronaute près de l'horizon, observe les interférences quantiques des fentes de Young et teste l'intrication Terre-Mars !",
+        "link_label": "Ouvrir le Labo Trou noir →",
+    },
     "five-senses-4-station-lab": {
         "title": "Nouveau labo 4 stations dans Les 5 sens (Illusions, Réflexes, Saveurs et Yeux d'animaux !)",
         "summary": "Teste ton cerveau avec des illusions optiques et le test de Stroop, chronomètre tes réflexes Vue vs Ouïe en millisecondes, mélange Goût + Odorat et vois le monde en UV d'abeille, infrarouge de vipère et sonar de chauve-souris !",

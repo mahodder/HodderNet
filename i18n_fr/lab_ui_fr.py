@@ -42,6 +42,9 @@ LAB_UI_FR = {
     "five-senses": {
         "h2": "👁️ Labo des 5 sens et tours du cerveau (4 stations !)",
     },
+    "black-holes-quantum": {
+        "h2": "🕳️ Labo Trous noirs, Relativité et Physique quantique (3 expériences !)",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

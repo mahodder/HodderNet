@@ -1813,12 +1813,58 @@ SITES.append(dict(
         ("Sagittarius A*", "Right at the centre of our Milky Way galaxy sits a supermassive black hole called Sagittarius A* with the mass of about 4 million Suns — don't worry, we're safely 26,000 light-years away!"),
         ("Double-Slit Experiment", "When scientists fire single electrons one at a time through two tiny slits, they still create a wave interference pattern on the screen — as if each single electron went through BOTH slits at once!"),
     ],
-    quiz=[
-        ("What do astronomers call the stretching effect near a black hole?", ["Spaghettification", "Noodling", "Gravity-tug"], 0),
-        ("How much would a single teaspoon of a neutron star weigh?", ["About a billion tonnes", "About 10 kilograms", "About as much as a car"], 0),
-        ("What happens to time near super-strong gravity?", ["Time slows down", "Time speeds up", "Time runs backwards"], 0),
-        ("What is the name of the point of no return around a black hole?", ["The event horizon", "The dark ring", "The gravity wall"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🕳️ Black Hole Relativity &amp; Quantum Physics Lab (3 Experiments!)</h2>
+    <div class="game-controls" id="bhq-tabs" style="margin-bottom:10px"></div>
+
+    <!-- Tab 1: Black Hole Light Bending & Time Dilation -->
+    <div id="bhq-pane-0">
+      <div id="bh-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="bh-canvas" width="620" height="290" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#050814"></canvas>
+      </div>
+      <div class="mastery-grid" style="max-width:540px;margin:6px auto">
+        <label class="mastery-row"><span id="bh-aim-l">🔦 Photon Aim:</span><input id="bh-aim" type="range" min="-110" max="110" value="72"><span id="bh-aim-v">72 px</span></label>
+        <label class="mastery-row"><span id="bh-dist-l">🧑‍🚀 Astronaut Distance:</span><input id="bh-dist" type="range" min="1.05" max="5.5" step="0.05" value="3.0"><span id="bh-dist-v">3.00× Rs</span></label>
+      </div>
+      <div class="game-controls">
+        <button class="surprise-btn" id="bh-fire" type="button">🔦 Fire Photon</button>
+        <button class="game-pill" id="bh-burst" type="button">✨ Fire 5 Photons</button>
+      </div>
+      <div class="fact" id="bh-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <!-- Tab 2: Quantum Double-Slit Experiment -->
+    <div id="bhq-pane-1" style="display:none">
+      <div style="text-align:center;margin:6px 0">
+        <canvas id="ds-canvas" width="620" height="260" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#060b18"></canvas>
+      </div>
+      <div class="game-controls" style="margin-top:6px">
+        <button class="game-pill" id="ds-fire1" type="button">⚡ Fire 1 Electron</button>
+        <button class="surprise-btn" id="ds-fire30" type="button">🚀 Fire 30 Electrons</button>
+        <button class="game-pill" id="ds-det" type="button">👁️ Slit Detector: OFF (Wave Mode)</button>
+        <button class="mini-btn" id="ds-clear" type="button">🧹 Clear Screen</button>
+      </div>
+      <div class="fact" id="ds-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    </div>
+
+    <!-- Tab 3: Superposition & Quantum Entanglement -->
+    <div id="bhq-pane-2" style="display:none;text-align:center">
+      <div id="q-box-vis" style="margin:10px auto;max-width:340px;padding:28px 16px;border-radius:18px;border:4px solid var(--purple);color:#ffffff;font-size:2rem;font-weight:900">📦 🌀 😺 / 😴 ?</div>
+      <div class="game-controls" style="margin:8px 0">
+        <button class="game-pill" id="q-super" type="button">🌀 Put in Superposition</button>
+        <button class="surprise-btn" id="q-meas" type="button">👁️ Open Box (Measure!)</button>
+        <button class="game-pill" id="q-ent" type="button">🔗 Entangle Earth ↔ Mars Pair</button>
+      </div>
+      <div class="fact" id="q-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+      <div class="periodic-detail" id="q-ent-vis" style="text-align:center;margin-top:6px;font-weight:700"></div>
+    </div>
+
+    <script src="../../assets/black-hole-quantum-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(

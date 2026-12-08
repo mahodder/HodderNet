@@ -718,38 +718,7 @@ SITES_FR = {
                 "Les bits classiques valent strictement 0 ou 1, tandis qu'un bit quantique (« qubit ») utilise la superposition pour contenir une combinaison de 0 et de 1 en même temps — permettant aux algorithmes quantiques de s'attaquer à certains énormes casse-tête de maths et de chimie bien plus vite que les puces ordinaires.",
             ],
         ],
-        "quiz": [
-            [
-                "Comment les astronomes appellent-ils l'effet d'étirement près d'un trou noir ?",
-                ["La spaghettification", "Le nouillage", "La traction-gravité"],
-                0,
-            ],
-            [
-                "Combien pèserait une seule cuillère à thé d'une étoile à neutrons ?",
-                ["Environ un milliard de tonnes", "Environ 10 kilogrammes", "Environ autant qu'une voiture"],
-                0,
-            ],
-            [
-                "Qu'arrive-t-il au temps près d'une gravité extrêmement forte ?",
-                ["Le temps ralentit", "Le temps accélère", "Le temps recule"],
-                0,
-            ],
-            [
-                "Quel est le nom du point de non-retour autour d'un trou noir ?",
-                ["L'horizon des événements", "L'anneau sombre", "Le mur de gravité"],
-                0,
-            ],
-            [
-                "Comment l'observatoire LIGO est-il entré dans l'histoire en 2015 ?",
-                ["Il a détecté des ondes gravitationnelles de deux trous noirs en collision", "Il a posé une sonde dans un trou noir", "Il a construit le premier trou de ver"],
-                0,
-            ],
-            [
-                "À quelle taille environ faudrait-il compresser toute la Terre pour la transformer en trou noir ?",
-                ["À peu près la taille d'une bille (9 mm de rayon)", "À peu près la taille de la Lune", "À peu près la taille d'un autobus scolaire"],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "ancient-greece": {
         "title": "Grèce antique et grands penseurs",

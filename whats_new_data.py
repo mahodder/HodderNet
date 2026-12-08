@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="black-hole-quantum-3-lab",
+        date="2026-12-08",
+        emoji="🕳️",
+        title="New 3-Experiment Lab in Black Holes & Quantum (Lensing, Time Dilation & Double-Slit!)",
+        summary="Bend light beams around a swirling Black Hole, slow down an Astronaut's clock near the Event Horizon, collapse waves in the Quantum Double-Slit Experiment, and test Schrödinger's Cat & Earth-to-Mars Entanglement!",
+        link="sites/black-holes-quantum/index.html",
+        link_label="Open Black Hole Lab →",
+    ),
+    dict(
         id="five-senses-4-station-lab",
         date="2026-12-08",
         emoji="👁️",

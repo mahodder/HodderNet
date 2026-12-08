@@ -3,7 +3,6 @@
 
 CATS_SHORT_FR = {
     "all": "✨ Tout",
-    "interactive": "🎮 Labos",
     "favorites": "❤️ Favoris",
     "builders": "🧱 Construire et coder",
     "science": "🔬 Sciences",
@@ -44,7 +43,6 @@ UI_FR = {
     # Search & empty state
     "search_placeholder": "🔎 Chercher parmi {count} endroits amusants... (essaie « minecraft », « atomes », « lego »)",
     "surprise-btn": "🎲 Surprends-moi !",
-    "random-lab-btn": "🎮 Labo au hasard",
     "empty_text": "🔍 Oups, rien ne correspond à ta recherche ! Essaie un autre mot ou choisis une catégorie ci-dessus.",
     "reset-search": "✨ Tout afficher",
     "more_tools": "➕ Plus d'outils ({n})",

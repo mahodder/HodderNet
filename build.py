@@ -115,7 +115,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 
 <div class="filterbar" id="filterbar" role="group" aria-label="Filter by category">
   <button class="filterbtn active" type="button" data-cat="all" aria-pressed="true">✨ All ({site_count})</button>
-  <button class="filterbtn" type="button" data-cat="interactive" aria-pressed="false">🎮 Labs ({lab_count})</button>
   <button class="filterbtn" type="button" data-cat="favorites" id="fav-filter-btn" aria-pressed="false" hidden>❤️ Favorites (0)</button>
 {filter_buttons}
 </div>
@@ -141,7 +140,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✖</button>
   </div>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
-  <button class="surprise-btn" id="random-lab-btn" type="button">🎮 Random Lab</button>
 </div>
 
 <div id="empty-state" class="empty-state" hidden>
@@ -739,10 +737,8 @@ def build_portal(categories, sites, whats_new):
             f'<div class="tilegrid">\n{tiles}\n</div>'
         )
 
-    lab_count = sum(1 for s in sites if s.get("custom_game"))
     out = PORTAL_TEMPLATE.format(
         site_count=len(sites),
-        lab_count=lab_count,
         whats_new=build_whats_new_card(whats_new),
         filter_buttons=filter_buttons,
         sections="\n\n".join(sections),

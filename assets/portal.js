@@ -113,8 +113,7 @@
 
     tiles.forEach(function (t) {
       var matchCat = cat === "all"
-        || (cat === "interactive" ? t.dataset.lab === "1"
-        : (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat));
+        || (cat === "favorites" ? favs.indexOf(t.dataset.slug) !== -1 : t.dataset.cat === cat);
       var tags = (t.dataset.tags || "").toLowerCase();
       var matchQ = !q || t.textContent.toLowerCase().indexOf(q) !== -1 || tags.indexOf(q) !== -1;
       var show = matchCat && matchQ;
@@ -145,15 +144,6 @@
       searchbox.select();
     }
   });
-  var randomLabBtn = document.getElementById("random-lab-btn");
-  if (randomLabBtn) {
-    randomLabBtn.addEventListener("click", function () {
-      var labs = tiles.filter(function (t) { return t.dataset.lab === "1"; });
-      if (!labs.length) return;
-      var pick = labs[Math.floor(Math.random() * labs.length)];
-      if (pick && pick.href) window.location.href = pick.href;
-    });
-  }
   if (searchClear) {
     searchClear.addEventListener("click", function () {
       searchbox.value = "";

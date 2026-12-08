@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="all-90-sites-100pct-interactive-labs",
+        date="2026-12-08",
+        emoji="🎉",
+        title="MILESTONE: ALL 90 HodderNet Mini-Sites Now Have Interactive Labs (100% Coverage!)",
+        summary="16 brand-new History & Fun labs complete the collection: Hieroglyph Cartouche, Roman Numerals, Knight Shield Designer, Viking Runes, Archimedes Lever, Waterwheel, Ancient Wonders Scale, Transport Drag Race, Australia Map, Mythical Mashup, Palindromes, Mini Factory, World Time Zones & Fact-or-Myth Buzzer!",
+        link="sites/ancient-egypt/index.html",
+        link_label="Carve Hieroglyphs →",
+    ),
+    dict(
         id="batch2-eleven-labs-math-animals-100pct",
         date="2026-12-08",
         emoji="🦖",

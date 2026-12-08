@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -71,54 +71,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Dead Reckoning vs Celestial Navigation</summary><p>Before GPS satellites, navigators combined two tricks: &#x27;dead reckoning&#x27; (estimating position from compass heading, time, and speed in knots) and &#x27;celestial navigation&#x27; (measuring the angle between the horizon and the Sun or North Star with a sextant).</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Polar Bears Never Meet Penguins in the Wild</summary><p>Polar bears live only in the Arctic north — in fact, &#x27;Arctic&#x27; comes from Greek &#x27;arktos&#x27; (bear, for the Great Bear constellation), while &#x27;Antarctic&#x27; literally means &#x27;opposite the bear&#x27;, where penguins live!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What helped sailors find their position?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The astrolabe</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A GPS</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A map of the sea floor</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What disease did citrus fruit protect against?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Scurvy</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Colds</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Sea sickness</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Who led the first voyage around the world?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Magellan&#x27;s expedition</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Cook</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The Vikings</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why are ship speeds still measured in &#x27;knots&#x27;?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sailors counted knots on a trailing rope to measure speed</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Ropes held the compass steady</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">After Captain Knot</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Who travelled roughly 117,000 km across Africa, Europe, and Asia in the 1300s?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Ibn Battuta</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Roald Amundsen</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Jacques Piccard</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🧭 Compass Rose &amp; Island Navigator</h2>
+    <canvas id="exp-canvas" width="560" height="225" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="exp-dirs" style="margin-bottom:8px"></div>
+    <div class="fact" id="exp-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/explorers-compass-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../inventors/index.html" data-nav-slug="inventors" data-nav-dir="prev" data-nav-emoji="💡">⬅️ 💡 Famous Inventors</a>

@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,12 @@
     <details class="reveal deep-reveal"><summary>🧠 How a Returning Boomerang Flies in a Circle</summary><p>Each arm of a boomerang is shaped like a mini aeroplane wing! As it spins forward, the top arm moves faster through the air than the bottom arm, generating extra lift on one side. Because a spinning object resists tilting straight over — a physics effect called gyroscopic precession — that uneven lift gently turns the boomerang in a smooth horizontal loop.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Island Evolution: Why Australia Has So Many Marsupials</summary><p>Tens of millions of years ago, Australia broke away from the supercontinent Gondwana and drifted into isolation. While placental mammals dominated most other continents, Australia&#x27;s marsupials (whose tiny babies finish growing inside a pouch) evolved to fill almost every role — from tree-dwelling koalas to hopping kangaroos!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What animal can&#x27;t walk backwards?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The kangaroo</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The koala</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The emu</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many hours a day does a koala sleep?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>20 hours</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">12 hours</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">8 hours</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is Australia&#x27;s national animal?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The kangaroo</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The koala</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The emu</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How does a platypus find prey underwater with its eyes, ears, and nostrils closed?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>It senses tiny electrical signals with its bill</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">It shines a glowing light from its tail</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">It uses echolocation clicks like a bat</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why was Canberra chosen to be Australia&#x27;s capital city?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>As a compromise between Sydney and Melbourne</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Because it has the tallest mountain in the world</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Because it was the very first town built in Australia</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🦘 Interactive Australia &amp; Outback Explorer</h2>
+    <div class="game-controls" id="aus-btns" style="margin-bottom:8px"></div>
+    <canvas id="aus-canvas" width="560" height="230" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="aus-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/australia-map-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../transport/index.html" data-nav-slug="transport" data-nav-dir="prev" data-nav-emoji="🚂">⬅️ 🚂 Transport Machines</a>

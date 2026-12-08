@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,14 @@
     <details class="reveal deep-reveal"><summary>🧠 The House of Wisdom in Baghdad (8th–13th Century)</summary><p>During the Islamic Golden Age, Baghdad&#x27;s House of Wisdom gathered scholars from across Eurasia. Mathematician Al-Khwarizmi wrote foundational books on algebra (from &#x27;al-jabr&#x27;) and helped spread Hindu-Arabic numerals (0–9) — the digits we use today!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Water-Powered Trip Hammers and Blast Furnaces</summary><p>By attaching bumps called cams onto spinning waterwheel axles, medieval ironworkers automated huge leather bellows and giant hammers — reaching higher temperatures and forging stronger tools far faster than hand hammering.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What were Chinese alchemists looking for when they accidentally invented gunpowder?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A potion of immortality</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A way to make gold</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A stronger glue</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What powered a medieval trebuchet?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A heavy falling counterweight and gravity</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Giant rubber bands</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Steam pressure</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Around what year did Gutenberg&#x27;s printing press spark a book revolution?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>1440</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">1940</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">500 BCE</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How did flying buttresses transform medieval Gothic cathedrals?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>They braced the walls from outside so builders could add tall stained-glass windows</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">They helped knights climb castle towers</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They pumped rainwater into underground cisterns</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What mathematical word comes from the title of a book written by Baghdad scholar Al-Khwarizmi?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Algebra (and &#x27;algorithm&#x27; comes from his name!)</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Geometry</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Fraction</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>⚙️ Medieval Waterwheel Power Lab</h2>
+    <canvas id="med-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="max-width:420px;margin:0 auto 10px;text-align:center">
+      <label style="font-weight:700">🌊 River Flow Speed<input id="med-flow" type="range" min="0" max="10" value="5" style="width:100%"></label>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="fact" id="med-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/medieval-machines-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../world-war-codebreakers/index.html" data-nav-slug="world-war-codebreakers" data-nav-dir="prev" data-nav-emoji="🔐">⬅️ 🔐 Secret Codes &amp; History</a>

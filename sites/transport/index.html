@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,12 @@
     <details class="reveal deep-reveal"><summary>🧠 The Physics of Conical Train Wheels</summary><p>A train&#x27;s left and right wheels are locked onto a single solid axle, so they must spin at the exact same speed — tricky on a curve where the outer rail is longer! Engineers solved this with conical wheels: as the axle shifts slightly outward in a turn, the outer wheel rolls on a larger radius and covers more distance per spin.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Regenerative Braking: Turning Motion Back Into Power</summary><p>A regular car brake wastes kinetic energy as heat in brake pads. Electric trains and EVs flip their electric motors into generators during braking: the spinning wheels push magnets past copper coils, creating resistance that slows the vehicle while recharging the battery or power grid!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How fast can the fastest train go?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>603 km/h</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">300 km/h</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">1,000 km/h</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the most efficient machine ever invented?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The bicycle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The car</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The plane</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why don&#x27;t trains have steering wheels?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The rails guide every turn</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The driver steers with a button</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They don&#x27;t need to</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is &#x27;regenerative braking&#x27; in electric trains and cars?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Turning the vehicle&#x27;s motion back into electricity as it slows down</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Adding extra rubber tyres to the roof</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Using parachutes instead of brake pads</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why did ancient Polynesian voyagers succeed across the Pacific without magnetic compasses?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>They navigated by stars, ocean swells, and seabirds</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">They followed underwater railway tracks</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They used GPS satellites</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🏁 Transport Speed Drag Race</h2>
+    <canvas id="trn-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill active" id="trn-go" type="button">🏁 Start Speed Race!</button></div>
+    <div class="fact" id="trn-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/transport-race-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../dna-genetics-lab/index.html" data-nav-slug="dna-genetics-lab" data-nav-dir="prev" data-nav-emoji="🧬">⬅️ 🧬 DNA &amp; Creature Genetics</a>

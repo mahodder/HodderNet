@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,14 @@
     <details class="reveal deep-reveal"><summary>🧠 Garden-Path Sentences: When Your Brain Misreads Halfway Through</summary><p>Linguists love &#x27;garden-path sentences&#x27; like &#x27;The old man the boat&#x27; or &#x27;The horse raced past the barn fell&#x27;. Your brain guesses the first grammar structure (&#x27;old man&#x27; = noun), then hits the end and has to slam on the brakes and re-read &#x27;man&#x27; as a verb meaning &#x27;to crew&#x27;!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Malapropisms &amp; Eggcorns: How Mistakes Invent New Phrases</summary><p>Mixing up similar-sounding words creates funny &#x27;malapropisms&#x27; (like saying &#x27;for all intensive purposes&#x27; instead of &#x27;for all intents and purposes&#x27;). When a misheard phrase actually makes quirky logical sense — like &#x27;acorn&#x27; becoming &#x27;eggcorn&#x27; — linguists call it an eggcorn!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a palindrome?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A word that reads the same backwards</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A type of poem</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A silly name</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a portmanteau?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Two words smashed into one</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A type of pun</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A long word</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many new words are added to English every day?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 10</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 100</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About 1,000</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What do linguists call a story or sentence written completely without using a chosen letter, like the letter &#x27;E&#x27;?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A lipogram</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A palindrome</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A spoonerism</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which pair of words is a true anagram (using the exact same letters rearranged)?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>LISTEN and SILENT</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">HAPPY and SAD</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">CAT and DOGHOUSE</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🪞 Palindrome Mirror &amp; Wordplay Lab</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="wrd-in" type="text" maxlength="24" value="RACECAR" aria-label="Word to test" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:300px">
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="game-controls" id="wrd-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="wrd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wordplay-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../legends/index.html" data-nav-slug="legends" data-nav-dir="prev" data-nav-emoji="🐉">⬅️ 🐉 Mythical Creatures</a>

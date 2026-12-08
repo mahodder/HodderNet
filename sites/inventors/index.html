@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Biomimicry: Copying Nature&#x27;s Engineers</summary><p>Engineers call nature-inspired design &#x27;biomimicry&#x27;. Japanese engineer Eiji Nakatsu fixed noisy Shinkansen bullet trains by shaping the train&#x27;s nose like a kingfisher&#x27;s beak, which dives into water with almost zero splash!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Frequency Hopping Stops Radio Jamming</summary><p>Hedy Lamarr and composer George Antheil realised that if a transmitter and receiver both jump rapidly across 88 secret radio frequencies in sync — like notes on a player-piano roll — an enemy can&#x27;t block the signal because they don&#x27;t know which channel comes next!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What did the first telephone call say?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Hello?</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Mr Watson, come here!</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Goodbye</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What did Edison say about his failed bulb tests?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>He found 10,000 ways that didn&#x27;t work</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">He gave up</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">He never tested anything</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why was QWERTY designed?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>To slow typists so keys wouldn&#x27;t jam</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">To be hard to type</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">By accident</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which natural plant inspired George de Mestral to invent Velcro?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Prickly burdock burrs</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Dandelion seeds</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Maple helicopters</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which bird&#x27;s beak inspired the quiet nose of Japan&#x27;s Shinkansen bullet train?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A kingfisher</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">An eagle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A penguin</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>💡 Famous Inventors Workshop Matcher</h2>
+    <div id="inv-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="inv-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="inv-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/inventors-match-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../world-flags/index.html" data-nav-slug="world-flags" data-nav-dir="prev" data-nav-emoji="🚩">⬅️ 🚩 World Flags Quiz</a>

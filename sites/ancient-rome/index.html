@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,15 @@
     <details class="reveal deep-reveal"><summary>🧠 Why the Roman Empire Split in Two</summary><p>By 285 CE, the empire stretched from Scotland to Mesopotamia — too vast for one ruler to defend fast enough. Emperor Diocletian split it into Western and Eastern halves; the West fell in 476 CE, while the Eastern (Byzantine) Empire lasted until 1453!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 The Roman Pocket Abacus &amp; &#x27;Calculi&#x27;</summary><p>With no zero digit, Roman engineers did rapid arithmetic on grooved bronze pocket abacuses by sliding tiny pebbles called &#x27;calculi&#x27; — which is where our words &#x27;calculate&#x27; and &#x27;calculus&#x27; come from!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many people could the Colosseum hold?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 50,000</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 10</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About 5 million</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What number is XIV?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>14</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">41</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">24</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Where did Romans eat takeaway food?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>At thermopolia stalls</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">At home</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">In the Colosseum</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What was the Roman underfloor heating system called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A hypocaust</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A thermopolium</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A stylus</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What did Roman schoolchildren scratch their lessons onto?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Clay pots</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Papyrus scrolls only</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2" data-correct>Wax-coated wooden tablets</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🏛️ Roman Numeral Converter</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="rom-num" type="number" min="1" max="3999" value="2026" aria-label="Number to convert" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;width:140px">
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div id="rom-out" class="periodic-detail" style="text-align:center;font-size:1.6rem;font-weight:900;margin-bottom:10px"></div>
+    <div class="game-controls" id="rom-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="rom-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/rome-numerals-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../ancient-egypt/index.html" data-nav-slug="ancient-egypt" data-nav-dir="prev" data-nav-emoji="🐫">⬅️ 🐫 Ancient Egypt</a>

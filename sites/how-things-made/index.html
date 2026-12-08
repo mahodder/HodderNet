@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Silicon Chips: From Beach Sand to Microprocessors</summary><p>Computer chips start as ultra-pure silicon refined from quartz sand until fewer than 1 atom in a billion is an impurity! Engineers grow it into a giant crystal cylinder, slice it into mirror-flat wafers, and use ultraviolet light (photolithography) to etch billions of microscopic circuits onto it.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Injection Moulding: How Identical Plastic Parts Are Born</summary><p>Ever wonder how millions of identical bricks, bottle caps, or toy parts are made? Plastic pellets are melted and squirted at high pressure into precision steel moulds, cooled in seconds, and popped out — a process called injection moulding.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How far does a chocolate bar travel from tree to hand?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 2,000 km</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 100 km</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About 10,000 km</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many parts are in a pair of trainers?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Over 250</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 50</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About 1,000</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What material can be recycled forever?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Glass</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Plastic</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Paper</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is actually inside the &#x27;lead&#x27; of a modern wooden pencil?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A baked mix of graphite and clay</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Melted metallic lead</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Compressed black chalk</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">About how many different elements from the Periodic Table are inside a smartphone?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Over 60 elements</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Only 3 elements</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Exactly 12 elements</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🏭 Mini Factory Assembly Line</h2>
+    <div class="game-controls" id="fac-prods" style="margin-bottom:8px"></div>
+    <div class="game-controls" id="fac-steps" style="margin-bottom:8px"></div>
+    <div class="fact" id="fac-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/factory-line-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../wordplay/index.html" data-nav-slug="wordplay" data-nav-dir="prev" data-nav-emoji="🗣️">⬅️ 🗣️ Silly Wordplay</a>

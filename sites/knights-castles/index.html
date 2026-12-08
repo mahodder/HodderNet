@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -71,54 +71,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Why Square Castles Turned Into Round Towers</summary><p>Early square keeps had vulnerable corners that attackers could collapse by digging tunnels underneath and burning wooden supports. Castle engineers switched to round towers — curves all the way around — which deflected shots and resisted undermining!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Trebuchets &amp; Levers in Action</summary><p>Unlike springy catapults, a counterweight trebuchet works as a giant Class 1 lever with a sling: as a heavy stone box drops a short distance on the short arm, the long arm and sling multiply the throwing speed!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How old did boys start knight training?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Age 7</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Age 30</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Age 16</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What was the strongest room in a castle?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The keep</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The kitchen</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The dungeon</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What was a dry ditch around a castle called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A moat</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A drawbridge</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A tunnel</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why did knights paint colourful patterns and animals on their shields?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">To scare horses</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>So people could recognise them inside closed helmets</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">To make shields waterproof</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why did castle builders switch from square towers to round towers?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Round walls resisted tunnelling and deflected shots better</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Square stones hadn&#x27;t been invented</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Round rooms held more beds</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🛡️ Coat of Arms Shield Designer</h2>
+    <canvas id="knt-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="knt-ctrls" style="margin-bottom:8px"></div>
+    <div class="fact" id="knt-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/knights-shield-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../ancient-rome/index.html" data-nav-slug="ancient-rome" data-nav-dir="prev" data-nav-emoji="🏛️">⬅️ 🏛️ Ancient Rome</a>

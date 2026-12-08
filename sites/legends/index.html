@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Geomythology: Reading History Hidden Inside Legends</summary><p>Scientists called &#x27;geomythologists&#x27; study myths to uncover real ancient disasters! For example, vivid stories of angry sky monsters, vanished islands, or lakes suddenly turning deadly often preserve eyewitness memories of real volcanic eruptions, tsunamis, or meteor impacts passed down for millennia.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Trickster Figures Appear in Folklore Everywhere</summary><p>From Anansi the spider in West Africa and Raven in the Pacific Northwest to Loki in Norse myths and Coyote in North America, cultures everywhere love clever &#x27;tricksters&#x27;. Anthropologists think trickster tales let communities safely laugh at rule-breakers while teaching clever problem-solving!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What was a narwhal tusk thought to be?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A unicorn horn</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A dragon tooth</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A mermaid&#x27;s comb</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Where do dragon legends come from?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Almost every culture on Earth</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Only Europe</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Only Asia</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What does a phoenix symbolise?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Rebirth and renewal</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Good luck</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Speed</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which real animal skull has a giant central trunk opening that may have inspired legends of one-eyed Cyclops giants?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>An ancient dwarf elephant skull</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A dolphin skull</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A giraffe skull</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">In Japanese folklore, what special feature do wise &#x27;kitsune&#x27; foxes grow over the centuries?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Up to nine tails</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Metallic wings</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Twelve antlers</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🐉 Mythical Creature Mashup Creator</h2>
+    <div id="leg-preview" class="periodic-detail" style="text-align:center;margin-bottom:10px"></div>
+    <div class="game-controls" id="leg-ctrls" style="margin-bottom:8px"></div>
+    <div class="fact" id="leg-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/legends-mashup-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../music/index.html" data-nav-slug="music" data-nav-dir="prev" data-nav-emoji="🎵">⬅️ 🎵 Music Basics</a>

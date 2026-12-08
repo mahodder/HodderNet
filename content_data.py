@@ -595,6 +595,18 @@ SITES.append(dict(
         ("How tall was the Great Pyramid when it was built?", "About 148 metres — as tall as a 45-storey building! It lost its pointy cap over centuries of wind and sand."),
         ("What did Egyptians use for paper?", "Papyrus! A reed that grew along the Nile, pressed and dried into sheets — the word 'paper' comes from it."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🏺 Hieroglyph Cartouche Writer</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="egy-input" type="text" maxlength="10" value="PHARAOH" aria-label="Your name in hieroglyphs" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:260px">
+    </div>
+    <canvas id="egy-canvas" width="560" height="200" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="egy-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/egypt-hieroglyphs-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How many stone blocks are in the Great Pyramid?", ["About 2.3 million", "About 100", "About one thousand"], 0),
         ("What river did civilisation grow beside?", ["The Nile", "The Amazon", "The Thames"], 0),
@@ -623,6 +635,19 @@ SITES.append(dict(
         ("What did Romans wash with?", "Bath houses! Public baths were the social hub — like a gym, cinema and lounge all in one building."),
         ("Did Romans use numbers we recognise?", "They used our numbers — but no zero! They managed fine with I, V, X and L: XIV is 14 in Roman numerals."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🏛️ Roman Numeral Converter</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="rom-num" type="number" min="1" max="3999" value="2026" aria-label="Number to convert" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;width:140px">
+    </div>
+    <div id="rom-out" class="periodic-detail" style="text-align:center;font-size:1.6rem;font-weight:900;margin-bottom:10px"></div>
+    <div class="game-controls" id="rom-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="rom-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/rome-numerals-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How many people could the Colosseum hold?", ["About 50,000", "About 10", "About 5 million"], 0),
         ("What number is XIV?", ["14", "41", "24"], 0),
@@ -650,6 +675,16 @@ SITES.append(dict(
         ("Why were castles built on hills?", "Being high up made them hard to attack — attackers had to climb uphill while defenders rained arrows down on them."),
         ("What is a siege?", "An army surrounds a castle and waits it out, cutting off food until the people inside give up. Smart generals knew patience won sieges!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🛡️ Coat of Arms Shield Designer</h2>
+    <canvas id="knt-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="knt-ctrls" style="margin-bottom:8px"></div>
+    <div class="fact" id="knt-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/knights-shield-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How old did boys start knight training?", ["Age 7", "Age 30", "Age 16"], 0),
         ("What was the strongest room in a castle?", ["The keep", "The kitchen", "The dungeon"], 0),
@@ -677,6 +712,18 @@ SITES.append(dict(
         ("How did Vikings navigate without maps?", "They watched the sun, stars, waves and even the behaviour of birds — and they told each other stories called sagas to remember the routes."),
         ("Were all Vikings raiders?", "No! Many were farmers, traders and explorers who sailed the frozen northern seas looking for new land and goods."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🪓 Viking Rune Stone Carver</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="vik-input" type="text" maxlength="12" value="VIKING" aria-label="Text to carve in runes" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:260px">
+    </div>
+    <canvas id="vik-canvas" width="560" height="205" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="vik-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/vikings-runes-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("Did Vikings wear horned helmets?", ["No, that came from opera!", "Yes, always", "Only kings"], 0),
         ("What were Viking stories called?", ["Sagas", "Fables", "Myths"], 0),
@@ -790,6 +837,16 @@ SITES.append(dict(
         ("Who invented the microwave?", "An engineer named Percy Spencer discovered it by accident when a chocolate bar in his pocket melted while he was testing radar equipment!"),
         ("What is a patent?", "A patent is an official document that says an invention belongs to its inventor for a number of years — like a special licence."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>💡 Famous Inventors Workshop Matcher</h2>
+    <div id="inv-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="inv-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="inv-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/inventors-match-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What did the first telephone call say?", ["Hello?", "Mr Watson, come here!", "Goodbye"], 1),
         ("What did Edison say about his failed bulb tests?", ["He found 10,000 ways that didn't work", "He gave up", "He never tested anything"], 0),
@@ -818,6 +875,16 @@ SITES.append(dict(
         ("Why were ships packed with salt meat?", "Fresh food rotted quickly, so sailors lived on salted beef, hard biscuits called ship's biscuit, and beer — which was safer than water!"),
         ("How did sailors know which way was south?", "In the northern hemisphere, the night sky's North Star stays still while everything else moves — it was a natural compass."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🧭 Compass Rose &amp; Island Navigator</h2>
+    <canvas id="exp-canvas" width="560" height="225" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="exp-dirs" style="margin-bottom:8px"></div>
+    <div class="fact" id="exp-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/explorers-compass-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What helped sailors find their position?", ["The astrolabe", "A GPS", "A map of the sea floor"], 0),
         ("What disease did citrus fruit protect against?", ["Scurvy", "Colds", "Sea sickness"], 0),
@@ -1287,6 +1354,16 @@ SITES.append(dict(
         ("How do planes stay up?", "Wings are shaped so air moves faster over the top than the bottom — that creates lift. It's the same trick as holding your hand out of a car window and feeling it push up!"),
         ("When was the first petrol-powered car built?", "Karl Benz built the first practical petrol car in 1886 — and it had only 3 wheels and a top speed of about 16 km/h!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🏁 Transport Speed Drag Race</h2>
+    <canvas id="trn-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill active" id="trn-go" type="button">🏁 Start Speed Race!</button></div>
+    <div class="fact" id="trn-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/transport-race-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How fast can the fastest train go?", ["603 km/h", "300 km/h", "1,000 km/h"], 0),
         ("What is the most efficient machine ever invented?", ["The bicycle", "The car", "The plane"], 0),
@@ -1311,6 +1388,16 @@ SITES.append(dict(
         ("What is the outback like?", "The outback is the remote heart of Australia — red dirt, flat horizons and tiny towns. It covers 70% of the continent and has more kangaroos than people!"),
         ("What do Aboriginal and Torres Strait Islander peoples call Australia?", "There are over 250 First Nations language groups across Australia, each with their own name for their Country! Their stories and cultures are the oldest continuous cultures on Earth — over 60,000 years old."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🦘 Interactive Australia &amp; Outback Explorer</h2>
+    <div class="game-controls" id="aus-btns" style="margin-bottom:8px"></div>
+    <canvas id="aus-canvas" width="560" height="230" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="aus-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/australia-map-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What animal can't walk backwards?", ["The kangaroo", "The koala", "The emu"], 0),
         ("How many hours a day does a koala sleep?", ["20 hours", "12 hours", "8 hours"], 0),
@@ -1608,6 +1695,16 @@ SITES.append(dict(
         ("What is a kraken?", "A legendary sea monster from Scandinavian folklore — said to be so big it could pull a whole ship down with its tentacles. Real giant squid weren't confirmed until the 2000s!"),
         ("Are there real animals that inspired mythical creatures?", "Yes! The one-horned rhinoceros inspired the unicorn, giant octopuses inspired the kraken, and dinosaur bones inspired dragon legends all over the world."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🐉 Mythical Creature Mashup Creator</h2>
+    <div id="leg-preview" class="periodic-detail" style="text-align:center;margin-bottom:10px"></div>
+    <div class="game-controls" id="leg-ctrls" style="margin-bottom:8px"></div>
+    <div class="fact" id="leg-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/legends-mashup-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What was a narwhal tusk thought to be?", ["A unicorn horn", "A dragon tooth", "A mermaid's comb"], 0),
         ("Where do dragon legends come from?", ["Almost every culture on Earth", "Only Europe", "Only Asia"], 0),
@@ -1631,6 +1728,18 @@ SITES.append(dict(
         ("Why do people love dad jokes?", "Because they're the most predictable kind of humour — and that's exactly why they're so good. You know the punchline is coming, and you laugh anyway!"),
         ("Can you invent your own word?", "Yes! Linguists call it a 'neologism'. In fact, 'podcast', 'blog' and 'meme' all started as someone's silly invention."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🪞 Palindrome Mirror &amp; Wordplay Lab</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="wrd-in" type="text" maxlength="24" value="RACECAR" aria-label="Word to test" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:300px">
+    </div>
+    <div class="game-controls" id="wrd-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="wrd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wordplay-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What is a palindrome?", ["A word that reads the same backwards", "A type of poem", "A silly name"], 0),
         ("What is a portmanteau?", ["Two words smashed into one", "A type of pun", "A long word"], 0),
@@ -1655,6 +1764,16 @@ SITES.append(dict(
         ("Why is glass so special for recycling?", "Because glass can be recycled over and over and over again — it never wears out. A jar can become a bottle can become a jar forever!"),
         ("What is the hardest thing to recycle?", "Plastic bags and film — they tangle in recycling machines and ruin the process. So next time, make sure your plastic is clean, dry and in the right bin!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🏭 Mini Factory Assembly Line</h2>
+    <div class="game-controls" id="fac-prods" style="margin-bottom:8px"></div>
+    <div class="game-controls" id="fac-steps" style="margin-bottom:8px"></div>
+    <div class="fact" id="fac-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/factory-line-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How far does a chocolate bar travel from tree to hand?", ["About 2,000 km", "About 100 km", "About 10,000 km"], 0),
         ("How many parts are in a pair of trainers?", ["Over 250", "About 50", "About 1,000"], 0),
@@ -1678,6 +1797,18 @@ SITES.append(dict(
         ("Who invented the clock?", "No one person did — clocks evolved over thousands of years, from sundials and water clocks to the first mechanical clocks in European monasteries around 1300."),
         ("Why do we have different time zones?", "Because the Earth spins! When it's noon in London it's midnight in Australia — so we divide the world into 24 zones, each one hour apart."),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌍 World Time Zones &amp; Day/Night Lab</h2>
+    <div style="max-width:460px;margin:0 auto 12px;text-align:center">
+      <label style="font-weight:700">🕒 Rotate Earth (UTC Hour)<input id="tz-utc" type="range" min="0" max="23" value="15" style="width:100%"></label>
+    </div>
+    <div id="tz-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-bottom:10px"></div>
+    <div class="fact" id="tz-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/time-zones-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How many days are in a leap year?", ["366", "365", "364"], 0),
         ("Why do we count 60 minutes in an hour?", ["The ancient Babylonians counted in 60s", "Because of fingers", "It's random"], 0),
@@ -2027,6 +2158,19 @@ SITES.append(dict(
         ("Hero's Ancient Steam Engine", "Around 60 CE, Greek engineer Hero of Alexandria invented the 'aeolipile' — a spinning steam-powered sphere — 1,700 years before the Industrial Revolution!"),
         ("The Sieve of Eratosthenes", "Eratosthenes also invented a fast algorithm for finding prime numbers by crossing out multiples of 2, 3, 5, 7... — programmers still teach it today!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚖️ Archimedes Lever &amp; Fulcrum Physics Lab</h2>
+    <canvas id="grk-canvas" width="560" height="215" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+      <label style="font-weight:700">🔺 Fulcrum Position<input id="grk-ful" type="range" min="18" max="78" value="50" style="width:100%"></label>
+      <label style="font-weight:700">🔴 Push Weight (kg)<input id="grk-eff" type="range" min="15" max="60" value="30" style="width:100%"></label>
+    </div>
+    <div class="fact" id="grk-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/greece-lever-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("How did Eratosthenes measure Earth's size in 240 BCE?", ["Using shadows and geometry", "Sailing around the world", "Using a telescope"], 0),
         ("What was the Antikythera Mechanism?", ["An ancient bronze gear computer for astronomy", "A Greek warship", "A type of chariot"], 0),
@@ -2247,6 +2391,16 @@ SITES.append(dict(
         ("Exponential Growth (The Paper Fold Math)", "Paper is about 0.1 mm thick. After 1 fold: 0.2 mm. After 10 folds: 10 cm. After 20 folds: 105 metres. After 42 folds: 0.1 mm × 2⁴² = 439,804 km — past the Moon!"),
         ("Want Even More?", "Open the '🎲 Fact Machine' tool on the HodderNet Home page for 40+ more rapid-fire random facts!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🚨 Fact or Myth Rapid-Fire Buzzer</h2>
+    <div id="wld-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="wld-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="wld-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wild-facts-buzzer-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("Which is older: Oxford University or the Aztec Empire?", ["Oxford University", "The Aztec Empire", "They started the same year"], 0),
         ("Roughly how much does an average puffy cumulus cloud weigh?", ["About 500,000 kg (100 elephants)", "About 5 kilograms", "Zero — air has no weight"], 0),
@@ -2275,6 +2429,18 @@ SITES.append(dict(
     deep_dive=[
         ("Chain Reactions of Invention", "Notice how inventions unlock each other: eyeglasses let older scholars read longer → printing presses spread books cheaply → scientists shared experiments across countries → the Scientific Revolution began!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚙️ Medieval Waterwheel Power Lab</h2>
+    <canvas id="med-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="max-width:420px;margin:0 auto 10px;text-align:center">
+      <label style="font-weight:700">🌊 River Flow Speed<input id="med-flow" type="range" min="0" max="10" value="5" style="width:100%"></label>
+    </div>
+    <div class="fact" id="med-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/medieval-machines-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("What were Chinese alchemists looking for when they accidentally invented gunpowder?", ["A potion of immortality", "A way to make gold", "A stronger glue"], 0),
         ("What powered a medieval trebuchet?", ["A heavy falling counterweight and gravity", "Giant rubber bands", "Steam pressure"], 0),
@@ -2771,6 +2937,16 @@ SITES.append(dict(
     deep_dive=[
         ("Wet Sand Physics at Giza", "Physicists proved in 2014 that adding the right amount of water to desert sand makes it twice as stiff and cuts sliding friction in HALF — matching an ancient Egyptian tomb painting showing a worker pouring water in front of a giant statue sledge!"),
     ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔺 Ancient Wonders Height Comparator</h2>
+    <div class="game-controls" id="wnd-btns" style="margin-bottom:8px"></div>
+    <canvas id="wnd-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="wnd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wonders-scale-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     quiz=[
         ("Which of the Seven Wonders of the Ancient World is still standing today?", ["The Great Pyramid of Giza", "The Colossus of Rhodes", "The Hanging Gardens"], 0),
         ("How did the Inca hold Machu Picchu's giant stone walls together?", ["Precision interlocking stones with zero mortar", "Steel bolts", "Tree sap glue"], 0),
@@ -3763,7 +3939,7 @@ try:
         _site["facts"] = list(_site.get("facts", [])) + list(_extra.get("facts", []))
         _site["reveals"] = list(_site.get("reveals", [])) + list(_extra.get("reveals", []))
         _site["deep_dive"] = list(_site.get("deep_dive", [])) + list(_extra.get("deep_dive", []))
-        if not _site.get("custom_game") and _extra.get("quiz"):
+        if _site.get("quiz") and _extra.get("quiz"):
             _site["quiz"] = list(_site.get("quiz", [])) + list(_extra.get("quiz", []))
 except ImportError:
     pass

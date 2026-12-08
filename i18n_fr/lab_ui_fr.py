@@ -114,6 +114,54 @@ LAB_UI_FR = {
     "sea-monsters": {
         "h2": "🦈 Échelle de taille des monstres marins préhistoriques",
     },
+    "ancient-egypt": {
+        "h2": "🏺 Graveur de cartouche en hiéroglyphes égyptiens",
+    },
+    "ancient-rome": {
+        "h2": "🏛️ Convertisseur de chiffres romains",
+    },
+    "knights-castles": {
+        "h2": "🛡️ Studio de blason et bouclier de chevalier",
+    },
+    "vikings": {
+        "h2": "🪓 Graveur de pierre runique viking (Futhark)",
+    },
+    "inventors": {
+        "h2": "💡 Atelier d'association des grands inventeurs",
+    },
+    "explorers": {
+        "h2": "🧭 Rose des vents et navigateur d'îles mystères",
+    },
+    "ancient-greece": {
+        "h2": "⚖️ Labo du levier et du pivot d'Archimède",
+    },
+    "medieval-inventions": {
+        "h2": "⚙️ Labo de la roue à eau et du moulin médiéval",
+    },
+    "ancient-wonders": {
+        "h2": "🔺 Comparateur de hauteur des merveilles antiques",
+    },
+    "transport": {
+        "h2": "🏁 Course de vitesse : Vélo, Auto, Maglev et Avion",
+    },
+    "australia": {
+        "h2": "🦘 Carte interactive de l'Australie et de l'Outback",
+    },
+    "legends": {
+        "h2": "🐉 Créateur de créatures mythiques légendaires",
+    },
+    "wordplay": {
+        "h2": "🪞 Miroir à palindromes et jeux de mots",
+    },
+    "how-things-made": {
+        "h2": "🏭 Mini chaîne de montage d'usine",
+    },
+    "time-calendars": {
+        "h2": "🌍 Fuseaux horaires mondiaux et rotation de la Terre",
+    },
+    "wild-random-facts": {
+        "h2": "🚨 Buzzer éclair : Vrai fait ou Gros mythe ?",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,14 @@
     <details class="reveal deep-reveal"><summary>🧠 Egyptian Unit Fractions &amp; The Eye of Horus</summary><p>Egyptian scribes almost only wrote fractions with 1 on top (like 1/2, 1/4, and 1/8), writing 3/4 as 1/2 + 1/4! Later legend linked parts of the Eye of Horus symbol to 1/2, 1/4, 1/8, 1/16, 1/32, and 1/64 — which total 63/64.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Mummification Used Chemistry</summary><p>Embalmers didn&#x27;t use plain table salt — they packed bodies in natron for about 40 days during a 70-day ritual. Natron is a natural mix of baking soda and washing soda from dry lake beds that drew out moisture and stopped bacteria.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many stone blocks are in the Great Pyramid?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 2.3 million</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 100</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About one thousand</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What river did civilisation grow beside?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Nile</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The Amazon</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The Thames</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What were Egyptian picture symbols called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Hieroglyphs</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Runes</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Braille</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What natural mineral salt did Egyptians use to dry out mummies?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Seaweed</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Natron</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Chalk</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which ancient Egyptian board game used throw-sticks instead of dice?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Senet</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Chess</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Checkers</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🏺 Hieroglyph Cartouche Writer</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="egy-input" type="text" maxlength="10" value="PHARAOH" aria-label="Your name in hieroglyphs" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:260px">
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <canvas id="egy-canvas" width="560" height="200" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="egy-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/egypt-hieroglyphs-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../sound-waves-lab/index.html" data-nav-slug="sound-waves-lab" data-nav-dir="prev" data-nav-emoji="🔊">⬅️ 🔊 Sound Waves &amp; Oscilloscope</a>

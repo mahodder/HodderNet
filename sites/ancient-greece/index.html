@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,15 @@
     <details class="reveal deep-reveal"><summary>🧠 How Archimedes Trapped Pi With Polygons</summary><p>With zero calculators, Archimedes squeezed a circle between a 96-sided polygon inside it and a 96-sided polygon outside it — proving pi lies between 3 + 10/71 and 3 + 1/7 (about 3.1408 to 3.1429)!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Irrational Numbers Shocked Ancient Greece</summary><p>Pythagoreans believed every length in nature could be written as a tidy ratio of whole numbers. Proving that the diagonal of a 1×1 square (√2) can NEVER equal any fraction broke their rulebook and launched mathematical proof by contradiction!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How did Eratosthenes measure Earth&#x27;s size in 240 BCE?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Using shadows and geometry</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Sailing around the world</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Using a telescope</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What was the Antikythera Mechanism?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>An ancient bronze gear computer for astronomy</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A Greek warship</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A type of chariot</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What does the Greek word &#x27;atomos&#x27; mean?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Indivisible (uncuttable)</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Super tiny</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Glowing</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What did Athenians scratch names onto when voting to banish someone for 10 years?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Broken pottery shards called ostraka</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Marble statues</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Olive leaves</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How did Archimedes calculate an accurate range for pi?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>By trapping a circle between 96-sided polygons</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">By measuring chariot wheels</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">By weighing water</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>⚖️ Archimedes Lever &amp; Fulcrum Physics Lab</h2>
+    <canvas id="grk-canvas" width="560" height="215" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+      <label style="font-weight:700">🔺 Fulcrum Position<input id="grk-ful" type="range" min="18" max="78" value="50" style="width:100%"></label>
+      <label style="font-weight:700">🔴 Push Weight (kg)<input id="grk-eff" type="range" min="15" max="60" value="30" style="width:100%"></label>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="fact" id="grk-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/greece-lever-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../explorers/index.html" data-nav-slug="explorers" data-nav-dir="prev" data-nav-emoji="🧭">⬅️ 🧭 Early Explorers</a>

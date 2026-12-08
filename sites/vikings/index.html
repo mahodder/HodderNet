@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,14 @@
     <details class="reveal deep-reveal"><summary>🧠 Clinker-Built Ships: Flexible Ocean Engineering</summary><p>Viking shipwrights split oak logs along the natural grain with wedges and overlapped the planks like roof shingles (&#x27;clinker-built&#x27;). That made longships light enough to haul overland yet flexible enough to ride huge Atlantic swells without cracking!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Silver Coins From Baghdad Turned Up in Sweden</summary><p>Over 80,000 silver Islamic dirhams have been found in Sweden! Eastern Vikings (the Rus&#x27;) sailed down the Volga and Dnieper rivers trading furs and amber with Abbasid merchants for high-purity silver.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Did Vikings wear horned helmets?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>No, that came from opera!</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Yes, always</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Only kings</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What were Viking stories called?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sagas</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Fables</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Myths</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which land did Vikings reach first?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>America (Vinland)</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Australia</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Japan</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What did the Old Norse word &#x27;laugardagr&#x27; (Saturday) literally mean?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Dragon day</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Washing day</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Sailing day</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How did Viking merchants pay when they weighed chopped silver on scales?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">With wooden tokens</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>With hacksilver</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">With seashells only</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🪓 Viking Rune Stone Carver</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <input id="vik-input" type="text" maxlength="12" value="VIKING" aria-label="Text to carve in runes" style="font-size:1.1rem;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--border);text-align:center;max-width:260px">
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <canvas id="vik-canvas" width="560" height="205" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="vik-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/vikings-runes-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../knights-castles/index.html" data-nav-slug="knights-castles" data-nav-dir="prev" data-nav-emoji="🏰">⬅️ 🏰 Knights &amp; Castles</a>

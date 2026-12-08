@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -71,62 +71,12 @@
     <details class="reveal deep-reveal"><summary>🧠 The Birthday Paradox: Why 23 People Beat 365 Days</summary><p>How many people need to be in a room for a better than 50% chance two share a birthday? Not 183 — just 23! Because you compare EVERY pair of people (23 × 22 ÷ 2 = 253 pairs!), not just matches with one person.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Supercooled Water: Liquid Below Freezing</summary><p>Ultra-pure, still water in a smooth bottle can stay liquid below 0°C (down to around -40°C in labs!) if there&#x27;s no dust speck or scratch for an ice crystal to start on — tap the bottle once and the whole thing flashes into slush!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Which is older: Oxford University or the Aztec Empire?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Oxford University</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The Aztec Empire</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They started the same year</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Roughly how much does an average puffy cumulus cloud weigh?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>About 500,000 kg (100 elephants)</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">About 5 kilograms</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Zero — air has no weight</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which food has been found still edible in 3,000-year-old Egyptian tombs?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Honey</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Cheese</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Bread</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Are there more trees on Earth or stars in our Milky Way galaxy?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>More trees on Earth (~3 trillion)</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">More stars in the Milky Way</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">About the same</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many hearts does an octopus have?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Three hearts</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">One heart</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Eight hearts</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">In a room of randomly chosen people, how many do you need for a &gt;50% chance that two share a birthday?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Just 23 people</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">183 people</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">366 people</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🚨 Fact or Myth Rapid-Fire Buzzer</h2>
+    <div id="wld-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="wld-btns" style="margin-bottom:8px"></div>
+    <div class="fact" id="wld-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wild-facts-buzzer-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../time-calendars/index.html" data-nav-slug="time-calendars" data-nav-dir="prev" data-nav-emoji="🕰️">⬅️ 🕰️ Time &amp; Calendars</a>

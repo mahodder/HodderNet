@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -72,54 +72,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Optical Refinements in Greek Architecture</summary><p>To defeat optical illusions (called &#x27;entasis&#x27;), the Parthenon&#x27;s marble columns bulge subtly in the middle and lean slightly inward, while its base domes upward by ~6–11 cm — so from afar the temple looks crisp and perfectly level!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Roman Concrete&#x27;s Self-Healing Secret</summary><p>Modern concrete cracks and crumbles in seawater, yet Roman harbour piers built with pozzolana volcanic ash and quicklime clasts have survived 2,000 years of waves — scientists recently found those lime pockets actually recrystallize to seal new cracks!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Which of the Seven Wonders of the Ancient World is still standing today?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Great Pyramid of Giza</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The Colossus of Rhodes</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">The Hanging Gardens</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How did the Inca hold Machu Picchu&#x27;s giant stone walls together?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Precision interlocking stones with zero mortar</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Steel bolts</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Tree sap glue</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What desert city in Jordan was carved straight into rose-pink cliffs?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Petra</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Pompeii</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Babylon</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which ancient Roman monument still holds the record for the world&#x27;s largest unreinforced concrete dome?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Pantheon</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The Lighthouse of Alexandria</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Stonehenge</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What sticky food ingredient did Ming Dynasty builders mix into mortar on parts of the Great Wall of China?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sticky rice</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Honey</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Olive oil</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🔺 Ancient Wonders Height Comparator</h2>
+    <div class="game-controls" id="wnd-btns" style="margin-bottom:8px"></div>
+    <canvas id="wnd-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="fact" id="wnd-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/wonders-scale-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../timeline-detective/index.html" data-nav-slug="timeline-detective" data-nav-dir="prev" data-nav-emoji="⏳">⬅️ ⏳ History Timeline Detective</a>

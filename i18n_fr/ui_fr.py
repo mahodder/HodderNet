@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "all-90-sites-100pct-interactive-labs": {
+        "title": "EXPLOIT : Les 90 mini-sites d'HodderNet ont maintenant TOUS un labo interactif (100 %) !",
+        "summary": "16 nouveaux labos Histoire et Plaisir complètent la collection : Cartouche hiéroglyphe, Chiffres romains, Blason de chevalier, Runes vikings, Levier d'Archimède, Roue à eau, Merveilles antiques, Course de vitesse, Carte d'Australie, Créatures mythiques, Palindromes, Usine, Fuseaux horaires et Buzzer Vrai ou Mythe !",
+        "link_label": "Graver des hiéroglyphes →",
+    },
     "batch2-eleven-labs-math-animals-100pct": {
         "title": "11 nouveaux labos ! Maths et Animaux sont maintenant 100 % interactifs !",
         "summary": "Déterre des fossiles de dinosaures, bâtis un récif corallien et écoute les baleines, traduis le langage des chiens et chats, résous la balance des 8 pièces, crée des pavages, mesure à la règle virtuelle et compare le Mégalodon !",

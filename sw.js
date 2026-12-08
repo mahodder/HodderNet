@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v41";
+var CACHE_NAME = "hoddernet-offline-v42";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -35,6 +35,22 @@ var CORE_ASSETS = [
   "./assets/pets-translator-lab.js",
   "./assets/endangered-ranger-lab.js",
   "./assets/sea-monsters-lab.js",
+  "./assets/egypt-hieroglyphs-lab.js",
+  "./assets/rome-numerals-lab.js",
+  "./assets/knights-shield-lab.js",
+  "./assets/vikings-runes-lab.js",
+  "./assets/inventors-match-lab.js",
+  "./assets/explorers-compass-lab.js",
+  "./assets/greece-lever-lab.js",
+  "./assets/medieval-machines-lab.js",
+  "./assets/wonders-scale-lab.js",
+  "./assets/transport-race-lab.js",
+  "./assets/australia-map-lab.js",
+  "./assets/legends-mashup-lab.js",
+  "./assets/wordplay-lab.js",
+  "./assets/factory-line-lab.js",
+  "./assets/time-zones-lab.js",
+  "./assets/wild-facts-buzzer-lab.js",
   "./assets/sites-index.js",
   "./assets/facts-data.js",
   "./assets/elements-data.js",

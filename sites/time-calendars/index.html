@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,14 @@
     <details class="reveal deep-reveal"><summary>🧠 The Antikythera Mechanism: An Ancient Calendar Computer</summary><p>Divers in 1901 found a 2,100-year-old corroded bronze box in a Greek shipwreck. Inside were more than 30 interlocking precision gears that calculated Sun and Moon positions, eclipses, and even the 4-year cycle of the ancient Olympic Games!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Pendulums Changed Timekeeping Forever</summary><p>In 1583, teenager Galileo Galilei noticed a swinging cathedral lamp took the same time per swing regardless of how wide it swung. Christiaan Huygens used this in 1656 to build the first pendulum clock, shrinking daily errors from 15 minutes down to about 15 seconds!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">How many days are in a leap year?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>366</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">365</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">364</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why do we count 60 minutes in an hour?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The ancient Babylonians counted in 60s</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Because of fingers</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">It&#x27;s random</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a month based on?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>The Moon&#x27;s cycle</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The sun</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">A star</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why is the year 2100 NOT a leap year under the Gregorian calendar?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Century years skip leap day unless divisible by 400</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">The Sun stops orbiting that year</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Leap years only happen in odd centuries</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why do September through December sound like the Latin numbers 7 to 10?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Early Roman calendars began in March with 10 months</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Romans couldn&#x27;t count past 10</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">They were named after 4 planets</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🌍 World Time Zones &amp; Day/Night Lab</h2>
+    <div style="max-width:460px;margin:0 auto 12px;text-align:center">
+      <label style="font-weight:700">🕒 Rotate Earth (UTC Hour)<input id="tz-utc" type="range" min="0" max="23" value="15" style="width:100%"></label>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div id="tz-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-bottom:10px"></div>
+    <div class="fact" id="tz-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/time-zones-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../how-things-made/index.html" data-nav-slug="how-things-made" data-nav-dir="prev" data-nav-emoji="🏭">⬅️ 🏭 How Things Are Made</a>

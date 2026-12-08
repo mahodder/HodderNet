@@ -1,5 +1,5 @@
 /* HodderNet Offline Service Worker (Network-First with Offline Cache Fallback) */
-var CACHE_NAME = "hoddernet-offline-v39";
+var CACHE_NAME = "hoddernet-offline-v40";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -17,6 +17,13 @@ var CORE_ASSETS = [
   "./assets/kindness-ripple-lab.js",
   "./assets/teamwork-crew-lab.js",
   "./assets/holidays-wheel-lab.js",
+  "./assets/minecraft-science-lab.js",
+  "./assets/empathy-lab.js",
+  "./assets/jobs-helpers-lab.js",
+  "./assets/plants-growth-lab.js",
+  "./assets/extreme-elements-lab.js",
+  "./assets/rocks-mohs-lab.js",
+  "./assets/microscope-lab.js",
   "./assets/sites-index.js",
   "./assets/facts-data.js",
   "./assets/elements-data.js",

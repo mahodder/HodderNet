@@ -689,13 +689,7 @@ SITES_FR = {
                 "La lumière du soleil mélange toutes les couleurs de l'arc-en-ciel ensemble. Les molécules de chlorophylle dans les cellules végétales absorbent les longueurs d'onde rouges et bleues pour fabriquer du sucre, tout en réfléchissant la lumière verte directement vers nos yeux — rendant les forêts d'un vert luxuriant !",
             ],
         ],
-        "quiz": [
-            ["Où poussent les arachides ?", ["Sous terre", "Dans les arbres", "Dans la mer"], 0],
-            ["Quelle est la plante qui pousse le plus vite ?", ["Le bambou", "Le tournesol", "La rose"], 0],
-            ["Qu'est-ce que les plantes rejettent dont nous avons besoin ?", ["De l'oxygène", "Du dioxyde de carbone", "De l'azote"], 0],
-            ["Combien de fois un insecte doit-il toucher les poils déclencheurs d'une dionée attrape-mouche en environ 20 secondes pour qu'elle se referme ?", ["Une fois", "Deux fois", "Cinq fois"], 1],
-            ["Pourquoi la plupart des feuilles de plantes sont-elles vertes ?", ["La chlorophylle absorbe la lumière rouge et bleue et réfléchit la lumière verte", "Les plantes absorbent de la peinture verte du sol", "La lumière verte est la seule couleur dans la lumière du soleil"], 0],
-        ],
+        "quiz": [],
     },
     "volcanoes": {
         "title": "Les volcans et tremblements de terre",

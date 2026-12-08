@@ -60,6 +60,27 @@ LAB_UI_FR = {
     "holidays": {
         "h2": "🎆 Roue des fêtes et célébrations du monde",
     },
+    "minecraft-science": {
+        "h2": "⛏️ Labo physique : Minecraft contre le monde réel",
+    },
+    "empathy": {
+        "h2": "👟 Changeur de perspective et lentille d'empathie",
+    },
+    "jobs": {
+        "h2": "🚨 Centre de répartition des aides communautaires",
+    },
+    "plants": {
+        "h2": "🌱 Labo de photosynthèse et de croissance des plantes",
+    },
+    "periodic-elements": {
+        "h2": "⚛️ Labo de réactivité et de fusion des éléments extrêmes",
+    },
+    "rocks-minerals": {
+        "h2": "💎 Testeur de dureté de Mohs et labo de roches",
+    },
+    "microbes-worlds": {
+        "h2": "🔬 Microscope virtuel et explorateur de microbes",
+    },
     "moon-phases-lab": {
         "h2": "🌘 Simulateur des phases de la Lune et des éclipses",
     },

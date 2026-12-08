@@ -203,6 +203,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "batch1-seven-labs-100pct-3-cats": {
+        "title": "7 nouveaux labos ! Construction, Sciences et Émotions sont maintenant 100 % interactifs !",
+        "summary": "Teste la physique Minecraft vs réel, règle notre Microscope virtuel, raye des minéraux sur l'échelle de Mohs, fais fondre du gallium, cultive par photosynthèse, change de point de vue en Empathie et répartis les aides communautaires !",
+        "link_label": "Ouvrir le Microscope virtuel →",
+    },
     "people-feelings-5-new-labs": {
         "title": "5 nouveaux labos dans Gens et émotions (Recyclage, Émotions, Gentillesse, Équipe et Fêtes !)",
         "summary": "Trie sur un tapis roulant Recyclage et Compost, joue au Détective des émotions, fais fleurir le Jardin de gentillesse, forme une équipe de superpouvoirs et tourne la Roue des fêtes du monde !",

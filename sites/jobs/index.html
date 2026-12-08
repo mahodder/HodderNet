@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -69,54 +69,12 @@
     <details class="reveal deep-reveal"><summary>🧠 Foley Art: The Secret Science of Movie Sounds</summary><p>Named after sound pioneer Jack Foley in the 1920s, Foley artists record live sound effects while watching silent movie scenes! Real microphones often miss soft rustles or make punches sound dull, so artists invent clever stand-ins — like squishing cornstarch in a bag for footsteps in fresh snow.</p></details>
     <details class="reveal deep-reveal"><summary>🧠 How Weather Satellites See Storms Before They Arrive</summary><p>Geostationary weather satellites orbit 35,786 kilometres above Earth&#x27;s equator, matching Earth&#x27;s spin so they hover over the exact same region 24/7. Meteorologists combine their infrared heat maps with Doppler radar (which measures raindrop motion) to track hurricanes and thunderstorms in real time.</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">What does a marine biologist study?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Sea creatures</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Stars</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Rocks</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How long does an astronaut train?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Years</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Days</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Hours</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the oldest job?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Farming</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Doctor</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Teacher</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is a Foley artist&#x27;s job in movie-making?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Creating custom sound effects in a studio to match on-screen action</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Painting giant billboards outside cinemas</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Designing costumes for astronauts</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Which specialist uses chemistry and microscopes to repair ancient artefacts without damaging them?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>A museum conservator</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">A meteorologist</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">An air-traffic controller</button>
-          </div>
-        </div>
-    </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+  <section id="sec-lab" class="card">
+    <h2>🚨 Community Helper Dispatch Center</h2>
+    <div id="job-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="job-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="job-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/jobs-helpers-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../teamwork/index.html" data-nav-slug="teamwork" data-nav-dir="prev" data-nav-emoji="🤝">⬅️ 🤝 Teamwork &amp; Cooperation</a>
@@ -126,7 +84,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Métiers et personnes qui aident", "intro_title": "Des gens qui donnent un coup de main — et ce qu'ils font!", "facts": ["🚒 L'habit d'un pompier le protège contre une chaleur de plus de 1 000 °C — mais il fait quand même chaud à l'intérieur!", "👩‍🔬 Une biologiste marine étudie les créatures de la mer : elle peut plonger avec des baleines ou observer des poissons des profondeurs.", "🍳 L'habileté d'un chef avec son couteau vient de la pratique : un vrai chef peut couper des légumes plus vite qu'un clin d'œil!", "🚀 Un astronaute s'entraîne pendant des ANNÉES avant d'aller dans l'espace : il s'exerce à flotter dans d'immenses piscines.", "📚 Une bibliothécaire ne fait pas juste « chut! » : elle aide les gens à trouver des histoires, de l'information et de grandes aventures.", "🔧 Les mécaniciens réparent les autos, mais ils doivent aussi jouer aux détectives en suivant des indices pour trouver la panne!", "🏗️ Les ingénieurs civils conçoivent les ponts, les tunnels, les barrages et les conduites d'eau potable qu'on utilise chaque jour — en s'assurant qu'un gros pont résiste au vent, aux séismes et à des milliers d'autos en même temps!", "🎙️ Les bruiteurs (artistes Foley) créent les bruits du quotidien pour les films et les dessins animés en studio — comme casser des branches de céleri pour imiter des pas croquants ou battre des gants de cuir pour des ailes d'oiseau!", "🐕 Les entraîneurs de chiens-guides passent des mois à apprendre aux chiots à rester calmes et concentrés près du trafic et des foules pour accompagner en toute sécurité des personnes aveugles ou malvoyantes.", "🌦️ Les météorologues rassemblent les données des ballons-sondes, des radars et des satellites pour prévoir les tempêtes plusieurs jours d'avance, aidant les fermiers, les pilotes et les villes à rester en sécurité.", "🏛️ Les restaurateurs de musée sont mi-artistes, mi-chimistes : ils utilisent des microscopes et de doux cotons-tiges pour nettoyer et réparer d'anciens tableaux, des poteries et des fossiles de dinosaures sans les abîmer!"], "reveals": [["Que fait un médecin toute la journée?", "Il trouve ce qui rend malade et aide à soigner les gens — mais une immense partie de son travail, c'est d'écouter. Les médecins disent que leur outil le plus important, ce sont leurs oreilles!"], ["Pourquoi certaines personnes changent-elles de métier?", "Parce que les intérêts changent! Un scientifique peut devenir enseignant, ou une pilote peut devenir auteure : la vie est longue et pleine de découvertes."], ["Quel est le plus vieux métier du monde?", "L'agriculture! Les humains cultivent de la nourriture depuis environ 10 000 ans — plus longtemps que n'importe quel autre métier."], ["Que fait un urbaniste?", "Il planifie comment tout un quartier s'assemble : il décide où placer les parcs, les pistes cyclables, les écoles, les arrêts d'autobus et les commerces pour que la ville reste sécuritaire, verte et facile à parcourir."], ["Pourquoi beaucoup de métiers modernes demandent-ils le travail d'équipe entre des experts très différents?", "Construire un jeu vidéo ou un hôpital demande des programmeurs, des artistes, des auteurs, des ingénieurs et des médecins qui travaillent côte à côte : chaque personne apporte une pièce du casse-tête que personne d'autre n'a!"]], "deep_dive": [["Le bruitage (art Foley) : la science secrète des sons au cinéma", "Nommés d'après le pionnier du son Jack Foley dans les années 1920, les bruiteurs enregistrent des effets sonores en direct pendant qu'ils regardent des scènes de film sans son! Les vrais micros manquent souvent les petits froissements ou rendent les coups moins percutants, alors les bruiteurs inventent des astuces géniales — comme écraser un sac de fécule de maïs pour faire le bruit de pas dans la neige fraîche."], ["Comment les satellites météo voient les tempêtes avant leur arrivée", "Les satellites météo géostationnaires orbitent à 35 786 kilomètres au-dessus de l'équateur, à la même vitesse que la rotation de la Terre pour rester au-dessus exactement de la même région 24 heures sur 24. Les météorologues combinent leurs cartes infrarouges de chaleur avec le radar Doppler (qui mesure le mouvement des gouttes de pluie) pour suivre les ouragans et les orages en temps réel."]], "quiz": [["Qu'étudie une biologiste marine?", ["Les créatures marines", "Les étoiles", "Les roches"], 0], ["Combien de temps un astronaute s'entraîne-t-il?", ["Des années", "Des jours", "Des heures"], 0], ["Quel est le plus vieux métier?", ["L'agriculture", "Médecin", "Enseignant"], 0], ["Quel est le travail d'un bruiteur (artiste Foley) au cinéma?", ["Créer des effets sonores sur mesure en studio pour suivre l'action à l'écran", "Peindre d'immenses affiches devant les cinémas", "Dessiner des costumes pour les astronautes"], 0], ["Quel spécialiste utilise la chimie et des microscopes pour réparer d'anciens objets sans les endommager?", ["Un restaurateur de musée", "Un météorologue", "Un contrôleur aérien"], 0]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Métiers et personnes qui aident", "intro_title": "Des gens qui donnent un coup de main — et ce qu'ils font!", "facts": ["🚒 L'habit d'un pompier le protège contre une chaleur de plus de 1 000 °C — mais il fait quand même chaud à l'intérieur!", "👩‍🔬 Une biologiste marine étudie les créatures de la mer : elle peut plonger avec des baleines ou observer des poissons des profondeurs.", "🍳 L'habileté d'un chef avec son couteau vient de la pratique : un vrai chef peut couper des légumes plus vite qu'un clin d'œil!", "🚀 Un astronaute s'entraîne pendant des ANNÉES avant d'aller dans l'espace : il s'exerce à flotter dans d'immenses piscines.", "📚 Une bibliothécaire ne fait pas juste « chut! » : elle aide les gens à trouver des histoires, de l'information et de grandes aventures.", "🔧 Les mécaniciens réparent les autos, mais ils doivent aussi jouer aux détectives en suivant des indices pour trouver la panne!", "🏗️ Les ingénieurs civils conçoivent les ponts, les tunnels, les barrages et les conduites d'eau potable qu'on utilise chaque jour — en s'assurant qu'un gros pont résiste au vent, aux séismes et à des milliers d'autos en même temps!", "🎙️ Les bruiteurs (artistes Foley) créent les bruits du quotidien pour les films et les dessins animés en studio — comme casser des branches de céleri pour imiter des pas croquants ou battre des gants de cuir pour des ailes d'oiseau!", "🐕 Les entraîneurs de chiens-guides passent des mois à apprendre aux chiots à rester calmes et concentrés près du trafic et des foules pour accompagner en toute sécurité des personnes aveugles ou malvoyantes.", "🌦️ Les météorologues rassemblent les données des ballons-sondes, des radars et des satellites pour prévoir les tempêtes plusieurs jours d'avance, aidant les fermiers, les pilotes et les villes à rester en sécurité.", "🏛️ Les restaurateurs de musée sont mi-artistes, mi-chimistes : ils utilisent des microscopes et de doux cotons-tiges pour nettoyer et réparer d'anciens tableaux, des poteries et des fossiles de dinosaures sans les abîmer!"], "reveals": [["Que fait un médecin toute la journée?", "Il trouve ce qui rend malade et aide à soigner les gens — mais une immense partie de son travail, c'est d'écouter. Les médecins disent que leur outil le plus important, ce sont leurs oreilles!"], ["Pourquoi certaines personnes changent-elles de métier?", "Parce que les intérêts changent! Un scientifique peut devenir enseignant, ou une pilote peut devenir auteure : la vie est longue et pleine de découvertes."], ["Quel est le plus vieux métier du monde?", "L'agriculture! Les humains cultivent de la nourriture depuis environ 10 000 ans — plus longtemps que n'importe quel autre métier."], ["Que fait un urbaniste?", "Il planifie comment tout un quartier s'assemble : il décide où placer les parcs, les pistes cyclables, les écoles, les arrêts d'autobus et les commerces pour que la ville reste sécuritaire, verte et facile à parcourir."], ["Pourquoi beaucoup de métiers modernes demandent-ils le travail d'équipe entre des experts très différents?", "Construire un jeu vidéo ou un hôpital demande des programmeurs, des artistes, des auteurs, des ingénieurs et des médecins qui travaillent côte à côte : chaque personne apporte une pièce du casse-tête que personne d'autre n'a!"]], "deep_dive": [["Le bruitage (art Foley) : la science secrète des sons au cinéma", "Nommés d'après le pionnier du son Jack Foley dans les années 1920, les bruiteurs enregistrent des effets sonores en direct pendant qu'ils regardent des scènes de film sans son! Les vrais micros manquent souvent les petits froissements ou rendent les coups moins percutants, alors les bruiteurs inventent des astuces géniales — comme écraser un sac de fécule de maïs pour faire le bruit de pas dans la neige fraîche."], ["Comment les satellites météo voient les tempêtes avant leur arrivée", "Les satellites météo géostationnaires orbitent à 35 786 kilomètres au-dessus de l'équateur, à la même vitesse que la rotation de la Terre pour rester au-dessus exactement de la même région 24 heures sur 24. Les météorologues combinent leurs cartes infrarouges de chaleur avec le radar Doppler (qui mesure le mouvement des gouttes de pluie) pour suivre les ouragans et les orages en temps réel."]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

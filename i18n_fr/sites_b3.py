@@ -204,53 +204,7 @@ SITES_FR = {
                 "Contrairement aux chimpanzés ou aux gorilles, dont les yeux ont une sclère foncée qui cache où ils regardent, les humains ont développé un grand blanc autour de l'iris. Les scientifiques pensent que ça a évolué pour que les membres d'un groupe puissent suivre silencieusement le regard des autres pendant la chasse, le partage et la communication!",
             ],
         ],
-        "quiz": [
-            [
-                "Que veut dire l'empathie?",
-                [
-                    "Imaginer ce que quelqu'un d'autre ressent",
-                    "Toujours être d'accord avec tout le monde",
-                    "Ignorer les émotions des gens",
-                ],
-                0,
-            ],
-            [
-                "Quel passe-temps est reconnu pour stimuler l'empathie?",
-                [
-                    "Lire des histoires",
-                    "Fixer un mur",
-                    "Oublier les prénoms",
-                ],
-                0,
-            ],
-            [
-                "Quelle est une excellente façon de montrer une écoute active?",
-                [
-                    "Laisser quelqu'un finir et poser une question gentille",
-                    "Couper la parole avec sa propre histoire",
-                    "Partir en marchant",
-                ],
-                0,
-            ],
-            [
-                "Pourquoi le blanc (la sclère) de l'œil humain aide-t-il à l'empathie et au travail d'équipe?",
-                [
-                    "Ça rend facile de voir où quelqu'un regarde",
-                    "Ça aide à voir dans le noir complet",
-                    "Ça bloque la lumière trop vive du soleil",
-                ],
-                0,
-            ],
-            [
-                "Qu'est-ce que l'« empathie cognitive »?",
-                [
-                    "Comprendre ce qu'une autre personne pense ou vit",
-                    "Oublier son propre prénom",
-                    "Copier les devoirs de quelqu'un",
-                ],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "teamwork": {
         "title": "Travail d'équipe et coopération",
@@ -546,53 +500,7 @@ SITES_FR = {
                 "Les satellites météo géostationnaires orbitent à 35 786 kilomètres au-dessus de l'équateur, à la même vitesse que la rotation de la Terre pour rester au-dessus exactement de la même région 24 heures sur 24. Les météorologues combinent leurs cartes infrarouges de chaleur avec le radar Doppler (qui mesure le mouvement des gouttes de pluie) pour suivre les ouragans et les orages en temps réel.",
             ],
         ],
-        "quiz": [
-            [
-                "Qu'étudie une biologiste marine?",
-                [
-                    "Les créatures marines",
-                    "Les étoiles",
-                    "Les roches",
-                ],
-                0,
-            ],
-            [
-                "Combien de temps un astronaute s'entraîne-t-il?",
-                [
-                    "Des années",
-                    "Des jours",
-                    "Des heures",
-                ],
-                0,
-            ],
-            [
-                "Quel est le plus vieux métier?",
-                [
-                    "L'agriculture",
-                    "Médecin",
-                    "Enseignant",
-                ],
-                0,
-            ],
-            [
-                "Quel est le travail d'un bruiteur (artiste Foley) au cinéma?",
-                [
-                    "Créer des effets sonores sur mesure en studio pour suivre l'action à l'écran",
-                    "Peindre d'immenses affiches devant les cinémas",
-                    "Dessiner des costumes pour les astronautes",
-                ],
-                0,
-            ],
-            [
-                "Quel spécialiste utilise la chimie et des microscopes pour réparer d'anciens objets sans les endommager?",
-                [
-                    "Un restaurateur de musée",
-                    "Un météorologue",
-                    "Un contrôleur aérien",
-                ],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "kindness": {
         "title": "Le coin de la gentillesse",

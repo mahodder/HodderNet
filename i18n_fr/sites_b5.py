@@ -362,38 +362,7 @@ SITES_FR = {
                 "Des minéraux comme la fluorite, la willémite et la calcite peuvent absorber la lumière ultraviolette invisible et la réémettre en vert néon, rose ou bleu électrique — quand des atomes « activateurs » en trace propulsent des électrons plus haut puis les laissent retomber!",
             ],
         ],
-        "quiz": [
-            [
-                "Quel minéral trône tout en haut (10) de l’échelle de dureté de Mohs?",
-                ["Le diamant", "Le quartz", "Le talc"],
-                0,
-            ],
-            [
-                "Quelle roche volcanique est tellement remplie de bulles de gaz qu’elle flotte sur l’eau?",
-                ["La pierre ponce", "Le granite", "L’obsidienne"],
-                0,
-            ],
-            [
-                "Les rubis et les saphirs sont tous deux des variétés de quel minéral?",
-                ["Le corindon", "Le quartz", "La pyrite"],
-                0,
-            ],
-            [
-                "Comment appelle-t-on les roches formées à partir de magma ou de lave refroidis?",
-                ["Les roches ignées", "Les roches sédimentaires", "Les roches métamorphiques"],
-                0,
-            ],
-            [
-                "Quel verre volcanique naturel se forme quand la lave refroidit trop vite pour que des cristaux poussent?",
-                ["L’obsidienne", "Le calcaire", "La halite"],
-                0,
-            ],
-            [
-                "Dans quel type de roche trouve-t-on le plus souvent des fossiles?",
-                ["La roche sédimentaire", "La roche ignée", "Le diamant pur"],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "microbes-worlds": {
         "title": "Microbes et mondes invisibles",
@@ -452,37 +421,7 @@ SITES_FR = {
                 "Les bactéries combattent les virus depuis des milliards d’années en sauvegardant des extraits d’ADN viral ennemi dans un « album photo » génétique appelé CRISPR — et en utilisant des enzymes Cas comme des ciseaux programmables pour découper les envahisseurs correspondants!",
             ],
         ],
-        "quiz": [
-            [
-                "Environ quelle proportion de l’oxygène sur Terre est fabriquée par le phytoplancton marin microscopique?",
-                ["Environ la moitié (50 %)", "Environ 1 %", "Zéro"],
-                0,
-            ],
-            [
-                "Quel microbe utile fait lever la pâte à pain avec de minuscules bulles de CO₂?",
-                ["La levure", "Les algues", "La mousse"],
-                0,
-            ],
-            [
-                "Comment appelle-t-on les microbes vivants qui brillent dans le noir?",
-                ["Bioluminescents", "Magnétiques", "Volcaniques"],
-                0,
-            ],
-            [
-                "Qui a découvert la pénicilline en 1928 après avoir remarqué une moisissure qui tuait des bactéries sur un plat de Petri?",
-                ["Alexander Fleming", "Antonie van Leeuwenhoek", "Isaac Newton"],
-                0,
-            ],
-            [
-                "Pourquoi les antibiotiques ne guérissent-ils pas un simple rhume?",
-                [
-                    "Le rhume est causé par un virus, pas par une bactérie",
-                    "Le rhume n’arrive qu’en hiver",
-                    "Les antibiotiques ne fonctionnent que sur les plantes",
-                ],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "ancient-wonders": {
         "title": "Merveilles antiques et mégastructures",

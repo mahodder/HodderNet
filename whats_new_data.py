@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="batch1-seven-labs-100pct-3-cats",
+        date="2026-12-08",
+        emoji="🔬",
+        title="7 New Labs! Builders, Science & People Categories Now 100% Interactive!",
+        summary="Test Minecraft vs. Real-World Physics, explore our Virtual Microscope, scratch minerals on the Mohs Scale, melt Gallium & drop Sodium in water, grow plants with Photosynthesis, switch perspectives in Empathy, and dispatch Community Helpers!",
+        link="sites/microbes-worlds/index.html",
+        link_label="Open Virtual Microscope →",
+    ),
+    dict(
         id="people-feelings-5-new-labs",
         date="2026-12-08",
         emoji="💛",

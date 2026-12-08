@@ -29,10 +29,10 @@
 </header>
 <main class="container">
   <nav class="site-jump-bar" aria-label="Jump to section">
+    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎮 Jump to Interactive Lab ↓</a>
     <a class="jump-pill" href="#sec-facts">⚡ Facts</a>
     <a class="jump-pill" href="#sec-reveals">🤔 Reveals</a>
     <a class="jump-pill" href="#sec-deep">🚀 Deep Dive</a>
-    <a class="jump-pill jump-pill-primary" href="#sec-lab">🎯 Jump to Quiz ↓</a>
   </nav>
   <section class="card" id="sec-facts">
     <div class="card-head">
@@ -70,54 +70,17 @@
     <details class="reveal deep-reveal"><summary>🧠 Stomata &amp; Transpiration (Microscopic Leaf Doors)</summary><p>On the underside of leaves sit thousands of tiny pores called stomata, each controlled by two guard cells. Plants open them to take in carbon dioxide for photosynthesis while releasing water vapour — and snap them shut during droughts so the plant doesn&#x27;t dry out!</p></details>
     <details class="reveal deep-reveal"><summary>🧠 Why Plants Look Green (Chlorophyll&#x27;s Light Spectrum)</summary><p>Sunlight mixes every rainbow colour together. Chlorophyll molecules inside plant cells absorb red and blue wavelengths to power sugar-making, while reflecting green light right back to our eyes — making forests look lush green!</p></details>
   </section>
-  <section class="card" id="sec-lab">
-    <h2>🎮 Quiz time!</h2>
-    <div data-quiz>
-        <div class="quiz-item">
-          <p class="quiz-q">Where do peanuts grow?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Underground</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">On trees</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">In the sea</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What is the fastest growing plant?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Bamboo</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Sunflower</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Rose</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">What do plants breathe out that we need?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Oxygen</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Carbon dioxide</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Nitrogen</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">How many times must an insect touch a Venus flytrap&#x27;s trigger hairs in about 20 seconds to snap it shut?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0">Once</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1" data-correct>Twice</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Five times</button>
-          </div>
-        </div>
-        <div class="quiz-item">
-          <p class="quiz-q">Why are most plant leaves green?</p>
-          <div class="quiz-opts">
-          <button class="quiz-opt" type="button" data-opt-idx="0" data-correct>Chlorophyll absorbs red and blue light and reflects green light</button>
-          <button class="quiz-opt" type="button" data-opt-idx="1">Plants absorb green paint from soil</button>
-          <button class="quiz-opt" type="button" data-opt-idx="2">Green light is the only colour in sunlight</button>
-          </div>
-        </div>
+  <section id="sec-lab" class="card">
+    <h2>🌱 Photosynthesis &amp; Plant Growth Lab</h2>
+    <canvas id="plt-canvas" width="560" height="250" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
+      <label style="font-weight:700"><span id="plt-sun-l">☀️ Sunlight</span>: <span id="plt-sun-v">70%</span><input id="plt-sun" type="range" min="0" max="100" value="70" style="width:100%"></label>
+      <label style="font-weight:700"><span id="plt-wat-l">💧 Water</span>: <span id="plt-wat-v">65%</span><input id="plt-wat" type="range" min="0" max="100" value="65" style="width:100%"></label>
+      <label style="font-weight:700"><span id="plt-co2-l">💨 CO₂ Air</span>: <span id="plt-co2-v">65%</span><input id="plt-co2" type="range" min="0" max="100" value="65" style="width:100%"></label>
     </div>
-    <div class="quiz-footer">
-      <div class="quiz-score" data-score aria-live="polite"></div>
-      <button class="mini-btn quiz-retry" type="button" data-retry hidden>🔄 Try Again</button>
-    </div>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill" id="plt-reset" type="button">🔄 Reset Seed</button></div>
+    <div class="fact" id="plt-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/plants-growth-lab.js"></script>
   </section>
   <nav class="site-nav" aria-label="Explore more sites">
     <a class="nav-pill" href="../human-body/index.html" data-nav-slug="human-body" data-nav-dir="prev" data-nav-emoji="🫀">⬅️ 🫀 The Human Body</a>
@@ -127,7 +90,7 @@
 </main>
 <script src="../../assets/sites-index.js"></script>
 <script src="../../assets/i18n-fr.js"></script>
-<script>window.HODDERNET_SITE_FR = {"title": "Les plantes et leur croissance", "intro_title": "Des merveilles silencieuses qui poussent", "facts": ["🌻 Les jeunes tournesols suivent le Soleil à travers le ciel — un comportement appelé héliotropisme.", "🌳 Le plus vieil arbre vivant est un pin aristé de plus de 4 800 ans — il était déjà vivant quand on bâtissait les pyramides !", "🥜 Les arachides ne poussent pas dans les arbres — elles poussent SOUS TERRE !", "🎋 Le bambou pousse de près d'un mètre en une seule journée — c'est la plante qui pousse le plus vite sur Terre.", "🌱 On a déjà retrouvé une graine qui pouvait encore germer après 30 000 ans !", "🍎 Les pommes sont de la même famille que les roses, les poires et les amandes.", "🌿 Les dionées attrape-mouches savent compter ! Un insecte doit frôler deux fois les minuscules poils déclencheurs du piège en environ 20 secondes avant que les feuilles se referment — ce qui évite de gaspiller de l'énergie pour des gouttes de pluie !", "🥥 Les noix de coco sont en fait des graines géantes flottantes — des poches d'air dans leur coque fibreuse leur permettent de dériver sur les océans pendant des mois et de germer sur des îles lointaines !", "🌺 La fleur-cadavre (arum titan) produit une tige florale pouvant atteindre 3 mètres de haut et sent la viande avariée pour attirer les mouches et coléoptères pollinisateurs !", "🌵 Les cactus du désert n'ont pas de feuilles vertes plates — leurs épines pointues SONT des feuilles modifiées qui réduisent la perte d'eau et protègent la tige juteuse contre les animaux assoiffés !", "🌲 Les séquoias géants ont une écorce épaisse et spongieuse pouvant atteindre 60 centimètres d'épaisseur qui résiste aux feux de forêt, et certains cônes comptent même sur la chaleur du feu pour s'ouvrir et libérer leurs graines !"], "reveals": [["Comment les plantes « mangent-elles » ?", "Les plantes fabriquent leur propre nourriture à partir de la lumière du soleil, de l'eau et de l'air — c'est la photosynthèse ! Elles expirent l'oxygène que nous respirons."], ["Pourquoi les plantes se penchent-elles vers la lumière ?", "Une hormone appelée auxine fait pousser plus vite le côté ombragé de la tige, si bien que la plante se penche vers la lumière."], ["Qu'est-ce qu'une graine ?", "Une graine est comme une boîte à lunch avec un bébé plante à l'intérieur et des provisions de nourriture pour son voyage vers le soleil."], ["Comment l'eau grimpe-t-elle tout en haut d'un séquoia de 100 mètres ?", "Il n'y a aucune pompe aux racines ! À mesure que l'eau s'évapore par de minuscules pores dans les feuilles, les molécules d'eau s'agrippent les unes aux autres et tirent vers le haut en une chaîne continue dans des tubes microscopiques appelés xylème."], ["Pourquoi les pissenlits passent-ils de fleurs jaunes à des boules duveteuses blanches ?", "Chaque parachute duveteux porte une seule graine. Quand le vent attrape les petits poils, la graine tourbillonne et plane sur de longues distances pour trouver de la nouvelle terre loin de sa plante mère !"]], "deep_dive": [["Le « Wood Wide Web » (l'internet des forêts)", "Sous terre, les forêts sont reliées entre elles par de vastes réseaux de champignons mycorhiziens qui connectent les racines des arbres — les arbres mères envoient même des sucres de carbone supplémentaires aux jeunes pousses à l'ombre grâce à cet internet fongique !"], ["Stomates et transpiration (des portes microscopiques sur les feuilles)", "Sous les feuilles se trouvent des milliers de minuscules pores appelés stomates, chacun contrôlé par deux cellules de garde. Les plantes les ouvrent pour faire entrer le dioxyde de carbone nécessaire à la photosynthèse tout en relâchant de la vapeur d'eau — et les referment vite durant les sécheresses pour éviter de se dessécher !"], ["Pourquoi les plantes paraissent vertes (le spectre lumineux de la chlorophylle)", "La lumière du soleil mélange toutes les couleurs de l'arc-en-ciel ensemble. Les molécules de chlorophylle dans les cellules végétales absorbent les longueurs d'onde rouges et bleues pour fabriquer du sucre, tout en réfléchissant la lumière verte directement vers nos yeux — rendant les forêts d'un vert luxuriant !"]], "quiz": [["Où poussent les arachides ?", ["Sous terre", "Dans les arbres", "Dans la mer"], 0], ["Quelle est la plante qui pousse le plus vite ?", ["Le bambou", "Le tournesol", "La rose"], 0], ["Qu'est-ce que les plantes rejettent dont nous avons besoin ?", ["De l'oxygène", "Du dioxyde de carbone", "De l'azote"], 0], ["Combien de fois un insecte doit-il toucher les poils déclencheurs d'une dionée attrape-mouche en environ 20 secondes pour qu'elle se referme ?", ["Une fois", "Deux fois", "Cinq fois"], 1], ["Pourquoi la plupart des feuilles de plantes sont-elles vertes ?", ["La chlorophylle absorbe la lumière rouge et bleue et réfléchit la lumière verte", "Les plantes absorbent de la peinture verte du sol", "La lumière verte est la seule couleur dans la lumière du soleil"], 0]]};</script>
+<script>window.HODDERNET_SITE_FR = {"title": "Les plantes et leur croissance", "intro_title": "Des merveilles silencieuses qui poussent", "facts": ["🌻 Les jeunes tournesols suivent le Soleil à travers le ciel — un comportement appelé héliotropisme.", "🌳 Le plus vieil arbre vivant est un pin aristé de plus de 4 800 ans — il était déjà vivant quand on bâtissait les pyramides !", "🥜 Les arachides ne poussent pas dans les arbres — elles poussent SOUS TERRE !", "🎋 Le bambou pousse de près d'un mètre en une seule journée — c'est la plante qui pousse le plus vite sur Terre.", "🌱 On a déjà retrouvé une graine qui pouvait encore germer après 30 000 ans !", "🍎 Les pommes sont de la même famille que les roses, les poires et les amandes.", "🌿 Les dionées attrape-mouches savent compter ! Un insecte doit frôler deux fois les minuscules poils déclencheurs du piège en environ 20 secondes avant que les feuilles se referment — ce qui évite de gaspiller de l'énergie pour des gouttes de pluie !", "🥥 Les noix de coco sont en fait des graines géantes flottantes — des poches d'air dans leur coque fibreuse leur permettent de dériver sur les océans pendant des mois et de germer sur des îles lointaines !", "🌺 La fleur-cadavre (arum titan) produit une tige florale pouvant atteindre 3 mètres de haut et sent la viande avariée pour attirer les mouches et coléoptères pollinisateurs !", "🌵 Les cactus du désert n'ont pas de feuilles vertes plates — leurs épines pointues SONT des feuilles modifiées qui réduisent la perte d'eau et protègent la tige juteuse contre les animaux assoiffés !", "🌲 Les séquoias géants ont une écorce épaisse et spongieuse pouvant atteindre 60 centimètres d'épaisseur qui résiste aux feux de forêt, et certains cônes comptent même sur la chaleur du feu pour s'ouvrir et libérer leurs graines !"], "reveals": [["Comment les plantes « mangent-elles » ?", "Les plantes fabriquent leur propre nourriture à partir de la lumière du soleil, de l'eau et de l'air — c'est la photosynthèse ! Elles expirent l'oxygène que nous respirons."], ["Pourquoi les plantes se penchent-elles vers la lumière ?", "Une hormone appelée auxine fait pousser plus vite le côté ombragé de la tige, si bien que la plante se penche vers la lumière."], ["Qu'est-ce qu'une graine ?", "Une graine est comme une boîte à lunch avec un bébé plante à l'intérieur et des provisions de nourriture pour son voyage vers le soleil."], ["Comment l'eau grimpe-t-elle tout en haut d'un séquoia de 100 mètres ?", "Il n'y a aucune pompe aux racines ! À mesure que l'eau s'évapore par de minuscules pores dans les feuilles, les molécules d'eau s'agrippent les unes aux autres et tirent vers le haut en une chaîne continue dans des tubes microscopiques appelés xylème."], ["Pourquoi les pissenlits passent-ils de fleurs jaunes à des boules duveteuses blanches ?", "Chaque parachute duveteux porte une seule graine. Quand le vent attrape les petits poils, la graine tourbillonne et plane sur de longues distances pour trouver de la nouvelle terre loin de sa plante mère !"]], "deep_dive": [["Le « Wood Wide Web » (l'internet des forêts)", "Sous terre, les forêts sont reliées entre elles par de vastes réseaux de champignons mycorhiziens qui connectent les racines des arbres — les arbres mères envoient même des sucres de carbone supplémentaires aux jeunes pousses à l'ombre grâce à cet internet fongique !"], ["Stomates et transpiration (des portes microscopiques sur les feuilles)", "Sous les feuilles se trouvent des milliers de minuscules pores appelés stomates, chacun contrôlé par deux cellules de garde. Les plantes les ouvrent pour faire entrer le dioxyde de carbone nécessaire à la photosynthèse tout en relâchant de la vapeur d'eau — et les referment vite durant les sécheresses pour éviter de se dessécher !"], ["Pourquoi les plantes paraissent vertes (le spectre lumineux de la chlorophylle)", "La lumière du soleil mélange toutes les couleurs de l'arc-en-ciel ensemble. Les molécules de chlorophylle dans les cellules végétales absorbent les longueurs d'onde rouges et bleues pour fabriquer du sucre, tout en réfléchissant la lumière verte directement vers nos yeux — rendant les forêts d'un vert luxuriant !"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>

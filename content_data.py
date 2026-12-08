@@ -358,11 +358,21 @@ SITES.append(dict(
         ("Why do plants bend towards light?", "A hormone called auxin makes the shaded side of the stem grow faster, so the plant bends towards the light."),
         ("What is a seed?", "A seed is like a lunchbox with a baby plant inside and packed food for the journey up to the sun."),
     ],
-    quiz=[
-        ("Where do peanuts grow?", ["Underground", "On trees", "In the sea"], 0),
-        ("What is the fastest growing plant?", ["Bamboo", "Sunflower", "Rose"], 0),
-        ("What do plants breathe out that we need?", ["Oxygen", "Carbon dioxide", "Nitrogen"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🌱 Photosynthesis &amp; Plant Growth Lab</h2>
+    <canvas id="plt-canvas" width="560" height="250" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
+      <label style="font-weight:700"><span id="plt-sun-l">☀️ Sunlight</span>: <span id="plt-sun-v">70%</span><input id="plt-sun" type="range" min="0" max="100" value="70" style="width:100%"></label>
+      <label style="font-weight:700"><span id="plt-wat-l">💧 Water</span>: <span id="plt-wat-v">65%</span><input id="plt-wat" type="range" min="0" max="100" value="65" style="width:100%"></label>
+      <label style="font-weight:700"><span id="plt-co2-l">💨 CO₂ Air</span>: <span id="plt-co2-v">65%</span><input id="plt-co2" type="range" min="0" max="100" value="65" style="width:100%"></label>
+    </div>
+    <div class="game-controls" style="margin-bottom:8px"><button class="game-pill" id="plt-reset" type="button">🔄 Reset Seed</button></div>
+    <div class="fact" id="plt-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/plants-growth-lab.js"></script>
+  </section>''',
+        js=""
+    ),
     deep_dive=[
         ("The Wood Wide Web", "Underground forests are wired together by vast networks of mycorrhizal fungi connecting tree roots — mother trees actually pump extra carbon sugars to shaded baby seedlings through this fungal internet!"),
     ],
@@ -1158,11 +1168,17 @@ SITES.append(dict(
         ("How can you tell if a friend is feeling left out?", "Look for clues like standing off to the side or looking down. Inviting them to join your game can turn their whole day around!"),
         ("Why does reading books help build empathy?", "When you read a story, your brain lights up as if you're experiencing the character's adventure yourself — it's like a workout for understanding others."),
     ],
-    quiz=[
-        ("What does empathy mean?", ["Imagining how someone else feels", "Always agreeing with everyone", "Ignoring people's feelings"], 0),
-        ("Which hobby is proven to boost empathy?", ["Reading stories", "Staring at a wall", "Forgetting names"], 0),
-        ("What is a great way to show active listening?", ["Letting someone finish and asking a kind question", "Interrupting with your own story", "Walking away"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>👟 Perspective-Switcher &amp; Empathy Lens</h2>
+    <div class="game-controls" id="emp-nav" style="margin-bottom:8px"></div>
+    <div id="emp-scene" class="periodic-detail" style="margin-bottom:10px"></div>
+    <div class="game-controls" id="emp-lens" style="margin-bottom:8px"></div>
+    <div class="fact" id="emp-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/empathy-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1261,11 +1277,16 @@ SITES.append(dict(
         ("Why do some people change jobs?", "Because interests change! A scientist might become a teacher, or a pilot might become an author — life is long and interesting."),
         ("What is the oldest job in the world?", "Farming! People have been growing food for about 10,000 years — longer than any other job."),
     ],
-    quiz=[
-        ("What does a marine biologist study?", ["Sea creatures", "Stars", "Rocks"], 0),
-        ("How long does an astronaut train?", ["Years", "Days", "Hours"], 0),
-        ("What is the oldest job?", ["Farming", "Doctor", "Teacher"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🚨 Community Helper Dispatch Center</h2>
+    <div id="job-prompt" class="periodic-detail" style="text-align:center;font-weight:800;margin-bottom:10px"></div>
+    <div class="game-controls" id="job-choices" style="margin-bottom:8px"></div>
+    <div class="fact" id="job-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/jobs-helpers-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1631,12 +1652,17 @@ SITES.append(dict(
         ("Turing Completeness in Redstone", "Because Redstone can build NOT and OR gates (plus memory latches), Minecraft is mathematically 'Turing complete' — meaning anything a real computer can calculate, a giant Redstone machine can theoretically calculate too!"),
         ("Biome Science", "Minecraft's biomes (taiga, savanna, mesa/badlands, mangrove swamp) mirror real climate zones driven by latitude, rainfall, and elevation — real 'mesa' stripes are sedimentary rock layers millions of years old."),
     ],
-    quiz=[
-        ("How was the Minecraft Creeper originally invented?", ["A coding typo swapping a pig's height and length", "Inspired by a real lizard", "Designed for a Halloween contest"], 0),
-        ("What element are real diamonds made of?", ["Pure carbon", "Compressed iron", "Frozen quartz"], 0),
-        ("Roughly how many times bigger than Earth's surface is a Minecraft world?", ["About 7 times bigger", "About half as big", "The exact same size"], 0),
-        ("Which real-world property makes real obsidian different from Minecraft obsidian?", ["It is super sharp volcanic glass, but brittle", "It floats on water", "It is magnetic"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⛏️ Minecraft vs. Real-World Physics Lab</h2>
+    <div class="game-controls" id="mcs-blocks" style="margin-bottom:8px"></div>
+    <canvas id="mcs-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="mcs-tests" style="margin-bottom:8px"></div>
+    <div class="fact" id="mcs-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/minecraft-science-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -1771,12 +1797,17 @@ SITES.append(dict(
         ("Island of Stability", "Scientists have created synthetic elements all the way up to #118 (Oganesson), though most decay in milliseconds. Nuclear physicists predict an 'Island of Stability' around elements 120–126 where superheavy atoms might last much longer!"),
         ("Check the Portal Tool!", "Head back to the HodderNet Home page and click '⚛️ Periodic Table' under Fun Tools to click and explore 45 elements interactively!"),
     ],
-    quiz=[
-        ("Which shiny metal melts right in the palm of your hand?", ["Gallium", "Tungsten", "Iron"], 0),
-        ("Why is Gold's chemical symbol 'Au'?", ["From the Latin word 'aurum'", "Because it was found in Australia", "From the word 'autumn'"], 0),
-        ("Which element grows rainbow staircase-shaped crystals?", ["Bismuth", "Helium", "Carbon"], 0),
-        ("Which pure metal has the highest melting point (3,422°C)?", ["Tungsten", "Gallium", "Sodium"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>⚛️ Extreme Elements Reactivity &amp; Melting Lab</h2>
+    <div class="game-controls" id="eel-els" style="margin-bottom:8px"></div>
+    <canvas id="eel-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="eel-tests" style="margin-bottom:8px"></div>
+    <div class="fact" id="eel-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/extreme-elements-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -2611,12 +2642,17 @@ SITES.append(dict(
     deep_dive=[
         ("Why Mohs Isn't Linear", "Diamond (Mohs 10) isn't just slightly harder than Corundum (Mohs 9) — on an absolute hardness scale, diamond is roughly FOUR TIMES harder than corundum and over 1,500 times harder than talc!"),
     ],
-    quiz=[
-        ("Which mineral sits at the very top (10) of the Mohs hardness scale?", ["Diamond", "Quartz", "Talc"], 0),
-        ("Which volcanic rock is so full of gas bubbles that it floats on water?", ["Pumice", "Granite", "Obsidian"], 0),
-        ("Rubies and sapphires are both varieties of which mineral?", ["Corundum", "Quartz", "Pyrite"], 0),
-        ("What are rocks formed from cooled magma or lava called?", ["Igneous rocks", "Sedimentary rocks", "Metamorphic rocks"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>💎 Mohs Hardness Scratch Tester &amp; Rock Lab</h2>
+    <div class="game-controls" id="rk-mins" style="margin-bottom:8px"></div>
+    <canvas id="rk-canvas" width="560" height="220" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div class="game-controls" id="rk-tools" style="margin-bottom:8px"></div>
+    <div class="fact" id="rk-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/rocks-mohs-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(
@@ -2639,11 +2675,20 @@ SITES.append(dict(
     deep_dive=[
         ("Bacteriophages: Tiny Lunar Landers", "Bacteriophages are viruses that hunt ONLY bacteria (never humans!). Under an electron microscope, they look astonishingly like miniature alien spider-robots or Apollo lunar landers!"),
     ],
-    quiz=[
-        ("Roughly how much of Earth's oxygen is made by microscopic ocean phytoplankton?", ["About half (50%)", "About 1%", "Zero"], 0),
-        ("What helpful microbe makes bread dough rise with tiny CO₂ bubbles?", ["Yeast", "Algae", "Moss"], 0),
-        ("What do we call living microbes that glow in the dark?", ["Bioluminescent", "Magnetic", "Volcanic"], 0),
-    ],
+    custom_game=dict(
+        html='''<section class="card">
+    <h2>🔬 Virtual Microscope &amp; Microbe Explorer</h2>
+    <div class="game-controls" id="mic-slides" style="margin-bottom:8px"></div>
+    <canvas id="mic-canvas" width="560" height="250" style="width:100%;max-width:560px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid var(--border)"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+      <label style="font-weight:700"><span id="mic-zoom-l">🔍 Magnification</span>: <span id="mic-zoom-v">100×</span><input id="mic-zoom" type="range" min="1" max="3" step="1" value="1" style="width:100%"></label>
+      <label style="font-weight:700"><span id="mic-focus-l">🎯 Focus Dial</span><input id="mic-focus" type="range" min="0" max="100" value="30" style="width:100%"></label>
+    </div>
+    <div class="fact" id="mic-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
+    <script src="../../assets/microscope-lab.js"></script>
+  </section>''',
+        js=""
+    ),
 ))
 
 SITES.append(dict(

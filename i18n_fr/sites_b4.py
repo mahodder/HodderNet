@@ -366,38 +366,7 @@ SITES_FR = {
                 "Dans Minecraft, la lave se déplace simplement plus lentement que l'eau, mais la viscosité du vrai magma dépend des chaînes de silice ! La lave basaltique (pauvre en silice) coule vite comme du sirop à Hawaï, tandis que le magma rhyolitique (riche en silice) est collant comme du beurre d'arachide et piège les gaz jusqu'à ce que le volcan explose.",
             ],
         ],
-        "quiz": [
-            [
-                "Comment le Creeper de Minecraft a-t-il été inventé au départ ?",
-                ["Une erreur de code qui a inversé la hauteur et la longueur d'un cochon", "Inspiré par un vrai lézard", "Créé pour un concours d'Halloween"],
-                0,
-            ],
-            [
-                "De quel élément les vrais diamants sont-ils faits ?",
-                ["De carbone pur", "De fer compressé", "De quartz gelé"],
-                0,
-            ],
-            [
-                "Environ combien de fois un monde Minecraft est-il plus grand que la surface de la Terre ?",
-                ["Environ 7 fois plus grand", "Environ la moitié", "Exactement la même taille"],
-                0,
-            ],
-            [
-                "Quelle propriété réelle distingue la vraie obsidienne de celle de Minecraft ?",
-                ["C'est un verre volcanique très coupant, mais cassant", "Elle flotte sur l'eau", "Elle est magnétique"],
-                0,
-            ],
-            [
-                "Que sont les « fulgurites » dans la vraie géologie ?",
-                ["Des tubes de verre creux formés quand la foudre fait fondre le sable", "Des cristaux mauves trouvés dans les grottes", "Des bulles de lave gelées dans l'océan"],
-                0,
-            ],
-            [
-                "Quelle technique mathématique permet à Minecraft de recréer des paysages identiques à partir d'une même graine (seed) ?",
-                ["Le bruit de Perlin", "Les chiffres romains", "La division binaire"],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "lego-engineering": {
         "title": "LEGO et génie mécanique",
@@ -571,38 +540,7 @@ SITES_FR = {
                 "Les isotopes instables comme l'uranium-238 se désintègrent à un rythme statistique exact : après une « demi-vie » (4,47 milliards d'années pour l'U-238), la moitié des atomes s'est transformée en plomb. Mesurer le rapport uranium/plomb révèle aux géologues que la Terre a environ 4,54 milliards d'années !",
             ],
         ],
-        "quiz": [
-            [
-                "Quel métal brillant fond directement dans la paume de ta main ?",
-                ["Le gallium", "Le tungstène", "Le fer"],
-                0,
-            ],
-            [
-                "Pourquoi le symbole chimique de l'or est-il « Au » ?",
-                ["Du mot latin « aurum »", "Parce qu'il a été trouvé en Australie", "Du mot « automne »"],
-                0,
-            ],
-            [
-                "Quel élément forme des cristaux arc-en-ciel en escalier ?",
-                ["Le bismuth", "L'hélium", "Le carbone"],
-                0,
-            ],
-            [
-                "Quel métal pur possède le point de fusion le plus élevé (3 422 °C) ?",
-                ["Le tungstène", "Le gallium", "Le sodium"],
-                0,
-            ],
-            [
-                "Quel élément a été découvert dans la lumière du Soleil pendant une éclipse avant d'être trouvé sur Terre ?",
-                ["L'hélium", "L'oxygène", "Le néon"],
-                0,
-            ],
-            [
-                "Quels trois éléments voisins sont les seuls à être fortement magnétiques à température ambiante ?",
-                ["Le fer, le cobalt et le nickel", "L'or, l'argent et le cuivre", "Le sodium, le potassium et le lithium"],
-                0,
-            ],
-        ],
+        "quiz": [],
     },
     "redstone-logic": {
         "title": "Portes logiques et ordinateurs",

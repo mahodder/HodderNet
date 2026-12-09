@@ -423,7 +423,7 @@
     var curIdx = 0;
     var showAll = false;
     var cluesSeen = { "fact-0": true };
-    var maxTarget = Math.max(2, Math.min(facts.length, 5));
+    var maxTarget = Math.max(2, facts.length);
     var clueTarget = 2 + Math.floor(Math.random() * (maxTarget - 1));
     var clueUnlocked = false;
     try {

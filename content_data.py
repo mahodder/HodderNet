@@ -5084,12 +5084,12 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio v2.0</h2>
+    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio v3.0</h2>
     <div class="game-controls" id="tur-tabs" style="margin-bottom:6px"></div>
     <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
     <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
     <div style="text-align:center;margin:6px 0">
-      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f"></canvas>
+      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f;cursor:crosshair"></canvas>
     </div>
     <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
     <div id="tur-pane-loop">
@@ -5107,6 +5107,7 @@ SITES.append(dict(
         <button class="game-pill" id="tur-p-sierp" type="button">🔺 Sierpinski</button>
         <button class="game-pill" id="tur-p-dragon" type="button">🐉 Dragon Curve</button>
         <button class="game-pill" id="tur-p-spiro" type="button">🌀 Spirograph</button>
+        <button class="game-pill" id="tur-p-mandel" type="button">🌌 Mandelbrot Zoom</button>
       </div>
       <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
         <label class="mastery-row"><span id="tur-dep-l">🔍 Recursion Depth:</span><input id="tur-dep" type="range" min="1" max="6" value="3"><span id="tur-dep-v">3</span></label>
@@ -5116,10 +5117,12 @@ SITES.append(dict(
     <div id="tur-pane-code" style="display:none;max-width:560px;margin:0 auto 8px">
       <div class="game-controls" id="tur-chips" style="margin-bottom:6px"></div>
       <textarea id="tur-editor" rows="3" aria-label="Logo code editor" style="width:100%;font-family:monospace;font-size:0.95rem;padding:8px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text)">REPEAT 5 [ FD 90 RT 144 ]</textarea>
+      <div class="game-controls" id="tur-slots" style="margin-top:6px"></div>
     </div>
     <div class="game-controls">
       <button class="surprise-btn" id="tur-run" type="button">▶️ Draw!</button>
       <button class="game-pill" id="tur-speed" type="button">🐢 Speed: Walk</button>
+      <button class="game-pill" id="tur-sym" type="button">🐢 Turtles: 1×</button>
       <button class="game-pill" id="tur-pal" type="button">🌈 Rainbow</button>
       <button class="game-pill active" id="tur-glow" type="button">✨ Neon: ON</button>
       <button class="game-pill active" id="tur-save" type="button">📸 Save PNG</button>

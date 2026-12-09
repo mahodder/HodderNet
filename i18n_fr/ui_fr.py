@@ -204,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "turtle-fractals-v3": {
+        "title": "Studio Tortue v3.0 : Kaléidoscope 1×/4×/6×, Zoom Mandelbrot et 3 emplacements Logo !",
+        "summary": "Fais dessiner 4 ou 6 tortues synchronisées en kaléidoscope néon, touche la fractale de Mandelbrot pour zoomer 2,5× plus profond (jusqu'à 50 000× !) et sauvegarde jusqu'à 3 programmes Logo hors ligne !",
+        "link_label": "Ouvrir Studio Tortue v3.0 →",
+    },
     "turtle-fractals-v2": {
         "title": "Studio Tortue graphique et Fractales v2.0 (Tortue animée, Profondeur et Codeur Logo !)",
         "summary": "Regarde une tortue animée marcher et dessiner (3 vitesses), transforme 5 fractales dont la Courbe du dragon avec Profondeur et Angle en direct, écris du vrai code Logo, choisis 4 palettes néon et enregistre en PNG !",

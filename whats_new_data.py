@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="turtle-fractals-v3",
+        date="2026-12-09",
+        emoji="🌌",
+        title="Turtle Studio v3.0: Multi-Turtle Kaleidoscope (1×/4×/6×), Mandelbrot Zoom & 3-Slot Logo Saves!",
+        summary="Spawn 4 or 6 synchronized turtles to draw glowing kaleidoscopes, tap anywhere on the live Mandelbrot Fractal to zoom 2.5× deeper (up to 50,000×!), and save up to 3 custom Logo programs offline!",
+        link="sites/turtle-fractals/index.html",
+        link_label="Open Turtle Studio v3.0 →",
+    ),
+    dict(
         id="turtle-fractals-v2",
         date="2026-12-09",
         emoji="🐢",

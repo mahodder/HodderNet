@@ -42,6 +42,11 @@
       pSierp: "🔺 Sierpinski",
       pDragon: "🐉 Dragon Curve",
       pSpiro: "🌀 Spirograph",
+      pMandel: "🌌 Mandelbrot Zoom",
+      symLbl: "🐢 Turtles: ",
+      mandelHud: "🌌 Mandelbrot Zoom: {z}× — Tap anywhere on the fractal to zoom 2.5× deeper! (Clear to reset)",
+      saveSlot: "💾 Save ",
+      loadSlot: "📂 Slot ",
       codeTpl: "REPEAT {r} [ FORWARD {l} (+{g}) ; RIGHT {a}° ]",
       chDone: "🏆 Challenge Complete! ({n}/6)",
       starWon: " ⭐ Star earned!",
@@ -78,6 +83,11 @@
       pSierp: "🔺 Sierpinski",
       pDragon: "🐉 Courbe du dragon",
       pSpiro: "🌀 Spirographe",
+      pMandel: "🌌 Zoom Mandelbrot",
+      symLbl: "🐢 Tortues : ",
+      mandelHud: "🌌 Zoom Mandelbrot : {z}× — Touche la fractale pour zoomer 2,5× plus profond ! (Effacer pour réinitialiser)",
+      saveSlot: "💾 Sauv. ",
+      loadSlot: "📂 Empl. ",
       codeTpl: "RÉPÉTER {r} [ AVANCER {l} (+{g}) ; DROITE {a}° ]",
       chDone: "🏆 Défi réussi ! ({n}/6)",
       starWon: " ⭐ Étoile gagnée !",
@@ -130,6 +140,7 @@
 
   var btnRun = document.getElementById("tur-run");
   var btnSpeed = document.getElementById("tur-speed");
+  var btnSym = document.getElementById("tur-sym");
   var btnPal = document.getElementById("tur-pal");
   var btnGlow = document.getElementById("tur-glow");
   var btnSave = document.getElementById("tur-save");
@@ -139,12 +150,14 @@
   var btnSierp = document.getElementById("tur-p-sierp");
   var btnDragon = document.getElementById("tur-p-dragon");
   var btnSpiro = document.getElementById("tur-p-spiro");
+  var btnMandel = document.getElementById("tur-p-mandel");
   var chipsEl = document.getElementById("tur-chips");
   var editorEl = document.getElementById("tur-editor");
+  var slotsEl = document.getElementById("tur-slots");
 
   var state = {
     tab: "loop",       // "loop" | "frac" | "code"
-    frac: "koch",      // "koch" | "tree" | "sierp" | "dragon" | "spiro"
+    frac: "koch",      // "koch" | "tree" | "sierp" | "dragon" | "spiro" | "mandel"
     rep: 5,            // Starts as Pentagon (NOT Square!) so Challenge 1 doesn't auto-complete!
     len: 80,
     ang: 72,
@@ -152,8 +165,12 @@
     depth: 3,
     fang: 28,
     speed: 0,          // 0=Walk, 1=Fast, 2=Instant
+    sym: 1,            // 1, 4, or 6 synchronized kaleidoscope turtles!
     pal: 0,
     glow: true,
+    mCx: -0.5,
+    mCy: 0.0,
+    mZoom: 1.0,
     chIdx: 0,
     cleared: {},
     statusMsg: "",
@@ -221,35 +238,100 @@
     clearCanvas();
     var palFn = PALETTES[state.pal].fn;
     var total = Math.max(1, segs.length);
+    var cx = canvas.width / 2, cy = canvas.height / 2;
+    var copies = state.sym || 1;
     ctx.lineCap = "round";
-    for (var i = 0; i < count && i < segs.length; i++) {
-      var s = segs[i];
-      if (!s.pen) continue;
-      var col = palFn(i / total);
-      ctx.strokeStyle = col;
-      ctx.lineWidth = s.w || 2.5;
-      if (state.glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
-      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
-    }
-    var tx, ty, tang;
-    if (partialFrac > 0 && count < segs.length) {
-      var cur = segs[count];
-      var px = cur.x1 + (cur.x2 - cur.x1) * partialFrac;
-      var py = cur.y1 + (cur.y2 - cur.y1) * partialFrac;
-      if (cur.pen) {
-        var ccol = palFn(count / total);
-        ctx.strokeStyle = ccol;
-        ctx.lineWidth = cur.w || 2.5;
-        if (state.glow) { ctx.shadowColor = ccol; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
-        ctx.beginPath(); ctx.moveTo(cur.x1, cur.y1); ctx.lineTo(px, py); ctx.stroke();
+
+    for (var k = 0; k < copies; k++) {
+      ctx.save();
+      if (copies > 1) {
+        ctx.translate(cx, cy);
+        ctx.rotate((Math.PI * 2 * k) / copies);
+        ctx.translate(-cx, -cy);
       }
-      tx = px; ty = py; tang = cur.ang;
-    } else if (count > 0 && segs.length) {
-      var last = segs[Math.min(count, segs.length) - 1];
-      tx = last.x2; ty = last.y2; tang = last.ang;
+      for (var i = 0; i < count && i < segs.length; i++) {
+        var s = segs[i];
+        if (!s.pen) continue;
+        var col = palFn(((i / total) + (k / copies)) % 1);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = s.w || 2.5;
+        if (state.glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
+        ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      }
+      var tx, ty, tang;
+      if (partialFrac > 0 && count < segs.length) {
+        var cur = segs[count];
+        var px = cur.x1 + (cur.x2 - cur.x1) * partialFrac;
+        var py = cur.y1 + (cur.y2 - cur.y1) * partialFrac;
+        if (cur.pen) {
+          var ccol = palFn(((count / total) + (k / copies)) % 1);
+          ctx.strokeStyle = ccol;
+          ctx.lineWidth = cur.w || 2.5;
+          if (state.glow) { ctx.shadowColor = ccol; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
+          ctx.beginPath(); ctx.moveTo(cur.x1, cur.y1); ctx.lineTo(px, py); ctx.stroke();
+        }
+        tx = px; ty = py; tang = cur.ang;
+      } else if (count > 0 && segs.length) {
+        var last = segs[Math.min(count, segs.length) - 1];
+        tx = last.x2; ty = last.y2; tang = last.ang;
+      }
+      ctx.shadowBlur = 0;
+      if (tx !== undefined) drawTurtleSprite(tx, ty, tang);
+      ctx.restore();
     }
-    ctx.shadowBlur = 0;
-    if (tx !== undefined) drawTurtleSprite(tx, ty, tang);
+  }
+
+  /* Interactive Click-to-Zoom Mandelbrot Renderer */
+  function renderMandelbrot() {
+    stopAnim();
+    segs = [];
+    var W = canvas.width, H = canvas.height;
+    var step = 2; // 320x180 rendered crisp at 2x2 blocks (~12ms!)
+    var maxIter = Math.min(180, 48 + Math.round(Math.log(state.mZoom + 1) * 26) + state.depth * 10);
+    var scale = 3.1 / (W * state.mZoom);
+    var img = ctx.createImageData(W, H);
+    var data = img.data;
+    for (var py = 0; py < H; py += step) {
+      var ci = state.mCy + (py - H / 2) * scale;
+      for (var px = 0; px < W; px += step) {
+        var cr = state.mCx + (px - W / 2) * scale;
+        var zr = 0, zi = 0, it = 0;
+        while (zr * zr + zi * zi <= 4 && it < maxIter) {
+          var nzr = zr * zr - zi * zi + cr;
+          zi = 2 * zr * zi + ci;
+          zr = nzr;
+          it++;
+        }
+        var r = 9, g = 13, b = 31;
+        if (it < maxIter) {
+          var t = it / maxIter;
+          if (state.pal === 0) { // Rainbow
+            r = Math.round(127 + 127 * Math.sin(t * 14));
+            g = Math.round(127 + 127 * Math.sin(t * 14 + 2.1));
+            b = Math.round(127 + 127 * Math.sin(t * 14 + 4.2));
+          } else if (state.pal === 1) { // Aurora
+            r = Math.round(40 + 180 * Math.pow(t, 1.4));
+            g = Math.round(220 * Math.sin(t * Math.PI));
+            b = Math.round(120 + 135 * Math.sqrt(t));
+          } else if (state.pal === 2) { // Fire
+            r = Math.min(255, Math.round(t * 520));
+            g = Math.min(255, Math.round(Math.max(0, t - 0.25) * 340));
+            b = Math.min(255, Math.round(Math.max(0, t - 0.65) * 420));
+          } else { // Cyber Cyan
+            r = Math.round(20 + 80 * t);
+            g = Math.round(160 + 95 * Math.sqrt(t));
+            b = Math.round(210 + 45 * t);
+          }
+        }
+        for (var dy = 0; dy < step && py + dy < H; dy++) {
+          for (var dx = 0; dx < step && px + dx < W; dx++) {
+            var idx = ((py + dy) * W + (px + dx)) * 4;
+            data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = 255;
+          }
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
   }
 
   function startDrawing(newSegs, skipChallengeCheck) {
@@ -465,8 +547,16 @@
 
   function runCurrent(skipCheck) {
     if (state.tab === "loop") startDrawing(buildLoopSegs(), skipCheck);
-    else if (state.tab === "frac") startDrawing(buildFractalSegs(), skipCheck);
-    else startDrawing(buildLogoSegs(editorEl ? editorEl.value : ""), skipCheck);
+    else if (state.tab === "frac") {
+      if (state.frac === "mandel") {
+        renderMandelbrot();
+        if (!skipCheck) checkChallenge();
+      } else {
+        startDrawing(buildFractalSegs(), skipCheck);
+      }
+    } else {
+      startDrawing(buildLogoSegs(editorEl ? editorEl.value : ""), skipCheck);
+    }
   }
 
   var CODE_CHIPS = [
@@ -514,11 +604,42 @@
     if (btnSave) btnSave.textContent = tr.save;
     if (btnGlow) { btnGlow.textContent = state.glow ? tr.glowOn : tr.glowOff; btnGlow.classList.toggle("active", state.glow); }
     if (btnSpeed) btnSpeed.textContent = state.speed === 0 ? tr.spdWalk : (state.speed === 1 ? tr.spdFast : tr.spdInst);
+    if (btnSym) { btnSym.textContent = tr.symLbl + state.sym + "×"; btnSym.classList.toggle("active", state.sym > 1); }
     if (btnPal) btnPal.textContent = fr ? PALETTES[state.pal].fr : PALETTES[state.pal].en;
 
-    [[btnKoch, "koch", tr.pKoch], [btnTree, "tree", tr.pTree], [btnSierp, "sierp", tr.pSierp], [btnDragon, "dragon", tr.pDragon], [btnSpiro, "spiro", tr.pSpiro]].forEach(function (it) {
+    [[btnKoch, "koch", tr.pKoch], [btnTree, "tree", tr.pTree], [btnSierp, "sierp", tr.pSierp], [btnDragon, "dragon", tr.pDragon], [btnSpiro, "spiro", tr.pSpiro], [btnMandel, "mandel", tr.pMandel]].forEach(function (it) {
       if (it[0]) { it[0].textContent = it[2]; it[0].classList.toggle("active", state.frac === it[1]); }
     });
+
+    if (slotsEl) {
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem("hoddernet-logo-slots") || "{}"); } catch (e) {}
+      slotsEl.innerHTML = [1, 2, 3].map(function (n) {
+        var has = !!saved["s" + n];
+        return '<button class="mini-btn" type="button" data-save-slot="' + n + '">' + tr.saveSlot + n + "</button>" +
+               '<button class="game-pill' + (has ? " active" : "") + '" type="button" data-load-slot="' + n + '"' + (has ? "" : " disabled") + ">" + tr.loadSlot + n + "</button>";
+      }).join("");
+      slotsEl.querySelectorAll("[data-save-slot]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = b.getAttribute("data-save-slot");
+          try {
+            var cur = JSON.parse(localStorage.getItem("hoddernet-logo-slots") || "{}");
+            cur["s" + n] = editorEl ? editorEl.value : "";
+            localStorage.setItem("hoddernet-logo-slots", JSON.stringify(cur));
+          } catch (e) {}
+          updateUI();
+        });
+      });
+      slotsEl.querySelectorAll("[data-load-slot]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = b.getAttribute("data-load-slot");
+          try {
+            var cur = JSON.parse(localStorage.getItem("hoddernet-logo-slots") || "{}");
+            if (cur["s" + n] && editorEl) { editorEl.value = cur["s" + n]; runCurrent(false); }
+          } catch (e) {}
+        });
+      });
+    }
 
     if (chipsEl) {
       chipsEl.innerHTML = CODE_CHIPS.map(function (c, i) {
@@ -539,7 +660,11 @@
       if (state.tab === "loop") {
         codeBox.textContent = tr.codeTpl.replace("{r}", state.rep).replace("{l}", state.len).replace("{g}", state.grow).replace("{a}", state.ang);
       } else if (state.tab === "frac") {
-        codeBox.textContent = "FRACTAL( " + state.frac.toUpperCase() + ", depth=" + state.depth + (state.frac === "tree" ? (", angle=" + state.fang + "°") : "") + " )";
+        if (state.frac === "mandel") {
+          codeBox.textContent = tr.mandelHud.replace("{z}", state.mZoom < 10 ? state.mZoom.toFixed(1) : Math.round(state.mZoom));
+        } else {
+          codeBox.textContent = "FRACTAL( " + state.frac.toUpperCase() + ", depth=" + state.depth + (state.frac === "tree" ? (", angle=" + state.fang + "°") : "") + " )";
+        }
       } else {
         codeBox.textContent = "LOGO > " + (editorEl ? editorEl.value.slice(0, 64) : "");
       }
@@ -577,9 +702,27 @@
   if (slFang) slFang.addEventListener("input", function () { state.fang = +slFang.value; updateUI(); runCurrent(false); });
 
   if (btnRun) btnRun.addEventListener("click", function () { runCurrent(false); });
-  if (btnClear) btnClear.addEventListener("click", function () { stopAnim(); segs = []; clearCanvas(); });
+  if (btnClear) btnClear.addEventListener("click", function () {
+    stopAnim(); segs = [];
+    if (state.tab === "frac" && state.frac === "mandel") {
+      state.mCx = -0.5; state.mCy = 0.0; state.mZoom = 1.0;
+      renderMandelbrot(); updateUI();
+    } else {
+      clearCanvas();
+    }
+  });
   if (btnSpeed) btnSpeed.addEventListener("click", function () { state.speed = (state.speed + 1) % 3; updateUI(); runCurrent(true); });
-  if (btnPal) btnPal.addEventListener("click", function () { state.pal = (state.pal + 1) % PALETTES.length; updateUI(); if (segs.length) renderAllUpTo(segs.length, 0); });
+  if (btnSym) btnSym.addEventListener("click", function () {
+    state.sym = state.sym === 1 ? 4 : (state.sym === 4 ? 6 : 1);
+    updateUI();
+    if (!(state.tab === "frac" && state.frac === "mandel")) runCurrent(true);
+  });
+  if (btnPal) btnPal.addEventListener("click", function () {
+    state.pal = (state.pal + 1) % PALETTES.length;
+    updateUI();
+    if (state.tab === "frac" && state.frac === "mandel") renderMandelbrot();
+    else if (segs.length) renderAllUpTo(segs.length, 0);
+  });
   if (btnGlow) btnGlow.addEventListener("click", function () { state.glow = !state.glow; updateUI(); if (segs.length) renderAllUpTo(segs.length, 0); });
   if (btnSave) btnSave.addEventListener("click", function () {
     try {
@@ -590,8 +733,29 @@
     } catch (e) {}
   });
 
-  [[btnKoch, "koch"], [btnTree, "tree"], [btnSierp, "sierp"], [btnDragon, "dragon"], [btnSpiro, "spiro"]].forEach(function (it) {
-    if (it[0]) it[0].addEventListener("click", function () { state.frac = it[1]; updateUI(); runCurrent(false); });
+  /* Click/Tap-to-Zoom on Mandelbrot canvas */
+  canvas.addEventListener("pointerdown", function (e) {
+    if (state.tab !== "frac" || state.frac !== "mandel") return;
+    var r = canvas.getBoundingClientRect();
+    var px = (e.clientX - r.left) * (canvas.width / r.width);
+    var py = (e.clientY - r.top) * (canvas.height / r.height);
+    var scale = 3.1 / (canvas.width * state.mZoom);
+    state.mCx = state.mCx + (px - canvas.width / 2) * scale;
+    state.mCy = state.mCy + (py - canvas.height / 2) * scale;
+    state.mZoom = Math.min(50000, state.mZoom * 2.5);
+    renderMandelbrot();
+    if (state.mZoom >= 6 && state.depth < 4) state.depth = 4;
+    updateUI();
+    checkChallenge();
+  });
+
+  [[btnKoch, "koch"], [btnTree, "tree"], [btnSierp, "sierp"], [btnDragon, "dragon"], [btnSpiro, "spiro"], [btnMandel, "mandel"]].forEach(function (it) {
+    if (it[0]) it[0].addEventListener("click", function () {
+      if (it[1] === "mandel") { state.mCx = -0.5; state.mCy = 0.0; state.mZoom = 1.0; }
+      state.frac = it[1];
+      updateUI();
+      runCurrent(false);
+    });
   });
 
   document.addEventListener("hoddernet:langchange", updateUI);

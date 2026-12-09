@@ -5114,10 +5114,12 @@ SITES.append(dict(
         <label class="mastery-row"><span id="tur-fang-l">🌿 Branch Angle:</span><input id="tur-fang" type="range" min="10" max="65" value="28"><span id="tur-fang-v">28°</span></label>
       </div>
     </div>
-    <div id="tur-pane-code" style="display:none;max-width:560px;margin:0 auto 8px">
+    <div id="tur-pane-code" style="display:none;max-width:600px;margin:0 auto 10px">
       <div class="game-controls" id="tur-chips" style="margin-bottom:6px"></div>
-      <textarea id="tur-editor" rows="3" aria-label="Logo code editor" style="width:100%;font-family:monospace;font-size:0.95rem;padding:8px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text)">REPEAT 5 [ FD 90 RT 144 ]</textarea>
-      <div class="game-controls" id="tur-slots" style="margin-top:6px"></div>
+      <textarea id="tur-editor" rows="3" aria-label="Turtle code editor" style="width:100%;font-family:monospace;font-size:0.95rem;padding:8px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text)">REPEAT 5 [ FD 90 RT 144 ]</textarea>
+      <div id="tur-cheat" style="font-size:0.82rem;opacity:0.82;text-align:center;margin:4px 0 8px"></div>
+      <div class="game-controls" id="tur-examples" style="margin-bottom:8px"></div>
+      <div class="game-controls" id="tur-slots" style="margin-top:4px"></div>
     </div>
     <div class="game-controls">
       <button class="surprise-btn" id="tur-run" type="button">▶️ Draw!</button>

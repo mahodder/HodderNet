@@ -47,6 +47,12 @@
       mandelHud: "🌌 Mandelbrot Zoom: {z}× — Tap anywhere on the fractal to zoom 2.5× deeper! (Clear to reset)",
       saveSlot: "💾 Save ",
       loadSlot: "📂 Slot ",
+      lblAdd: "🧱 Add Block:",
+      lblEx: "✨ Examples:",
+      lblSaves: "💾 My Saves:",
+      undoBtn: "↩️ Undo",
+      blankBtn: "📄 Blank",
+      cheat: "Commands: FD (forward) · BK (back) · RT / LT (turn°) · PU / PD (pen) · REPEAT N [ ... ]",
       codeTpl: "REPEAT {r} [ FORWARD {l} (+{g}) ; RIGHT {a}° ]",
       chDone: "🏆 Challenge Complete! ({n}/6)",
       starWon: " ⭐ Star earned!",
@@ -88,6 +94,12 @@
       mandelHud: "🌌 Zoom Mandelbrot : {z}× — Touche la fractale pour zoomer 2,5× plus profond ! (Effacer pour réinitialiser)",
       saveSlot: "💾 Sauv. ",
       loadSlot: "📂 Empl. ",
+      lblAdd: "🧱 Ajouter :",
+      lblEx: "✨ Exemples :",
+      lblSaves: "💾 Mes sauvegardes :",
+      undoBtn: "↩️ Annuler",
+      blankBtn: "📄 Vide",
+      cheat: "Commandes : FD (avancer) · BK (reculer) · RT / LT (tourner°) · PU / PD (crayon) · REPEAT N [ ... ]",
       codeTpl: "RÉPÉTER {r} [ AVANCER {l} (+{g}) ; DROITE {a}° ]",
       chDone: "🏆 Défi réussi ! ({n}/6)",
       starWon: " ⭐ Étoile gagnée !",
@@ -153,7 +165,10 @@
   var btnMandel = document.getElementById("tur-p-mandel");
   var chipsEl = document.getElementById("tur-chips");
   var editorEl = document.getElementById("tur-editor");
+  var cheatEl = document.getElementById("tur-cheat");
+  var examplesEl = document.getElementById("tur-examples");
   var slotsEl = document.getElementById("tur-slots");
+  var undoStack = [];
 
   var state = {
     tab: "loop",       // "loop" | "frac" | "code"
@@ -561,21 +576,32 @@
     }
   }
 
-  var CODE_CHIPS = [
-    { en: "📄 Blank", fr: "📄 Nouveau vide", code: "", replace: true },
-    { en: "⬆️ FD 60", fr: "⬆️ FD 60", code: " FD 60", replace: false },
-    { en: "↪️ RT 90", fr: "↪️ RT 90", code: " RT 90", replace: false },
-    { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60", replace: false },
-    { en: "🔁 REPEAT 4 [ ]", fr: "🔁 RÉPÉTER 4 [ ]", code: " REPEAT 4 [ FD 60 RT 90 ]", replace: false },
-    { en: "🏠 House", fr: "🏠 Maison", code: "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]", replace: true },
-    { en: "🌟 Starburst", fr: "🌟 Étoile", code: "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]", replace: true },
-    { en: "🌸 Flower", fr: "🌸 Fleur", code: "REPEAT 12 [ REPEAT 6 [ FD 42 RT 60 ] RT 30 ]", replace: true },
-    { en: "❄️ Snowflake", fr: "❄️ Flocon", code: "REPEAT 6 [ FD 65 RT 45 FD 25 BK 25 LT 90 FD 25 BK 25 RT 45 BK 65 RT 60 ]", replace: true },
-    { en: "💎 Crystal", fr: "💎 Cristal", code: "REPEAT 8 [ REPEAT 4 [ FD 55 RT 45 FD 55 RT 135 ] RT 45 ]", replace: true },
-    { en: "🌀 Vortex", fr: "🌀 Vortex", code: "REPEAT 36 [ FD 70 RT 100 FD 30 RT 70 ]", replace: true },
-    { en: "🛸 UFO Ring", fr: "🛸 Anneau", code: "REPEAT 24 [ REPEAT 3 [ FD 60 RT 120 ] RT 15 ]", replace: true },
-    { en: "🚀 Rocket", fr: "🚀 Fusée", code: "REPEAT 2 [ FD 80 RT 90 FD 40 RT 90 ] FD 80 RT 30 FD 40 RT 120 FD 40 RT 30 FD 80 LT 45 FD 28 RT 135 FD 20 RT 90 FD 20 LT 90 FD 40 LT 45 FD 28 LT 135 FD 20 LT 90 FD 20 RT 90 FD 10 RT 65 FD 24 LT 130 FD 24", replace: true }
+  var ADD_BLOCKS = [
+    { en: "⬆️ FD 60", fr: "⬆️ FD 60", code: " FD 60" },
+    { en: "⬇️ BK 40", fr: "⬇️ BK 40", code: " BK 40" },
+    { en: "↪️ RT 90", fr: "↪️ RT 90", code: " RT 90" },
+    { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60" },
+    { en: "🔁 REPEAT 4 [ ]", fr: "🔁 REPEAT 4 [ ]", code: " REPEAT 4 [ FD 60 RT 90 ]" }
   ];
+
+  var EXAMPLE_PRESETS = [
+    { en: "🏠 House", fr: "🏠 Maison", code: "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]" },
+    { en: "🌟 Starburst", fr: "🌟 Étoile", code: "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]" },
+    { en: "🌸 Flower", fr: "🌸 Fleur", code: "REPEAT 12 [ REPEAT 6 [ FD 42 RT 60 ] RT 30 ]" },
+    { en: "❄️ Snowflake", fr: "❄️ Flocon", code: "REPEAT 6 [ FD 65 RT 45 FD 25 BK 25 LT 90 FD 25 BK 25 RT 45 BK 65 RT 60 ]" },
+    { en: "💎 Crystal", fr: "💎 Cristal", code: "REPEAT 8 [ REPEAT 4 [ FD 55 RT 45 FD 55 RT 135 ] RT 45 ]" },
+    { en: "🌀 Vortex", fr: "🌀 Vortex", code: "REPEAT 36 [ FD 70 RT 100 FD 30 RT 70 ]" },
+    { en: "🛸 UFO Ring", fr: "🛸 Anneau", code: "REPEAT 24 [ REPEAT 3 [ FD 60 RT 120 ] RT 15 ]" },
+    { en: "🚀 Rocket", fr: "🚀 Fusée", code: "REPEAT 2 [ FD 80 RT 90 FD 40 RT 90 ] FD 80 RT 30 FD 40 RT 120 FD 40 RT 30 FD 80 LT 45 FD 28 RT 135 FD 20 RT 90 FD 20 LT 90 FD 40 LT 45 FD 28 LT 135 FD 20 LT 90 FD 20 RT 90 FD 10 RT 65 FD 24 LT 130 FD 24" }
+  ];
+
+  function pushUndo() {
+    if (!editorEl) return;
+    if (undoStack[undoStack.length - 1] !== editorEl.value) {
+      undoStack.push(editorEl.value);
+      if (undoStack.length > 20) undoStack.shift();
+    }
+  }
 
   function updateUI() {
     var tr = T(), fr = isFr();
@@ -624,11 +650,14 @@
     if (slotsEl) {
       var saved = {};
       try { saved = JSON.parse(localStorage.getItem("hoddernet-logo-slots") || "{}"); } catch (e) {}
-      slotsEl.innerHTML = [1, 2, 3].map(function (n) {
-        var has = !!saved["s" + n];
-        return '<button class="mini-btn" type="button" data-save-slot="' + n + '">' + tr.saveSlot + n + "</button>" +
-               '<button class="game-pill' + (has ? " active" : "") + '" type="button" data-load-slot="' + n + '"' + (has ? "" : " disabled") + ">" + tr.loadSlot + n + "</button>";
-      }).join("");
+      slotsEl.innerHTML = '<span style="font-weight:800;font-size:0.86rem;opacity:0.85">' + tr.lblSaves + "</span>" +
+        [1, 2, 3].map(function (n) {
+          var has = !!saved["s" + n];
+          return '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;border:1.5px solid var(--border);background:var(--card)">' +
+            '<strong style="font-size:0.82rem">#' + n + "</strong>" +
+            '<button class="mini-btn" type="button" data-save-slot="' + n + '" title="Save Slot ' + n + '">💾</button>' +
+            '<button class="mini-btn" type="button" data-load-slot="' + n + '"' + (has ? "" : " disabled style=\"opacity:0.45\"") + ' title="Load Slot ' + n + '">📂</button></span>';
+        }).join("");
       slotsEl.querySelectorAll("[data-save-slot]").forEach(function (b) {
         b.addEventListener("click", function () {
           var n = b.getAttribute("data-save-slot");
@@ -645,31 +674,60 @@
           var n = b.getAttribute("data-load-slot");
           try {
             var cur = JSON.parse(localStorage.getItem("hoddernet-logo-slots") || "{}");
-            if (cur["s" + n] && editorEl) { editorEl.value = cur["s" + n]; runCurrent(false); }
+            if (cur["s" + n] && editorEl) { pushUndo(); editorEl.value = cur["s" + n]; runCurrent(false); }
           } catch (e) {}
         });
       });
     }
 
+    if (cheatEl) cheatEl.textContent = tr.cheat;
+
     if (chipsEl) {
-      chipsEl.innerHTML = CODE_CHIPS.map(function (c, i) {
-        return '<button class="game-pill" type="button" data-chip="' + i + '">' + (fr ? c.fr : c.en) + "</button>";
-      }).join("");
-      chipsEl.querySelectorAll("[data-chip]").forEach(function (b) {
+      chipsEl.innerHTML = '<span style="font-weight:800;font-size:0.86rem;opacity:0.85">' + tr.lblAdd + "</span>" +
+        ADD_BLOCKS.map(function (c, i) {
+          return '<button class="game-pill" type="button" data-add="' + i + '">' + (fr ? c.fr : c.en) + "</button>";
+        }).join("") +
+        '<button class="mini-btn" type="button" id="tur-undo"' + (undoStack.length ? "" : " disabled style=\"opacity:0.45\"") + ">" + tr.undoBtn + "</button>" +
+        '<button class="mini-btn" type="button" id="tur-blank">' + tr.blankBtn + "</button>";
+      chipsEl.querySelectorAll("[data-add]").forEach(function (b) {
         b.addEventListener("click", function () {
-          var ci = +b.getAttribute("data-chip");
-          var chip = CODE_CHIPS[ci];
-          if (!editorEl || !chip) return;
-          if (ci === 0) {
-            editorEl.value = "";
-            stopAnim(); segs = []; clearCanvas();
-            drawTurtleSprite(canvas.width / 2, canvas.height / 2, -Math.PI / 2);
-            updateUI();
-            editorEl.focus();
-            return;
-          }
-          if (chip.replace) editorEl.value = chip.code;
-          else editorEl.value = (editorEl.value + chip.code).trim();
+          var blk = ADD_BLOCKS[+b.getAttribute("data-add")];
+          if (!editorEl || !blk) return;
+          pushUndo();
+          editorEl.value = (editorEl.value + blk.code).trim();
+          runCurrent(false);
+        });
+      });
+      var ub = document.getElementById("tur-undo");
+      if (ub) ub.addEventListener("click", function () {
+        if (!undoStack.length || !editorEl) return;
+        editorEl.value = undoStack.pop();
+        updateUI();
+        runCurrent(true);
+      });
+      var bb = document.getElementById("tur-blank");
+      if (bb) bb.addEventListener("click", function () {
+        if (!editorEl) return;
+        pushUndo();
+        editorEl.value = "";
+        stopAnim(); segs = []; clearCanvas();
+        drawTurtleSprite(canvas.width / 2, canvas.height / 2, -Math.PI / 2);
+        updateUI();
+        editorEl.focus();
+      });
+    }
+
+    if (examplesEl) {
+      examplesEl.innerHTML = '<span style="font-weight:800;font-size:0.86rem;opacity:0.85">' + tr.lblEx + "</span>" +
+        EXAMPLE_PRESETS.map(function (c, i) {
+          return '<button class="mini-btn" type="button" data-ex="' + i + '">' + (fr ? c.fr : c.en) + "</button>";
+        }).join("");
+      examplesEl.querySelectorAll("[data-ex]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ex = EXAMPLE_PRESETS[+b.getAttribute("data-ex")];
+          if (!editorEl || !ex) return;
+          pushUndo();
+          editorEl.value = ex.code;
           runCurrent(false);
         });
       });

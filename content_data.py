@@ -3111,19 +3111,24 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>🧲 Electromagnet &amp; Compass Physics Lab v2.0</h2>
+    <h2>🧲 Electromagnet &amp; Faraday Physics Lab v3.0</h2>
+    <div class="game-controls" id="em-tabs" style="margin-bottom:6px"></div>
     <div class="game-controls" id="em-missions" style="margin-bottom:6px"></div>
     <div id="em-hud" class="periodic-detail" style="text-align:center;margin-bottom:6px;font-weight:700"></div>
     <div style="text-align:center;margin:6px 0">
-      <canvas id="em-canvas" width="640" height="300" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0f172a"></canvas>
+      <canvas id="em-canvas" width="640" height="340" style="max-width:100%;border:3px solid var(--blue);border-radius:16px;background:#0f172a;touch-action:none;cursor:grab"></canvas>
     </div>
-    <div class="mastery-grid" style="max-width:540px;margin:8px auto">
-      <label class="mastery-row"><span id="em-volt-l">🔋 Battery Voltage:</span><input id="em-volt" type="range" min="0" max="12" value="3"><span id="em-volt-v">3 V</span></label>
-      <label class="mastery-row"><span id="em-coils-l">🌀 Copper Coil Turns:</span><input id="em-coils" type="range" min="5" max="60" step="5" value="15"><span id="em-coils-v">15</span></label>
-    </div>
-    <div class="game-controls">
-      <button class="game-pill active" id="em-core" type="button">🔩 Core: Iron Nail (Strong!)</button>
-      <button class="surprise-btn" id="em-flip" type="button">🔄 Flip Battery Polarity (+ / −)</button>
+    <div id="em-bench-ctrls">
+      <div class="mastery-grid" style="max-width:540px;margin:8px auto">
+        <label class="mastery-row"><span id="em-volt-l">🔋 Battery Voltage:</span><input id="em-volt" type="range" min="0" max="12" value="6"><span id="em-volt-v">6 V</span></label>
+        <label class="mastery-row"><span id="em-coils-l">🌀 Copper Coil Turns:</span><input id="em-coils" type="range" min="5" max="60" step="5" value="25"><span id="em-coils-v">25</span></label>
+      </div>
+      <div class="game-controls">
+        <button class="game-pill active" id="em-power" type="button">⚡ Power: ON</button>
+        <button class="game-pill active" id="em-core" type="button">🔩 Core: Iron Nail</button>
+        <button class="game-pill" id="em-filings" type="button">✨ Iron Filings: OFF</button>
+        <button class="surprise-btn" id="em-flip" type="button">🔄 Flip Polarity (+ / −)</button>
+      </div>
     </div>
     <div class="fact" id="em-info" style="text-align:center;margin-top:8px" aria-live="polite"></div>
     <script src="../../assets/electromagnet-lab.js"></script>

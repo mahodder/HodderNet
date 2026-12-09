@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="electromagnet-faraday-v3",
+        date="2026-12-09",
+        emoji="🧲",
+        title="Electromagnet & Faraday Physics Lab v3.0 (Draggable Compass, Iron Filings & Generator!)",
+        summary="Drag the 360° Compass around the magnet, sprinkle 110 Iron Filings into live field arcs, watch electrons flow & coils heat up, lift & drop mixed metals (see why Aluminum & Copper don't stick!), and drag a Bar Magnet through a coil in Tab 2 to light Faraday's Bulb!",
+        link="sites/electricity-magnets/index.html",
+        link_label="Open Electromagnet v3.0 →",
+    ),
+    dict(
         id="ux-polish-star-toast-swipe-recent",
         date="2026-12-09",
         emoji="⭐",

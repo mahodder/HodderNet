@@ -273,7 +273,7 @@ LAB_UI_FR = {
         "p": "Entre un poids et une hauteur de saut sur Terre pour voir combien tu pèserais et à quelle hauteur tu sauterais sur d'autres mondes !",
     },
     "electricity-magnets": {
-        "h2": "🧲 Labo d'électroaimant et boussole v2.0",
+        "h2": "🧲 Labo d'électroaimant et générateur de Faraday v3.0",
     },
     "strategy-nim": {
         "h2": "♟️ Duel stratégique des gemmes de Nim",

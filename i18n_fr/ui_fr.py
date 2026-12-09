@@ -204,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "electromagnet-faraday-v3": {
+        "title": "Labo Électroaimant et Générateur de Faraday v3.0 (Boussole mobile et Limaille de fer !)",
+        "summary": "Glisse la boussole 360° autour du clou, saupoudre 110 limailles de fer, observe les électrons et la chaleur de la bobine, soulève et lâche divers métaux et glisse un aimant dans la bobine de Faraday pour allumer l'ampoule !",
+        "link_label": "Ouvrir Électroaimant v3.0 →",
+    },
     "ux-polish-star-toast-swipe-recent": {
         "title": "Célébration Étoile gagnée, Cartes à glisser, Surbrillance audio et Reprendre !",
         "summary": "Glisse les cartes de faits au doigt (ou aux flèches), regarde les cartes s'illuminer pendant la lecture audio, célèbre chaque nouvelle ⭐ Étoile avec une suggestion suivante et retrouve tes 3 derniers labos dès l'accueil !",

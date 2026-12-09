@@ -63,29 +63,46 @@
     <details class="reveal deep-reveal"><summary>🧠 Fractal Dimension (Between 1D and 2D!)</summary><p>A straight line is 1-dimensional and a flat square is 2-dimensional — but mathematician Benoit Mandelbrot showed that crinkly fractals like the Koch Curve actually have a fractional dimension of log(4)/log(3) ≈ 1.26D!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio</h2>
+    <h2>🐢 Turtle Graphics &amp; Fractal Geometry Studio v2.0</h2>
+    <div class="game-controls" id="tur-tabs" style="margin-bottom:6px"></div>
     <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
     <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
     <div style="text-align:center;margin:6px 0">
       <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f"></canvas>
     </div>
     <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
-    <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
-      <label class="mastery-row"><span id="tur-rep-l">🔁 Repeat:</span><input id="tur-rep" type="range" min="1" max="72" value="4"><span id="tur-rep-v">4</span></label>
-      <label class="mastery-row"><span id="tur-len-l">📏 Forward:</span><input id="tur-len" type="range" min="10" max="150" value="90"><span id="tur-len-v">90 px</span></label>
-      <label class="mastery-row"><span id="tur-ang-l">↪️ Turn Angle:</span><input id="tur-ang" type="range" min="1" max="179" value="90"><span id="tur-ang-v">90°</span></label>
-      <label class="mastery-row"><span id="tur-grow-l">🌀 Spiral Grow:</span><input id="tur-grow" type="range" min="-2" max="8" value="0"><span id="tur-grow-v">+0</span></label>
+    <div id="tur-pane-loop">
+      <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
+        <label class="mastery-row"><span id="tur-rep-l">🔁 Repeat:</span><input id="tur-rep" type="range" min="1" max="72" value="5"><span id="tur-rep-v">5</span></label>
+        <label class="mastery-row"><span id="tur-len-l">📏 Forward:</span><input id="tur-len" type="range" min="10" max="150" value="80"><span id="tur-len-v">80 px</span></label>
+        <label class="mastery-row"><span id="tur-ang-l">↪️ Turn Angle:</span><input id="tur-ang" type="range" min="1" max="179" value="72"><span id="tur-ang-v">72°</span></label>
+        <label class="mastery-row"><span id="tur-grow-l">🌀 Spiral Grow:</span><input id="tur-grow" type="range" min="-2" max="8" value="0"><span id="tur-grow-v">+0</span></label>
+      </div>
+    </div>
+    <div id="tur-pane-frac" style="display:none">
+      <div class="game-controls" style="margin-bottom:6px">
+        <button class="game-pill active" id="tur-p-koch" type="button">❄️ Koch Snowflake</button>
+        <button class="game-pill" id="tur-p-tree" type="button">🌳 Fractal Tree</button>
+        <button class="game-pill" id="tur-p-sierp" type="button">🔺 Sierpinski</button>
+        <button class="game-pill" id="tur-p-dragon" type="button">🐉 Dragon Curve</button>
+        <button class="game-pill" id="tur-p-spiro" type="button">🌀 Spirograph</button>
+      </div>
+      <div class="mastery-grid" style="max-width:540px;margin:0 auto 8px">
+        <label class="mastery-row"><span id="tur-dep-l">🔍 Recursion Depth:</span><input id="tur-dep" type="range" min="1" max="6" value="3"><span id="tur-dep-v">3</span></label>
+        <label class="mastery-row"><span id="tur-fang-l">🌿 Branch Angle:</span><input id="tur-fang" type="range" min="10" max="65" value="28"><span id="tur-fang-v">28°</span></label>
+      </div>
+    </div>
+    <div id="tur-pane-code" style="display:none;max-width:560px;margin:0 auto 8px">
+      <div class="game-controls" id="tur-chips" style="margin-bottom:6px"></div>
+      <textarea id="tur-editor" rows="3" aria-label="Logo code editor" style="width:100%;font-family:monospace;font-size:0.95rem;padding:8px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text)">REPEAT 5 [ FD 90 RT 144 ]</textarea>
     </div>
     <div class="game-controls">
-      <button class="surprise-btn" id="tur-run" type="button">▶️ Draw Shape!</button>
-      <button class="game-pill" id="tur-rainbow" type="button">🌈 Rainbow: ON</button>
+      <button class="surprise-btn" id="tur-run" type="button">▶️ Draw!</button>
+      <button class="game-pill" id="tur-speed" type="button">🐢 Speed: Walk</button>
+      <button class="game-pill" id="tur-pal" type="button">🌈 Rainbow</button>
+      <button class="game-pill active" id="tur-glow" type="button">✨ Neon: ON</button>
+      <button class="game-pill active" id="tur-save" type="button">📸 Save PNG</button>
       <button class="mini-btn" id="tur-clear" type="button">🧹 Clear</button>
-    </div>
-    <div class="game-controls" style="margin-top:6px">
-      <button class="game-pill" id="tur-p-koch" type="button">❄️ Koch Snowflake</button>
-      <button class="game-pill" id="tur-p-tree" type="button">🌳 Fractal Tree</button>
-      <button class="game-pill" id="tur-p-sierp" type="button">🔺 Sierpinski</button>
-      <button class="game-pill" id="tur-p-spiro" type="button">🌀 Spirograph</button>
     </div>
     <script src="../../assets/turtle-fractal-lab.js"></script>
   </section>

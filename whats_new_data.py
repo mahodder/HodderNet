@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="turtle-fractals-v2",
+        date="2026-12-09",
+        emoji="🐢",
+        title="Turtle Graphics & Fractals Studio v2.0 (Animated Turtle, Live Fractals & Logo Coder!)",
+        summary="Watch an animated 🐢 turtle walk & draw with Walk/Fast/Instant speeds, morph 5 Fractals (including Dragon Curve!) with live Recursion Depth & Branch Angle sliders, code real Logo programs in Tab 3, pick 4 Neon palettes & Save PNG!",
+        link="sites/turtle-fractals/index.html",
+        link_label="Open Turtle Studio v2.0 →",
+    ),
+    dict(
         id="electromagnet-faraday-v3",
         date="2026-12-09",
         emoji="🧲",

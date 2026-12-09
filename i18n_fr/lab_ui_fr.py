@@ -175,7 +175,7 @@ LAB_UI_FR = {
         "h2": "🍕 Labo visuel des fractions et équivalence pizza",
     },
     "turtle-fractals": {
-        "h2": "🐢 Studio de tortue graphique et géométrie fractale",
+        "h2": "🐢 Studio de tortue graphique et géométrie fractale v2.0",
     },
     "canada-explorer": {
         "h2": "🍁 Carte interactive des provinces et territoires du Canada",

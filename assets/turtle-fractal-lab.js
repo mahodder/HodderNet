@@ -1,4 +1,11 @@
-/* HodderNet Turtle Graphics & Fractal Geometry Lab (100% Offline, Bilingual EN / FR-CA) */
+/* HodderNet Turtle Graphics & Fractal Geometry Studio v2.0 (100% Offline, Bilingual EN / FR-CA)
+   Features:
+   - Live animated 🐢 Turtle walking & rotating along every segment (Walk / Fast / Instant speeds)
+   - Live-morphing Fractals with Recursion Depth (1-6) & Branch Angle sliders (+ Dragon Curve!)
+   - Real Logo Mini-Coder tab (FD, BK, RT, LT, PU, PD, nested REPEAT N [ ... ]) + 1-tap command chips
+   - 4 Neon Glow Color Palettes + Save PNG + optional gentle pentatonic pitch trail
+   - Fixed Challenge 1 (starts as Pentagon, never auto-completes on load!)
+*/
 (function () {
   var canvas = document.getElementById("tur-canvas");
   if (!canvas) return;
@@ -7,105 +14,177 @@
   var isFr = function () {
     return window.HodderNetI18n && window.HodderNetI18n.getLang() === "fr";
   };
+  var isMuted = function () {
+    try { return localStorage.getItem("hoddernet-sfx") === "off"; } catch (e) { return false; }
+  };
 
   var TXT = {
     en: {
-      run: "▶️ Draw Shape!",
+      tabLoop: "🐢 Shapes & Spirals",
+      tabFrac: "❄️ Fractals Lab",
+      tabCode: "💻 Logo Coder",
+      run: "▶️ Draw!",
       clear: "🧹 Clear",
-      rainbowOn: "🌈 Rainbow: ON",
-      rainbowOff: "🎨 Color: Cyan",
+      save: "📸 Save PNG",
+      glowOn: "✨ Neon: ON",
+      glowOff: "✨ Neon: OFF",
+      spdWalk: "🐢 Speed: Walk",
+      spdFast: "🚀 Speed: Fast",
+      spdInst: "⚡ Speed: Instant",
       lblRep: "🔁 Repeat:",
       lblLen: "📏 Forward:",
       lblAng: "↪️ Turn Angle:",
       lblGrow: "🌀 Spiral Grow:",
-      presetsLbl: "❄️ Fractals:",
+      lblDep: "🔍 Recursion Depth:",
+      lblFang: "🌿 Branch Angle:",
       pKoch: "❄️ Koch Snowflake",
       pTree: "🌳 Fractal Tree",
       pSierp: "🔺 Sierpinski",
+      pDragon: "🐉 Dragon Curve",
       pSpiro: "🌀 Spirograph",
       codeTpl: "REPEAT {r} [ FORWARD {l} (+{g}) ; RIGHT {a}° ]",
       chDone: "🏆 Challenge Complete! ({n}/6)",
       starWon: " ⭐ Star earned!",
       chHint: "🎯 Challenge {i}/6: {desc}",
       challenges: [
-        { id: "sq", desc: "Draw a SQUARE! (Hint: Turn 90°, Repeat ≥ 4, Grow 0)", test: function (s) { return s.mode === "loop" && s.ang === 90 && s.rep >= 4 && s.grow === 0; } },
-        { id: "tri", desc: "Draw an EQUILATERAL TRIANGLE! (Hint: exterior turn = 120°, Repeat ≥ 3)", test: function (s) { return s.mode === "loop" && s.ang === 120 && s.rep >= 3 && s.grow === 0; } },
-        { id: "hex", desc: "Draw a HEXAGON! (Hint: 360° ÷ 6 = 60°, Repeat ≥ 6)", test: function (s) { return s.mode === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
-        { id: "star", desc: "Draw a 5-POINT STAR! (Hint: Turn 144°, Repeat ≥ 5, Grow 0)", test: function (s) { return s.mode === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
-        { id: "spiral", desc: "Draw a GROWING SPIRAL! (Hint: Repeat ≥ 24 and Spiral Grow ≥ 3)", test: function (s) { return s.mode === "loop" && s.rep >= 24 && s.grow >= 3; } },
-        { id: "frac", desc: "Render a RECURSIVE FRACTAL! (Tap Koch Snowflake, Fractal Tree, or Sierpinski!)", test: function (s) { return s.mode === "fractal"; } }
+        { id: "sq", desc: "Draw a SQUARE! (Hint: Turn 90°, Repeat ≥ 4, Grow 0)", test: function (s) { return s.tab === "loop" && s.ang === 90 && s.rep >= 4 && s.grow === 0; } },
+        { id: "tri", desc: "Draw an EQUILATERAL TRIANGLE! (Hint: exterior turn = 120°, Repeat ≥ 3)", test: function (s) { return s.tab === "loop" && s.ang === 120 && s.rep >= 3 && s.grow === 0; } },
+        { id: "hex", desc: "Draw a HEXAGON! (Hint: 360° ÷ 6 = 60°, Repeat ≥ 6)", test: function (s) { return s.tab === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
+        { id: "star", desc: "Draw a 5-POINT STAR! (Hint: Turn 144°, Repeat ≥ 5, Grow 0)", test: function (s) { return s.tab === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
+        { id: "spiral", desc: "Draw a GROWING SPIRAL! (Hint: Repeat ≥ 24 and Spiral Grow ≥ 3)", test: function (s) { return s.tab === "loop" && s.rep >= 24 && s.grow >= 3; } },
+        { id: "frac", desc: "Morph a FRACTAL to Depth 4+ or run Logo Code!", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
       ]
     },
     fr: {
+      tabLoop: "🐢 Formes et spirales",
+      tabFrac: "❄️ Labo fractales",
+      tabCode: "💻 Codeur Logo",
       run: "▶️ Dessiner !",
       clear: "🧹 Effacer",
-      rainbowOn: "🌈 Arc-en-ciel : OUI",
-      rainbowOff: "🎨 Couleur : Cyan",
+      save: "📸 Enregistrer PNG",
+      glowOn: "✨ Néon : OUI",
+      glowOff: "✨ Néon : NON",
+      spdWalk: "🐢 Vitesse : Marche",
+      spdFast: "🚀 Vitesse : Rapide",
+      spdInst: "⚡ Vitesse : Instantané",
       lblRep: "🔁 Répéter :",
       lblLen: "📏 Avancer :",
       lblAng: "↪️ Angle :",
       lblGrow: "🌀 Spirale (+px) :",
-      presetsLbl: "❄️ Fractales :",
+      lblDep: "🔍 Profondeur :",
+      lblFang: "🌿 Angle branches :",
       pKoch: "❄️ Flocon de Koch",
       pTree: "🌳 Arbre fractal",
       pSierp: "🔺 Sierpinski",
+      pDragon: "🐉 Courbe du dragon",
       pSpiro: "🌀 Spirographe",
       codeTpl: "RÉPÉTER {r} [ AVANCER {l} (+{g}) ; DROITE {a}° ]",
       chDone: "🏆 Défi réussi ! ({n}/6)",
       starWon: " ⭐ Étoile gagnée !",
       chHint: "🎯 Défi {i}/6 : {desc}",
       challenges: [
-        { id: "sq", desc: "Dessine un CARRÉ ! (Astuce : Angle 90°, Répéter ≥ 4, Spirale 0)", test: function (s) { return s.mode === "loop" && s.ang === 90 && s.rep >= 4 && s.grow === 0; } },
-        { id: "tri", desc: "Dessine un TRIANGLE ÉQUILATÉRAL ! (Astuce : angle extérieur = 120°, Répéter ≥ 3)", test: function (s) { return s.mode === "loop" && s.ang === 120 && s.rep >= 3 && s.grow === 0; } },
-        { id: "hex", desc: "Dessine un HEXAGONE ! (Astuce : 360° ÷ 6 = 60°, Répéter ≥ 6)", test: function (s) { return s.mode === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
-        { id: "star", desc: "Dessine une ÉTOILE À 5 BRANCHES ! (Astuce : Angle 144°, Répéter ≥ 5, Spirale 0)", test: function (s) { return s.mode === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
-        { id: "spiral", desc: "Dessine une SPIRALE ! (Astuce : Répéter ≥ 24 et Spirale ≥ 3)", test: function (s) { return s.mode === "loop" && s.rep >= 24 && s.grow >= 3; } },
-        { id: "frac", desc: "Génère une FRACTALE RÉCURSIVE ! (Clique sur Flocon de Koch, Arbre ou Sierpinski !)", test: function (s) { return s.mode === "fractal"; } }
+        { id: "sq", desc: "Dessine un CARRÉ ! (Astuce : Angle 90°, Répéter ≥ 4, Spirale 0)", test: function (s) { return s.tab === "loop" && s.ang === 90 && s.rep >= 4 && s.grow === 0; } },
+        { id: "tri", desc: "Dessine un TRIANGLE ÉQUILATÉRAL ! (Astuce : angle extérieur = 120°, Répéter ≥ 3)", test: function (s) { return s.tab === "loop" && s.ang === 120 && s.rep >= 3 && s.grow === 0; } },
+        { id: "hex", desc: "Dessine un HEXAGONE ! (Astuce : 360° ÷ 6 = 60°, Répéter ≥ 6)", test: function (s) { return s.tab === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
+        { id: "star", desc: "Dessine une ÉTOILE À 5 BRANCHES ! (Astuce : Angle 144°, Répéter ≥ 5, Spirale 0)", test: function (s) { return s.tab === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
+        { id: "spiral", desc: "Dessine une SPIRALE ! (Astuce : Répéter ≥ 24 et Spirale ≥ 3)", test: function (s) { return s.tab === "loop" && s.rep >= 24 && s.grow >= 3; } },
+        { id: "frac", desc: "Pousse une FRACTALE à profondeur 4+ ou lance du code Logo !", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
       ]
     }
   };
   var T = function () { return TXT[isFr() ? "fr" : "en"]; };
 
+  var PALETTES = [
+    { en: "🌈 Rainbow", fr: "🌈 Arc-en-ciel", fn: function (f) { return "hsl(" + Math.round(f * 330) + ", 92%, 62%)"; } },
+    { en: "🌌 Aurora", fr: "🌌 Aurore", fn: function (f) { return "hsl(" + Math.round(145 + f * 155) + ", 88%, 62%)"; } },
+    { en: "🔥 Fire", fr: "🔥 Feu", fn: function (f) { return "hsl(" + Math.round(f * 55) + ", 96%, 58%)"; } },
+    { en: "💎 Cyber Cyan", fr: "💎 Cyan", fn: function () { return "#38bdf8"; } }
+  ];
+
+  var tabsEl = document.getElementById("tur-tabs");
+  var chBar = document.getElementById("tur-ch-bar");
+  var chStatus = document.getElementById("tur-status");
+  var codeBox = document.getElementById("tur-code");
+  var paneLoop = document.getElementById("tur-pane-loop");
+  var paneFrac = document.getElementById("tur-pane-frac");
+  var paneCode = document.getElementById("tur-pane-code");
+
   var slRep = document.getElementById("tur-rep");
   var slLen = document.getElementById("tur-len");
   var slAng = document.getElementById("tur-ang");
   var slGrow = document.getElementById("tur-grow");
+  var slDep = document.getElementById("tur-dep");
+  var slFang = document.getElementById("tur-fang");
   var vRep = document.getElementById("tur-rep-v");
   var vLen = document.getElementById("tur-len-v");
   var vAng = document.getElementById("tur-ang-v");
   var vGrow = document.getElementById("tur-grow-v");
+  var vDep = document.getElementById("tur-dep-v");
+  var vFang = document.getElementById("tur-fang-v");
   var lRep = document.getElementById("tur-rep-l");
   var lLen = document.getElementById("tur-len-l");
   var lAng = document.getElementById("tur-ang-l");
   var lGrow = document.getElementById("tur-grow-l");
+  var lDep = document.getElementById("tur-dep-l");
+  var lFang = document.getElementById("tur-fang-l");
+
   var btnRun = document.getElementById("tur-run");
+  var btnSpeed = document.getElementById("tur-speed");
+  var btnPal = document.getElementById("tur-pal");
+  var btnGlow = document.getElementById("tur-glow");
+  var btnSave = document.getElementById("tur-save");
   var btnClear = document.getElementById("tur-clear");
-  var btnRain = document.getElementById("tur-rainbow");
-  var codeBox = document.getElementById("tur-code");
-  var chBar = document.getElementById("tur-ch-bar");
-  var chStatus = document.getElementById("tur-status");
   var btnKoch = document.getElementById("tur-p-koch");
   var btnTree = document.getElementById("tur-p-tree");
   var btnSierp = document.getElementById("tur-p-sierp");
+  var btnDragon = document.getElementById("tur-p-dragon");
   var btnSpiro = document.getElementById("tur-p-spiro");
+  var chipsEl = document.getElementById("tur-chips");
+  var editorEl = document.getElementById("tur-editor");
 
   var state = {
-    rep: 4,
-    len: 90,
-    ang: 90,
+    tab: "loop",       // "loop" | "frac" | "code"
+    frac: "koch",      // "koch" | "tree" | "sierp" | "dragon" | "spiro"
+    rep: 5,            // Starts as Pentagon (NOT Square!) so Challenge 1 doesn't auto-complete!
+    len: 80,
+    ang: 72,
     grow: 0,
-    rainbow: true,
-    mode: "loop",
+    depth: 3,
+    fang: 28,
+    speed: 0,          // 0=Walk, 1=Fast, 2=Instant
+    pal: 0,
+    glow: true,
     chIdx: 0,
     cleared: {},
     statusMsg: "",
     statusOk: false
   };
 
+  /* Soft pentatonic musical trail */
+  var ac = null, lastNoteAt = 0;
+  var SCALE = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0];
+  function playTrailNote(frac) {
+    if (isMuted() || state.speed === 2) return;
+    var now = Date.now();
+    if (now - lastNoteAt < 95) return;
+    lastNoteAt = now;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.value = SCALE[Math.floor(frac * (SCALE.length - 1)) % SCALE.length];
+      g.gain.setValueAtTime(0.04, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.14);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + 0.15);
+    } catch (e) {}
+  }
+
   function clearCanvas() {
+    ctx.shadowBlur = 0;
     ctx.fillStyle = "#090d1f";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    /* Subtle grid */
     ctx.strokeStyle = "rgba(148,163,184,0.09)";
     ctx.lineWidth = 1;
     for (var x = 32; x < canvas.width; x += 32) {
@@ -116,10 +195,207 @@
     }
   }
 
-  function strokeColor(i, total) {
-    if (!state.rainbow) return "#38bdf8";
-    var hue = Math.round((i / Math.max(1, total)) * 330);
-    return "hsl(" + hue + ", 90%, 62%)";
+  function drawTurtleSprite(x, y, rad) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rad);
+    ctx.shadowBlur = 0;
+    // Little flippers
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath(); ctx.arc(5, -8, 3.5, 0, Math.PI * 2); ctx.arc(5, 8, 3.5, 0, Math.PI * 2);
+    ctx.arc(-6, -7, 3, 0, Math.PI * 2); ctx.arc(-6, 7, 3, 0, Math.PI * 2); ctx.fill();
+    // Head
+    ctx.fillStyle = "#86efac";
+    ctx.beginPath(); ctx.arc(11, 0, 5, 0, Math.PI * 2); ctx.fill();
+    // Shell
+    ctx.fillStyle = "#16a34a"; ctx.strokeStyle = "#dcfce7"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* Animation Engine */
+  var segs = [], animIdx = 0, animFrame = 0, rafId = null;
+  function stopAnim() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+
+  function renderAllUpTo(count) {
+    clearCanvas();
+    var palFn = PALETTES[state.pal].fn;
+    var total = Math.max(1, segs.length);
+    ctx.lineCap = "round";
+    for (var i = 0; i < count && i < segs.length; i++) {
+      var s = segs[i];
+      if (!s.pen) continue;
+      var col = palFn(i / total);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = s.w || 2.5;
+      if (state.glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    if (count > 0 && segs.length) {
+      var last = segs[Math.min(count, segs.length) - 1];
+      drawTurtleSprite(last.x2, last.y2, last.ang);
+    }
+  }
+
+  function startDrawing(newSegs, skipChallengeCheck) {
+    stopAnim();
+    segs = newSegs;
+    if (!skipChallengeCheck) checkChallenge();
+    if (state.speed === 2 || segs.length > 900) {
+      renderAllUpTo(segs.length);
+      return;
+    }
+    animIdx = 0; animFrame = 0;
+    function step() {
+      animFrame++;
+      var perFrame = state.speed === 0 ? (animFrame % 4 === 0 ? 1 : 0) : Math.max(2, Math.ceil(segs.length / 45));
+      if (perFrame > 0) {
+        animIdx = Math.min(segs.length, animIdx + perFrame);
+        renderAllUpTo(animIdx);
+        playTrailNote(animIdx / Math.max(1, segs.length));
+      }
+      if (animIdx < segs.length) rafId = requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  /* Builders returning segment arrays */
+  function buildLoopSegs() {
+    var out = [], x = canvas.width / 2, y = canvas.height / 2;
+    if (state.grow === 0 && state.rep <= 12) { x -= state.len * 0.45; y -= state.len * 0.35; }
+    var h = 0, len = state.len;
+    for (var i = 0; i < state.rep; i++) {
+      var rad = h * Math.PI / 180;
+      var nx = x + Math.cos(rad) * len, ny = y + Math.sin(rad) * len;
+      out.push({ x1: x, y1: y, x2: nx, y2: ny, pen: true, ang: rad });
+      x = nx; y = ny; h += state.ang; len = Math.max(4, len + state.grow);
+    }
+    return out;
+  }
+
+  function buildFractalSegs() {
+    var out = [], W = canvas.width, H = canvas.height, d = state.depth;
+    if (state.frac === "koch") {
+      var kDepth = Math.min(4, d);
+      var tx = W / 2 - 125, ty = H / 2 - 68, th = 0;
+      function koch(len, dep) {
+        if (dep === 0) {
+          var rad = th * Math.PI / 180;
+          var nx = tx + Math.cos(rad) * len, ny = ty + Math.sin(rad) * len;
+          out.push({ x1: tx, y1: ty, x2: nx, y2: ny, pen: true, ang: rad, w: 2.2 });
+          tx = nx; ty = ny; return;
+        }
+        koch(len / 3, dep - 1); th -= 60;
+        koch(len / 3, dep - 1); th += 120;
+        koch(len / 3, dep - 1); th -= 60;
+        koch(len / 3, dep - 1);
+      }
+      for (var s = 0; s < 3; s++) { koch(250, kDepth); th += 120; }
+    } else if (state.frac === "tree") {
+      var tDepth = Math.min(7, d + 2);
+      function branch(x, y, len, deg, dep) {
+        if (dep === 0 || len < 4) return;
+        var rad = deg * Math.PI / 180;
+        var nx = x + Math.cos(rad) * len, ny = y + Math.sin(rad) * len;
+        out.push({ x1: x, y1: y, x2: nx, y2: ny, pen: true, ang: rad, w: Math.max(1.2, dep * 0.85) });
+        branch(nx, ny, len * 0.72, deg - state.fang, dep - 1);
+        branch(nx, ny, len * 0.72, deg + state.fang, dep - 1);
+      }
+      branch(W / 2, H - 22, 86, -90, tDepth);
+    } else if (state.frac === "sierp") {
+      var sDepth = Math.min(5, d);
+      function sierp(ax, ay, bx, by, cx, cy, dep) {
+        if (dep === 0) {
+          out.push({ x1: ax, y1: ay, x2: bx, y2: by, pen: true, ang: Math.atan2(by - ay, bx - ax), w: 1.7 });
+          out.push({ x1: bx, y1: by, x2: cx, y2: cy, pen: true, ang: Math.atan2(cy - by, cx - bx), w: 1.7 });
+          out.push({ x1: cx, y1: cy, x2: ax, y2: ay, pen: true, ang: Math.atan2(ay - cy, ax - cx), w: 1.7 });
+          return;
+        }
+        var mx1 = (ax + bx) / 2, my1 = (ay + by) / 2;
+        var mx2 = (bx + cx) / 2, my2 = (by + cy) / 2;
+        var mx3 = (cx + ax) / 2, my3 = (cy + ay) / 2;
+        sierp(ax, ay, mx1, my1, mx3, my3, dep - 1);
+        sierp(mx1, my1, bx, by, mx2, my2, dep - 1);
+        sierp(mx3, my3, mx2, my2, cx, cy, dep - 1);
+      }
+      sierp(W / 2, 26, W / 2 - 165, H - 28, W / 2 + 165, H - 28, sDepth);
+    } else if (state.frac === "dragon") {
+      var turns = [1];
+      var iters = Math.min(9, d + 3);
+      for (var it = 0; it < iters; it++) {
+        var next = turns.slice();
+        next.push(1);
+        for (var j = turns.length - 1; j >= 0; j--) next.push(-turns[j]);
+        turns = next;
+      }
+      var dx = W / 2 - 60, dy = H / 2 + 40, dh = 0, step = Math.max(4, 52 / Math.pow(1.38, iters - 2));
+      turns.forEach(function (t) {
+        var rad = dh * Math.PI / 180;
+        var nx = dx + Math.cos(rad) * step, ny = dy + Math.sin(rad) * step;
+        out.push({ x1: dx, y1: dy, x2: nx, y2: ny, pen: true, ang: rad, w: 2 });
+        dx = nx; dy = ny; dh += t * 90;
+      });
+    } else {
+      var petals = 12 + d * 6;
+      var sx = W / 2, sy = H / 2, sh = 0;
+      for (var p = 0; p < petals; p++) {
+        for (var e = 0; e < 4; e++) {
+          var rad2 = sh * Math.PI / 180;
+          var nx2 = sx + Math.cos(rad2) * 78, ny2 = sy + Math.sin(rad2) * 78;
+          out.push({ x1: sx, y1: sy, x2: nx2, y2: ny2, pen: true, ang: rad2, w: 1.8 });
+          sx = nx2; sy = ny2; sh += 90;
+        }
+        sh += 360 / petals;
+      }
+    }
+    return out;
+  }
+
+  /* Mini Logo Interpreter (supports FD, BK, RT, LT, PU, PD, nested REPEAT N [ ... ]) */
+  function buildLogoSegs(src) {
+    var tokens = String(src || "").toUpperCase().replace(/\[/g, " [ ").replace(/\]/g, " ] ").trim().split(/\s+/).filter(Boolean);
+    var out = [], x = canvas.width / 2, y = canvas.height / 2, h = -90, pen = true, steps = 0;
+    function exec(toks) {
+      var i = 0;
+      while (i < toks.length && steps < 1200) {
+        var tk = toks[i++];
+        if (tk === "FD" || tk === "FORWARD" || tk === "AV") {
+          var v = parseFloat(toks[i++]) || 0, rad = h * Math.PI / 180;
+          var nx = x + Math.cos(rad) * v, ny = y + Math.sin(rad) * v;
+          out.push({ x1: x, y1: y, x2: nx, y2: ny, pen: pen, ang: rad });
+          x = nx; y = ny; steps++;
+        } else if (tk === "BK" || tk === "BACK") {
+          var v2 = parseFloat(toks[i++]) || 0, rad2 = h * Math.PI / 180;
+          var nx2 = x - Math.cos(rad2) * v2, ny2 = y - Math.sin(rad2) * v2;
+          out.push({ x1: x, y1: y, x2: nx2, y2: ny2, pen: pen, ang: rad2 });
+          x = nx2; y = ny2; steps++;
+        } else if (tk === "RT" || tk === "RIGHT" || tk === "DR") {
+          h += parseFloat(toks[i++]) || 0;
+        } else if (tk === "LT" || tk === "LEFT" || tk === "GA") {
+          h -= parseFloat(toks[i++]) || 0;
+        } else if (tk === "PU" || tk === "PENUP") {
+          pen = false;
+        } else if (tk === "PD" || tk === "PENDOWN") {
+          pen = true;
+        } else if (tk === "REPEAT" || tk === "REPETER" || tk === "RÉPÉTER") {
+          var cnt = Math.min(120, Math.max(0, parseInt(toks[i++], 10) || 0));
+          if (toks[i] === "[") {
+            i++;
+            var depth = 1, body = [];
+            while (i < toks.length && depth > 0) {
+              if (toks[i] === "[") depth++;
+              else if (toks[i] === "]") depth--;
+              if (depth > 0) body.push(toks[i]);
+              i++;
+            }
+            for (var r = 0; r < cnt && steps < 1200; r++) exec(body);
+          }
+        }
+      }
+    }
+    exec(tokens);
+    return out;
   }
 
   function checkChallenge() {
@@ -131,7 +407,6 @@
       var extra = "";
       if (cnt >= 3 && window.HodderNet && window.HodderNet.markStar) {
         window.HodderNet.markStar("turtle-fractals");
-        if (cnt === 3 && window.HodderNet.celebrate) window.HodderNet.celebrate();
         extra = tr.starWon;
       }
       state.statusOk = true;
@@ -143,192 +418,141 @@
     updateUI();
   }
 
-  function drawLoop() {
-    state.mode = "loop";
-    clearCanvas();
-    var x = canvas.width / 2, y = canvas.height / 2;
-    /* Offset slightly for closed polygons so they sit centered */
-    if (state.grow === 0 && state.rep <= 12) {
-      x -= state.len * 0.45;
-      y -= state.len * 0.35;
-    }
-    var heading = 0;
-    var stepLen = state.len;
-    ctx.lineWidth = 2.6;
-    ctx.lineCap = "round";
-
-    for (var i = 0; i < state.rep; i++) {
-      var rad = (heading * Math.PI) / 180;
-      var nx = x + Math.cos(rad) * stepLen;
-      var ny = y + Math.sin(rad) * stepLen;
-      ctx.strokeStyle = strokeColor(i, state.rep);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(nx, ny);
-      ctx.stroke();
-      x = nx; y = ny;
-      heading += state.ang;
-      stepLen = Math.max(4, stepLen + state.grow);
-    }
-    /* Turtle indicator */
-    ctx.font = "20px system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("🐢", x, y);
-    checkChallenge();
+  function runCurrent(skipCheck) {
+    if (state.tab === "loop") startDrawing(buildLoopSegs(), skipCheck);
+    else if (state.tab === "frac") startDrawing(buildFractalSegs(), skipCheck);
+    else startDrawing(buildLogoSegs(editorEl ? editorEl.value : ""), skipCheck);
   }
 
-  /* Fractals */
-  function drawKoch() {
-    state.mode = "fractal";
-    clearCanvas();
-    var segs = [];
-    function koch(x1, y1, x2, y2, depth) {
-      if (depth === 0) { segs.push([x1, y1, x2, y2]); return; }
-      var dx = (x2 - x1) / 3, dy = (y2 - y1) / 3;
-      var ax = x1 + dx, ay = y1 + dy;
-      var bx = x1 + 2 * dx, by = y1 + 2 * dy;
-      var px = ax + dx * 0.5 - dy * 0.866025;
-      var py = ay + dy * 0.5 + dx * 0.866025;
-      koch(x1, y1, ax, ay, depth - 1);
-      koch(ax, ay, px, py, depth - 1);
-      koch(px, py, bx, by, depth - 1);
-      koch(bx, by, x2, y2, depth - 1);
-    }
-    var cx = canvas.width / 2, cy = canvas.height / 2 + 10, R = 140;
-    var p1 = [cx, cy - R], p2 = [cx + R * 0.866, cy + R * 0.5], p3 = [cx - R * 0.866, cy + R * 0.5];
-    koch(p1[0], p1[1], p2[0], p2[1], 3);
-    koch(p2[0], p2[1], p3[0], p3[1], 3);
-    koch(p3[0], p3[1], p1[0], p1[1], 3);
-    ctx.lineWidth = 1.8;
-    segs.forEach(function (s, i) {
-      ctx.strokeStyle = strokeColor(i, segs.length);
-      ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
-    });
-    checkChallenge();
-  }
-
-  function drawTree() {
-    state.mode = "fractal";
-    clearCanvas();
-    function branch(x, y, len, ang, depth) {
-      if (depth === 0 || len < 4) return;
-      var rad = (ang * Math.PI) / 180;
-      var nx = x + Math.cos(rad) * len;
-      var ny = y + Math.sin(rad) * len;
-      ctx.strokeStyle = state.rainbow ? ("hsl(" + (110 + (8 - depth) * 28) + ", 85%, 58%)") : "#4ade80";
-      ctx.lineWidth = Math.max(1.2, depth * 1.1);
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
-      branch(nx, ny, len * 0.72, ang - 26, depth - 1);
-      branch(nx, ny, len * 0.72, ang + 26, depth - 1);
-    }
-    branch(canvas.width / 2, canvas.height - 24, 92, -90, 8);
-    checkChallenge();
-  }
-
-  function drawSierpinski() {
-    state.mode = "fractal";
-    clearCanvas();
-    var tris = [];
-    function sier(ax, ay, bx, by, cx, cy, depth) {
-      if (depth === 0) { tris.push([ax, ay, bx, by, cx, cy]); return; }
-      var abx = (ax + bx) / 2, aby = (ay + by) / 2;
-      var bcx = (bx + cx) / 2, bcy = (by + cy) / 2;
-      var cax = (cx + ax) / 2, cay = (cy + ay) / 2;
-      sier(ax, ay, abx, aby, cax, cay, depth - 1);
-      sier(abx, aby, bx, by, bcx, bcy, depth - 1);
-      sier(cax, cay, bcx, bcy, cx, cy, depth - 1);
-    }
-    sier(canvas.width / 2, 24, 140, canvas.height - 26, canvas.width - 140, canvas.height - 26, 4);
-    tris.forEach(function (t, i) {
-      ctx.fillStyle = strokeColor(i, tris.length);
-      ctx.beginPath();
-      ctx.moveTo(t[0], t[1]); ctx.lineTo(t[2], t[3]); ctx.lineTo(t[4], t[5]);
-      ctx.closePath(); ctx.fill();
-    });
-    checkChallenge();
-  }
+  var CODE_CHIPS = [
+    ["⬆️ FD 60", " FD 60"],
+    ["↪️ RT 90", " RT 90"],
+    ["↩️ LT 60", " LT 60"],
+    ["🏠 House", "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]"],
+    ["🌟 Starburst", "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]"]
+  ];
 
   function updateUI() {
-    var tr = T();
+    var tr = T(), fr = isFr();
+    if (tabsEl) {
+      tabsEl.innerHTML =
+        '<button class="game-pill' + (state.tab === "loop" ? " active" : "") + '" type="button" data-t="loop">' + tr.tabLoop + "</button>" +
+        '<button class="game-pill' + (state.tab === "frac" ? " active" : "") + '" type="button" data-t="frac">' + tr.tabFrac + "</button>" +
+        '<button class="game-pill' + (state.tab === "code" ? " active" : "") + '" type="button" data-t="code">' + tr.tabCode + "</button>";
+      tabsEl.querySelectorAll("[data-t]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.tab = b.getAttribute("data-t");
+          updateUI();
+          runCurrent(false);
+        });
+      });
+    }
+    if (paneLoop) paneLoop.style.display = state.tab === "loop" ? "" : "none";
+    if (paneFrac) paneFrac.style.display = state.tab === "frac" ? "" : "none";
+    if (paneCode) paneCode.style.display = state.tab === "code" ? "" : "none";
+
     if (lRep) lRep.textContent = tr.lblRep;
     if (lLen) lLen.textContent = tr.lblLen;
     if (lAng) lAng.textContent = tr.lblAng;
     if (lGrow) lGrow.textContent = tr.lblGrow;
+    if (lDep) lDep.textContent = tr.lblDep;
+    if (lFang) lFang.textContent = tr.lblFang;
     if (vRep) vRep.textContent = state.rep;
     if (vLen) vLen.textContent = state.len + " px";
     if (vAng) vAng.textContent = state.ang + "°";
     if (vGrow) vGrow.textContent = (state.grow >= 0 ? "+" : "") + state.grow;
+    if (vDep) vDep.textContent = state.depth;
+    if (vFang) vFang.textContent = state.fang + "°";
+
     if (btnRun) btnRun.textContent = tr.run;
     if (btnClear) btnClear.textContent = tr.clear;
-    if (btnRain) btnRain.textContent = state.rainbow ? tr.rainbowOn : tr.rainbowOff;
-    if (btnKoch) btnKoch.textContent = tr.pKoch;
-    if (btnTree) btnTree.textContent = tr.pTree;
-    if (btnSierp) btnSierp.textContent = tr.pSierp;
-    if (btnSpiro) btnSpiro.textContent = tr.pSpiro;
-    if (codeBox) {
-      codeBox.textContent = tr.codeTpl
-        .replace("{r}", state.rep)
-        .replace("{l}", state.len)
-        .replace("{g}", state.grow)
-        .replace("{a}", state.ang);
+    if (btnSave) btnSave.textContent = tr.save;
+    if (btnGlow) { btnGlow.textContent = state.glow ? tr.glowOn : tr.glowOff; btnGlow.classList.toggle("active", state.glow); }
+    if (btnSpeed) btnSpeed.textContent = state.speed === 0 ? tr.spdWalk : (state.speed === 1 ? tr.spdFast : tr.spdInst);
+    if (btnPal) btnPal.textContent = fr ? PALETTES[state.pal].fr : PALETTES[state.pal].en;
+
+    [[btnKoch, "koch", tr.pKoch], [btnTree, "tree", tr.pTree], [btnSierp, "sierp", tr.pSierp], [btnDragon, "dragon", tr.pDragon], [btnSpiro, "spiro", tr.pSpiro]].forEach(function (it) {
+      if (it[0]) { it[0].textContent = it[2]; it[0].classList.toggle("active", state.frac === it[1]); }
+    });
+
+    if (chipsEl) {
+      chipsEl.innerHTML = CODE_CHIPS.map(function (c, i) {
+        return '<button class="game-pill" type="button" data-chip="' + i + '">' + c[0] + "</button>";
+      }).join("");
+      chipsEl.querySelectorAll("[data-chip]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ci = +b.getAttribute("data-chip");
+          if (!editorEl) return;
+          if (ci >= 3) editorEl.value = CODE_CHIPS[ci][1];
+          else editorEl.value = (editorEl.value + CODE_CHIPS[ci][1]).trim();
+          runCurrent(false);
+        });
+      });
     }
+
+    if (codeBox) {
+      if (state.tab === "loop") {
+        codeBox.textContent = tr.codeTpl.replace("{r}", state.rep).replace("{l}", state.len).replace("{g}", state.grow).replace("{a}", state.ang);
+      } else if (state.tab === "frac") {
+        codeBox.textContent = "FRACTAL( " + state.frac.toUpperCase() + ", depth=" + state.depth + (state.frac === "tree" ? (", angle=" + state.fang + "°") : "") + " )";
+      } else {
+        codeBox.textContent = "LOGO > " + (editorEl ? editorEl.value.slice(0, 64) : "");
+      }
+    }
+
     if (chBar) {
       chBar.innerHTML = "";
-      tr.challenges.forEach(function (c, i) {
+      tr.challenges.forEach(function (ch, idx) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "game-pill" + (i === state.chIdx ? " active" : "");
-        b.textContent = (state.cleared[c.id] ? "✅ " : "") + (i + 1);
+        b.className = "game-pill" + (idx === state.chIdx ? " active" : "");
+        b.textContent = (state.cleared[ch.id] ? "✅ " : "") + "#" + (idx + 1);
         b.addEventListener("click", function () {
-          state.chIdx = i;
+          state.chIdx = idx;
           state.statusOk = false;
-          state.statusMsg = tr.chHint.replace("{i}", i + 1).replace("{desc}", c.desc);
+          state.statusMsg = tr.chHint.replace("{i}", idx + 1).replace("{desc}", ch.desc);
           updateUI();
         });
         chBar.appendChild(b);
       });
     }
     if (chStatus) {
-      chStatus.textContent = state.statusMsg || tr.chHint.replace("{i}", state.chIdx + 1).replace("{desc}", tr.challenges[state.chIdx].desc);
+      var curCh = tr.challenges[state.chIdx];
+      chStatus.textContent = state.statusMsg || tr.chHint.replace("{i}", state.chIdx + 1).replace("{desc}", curCh.desc);
       chStatus.style.color = state.statusOk ? "#16a34a" : "";
     }
   }
 
-  function syncSliders() {
-    if (slRep) slRep.value = state.rep;
-    if (slLen) slLen.value = state.len;
-    if (slAng) slAng.value = state.ang;
-    if (slGrow) slGrow.value = state.grow;
-  }
+  /* Bind controls */
+  if (slRep) slRep.addEventListener("input", function () { state.rep = +slRep.value; updateUI(); runCurrent(false); });
+  if (slLen) slLen.addEventListener("input", function () { state.len = +slLen.value; updateUI(); runCurrent(false); });
+  if (slAng) slAng.addEventListener("input", function () { state.ang = +slAng.value; updateUI(); runCurrent(false); });
+  if (slGrow) slGrow.addEventListener("input", function () { state.grow = +slGrow.value; updateUI(); runCurrent(false); });
+  if (slDep) slDep.addEventListener("input", function () { state.depth = +slDep.value; updateUI(); runCurrent(false); });
+  if (slFang) slFang.addEventListener("input", function () { state.fang = +slFang.value; updateUI(); runCurrent(false); });
 
-  function bindSl(el, key) {
-    if (!el) return;
-    el.addEventListener("input", function () {
-      state[key] = Number(el.value);
-      drawLoop();
-    });
-  }
-  bindSl(slRep, "rep");
-  bindSl(slLen, "len");
-  bindSl(slAng, "ang");
-  bindSl(slGrow, "grow");
+  if (btnRun) btnRun.addEventListener("click", function () { runCurrent(false); });
+  if (btnClear) btnClear.addEventListener("click", function () { stopAnim(); segs = []; clearCanvas(); });
+  if (btnSpeed) btnSpeed.addEventListener("click", function () { state.speed = (state.speed + 1) % 3; updateUI(); });
+  if (btnPal) btnPal.addEventListener("click", function () { state.pal = (state.pal + 1) % PALETTES.length; updateUI(); if (segs.length) renderAllUpTo(segs.length); });
+  if (btnGlow) btnGlow.addEventListener("click", function () { state.glow = !state.glow; updateUI(); if (segs.length) renderAllUpTo(segs.length); });
+  if (btnSave) btnSave.addEventListener("click", function () {
+    try {
+      var a = document.createElement("a");
+      a.download = "hoddernet-turtle-art.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    } catch (e) {}
+  });
 
-  if (btnRun) btnRun.addEventListener("click", drawLoop);
-  if (btnClear) btnClear.addEventListener("click", clearCanvas);
-  if (btnRain) btnRain.addEventListener("click", function () { state.rainbow = !state.rainbow; drawLoop(); });
-  if (btnKoch) btnKoch.addEventListener("click", drawKoch);
-  if (btnTree) btnTree.addEventListener("click", drawTree);
-  if (btnSierp) btnSierp.addEventListener("click", drawSierpinski);
-  if (btnSpiro) {
-    btnSpiro.addEventListener("click", function () {
-      state.rep = 48; state.len = 16; state.ang = 123; state.grow = 4;
-      syncSliders();
-      drawLoop();
-    });
-  }
+  [[btnKoch, "koch"], [btnTree, "tree"], [btnSierp, "sierp"], [btnDragon, "dragon"], [btnSpiro, "spiro"]].forEach(function (it) {
+    if (it[0]) it[0].addEventListener("click", function () { state.frac = it[1]; updateUI(); runCurrent(false); });
+  });
+
+  document.addEventListener("hoddernet:langchange", updateUI);
   window.addEventListener("hoddernet:langchange", updateUI);
 
-  syncSliders();
-  drawLoop();
+  updateUI();
+  /* Initial demo render (Pentagon) with skipCheck=true so Challenge 1 NEVER auto-completes on load! */
+  runCurrent(true);
 })();

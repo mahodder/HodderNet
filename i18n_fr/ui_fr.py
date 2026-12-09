@@ -204,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "turtle-fractals-v2": {
+        "title": "Studio Tortue graphique et Fractales v2.0 (Tortue animée, Profondeur et Codeur Logo !)",
+        "summary": "Regarde une tortue animée marcher et dessiner (3 vitesses), transforme 5 fractales dont la Courbe du dragon avec Profondeur et Angle en direct, écris du vrai code Logo, choisis 4 palettes néon et enregistre en PNG !",
+        "link_label": "Ouvrir Studio Tortue v2.0 →",
+    },
     "electromagnet-faraday-v3": {
         "title": "Labo Électroaimant et Générateur de Faraday v3.0 (Boussole mobile et Limaille de fer !)",
         "summary": "Glisse la boussole 360° autour du clou, saupoudre 110 limailles de fer, observe les électrons et la chaleur de la bobine, soulève et lâche divers métaux et glisse un aimant dans la bobine de Faraday pour allumer l'ampoule !",

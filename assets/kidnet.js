@@ -423,6 +423,8 @@
     var curIdx = 0;
     var showAll = false;
     var cluesSeen = { "fact-0": true };
+    var maxTarget = Math.max(2, Math.min(facts.length, 5));
+    var clueTarget = 2 + Math.floor(Math.random() * (maxTarget - 1));
     var clueUnlocked = false;
     try {
       var savedClues = JSON.parse(localStorage.getItem("hoddernet-clues") || "{}");
@@ -456,7 +458,7 @@
     function recordClue(key) {
       cluesSeen[key] = true;
       var cnt = Object.keys(cluesSeen).length;
-      if (cnt >= 3 && !clueUnlocked) {
+      if (cnt >= clueTarget && !clueUnlocked) {
         clueUnlocked = true;
         try {
           var sc = JSON.parse(localStorage.getItem("hoddernet-clues") || "{}");
@@ -485,12 +487,14 @@
       allBtn.textContent = showAll
         ? (fr ? "🃏 Mode carte" : "🃏 Card Mode")
         : (fr ? "📋 Tout voir" : "📋 Show All");
-      var cnt = Math.min(3, Object.keys(cluesSeen).length);
+      var cnt = Object.keys(cluesSeen).length;
       clueEl.classList.toggle("unlocked", clueUnlocked);
       if (clueUnlocked) {
         clueEl.textContent = fr ? "🔍 Chasseur d'indices ! 💡 Astuce débloquée" : "🔍 Clue Hunter! 💡 Lab Tip Unlocked";
       } else {
-        clueEl.textContent = (fr ? "🔍 Indices : " : "🔍 Clues: ") + cnt + "/3";
+        clueEl.textContent = fr
+          ? ("🔍 Indices : " + cnt + " · Trouve l'astuce cachée !")
+          : ("🔍 Clues: " + cnt + " · Find the hidden tip!");
       }
     }
 

@@ -560,6 +560,7 @@
   }
 
   var CODE_CHIPS = [
+    ["📄 Blank", ""],
     ["⬆️ FD 60", " FD 60"],
     ["↪️ RT 90", " RT 90"],
     ["↩️ LT 60", " LT 60"],
@@ -643,13 +644,22 @@
 
     if (chipsEl) {
       chipsEl.innerHTML = CODE_CHIPS.map(function (c, i) {
-        return '<button class="game-pill" type="button" data-chip="' + i + '">' + c[0] + "</button>";
+        var lbl = (i === 0 && fr) ? "📄 Nouveau vide" : c[0];
+        return '<button class="game-pill" type="button" data-chip="' + i + '">' + lbl + "</button>";
       }).join("");
       chipsEl.querySelectorAll("[data-chip]").forEach(function (b) {
         b.addEventListener("click", function () {
           var ci = +b.getAttribute("data-chip");
           if (!editorEl) return;
-          if (ci >= 3) editorEl.value = CODE_CHIPS[ci][1];
+          if (ci === 0) {
+            editorEl.value = "";
+            stopAnim(); segs = []; clearCanvas();
+            drawTurtleSprite(canvas.width / 2, canvas.height / 2, -Math.PI / 2);
+            updateUI();
+            editorEl.focus();
+            return;
+          }
+          if (ci >= 4) editorEl.value = CODE_CHIPS[ci][1];
           else editorEl.value = (editorEl.value + CODE_CHIPS[ci][1]).trim();
           runCurrent(false);
         });

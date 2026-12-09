@@ -38,7 +38,8 @@
           idx = (idx + 1) % ITEMS.length;
           render();
         } else {
-          infoEl.textContent = fr ? "🔧 Pas cet inventeur — essaie encore !" : "🔧 Not that inventor — try another workshop hero!";
+          infoEl.textContent = fr ? "👀 Relis l'invention ci-dessus — qui l'a créée ?" : "👀 Read the invention clue above — who created it?";
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(choicesEl, promptEl, 1400);
         }
       });
     });

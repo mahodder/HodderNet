@@ -14,6 +14,13 @@
 
 WHATS_NEW = [
     dict(
+        id="fact-deck-clue-hunter-antimash",
+        date="2026-12-09",
+        emoji="🃏",
+        title="Bite-Sized Fact Deck, Clue Hunter Bonus, Read-To-Me Bar & Gentle Pace Guard!",
+        summary="Facts now appear 1 easy-to-read card at a time (with 🗣️ Hear Card & Show All), reading 3 clues unlocks a 💡 Secret Lab Tip, every lab has a 🗣️ Read Mission & Facts button, and matcher labs gently pause & highlight clues to encourage thoughtful play!",
+    ),
+    dict(
         id="in-app-animated-tour",
         date="2026-12-08",
         emoji="🎬",

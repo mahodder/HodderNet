@@ -204,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "fact-deck-clue-hunter-antimash": {
+        "title": "Cartes de faits 1 à la fois, Chasseur d'indices, Lecture audio et Pause douce !",
+        "summary": "Les faits s'affichent maintenant 1 grande carte à la fois (avec 🗣️ Écouter et Tout voir), lire 3 indices débloque une 💡 Astuce secrète dans le labo, chaque labo a un bouton 🗣️ Lis-moi la mission et les jeux d'association guident les yeux vers l'indice !",
+        "link_label": "",
+    },
     "in-app-animated-tour": {
         "title": "Nouvelle 🎬 Visite animée interactive (Voix, musique douce et sous-titres !)",
         "summary": "Touche 🎬 Visite guidée en haut de l'accueil pour lancer une présentation animée 100 % hors ligne en 8 chapitres avec narration vocale, musique douce et sous-titres bilingues EN / FR-CA !",

@@ -48,7 +48,8 @@
           idx = (idx + 1) % MISSIONS.length;
           render();
         } else {
-          infoEl.textContent = fr ? "🧭 Choisis l'action qui règle ce problème précis !" : "🧭 Pick the conservation action that solves this exact threat!";
+          infoEl.textContent = fr ? "👀 Relis le problème ci-dessus et choisis l'action qui le règle !" : "👀 Read the threat above and pick the action that solves it!";
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(choicesEl, promptEl, 1400);
         }
       });
     });

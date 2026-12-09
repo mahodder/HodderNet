@@ -56,7 +56,10 @@
             state.idx = (state.idx + 1) % HELPERS.length;
           }
         } else {
-          state.fb = fr ? "🤔 Pas tout à fait — relis l'indice sur l'outil !" : "🤔 Not quite — re-read the tool clue and try again!";
+          state.fb = fr ? "👀 Ralentis et relis l'indice sur l'outil ci-dessus !" : "👀 Slow down & re-read the tool clue above!";
+          updateUI();
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(bar, promptEl, 1400);
+          return;
         }
         updateUI();
       });

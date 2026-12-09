@@ -44,7 +44,8 @@
           qIdx = (qIdx + 1) % BIRDS.length;
           render();
         } else {
-          infoEl.textContent = fr ? "🤔 Essaie un autre bec adapté à cette nourriture !" : "🤔 Try a different beak shaped for that food!";
+          infoEl.textContent = fr ? "👀 Ralentis et relis l'indice ! Quel bec convient à cette nourriture ?" : "👀 Slow down & read the clue above! Which beak fits that food?";
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(choicesEl, promptEl, 1400);
         }
       });
     });

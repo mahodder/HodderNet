@@ -46,6 +46,7 @@
           }
         } else {
           infoEl.textContent = "😮 " + (fr ? c.expFr : c.expEn);
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(btnsEl, promptEl, 1400);
         }
         idx = (idx + 1) % CARDS.length;
         render();

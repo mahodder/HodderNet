@@ -59,7 +59,8 @@
           idx = (idx + 1) % CLUES.length;
           render();
         } else {
-          infoEl.textContent = fr ? "🐾 Pas tout à fait — regarde bien les oreilles et la queue !" : "🐾 Not quite — look closely at the ears, eyes, and tail!";
+          infoEl.textContent = fr ? "👀 Relis le signal ci-dessus — regarde bien les oreilles et la queue !" : "👀 Read the pet clue above — look closely at the ears, eyes, and tail!";
+          if (window.HodderNet && window.HodderNet.wrongPause) window.HodderNet.wrongPause(choicesEl, promptEl, 1400);
         }
       });
     });

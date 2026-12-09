@@ -203,12 +203,29 @@
     }
   }
 
+  function wrongPause(choicesEl, promptEl, ms) {
+    var wait = ms || 1350;
+    if (promptEl) {
+      promptEl.classList.remove("clue-pulse");
+      void promptEl.offsetWidth;
+      promptEl.classList.add("clue-pulse");
+    }
+    if (choicesEl) {
+      var btns = choicesEl.querySelectorAll("button");
+      btns.forEach(function (b) { b.disabled = true; b.style.opacity = "0.6"; });
+      setTimeout(function () {
+        btns.forEach(function (b) { b.disabled = false; b.style.opacity = ""; });
+      }, wait);
+    }
+  }
+
   window.HodderNet = {
     loadProgress: loadProgress,
     markVisited: markVisited,
     markStar: markStar,
     celebrate: celebrate,
-    playChime: playChime
+    playChime: playChime,
+    wrongPause: wrongPause
   };
 
   var slug = document.body.dataset.slug || "";
@@ -393,4 +410,233 @@
       window.location.href = "../" + pick.slug + "/index.html";
     });
   });
+
+  /* ---------- 1. Bite-Sized Fact Deck + 2. Clue Hunter Bonus ---------- */
+  (function initFactDeckAndClues() {
+    var secFacts = document.getElementById("sec-facts");
+    if (!secFacts) return;
+    var grid = secFacts.querySelector(".factgrid");
+    if (!grid) return;
+    var facts = Array.prototype.slice.call(grid.querySelectorAll(".fact"));
+    if (facts.length < 2) return;
+
+    var curIdx = 0;
+    var showAll = false;
+    var cluesSeen = { "fact-0": true };
+    var clueUnlocked = false;
+    try {
+      var savedClues = JSON.parse(localStorage.getItem("hoddernet-clues") || "{}");
+      if (slug && savedClues[slug]) clueUnlocked = true;
+    } catch (e) {}
+
+    grid.classList.add("deck-mode");
+
+    var bar = document.createElement("div");
+    bar.className = "fact-deck-bar";
+    bar.innerHTML =
+      '<div class="fact-deck-nav">' +
+        '<button class="mini-btn" type="button" id="fd-prev">⬅️ Prev</button>' +
+        '<span class="fact-deck-count" id="fd-count">1 / ' + facts.length + '</span>' +
+        '<button class="mini-btn" type="button" id="fd-next">Next ➡️</button>' +
+        '<button class="mini-btn" type="button" id="fd-hear">🗣️ Hear Card</button>' +
+        '<button class="mini-btn" type="button" id="fd-all">📋 Show All</button>' +
+      '</div>' +
+      '<span class="clue-pill' + (clueUnlocked ? " unlocked" : "") + '" id="fd-clue"></span>';
+    grid.parentNode.insertBefore(bar, grid);
+
+    var prevBtn = bar.querySelector("#fd-prev");
+    var nextBtn = bar.querySelector("#fd-next");
+    var countEl = bar.querySelector("#fd-count");
+    var hearBtn = bar.querySelector("#fd-hear");
+    var allBtn = bar.querySelector("#fd-all");
+    var clueEl = bar.querySelector("#fd-clue");
+
+    if (!("speechSynthesis" in window) && hearBtn) hearBtn.hidden = true;
+
+    function recordClue(key) {
+      cluesSeen[key] = true;
+      var cnt = Object.keys(cluesSeen).length;
+      if (cnt >= 3 && !clueUnlocked) {
+        clueUnlocked = true;
+        try {
+          var sc = JSON.parse(localStorage.getItem("hoddernet-clues") || "{}");
+          if (slug) sc[slug] = true;
+          localStorage.setItem("hoddernet-clues", JSON.stringify(sc));
+        } catch (e) {}
+        playChime([523, 659, 784], 0.2);
+        document.dispatchEvent(new CustomEvent("hoddernet:clueunlocked"));
+      }
+      renderDeck();
+    }
+
+    function renderDeck() {
+      var fr = isFr();
+      facts.forEach(function (f, i) {
+        f.classList.toggle("fact-hidden", !showAll && i !== curIdx);
+      });
+      prevBtn.hidden = showAll;
+      nextBtn.hidden = showAll;
+      countEl.hidden = showAll;
+      if (hearBtn && ("speechSynthesis" in window)) hearBtn.hidden = showAll;
+      prevBtn.textContent = fr ? "⬅️ Préc." : "⬅️ Prev";
+      nextBtn.textContent = fr ? "Suiv. ➡️" : "Next ➡️";
+      countEl.textContent = (fr ? "Fait " : "Fact ") + (curIdx + 1) + " / " + facts.length;
+      if (hearBtn) hearBtn.textContent = fr ? "🗣️ Écouter" : "🗣️ Hear Card";
+      allBtn.textContent = showAll
+        ? (fr ? "🃏 Mode carte" : "🃏 Card Mode")
+        : (fr ? "📋 Tout voir" : "📋 Show All");
+      var cnt = Math.min(3, Object.keys(cluesSeen).length);
+      clueEl.classList.toggle("unlocked", clueUnlocked);
+      if (clueUnlocked) {
+        clueEl.textContent = fr ? "🔍 Chasseur d'indices ! 💡 Astuce débloquée" : "🔍 Clue Hunter! 💡 Lab Tip Unlocked";
+      } else {
+        clueEl.textContent = (fr ? "🔍 Indices : " : "🔍 Clues: ") + cnt + "/3";
+      }
+    }
+
+    prevBtn.addEventListener("click", function () {
+      curIdx = (curIdx - 1 + facts.length) % facts.length;
+      recordClue("fact-" + curIdx);
+    });
+    nextBtn.addEventListener("click", function () {
+      curIdx = (curIdx + 1) % facts.length;
+      recordClue("fact-" + curIdx);
+    });
+    allBtn.addEventListener("click", function () {
+      showAll = !showAll;
+      grid.classList.toggle("deck-mode", !showAll);
+      renderDeck();
+    });
+    if (hearBtn) {
+      hearBtn.addEventListener("click", function () {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(facts[curIdx].textContent);
+        u.lang = isFr() ? "fr-CA" : "en-US";
+        u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+        recordClue("hear-" + curIdx);
+      });
+    }
+
+    // Opening any Reveal also counts as a Clue!
+    document.querySelectorAll("#sec-reveals details.reveal").forEach(function (det, i) {
+      det.addEventListener("toggle", function () {
+        if (det.open) recordClue("rev-" + i);
+      });
+    });
+
+    document.addEventListener("hoddernet:langchange", renderDeck);
+    renderDeck();
+  })();
+
+  /* ---------- 3. Sticky "Read To Me" + Lab Hint Bar & 4. Global Gentle Pace Guard ---------- */
+  (function initLabVoiceAndPaceGuard() {
+    var secLab = document.getElementById("sec-lab");
+    if (!secLab) return;
+    var h2 = secLab.querySelector("h2");
+    if (!h2) return;
+
+    var bar = document.createElement("div");
+    bar.className = "lab-voice-bar";
+    bar.innerHTML =
+      '<button class="mini-btn" type="button" id="lab-read-me">🗣️ Read Mission &amp; Facts to Me</button>' +
+      '<button class="mini-btn" type="button" id="lab-hint-btn">💡 Lab Hint</button>';
+    var hintBox = document.createElement("div");
+    hintBox.className = "lab-hint-box";
+    hintBox.hidden = true;
+
+    h2.insertAdjacentElement("afterend", hintBox);
+    h2.insertAdjacentElement("afterend", bar);
+
+    var readBtn = bar.querySelector("#lab-read-me");
+    var hintBtn = bar.querySelector("#lab-hint-btn");
+    var speaking = false;
+    var hintIdx = 0;
+
+    if (!("speechSynthesis" in window)) readBtn.hidden = true;
+
+    function updateBarLabels() {
+      var fr = isFr();
+      if (!speaking) readBtn.textContent = fr ? "🗣️ Lis-moi la mission et les faits" : "🗣️ Read Mission & Facts to Me";
+      else readBtn.textContent = fr ? "⏹️ Arrêter la lecture" : "⏹️ Stop Reading";
+      hintBtn.textContent = fr ? "💡 Indice du labo" : "💡 Lab Hint";
+    }
+
+    readBtn.addEventListener("click", function () {
+      if (!("speechSynthesis" in window)) return;
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        speaking = false;
+        updateBarLabels();
+        return;
+      }
+      var parts = [h2.textContent];
+      var fNodes = document.querySelectorAll("#sec-facts .fact");
+      for (var i = 0; i < Math.min(3, fNodes.length); i++) parts.push(fNodes[i].textContent);
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(parts.join(". "));
+      u.lang = isFr() ? "fr-CA" : "en-US";
+      u.rate = 0.96;
+      u.onend = function () { speaking = false; updateBarLabels(); };
+      u.onerror = function () { speaking = false; updateBarLabels(); };
+      speaking = true;
+      updateBarLabels();
+      window.speechSynthesis.speak(u);
+    });
+
+    function showHint() {
+      var revs = document.querySelectorAll("#sec-reveals details.reveal");
+      if (!revs.length) { hintBox.hidden = true; return; }
+      var det = revs[hintIdx % revs.length];
+      hintIdx++;
+      var q = det.querySelector("summary") ? det.querySelector("summary").textContent : "";
+      var a = det.querySelector("p") ? det.querySelector("p").textContent : "";
+      hintBox.innerHTML = "<strong>💡 " + q + "</strong><br>" + a;
+      hintBox.hidden = false;
+    }
+
+    hintBtn.addEventListener("click", function () {
+      if (!hintBox.hidden && hintIdx > 0) {
+        hintBox.hidden = true;
+      } else {
+        showHint();
+      }
+    });
+
+    document.addEventListener("hoddernet:clueunlocked", function () {
+      showHint();
+    });
+    document.addEventListener("hoddernet:langchange", function () {
+      updateBarLabels();
+      if (!hintBox.hidden) { hintIdx = Math.max(0, hintIdx - 1); showHint(); }
+    });
+    updateBarLabels();
+
+    // Gentle Anti-Mash Pace Guard: detects 5+ rapid button clicks inside #sec-lab within 1.5s
+    var clickTimes = [];
+    var toast = document.createElement("div");
+    toast.className = "pace-toast";
+    toast.hidden = true;
+    toast.setAttribute("aria-live", "polite");
+    secLab.appendChild(toast);
+    var toastTimer = null;
+
+    secLab.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest("button.game-pill");
+      if (!b) return;
+      var now = Date.now();
+      clickTimes.push(now);
+      clickTimes = clickTimes.filter(function (t) { return now - t < 1500; });
+      if (clickTimes.length >= 5) {
+        clickTimes = [];
+        toast.textContent = isFr()
+          ? "🐢 Prends une petite seconde — observe ce qui a changé à l'écran !"
+          : "🐢 Take a quick breath — look closely at what just changed!";
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+      }
+    }, true);
+  })();
 })();

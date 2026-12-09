@@ -552,7 +552,8 @@
     var readBtn = bar.querySelector("#lab-read-me");
     var hintBtn = bar.querySelector("#lab-hint-btn");
     var speaking = false;
-    var hintIdx = 0;
+    var hintOrder = [];
+    var hintPos = 0;
 
     if (!("speechSynthesis" in window)) readBtn.hidden = true;
 
@@ -585,11 +586,26 @@
       window.speechSynthesis.speak(u);
     });
 
-    function showHint() {
+    function buildHintOrder(n) {
+      var arr = [];
+      for (var i = 0; i < n; i++) arr.push(i);
+      for (var j = arr.length - 1; j > 0; j--) {
+        var r = Math.floor(Math.random() * (j + 1));
+        var tmp = arr[j]; arr[j] = arr[r]; arr[r] = tmp;
+      }
+      return arr;
+    }
+
+    function showHint(keepSame) {
       var revs = document.querySelectorAll("#sec-reveals details.reveal");
       if (!revs.length) { hintBox.hidden = true; return; }
-      var det = revs[hintIdx % revs.length];
-      hintIdx++;
+      if (hintOrder.length !== revs.length) {
+        hintOrder = buildHintOrder(revs.length);
+        hintPos = 0;
+      }
+      var idx = hintOrder[(keepSame ? Math.max(0, hintPos - 1) : hintPos) % hintOrder.length];
+      if (!keepSame) hintPos++;
+      var det = revs[idx];
       var q = det.querySelector("summary") ? det.querySelector("summary").textContent : "";
       var a = det.querySelector("p") ? det.querySelector("p").textContent : "";
       hintBox.innerHTML = "<strong>💡 " + q + "</strong><br>" + a;
@@ -597,19 +613,19 @@
     }
 
     hintBtn.addEventListener("click", function () {
-      if (!hintBox.hidden && hintIdx > 0) {
+      if (!hintBox.hidden && hintPos > 0) {
         hintBox.hidden = true;
       } else {
-        showHint();
+        showHint(false);
       }
     });
 
     document.addEventListener("hoddernet:clueunlocked", function () {
-      showHint();
+      showHint(false);
     });
     document.addEventListener("hoddernet:langchange", function () {
       updateBarLabels();
-      if (!hintBox.hidden) { hintIdx = Math.max(0, hintIdx - 1); showHint(); }
+      if (!hintBox.hidden) showHint(true);
     });
     updateBarLabels();
 

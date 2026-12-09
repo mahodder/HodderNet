@@ -14,6 +14,13 @@
 
 WHATS_NEW = [
     dict(
+        id="ux-polish-star-toast-swipe-recent",
+        date="2026-12-09",
+        emoji="⭐",
+        title="Star Earned Celebration, Swipeable Fact Deck, Reading Glow & Jump Back In!",
+        summary="Swipe left/right (or use arrow keys) on Fact Cards, watch cards auto-advance & glow while being read aloud, celebrate every new ⭐ Star with a Next-Lab suggestion, and jump straight back into your 3 Recently Played labs from a cleaner Home screen!",
+    ),
+    dict(
         id="fact-deck-clue-hunter-antimash",
         date="2026-12-09",
         emoji="🃏",

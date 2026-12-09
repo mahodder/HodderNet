@@ -170,20 +170,62 @@
       saveProgress(p);
     }
     try {
-      localStorage.setItem("hoddernet-last-site", JSON.stringify({
+      var entry = {
         slug: slug,
         emoji: document.body.dataset.emoji || "✨",
         title: document.body.dataset.title || slug
-      }));
+      };
+      localStorage.setItem("hoddernet-last-site", JSON.stringify(entry));
+      var rec = JSON.parse(localStorage.getItem("hoddernet-recent") || "[]");
+      if (!Array.isArray(rec)) rec = [];
+      rec = rec.filter(function (r) { return r && r.slug !== slug; });
+      rec.unshift(entry);
+      localStorage.setItem("hoddernet-recent", JSON.stringify(rec.slice(0, 3)));
     } catch (e) { /* ignore */ }
+  }
+
+  var starToastTimer = null;
+  function showStarToast(totalStars) {
+    var existing = document.getElementById("hoddernet-star-toast");
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var fr = isFr();
+    var totalSites = (window.HODDERNET_SITES && window.HODDERNET_SITES.length) || 90;
+    var nextLink = document.querySelector("#sec-related a.related-link");
+    var nextHtml = "";
+    if (nextLink) {
+      nextHtml = '<a href="' + nextLink.getAttribute("href") + '">' +
+        (fr ? "✨ Essayer ensuite : " : "✨ Try Next: ") + nextLink.textContent + " →</a>";
+    }
+    var toast = document.createElement("div");
+    toast.id = "hoddernet-star-toast";
+    toast.className = "star-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML =
+      '<span>⭐ ' + (fr ? "Étoile gagnée !" : "Star Earned!") + " (" + totalStars + " / " + totalSites + ")</span>" +
+      nextHtml +
+      '<button type="button" aria-label="Close">✖</button>';
+    toast.querySelector("button").addEventListener("click", function () {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    });
+    document.body.appendChild(toast);
+    if (starToastTimer) clearTimeout(starToastTimer);
+    starToastTimer = setTimeout(function () {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 9000);
   }
 
   function markStar(slug) {
     if (!slug) return;
     var p = loadProgress();
+    var isNew = p.stars.indexOf(slug) === -1;
     if (p.visited.indexOf(slug) === -1) p.visited.push(slug);
-    if (p.stars.indexOf(slug) === -1) p.stars.push(slug);
+    if (isNew) p.stars.push(slug);
     saveProgress(p);
+    if (isNew) {
+      celebrate();
+      showStarToast(p.stars.length);
+    }
   }
 
   function celebrate() {
@@ -453,6 +495,11 @@
     var allBtn = bar.querySelector("#fd-all");
     var clueEl = bar.querySelector("#fd-clue");
 
+    var dotsWrap = document.createElement("div");
+    dotsWrap.className = "fact-dots";
+    dotsWrap.setAttribute("aria-label", "Fact card progress");
+    grid.insertAdjacentElement("afterend", dotsWrap);
+
     if (!("speechSynthesis" in window) && hearBtn) hearBtn.hidden = true;
 
     function recordClue(key) {
@@ -496,16 +543,61 @@
           ? ("🔍 Indices : " + cnt + " · Trouve l'astuce cachée !")
           : ("🔍 Clues: " + cnt + " · Find the hidden tip!");
       }
+      dotsWrap.hidden = showAll;
+      dotsWrap.innerHTML = "";
+      facts.forEach(function (_, di) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "fact-dot" + (di === curIdx ? " active" : "");
+        dot.setAttribute("aria-label", (fr ? "Fait " : "Fact ") + (di + 1));
+        dot.addEventListener("click", function () { curIdx = di; recordClue("fact-" + curIdx); });
+        dotsWrap.appendChild(dot);
+      });
     }
 
-    prevBtn.addEventListener("click", function () {
-      curIdx = (curIdx - 1 + facts.length) % facts.length;
+    function goFact(delta) {
+      curIdx = (curIdx + delta + facts.length) % facts.length;
       recordClue("fact-" + curIdx);
+    }
+
+    prevBtn.addEventListener("click", function () { goFact(-1); });
+    nextBtn.addEventListener("click", function () { goFact(1); });
+
+    // Touch swipe left/right on Fact Deck cards
+    var swipeX = null;
+    grid.addEventListener("touchstart", function (e) {
+      if (showAll || !e.touches || !e.touches[0]) return;
+      swipeX = e.touches[0].clientX;
+    }, { passive: true });
+    grid.addEventListener("touchend", function (e) {
+      if (showAll || swipeX === null || !e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 42) goFact(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Keyboard ArrowLeft / ArrowRight when not typing in an input
+    document.addEventListener("keydown", function (e) {
+      if (showAll || e.metaKey || e.ctrlKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") goFact(1);
+      else if (e.key === "ArrowLeft") goFact(-1);
     });
-    nextBtn.addEventListener("click", function () {
-      curIdx = (curIdx + 1) % facts.length;
-      recordClue("fact-" + curIdx);
-    });
+
+    // Expose hook so Read-To-Me bar can auto-advance & highlight the active fact card!
+    window._hodderFactDeck = {
+      showIndex: function (i, reading) {
+        if (i < 0 || i >= facts.length) return;
+        curIdx = i;
+        facts.forEach(function (f, fi) { f.classList.toggle("fact-reading", !!reading && fi === i); });
+        recordClue("fact-" + i);
+      },
+      clearReading: function () {
+        facts.forEach(function (f) { f.classList.remove("fact-reading"); });
+      }
+    };
+
     allBtn.addEventListener("click", function () {
       showAll = !showAll;
       grid.classList.toggle("deck-mode", !showAll);
@@ -515,9 +607,12 @@
       hearBtn.addEventListener("click", function () {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
+        facts.forEach(function (f, fi) { f.classList.toggle("fact-reading", fi === curIdx); });
         var u = new SpeechSynthesisUtterance(facts[curIdx].textContent);
         u.lang = isFr() ? "fr-CA" : "en-US";
         u.rate = 0.96;
+        u.onend = function () { facts.forEach(function (f) { f.classList.remove("fact-reading"); }); };
+        u.onerror = function () { facts.forEach(function (f) { f.classList.remove("fact-reading"); }); };
         window.speechSynthesis.speak(u);
         recordClue("hear-" + curIdx);
       });
@@ -573,21 +668,42 @@
       if (speaking) {
         window.speechSynthesis.cancel();
         speaking = false;
+        if (window._hodderFactDeck) window._hodderFactDeck.clearReading();
         updateBarLabels();
         return;
       }
-      var parts = [h2.textContent];
-      var fNodes = document.querySelectorAll("#sec-facts .fact");
-      for (var i = 0; i < Math.min(3, fNodes.length); i++) parts.push(fNodes[i].textContent);
+      var fNodes = Array.prototype.slice.call(document.querySelectorAll("#sec-facts .fact"));
+      var queue = [{ text: h2.textContent, idx: -1 }];
+      for (var i = 0; i < Math.min(3, fNodes.length); i++) {
+        queue.push({ text: fNodes[i].textContent, idx: i });
+      }
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(parts.join(". "));
-      u.lang = isFr() ? "fr-CA" : "en-US";
-      u.rate = 0.96;
-      u.onend = function () { speaking = false; updateBarLabels(); };
-      u.onerror = function () { speaking = false; updateBarLabels(); };
       speaking = true;
       updateBarLabels();
-      window.speechSynthesis.speak(u);
+      var step = 0;
+      function speakNext() {
+        if (!speaking || step >= queue.length) {
+          speaking = false;
+          if (window._hodderFactDeck) window._hodderFactDeck.clearReading();
+          updateBarLabels();
+          return;
+        }
+        var item = queue[step++];
+        if (item.idx >= 0 && window._hodderFactDeck) {
+          window._hodderFactDeck.showIndex(item.idx, true);
+        }
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.lang = isFr() ? "fr-CA" : "en-US";
+        u.rate = 0.96;
+        u.onend = speakNext;
+        u.onerror = function () {
+          speaking = false;
+          if (window._hodderFactDeck) window._hodderFactDeck.clearReading();
+          updateBarLabels();
+        };
+        window.speechSynthesis.speak(u);
+      }
+      speakNext();
     });
 
     function buildHintOrder(n) {

@@ -47,14 +47,14 @@
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
   <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
-  <button class="toolbtn" type="button" id="tool-hunt">🗺️ Scavenger Hunt</button>
-  <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-hunt" hidden>🗺️ Scavenger Hunt</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-timer" hidden>⏱️ Focus Timer</button>
   <button class="toolbtn tool-extra" type="button" id="tool-notebook" hidden>📓 Notebook</button>
   <button class="toolbtn tool-extra" type="button" id="tool-morse" hidden>📡 Morse Code</button>
   <button class="toolbtn tool-extra" type="button" id="tool-calc" hidden>🧮 Calculator</button>
   <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
   <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
-  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (5)</button>
+  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (7)</button>
 </div>
 
 <div class="searchbar">
@@ -69,6 +69,8 @@
   <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
+
+<div class="recent-strip" id="recent-strip" hidden aria-label="Recently played"></div>
 
 <h2 class="section-label" data-catlabel="builders">🧱 Building, Coding &amp; Tech</h2>
 <div class="tilegrid">
@@ -188,15 +190,16 @@
   <a class="tile" href="sites/focus-executive-skills/index.html" data-slug="focus-executive-skills" data-cat="people" data-lab="1" data-tags="executive function focus time blindness planning side quests adhd audhd organization procrastination"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Brain Mission Control</span></a>
 </div>
 
-  <section class="whats-new-card" id="whats-new-card" data-latest-id="fact-deck-clue-hunter-antimash" aria-label="What's New in HodderNet">
+  <section class="whats-new-card" id="whats-new-card" data-latest-id="ux-polish-star-toast-swipe-recent" aria-label="What's New in HodderNet">
     <div class="wn-head">
       <h3>🆕 What's New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>
-      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (37)</button>
+      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (38)</button>
     </div>
     <div class="wn-list">
+      <div class="wn-item" data-wn-id="ux-polish-star-toast-swipe-recent"><div class="wn-body"><strong>⭐ <span class="wn-title-text">Star Earned Celebration, Swipeable Fact Deck, Reading Glow &amp; Jump Back In!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Swipe left/right (or use arrow keys) on Fact Cards, watch cards auto-advance &amp; glow while being read aloud, celebrate every new ⭐ Star with a Next-Lab suggestion, and jump straight back into your 3 Recently Played labs from a cleaner Home screen!</div></div></div>
       <div class="wn-item" data-wn-id="fact-deck-clue-hunter-antimash"><div class="wn-body"><strong>🃏 <span class="wn-title-text">Bite-Sized Fact Deck, Clue Hunter Bonus, Read-To-Me Bar &amp; Gentle Pace Guard!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Facts now appear 1 easy-to-read card at a time (with 🗣️ Hear Card &amp; Show All), reading 3 clues unlocks a 💡 Secret Lab Tip, every lab has a 🗣️ Read Mission &amp; Facts button, and matcher labs gently pause &amp; highlight clues to encourage thoughtful play!</div></div></div>
       <div class="wn-item" data-wn-id="in-app-animated-tour"><div class="wn-body"><strong>🎬 <span class="wn-title-text">New In-App Animated Tour (Voiceover, Gentle Music &amp; Captions!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Tap 🎬 Watch Tour at the top of the portal for a playful, 100% offline 8-chapter animated walkthrough with optional voiceover, gentle chimes, and live EN / FR-CA captions!</div></div></div>
-      <div class="wn-item" data-wn-id="polish-campaigns8-trivia216-mute-png"><div class="wn-body"><strong>✨ <span class="wn-title-text">8 Story Campaigns, 216-Question Trivia Bank, 1-Tap Mute, Save PNG &amp; Related Labs!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">4 new Mission Campaigns (Time Traveler, Wildlife Ranger, Earth Explorer, Community Hero), Daily Featured Lab, 1-tap global Mute button, ⭐ To Explore filter, Save PNG on 4 creator labs, Related Mini-Sites on every page, and 216 bilingual Trivia Boss questions!</div></div><a class="mini-btn wn-link" href="sites/ancient-egypt/index.html">Try Cartouche + PNG →</a></div>
+      <div class="wn-item wn-extra" data-wn-id="polish-campaigns8-trivia216-mute-png" hidden><div class="wn-body"><strong>✨ <span class="wn-title-text">8 Story Campaigns, 216-Question Trivia Bank, 1-Tap Mute, Save PNG &amp; Related Labs!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">4 new Mission Campaigns (Time Traveler, Wildlife Ranger, Earth Explorer, Community Hero), Daily Featured Lab, 1-tap global Mute button, ⭐ To Explore filter, Save PNG on 4 creator labs, Related Mini-Sites on every page, and 216 bilingual Trivia Boss questions!</div></div><a class="mini-btn wn-link" href="sites/ancient-egypt/index.html">Try Cartouche + PNG →</a></div>
       <div class="wn-item wn-extra" data-wn-id="all-90-sites-100pct-interactive-labs" hidden><div class="wn-body"><strong>🎉 <span class="wn-title-text">MILESTONE: ALL 90 HodderNet Mini-Sites Now Have Interactive Labs (100% Coverage!)</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">16 brand-new History &amp; Fun labs complete the collection: Hieroglyph Cartouche, Roman Numerals, Knight Shield Designer, Viking Runes, Archimedes Lever, Waterwheel, Ancient Wonders Scale, Transport Drag Race, Australia Map, Mythical Mashup, Palindromes, Mini Factory, World Time Zones &amp; Fact-or-Myth Buzzer!</div></div><a class="mini-btn wn-link" href="sites/ancient-egypt/index.html">Carve Hieroglyphs →</a></div>
       <div class="wn-item wn-extra" data-wn-id="batch2-eleven-labs-math-animals-100pct" hidden><div class="wn-body"><strong>🦖 <span class="wn-title-text">11 New Labs! Math &amp; Animals Categories Are Now 100% Interactive!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Dig up Dinosaur fossils, build a Coral Reef &amp; play Whale Calls, translate Dog &amp; Cat body language, solve the 8-Coin Balance Scale riddle, paint Tessellations, measure with a Virtual Ruler, match Bird Beaks, compare Megalodon size &amp; more!</div></div><a class="mini-btn wn-link" href="sites/dinosaurs/index.html">Dig Up Fossils →</a></div>
       <div class="wn-item wn-extra" data-wn-id="batch1-seven-labs-100pct-3-cats" hidden><div class="wn-body"><strong>🔬 <span class="wn-title-text">7 New Labs! Builders, Science &amp; People Categories Now 100% Interactive!</span></strong> <span class="wn-date">2026-12-08</span><div class="wn-summary">Test Minecraft vs. Real-World Physics, explore our Virtual Microscope, scratch minerals on the Mohs Scale, melt Gallium &amp; drop Sodium in water, grow plants with Photosynthesis, switch perspectives in Empathy, and dispatch Community Helpers!</div></div><a class="mini-btn wn-link" href="sites/microbes-worlds/index.html">Open Virtual Microscope →</a></div>

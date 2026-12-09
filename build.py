@@ -128,14 +128,14 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <button class="toolbtn" type="button" id="tool-blocks">🧱 Brick Builder</button>
   <button class="toolbtn" type="button" id="tool-fact">🎲 Fact Machine</button>
   <button class="toolbtn" type="button" id="tool-trivia">🏆 Trivia Boss</button>
-  <button class="toolbtn" type="button" id="tool-hunt">🗺️ Scavenger Hunt</button>
-  <button class="toolbtn" type="button" id="tool-timer">⏱️ Focus Timer</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-hunt" hidden>🗺️ Scavenger Hunt</button>
+  <button class="toolbtn tool-extra" type="button" id="tool-timer" hidden>⏱️ Focus Timer</button>
   <button class="toolbtn tool-extra" type="button" id="tool-notebook" hidden>📓 Notebook</button>
   <button class="toolbtn tool-extra" type="button" id="tool-morse" hidden>📡 Morse Code</button>
   <button class="toolbtn tool-extra" type="button" id="tool-calc" hidden>🧮 Calculator</button>
   <button class="toolbtn tool-extra" type="button" id="tool-draw" hidden>🎨 Draw Pad</button>
   <button class="toolbtn tool-extra" type="button" id="tool-msg" hidden>💌 Message Box</button>
-  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (5)</button>
+  <button class="toolbtn tool-more-toggle" type="button" id="tool-more-toggle" aria-expanded="false">➕ More Tools (7)</button>
 </div>
 
 <div class="searchbar">
@@ -150,6 +150,8 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
 </div>
+
+<div class="recent-strip" id="recent-strip" hidden aria-label="Recently played"></div>
 
 {sections}
 

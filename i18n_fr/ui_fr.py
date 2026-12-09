@@ -204,6 +204,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ux-polish-star-toast-swipe-recent": {
+        "title": "Célébration Étoile gagnée, Cartes à glisser, Surbrillance audio et Reprendre !",
+        "summary": "Glisse les cartes de faits au doigt (ou aux flèches), regarde les cartes s'illuminer pendant la lecture audio, célèbre chaque nouvelle ⭐ Étoile avec une suggestion suivante et retrouve tes 3 derniers labos dès l'accueil !",
+        "link_label": "",
+    },
     "fact-deck-clue-hunter-antimash": {
         "title": "Cartes de faits 1 à la fois, Chasseur d'indices, Lecture audio et Pause douce !",
         "summary": "Les faits s'affichent maintenant 1 grande carte à la fois (avec 🗣️ Écouter et Tout voir), lire 3 indices débloque une 💡 Astuce secrète dans le labo, chaque labo a un bouton 🗣️ Lis-moi la mission et les jeux d'association guident les yeux vers l'indice !",

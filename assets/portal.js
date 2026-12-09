@@ -105,6 +105,32 @@
   }
   renderFavorites();
 
+  /* ---------- Recently Played ("Jump Back In") Strip ---------- */
+  (function initRecentStrip() {
+    var strip = document.getElementById("recent-strip");
+    if (!strip) return;
+    function renderRecent() {
+      var list = [];
+      try {
+        var raw = JSON.parse(localStorage.getItem("hoddernet-recent") || "[]");
+        if (Array.isArray(raw)) list = raw.slice(0, 3);
+      } catch (e) {}
+      if (!list.length) { strip.hidden = true; return; }
+      var fr = isFr();
+      var frTitles = (window.HODDERNET_FR && window.HODDERNET_FR.siteTitles) || {};
+      var lbl = fr ? "🕒 Reprendre :" : "🕒 Jump Back In:";
+      strip.innerHTML = '<span class="recent-strip-label">' + lbl + "</span>" +
+        list.map(function (it) {
+          var t = (fr && frTitles[it.slug]) ? frTitles[it.slug] : (it.title || it.slug);
+          return '<a class="recent-pill" href="sites/' + it.slug + '/index.html">' + (it.emoji || "✨") + " " + t + "</a>";
+        }).join("");
+      strip.hidden = false;
+    }
+    document.addEventListener("hoddernet:langchange", renderRecent);
+    window.addEventListener("focus", renderRecent);
+    renderRecent();
+  })();
+
   /* ---------- Search & Category Filter ---------- */
   function applyFilter() {
     var q = (searchbox.value || "").toLowerCase().trim();

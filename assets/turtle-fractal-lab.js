@@ -562,12 +562,18 @@
   }
 
   var CODE_CHIPS = [
-    ["📄 Blank", ""],
-    ["⬆️ FD 60", " FD 60"],
-    ["↪️ RT 90", " RT 90"],
-    ["↩️ LT 60", " LT 60"],
-    ["🏠 House", "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]"],
-    ["🌟 Starburst", "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]"]
+    { en: "📄 Blank", fr: "📄 Nouveau vide", code: "", replace: true },
+    { en: "⬆️ FD 60", fr: "⬆️ FD 60", code: " FD 60", replace: false },
+    { en: "↪️ RT 90", fr: "↪️ RT 90", code: " RT 90", replace: false },
+    { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60", replace: false },
+    { en: "🏠 House", fr: "🏠 Maison", code: "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]", replace: true },
+    { en: "🌟 Starburst", fr: "🌟 Étoile", code: "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]", replace: true },
+    { en: "🌸 Flower", fr: "🌸 Fleur", code: "REPEAT 12 [ REPEAT 6 [ FD 42 RT 60 ] RT 30 ]", replace: true },
+    { en: "❄️ Snowflake", fr: "❄️ Flocon", code: "REPEAT 6 [ FD 65 RT 45 FD 25 BK 25 LT 90 FD 25 BK 25 RT 45 BK 65 RT 60 ]", replace: true },
+    { en: "💎 Crystal", fr: "💎 Cristal", code: "REPEAT 8 [ REPEAT 4 [ FD 55 RT 45 FD 55 RT 135 ] RT 45 ]", replace: true },
+    { en: "🌀 Vortex", fr: "🌀 Vortex", code: "REPEAT 36 [ FD 70 RT 100 FD 30 RT 70 ]", replace: true },
+    { en: "🛸 UFO Ring", fr: "🛸 Anneau", code: "REPEAT 24 [ REPEAT 3 [ FD 60 RT 120 ] RT 15 ]", replace: true },
+    { en: "🚀 Rocket", fr: "🚀 Fusée", code: "REPEAT 2 [ FD 80 RT 90 FD 36 RT 90 ] FD 80 RT 30 FD 36 RT 120 FD 36 RT 30 FD 80 LT 30 FD 24 BK 24 RT 30 RT 90 FD 36 RT 90 LT 30 FD 24", replace: true }
   ];
 
   function updateUI() {
@@ -646,13 +652,13 @@
 
     if (chipsEl) {
       chipsEl.innerHTML = CODE_CHIPS.map(function (c, i) {
-        var lbl = (i === 0 && fr) ? "📄 Nouveau vide" : c[0];
-        return '<button class="game-pill" type="button" data-chip="' + i + '">' + lbl + "</button>";
+        return '<button class="game-pill" type="button" data-chip="' + i + '">' + (fr ? c.fr : c.en) + "</button>";
       }).join("");
       chipsEl.querySelectorAll("[data-chip]").forEach(function (b) {
         b.addEventListener("click", function () {
           var ci = +b.getAttribute("data-chip");
-          if (!editorEl) return;
+          var chip = CODE_CHIPS[ci];
+          if (!editorEl || !chip) return;
           if (ci === 0) {
             editorEl.value = "";
             stopAnim(); segs = []; clearCanvas();
@@ -661,8 +667,8 @@
             editorEl.focus();
             return;
           }
-          if (ci >= 4) editorEl.value = CODE_CHIPS[ci][1];
-          else editorEl.value = (editorEl.value + CODE_CHIPS[ci][1]).trim();
+          if (chip.replace) editorEl.value = chip.code;
+          else editorEl.value = (editorEl.value + chip.code).trim();
           runCurrent(false);
         });
       });

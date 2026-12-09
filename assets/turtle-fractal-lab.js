@@ -499,8 +499,10 @@
           x = nx2; y = ny2; steps++;
         } else if (tk === "RT" || tk === "RIGHT" || tk === "DR") {
           h += parseFloat(toks[i++]) || 0;
+          out.push({ x1: x, y1: y, x2: x, y2: y, pen: false, ang: h * Math.PI / 180 });
         } else if (tk === "LT" || tk === "LEFT" || tk === "GA") {
           h -= parseFloat(toks[i++]) || 0;
+          out.push({ x1: x, y1: y, x2: x, y2: y, pen: false, ang: h * Math.PI / 180 });
         } else if (tk === "PU" || tk === "PENUP") {
           pen = false;
         } else if (tk === "PD" || tk === "PENDOWN") {

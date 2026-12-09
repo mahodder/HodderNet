@@ -22,7 +22,7 @@
     en: {
       tabLoop: "🐢 Shapes & Spirals",
       tabFrac: "❄️ Fractals Lab",
-      tabCode: "💻 Logo Coder",
+      tabCode: "💻 Turtle Coder",
       run: "▶️ Draw!",
       clear: "🧹 Clear",
       save: "📸 Save PNG",
@@ -63,7 +63,7 @@
     fr: {
       tabLoop: "🐢 Formes et spirales",
       tabFrac: "❄️ Labo fractales",
-      tabCode: "💻 Codeur Logo",
+      tabCode: "💻 Codeur Tortue",
       run: "▶️ Dessiner !",
       clear: "🧹 Effacer",
       save: "📸 Enregistrer PNG",
@@ -566,6 +566,7 @@
     { en: "⬆️ FD 60", fr: "⬆️ FD 60", code: " FD 60", replace: false },
     { en: "↪️ RT 90", fr: "↪️ RT 90", code: " RT 90", replace: false },
     { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60", replace: false },
+    { en: "🔁 REPEAT 4 [ ]", fr: "🔁 RÉPÉTER 4 [ ]", code: " REPEAT 4 [ FD 60 RT 90 ]", replace: false },
     { en: "🏠 House", fr: "🏠 Maison", code: "REPEAT 4 [ FD 80 RT 90 ] FD 80 RT 30 REPEAT 3 [ FD 80 RT 120 ]", replace: true },
     { en: "🌟 Starburst", fr: "🌟 Étoile", code: "REPEAT 18 [ REPEAT 5 [ FD 65 RT 144 ] RT 20 ]", replace: true },
     { en: "🌸 Flower", fr: "🌸 Fleur", code: "REPEAT 12 [ REPEAT 6 [ FD 42 RT 60 ] RT 30 ]", replace: true },
@@ -573,7 +574,7 @@
     { en: "💎 Crystal", fr: "💎 Cristal", code: "REPEAT 8 [ REPEAT 4 [ FD 55 RT 45 FD 55 RT 135 ] RT 45 ]", replace: true },
     { en: "🌀 Vortex", fr: "🌀 Vortex", code: "REPEAT 36 [ FD 70 RT 100 FD 30 RT 70 ]", replace: true },
     { en: "🛸 UFO Ring", fr: "🛸 Anneau", code: "REPEAT 24 [ REPEAT 3 [ FD 60 RT 120 ] RT 15 ]", replace: true },
-    { en: "🚀 Rocket", fr: "🚀 Fusée", code: "REPEAT 2 [ FD 80 RT 90 FD 36 RT 90 ] FD 80 RT 30 FD 36 RT 120 FD 36 RT 30 FD 80 LT 30 FD 24 BK 24 RT 30 RT 90 FD 36 RT 90 LT 30 FD 24", replace: true }
+    { en: "🚀 Rocket", fr: "🚀 Fusée", code: "REPEAT 2 [ FD 80 RT 90 FD 40 RT 90 ] FD 80 RT 30 FD 40 RT 120 FD 40 RT 30 FD 80 LT 45 FD 28 RT 135 FD 20 RT 90 FD 20 LT 90 FD 40 LT 45 FD 28 LT 135 FD 20 LT 90 FD 20 RT 90 FD 10 RT 65 FD 24 LT 130 FD 24", replace: true }
   ];
 
   function updateUI() {

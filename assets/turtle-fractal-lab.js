@@ -213,11 +213,11 @@
     ctx.restore();
   }
 
-  /* Animation Engine */
-  var segs = [], animIdx = 0, animFrame = 0, rafId = null;
+  /* Animation Engine (smooth pixel-by-pixel turtle walk in Walk/Fast modes!) */
+  var segs = [], animIdx = 0, segProg = 0, rafId = null;
   function stopAnim() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
 
-  function renderAllUpTo(count) {
+  function renderAllUpTo(count, partialFrac) {
     clearCanvas();
     var palFn = PALETTES[state.pal].fn;
     var total = Math.max(1, segs.length);
@@ -231,29 +231,74 @@
       if (state.glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
       ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
     }
-    ctx.shadowBlur = 0;
-    if (count > 0 && segs.length) {
+    var tx, ty, tang;
+    if (partialFrac > 0 && count < segs.length) {
+      var cur = segs[count];
+      var px = cur.x1 + (cur.x2 - cur.x1) * partialFrac;
+      var py = cur.y1 + (cur.y2 - cur.y1) * partialFrac;
+      if (cur.pen) {
+        var ccol = palFn(count / total);
+        ctx.strokeStyle = ccol;
+        ctx.lineWidth = cur.w || 2.5;
+        if (state.glow) { ctx.shadowColor = ccol; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
+        ctx.beginPath(); ctx.moveTo(cur.x1, cur.y1); ctx.lineTo(px, py); ctx.stroke();
+      }
+      tx = px; ty = py; tang = cur.ang;
+    } else if (count > 0 && segs.length) {
       var last = segs[Math.min(count, segs.length) - 1];
-      drawTurtleSprite(last.x2, last.y2, last.ang);
+      tx = last.x2; ty = last.y2; tang = last.ang;
     }
+    ctx.shadowBlur = 0;
+    if (tx !== undefined) drawTurtleSprite(tx, ty, tang);
   }
 
   function startDrawing(newSegs, skipChallengeCheck) {
     stopAnim();
     segs = newSegs;
     if (!skipChallengeCheck) checkChallenge();
+    if (!segs.length) { clearCanvas(); return; }
     if (state.speed === 2 || segs.length > 900) {
-      renderAllUpTo(segs.length);
+      renderAllUpTo(segs.length, 0);
       return;
     }
-    animIdx = 0; animFrame = 0;
+    animIdx = 0; segProg = 0;
     function step() {
-      animFrame++;
-      var perFrame = state.speed === 0 ? (animFrame % 4 === 0 ? 1 : 0) : Math.max(2, Math.ceil(segs.length / 45));
-      if (perFrame > 0) {
-        animIdx = Math.min(segs.length, animIdx + perFrame);
-        renderAllUpTo(animIdx);
-        playTrailNote(animIdx / Math.max(1, segs.length));
+      if (state.speed === 0) {
+        // Walk mode: smooth pixel-by-pixel turtle walk (~2.6 px/frame)
+        var budget = 2.8;
+        while (budget > 0 && animIdx < segs.length) {
+          var s = segs[animIdx];
+          var d = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) || 1;
+          var rem = d * (1 - segProg);
+          if (budget >= rem) {
+            budget -= rem;
+            animIdx++;
+            segProg = 0;
+            playTrailNote(animIdx / segs.length);
+          } else {
+            segProg += budget / d;
+            budget = 0;
+          }
+        }
+        renderAllUpTo(animIdx, segProg);
+      } else {
+        // Fast mode: brisk turtle sprint (~14 px/frame or multiple short fractal segments)
+        var budget2 = Math.max(14, segs.length * 0.45);
+        while (budget2 > 0 && animIdx < segs.length) {
+          var s2 = segs[animIdx];
+          var d2 = Math.hypot(s2.x2 - s2.x1, s2.y2 - s2.y1) || 1;
+          var rem2 = d2 * (1 - segProg);
+          if (budget2 >= rem2) {
+            budget2 -= rem2;
+            animIdx++;
+            segProg = 0;
+          } else {
+            segProg += budget2 / d2;
+            budget2 = 0;
+          }
+        }
+        renderAllUpTo(animIdx, segProg);
+        playTrailNote(animIdx / segs.length);
       }
       if (animIdx < segs.length) rafId = requestAnimationFrame(step);
     }
@@ -533,9 +578,9 @@
 
   if (btnRun) btnRun.addEventListener("click", function () { runCurrent(false); });
   if (btnClear) btnClear.addEventListener("click", function () { stopAnim(); segs = []; clearCanvas(); });
-  if (btnSpeed) btnSpeed.addEventListener("click", function () { state.speed = (state.speed + 1) % 3; updateUI(); });
-  if (btnPal) btnPal.addEventListener("click", function () { state.pal = (state.pal + 1) % PALETTES.length; updateUI(); if (segs.length) renderAllUpTo(segs.length); });
-  if (btnGlow) btnGlow.addEventListener("click", function () { state.glow = !state.glow; updateUI(); if (segs.length) renderAllUpTo(segs.length); });
+  if (btnSpeed) btnSpeed.addEventListener("click", function () { state.speed = (state.speed + 1) % 3; updateUI(); runCurrent(true); });
+  if (btnPal) btnPal.addEventListener("click", function () { state.pal = (state.pal + 1) % PALETTES.length; updateUI(); if (segs.length) renderAllUpTo(segs.length, 0); });
+  if (btnGlow) btnGlow.addEventListener("click", function () { state.glow = !state.glow; updateUI(); if (segs.length) renderAllUpTo(segs.length, 0); });
   if (btnSave) btnSave.addEventListener("click", function () {
     try {
       var a = document.createElement("a");

@@ -298,7 +298,7 @@ LAB_UI_FR = {
         },
     },
     "equation-balancer": {
-        "h2": "⚖️ Balanceur visuel d'équations chimiques v2.0 (8 niveaux !)",
+        "h2": "⚖️ Balanceur visuel d'atomes v2.0 (6 niveaux amusants !)",
     },
     "states-of-matter": {
         "h2": "🌡️ États de la matière et chambre à piston v2.0",

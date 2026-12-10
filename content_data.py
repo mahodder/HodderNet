@@ -3466,7 +3466,7 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚖️ Visual Atom Equation Balancer v2.0 (8 Levels!)</h2>
+    <h2>⚖️ Visual Atom Equation Balancer v2.0 (6 Kid-Friendly Levels!)</h2>
     <div class="game-controls" id="eq-levels" style="margin-bottom:6px"></div>
     <div class="card-head" style="margin-bottom:6px">
       <h3 id="eq-title" style="color:var(--pink-dark);margin:0"></h3>

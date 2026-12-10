@@ -1,10 +1,9 @@
-/* HodderNet Visual Atom Equation Balancer v2.0 (100% Offline, Bilingual EN / FR-CA)
+/* HodderNet Visual Atom Equation Balancer v2.1 — Kid-Friendly Edition (ages 8-12, 100% Offline, EN / FR-CA)
    Features:
-   - Live animated tilting balance scale with drawn colored bonded molecules on both pans
-   - Color-coded per-element balance pills (Left vs Right)
-   - Dynamic Chemist Hint button analyzing your current counts
-   - 8 progressive real-world reactions (Water, Salt, Magnesium, Peroxide, Ammonia, Methane, Rust, Propane Boss!)
-   - Celebratory reaction particles & gentle chimes when balanced
+   - Plain everyday molecule names + BEFORE / AFTER tilting scale
+   - Countable colored atom dots side-by-side (visual counting, zero high-school jargon!)
+   - 6 approachable levels (all answers use small numbers 1-3)
+   - Smart glowing Hint that pulses the exact + button to try next!
 */
 (function () {
   var canvas = document.getElementById("eq-canvas");
@@ -19,41 +18,34 @@
   };
 
   var ATOM_STYLE = {
-    H:  { col: "#f8fafc", stroke: "#64748b", txt: "#0f172a", r: 7 },
-    O:  { col: "#ef4444", stroke: "#991b1b", txt: "#ffffff", r: 10 },
-    C:  { col: "#334155", stroke: "#94a3b8", txt: "#ffffff", r: 11 },
-    N:  { col: "#3b82f6", stroke: "#1d4ed8", txt: "#ffffff", r: 10 },
-    Na: { col: "#a855f7", stroke: "#6b21a8", txt: "#ffffff", r: 11 },
-    Cl: { col: "#22c55e", stroke: "#15803d", txt: "#0f172a", r: 11 },
-    Mg: { col: "#ec4899", stroke: "#9d174d", txt: "#ffffff", r: 11 },
-    Fe: { col: "#f97316", stroke: "#9a3412", txt: "#ffffff", r: 12 }
+    H:  { col: "#f8fafc", stroke: "#64748b", txt: "#0f172a", r: 8,  en: "White",  fr: "blanche" },
+    O:  { col: "#ef4444", stroke: "#991b1b", txt: "#ffffff", r: 11, en: "Red",    fr: "rouge" },
+    C:  { col: "#475569", stroke: "#cbd5e1", txt: "#ffffff", r: 12, en: "Grey",   fr: "grise" },
+    N:  { col: "#3b82f6", stroke: "#1d4ed8", txt: "#ffffff", r: 11, en: "Blue",   fr: "bleue" },
+    Na: { col: "#a855f7", stroke: "#6b21a8", txt: "#ffffff", r: 12, en: "Purple", fr: "mauve" },
+    Cl: { col: "#22c55e", stroke: "#15803d", txt: "#0f172a", r: 12, en: "Green",  fr: "verte" },
+    Mg: { col: "#ec4899", stroke: "#9d174d", txt: "#ffffff", r: 12, en: "Pink",   fr: "rose" }
   };
 
   var LEVELS = [
     { em: "💧", en: "1. Make Water", fr: "1. Fabriquer de l'eau",
-      lhs: [{ f: "H₂", a: { H: 2 } }, { f: "O₂", a: { O: 2 } }],
-      rhs: [{ f: "H₂O", a: { H: 2, O: 1 } }] },
-    { em: "🧂", en: "2. Table Salt", fr: "2. Sel de table",
-      lhs: [{ f: "Na", a: { Na: 1 } }, { f: "Cl₂", a: { Cl: 2 } }],
-      rhs: [{ f: "NaCl", a: { Na: 1, Cl: 1 } }] },
-    { em: "✨", en: "3. Magnesium Spark", fr: "3. Étincelle de magnésium",
-      lhs: [{ f: "Mg", a: { Mg: 1 } }, { f: "O₂", a: { O: 2 } }],
-      rhs: [{ f: "MgO", a: { Mg: 1, O: 1 } }] },
-    { em: "🧪", en: "4. Peroxide Fizz", fr: "4. Peroxyde d'hydrogène",
-      lhs: [{ f: "H₂O₂", a: { H: 2, O: 2 } }],
-      rhs: [{ f: "H₂O", a: { H: 2, O: 1 } }, { f: "O₂", a: { O: 2 } }] },
-    { em: "🌱", en: "5. Ammonia", fr: "5. Synthèse de l'ammoniac",
-      lhs: [{ f: "N₂", a: { N: 2 } }, { f: "H₂", a: { H: 2 } }],
-      rhs: [{ f: "NH₃", a: { N: 1, H: 3 } }] },
-    { em: "🔥", en: "6. Methane Flame", fr: "6. Flamme de méthane",
-      lhs: [{ f: "CH₄", a: { C: 1, H: 4 } }, { f: "O₂", a: { O: 2 } }],
-      rhs: [{ f: "CO₂", a: { C: 1, O: 2 } }, { f: "H₂O", a: { H: 2, O: 1 } }] },
-    { em: "🪨", en: "7. Iron Rusting", fr: "7. Rouille du fer",
-      lhs: [{ f: "Fe", a: { Fe: 1 } }, { f: "O₂", a: { O: 2 } }],
-      rhs: [{ f: "Fe₂O₃", a: { Fe: 2, O: 3 } }] },
-    { em: "🍔", en: "8. Propane Grill (Boss!)", fr: "8. Propane (Boss !)",
-      lhs: [{ f: "C₃H₈", a: { C: 3, H: 8 } }, { f: "O₂", a: { O: 2 } }],
-      rhs: [{ f: "CO₂", a: { C: 1, O: 2 } }, { f: "H₂O", a: { H: 2, O: 1 } }] }
+      lhs: [{ f: "H₂", en: "Hydrogen", fr: "Hydrogène", a: { H: 2 } }, { f: "O₂", en: "Oxygen", fr: "Oxygène", a: { O: 2 } }],
+      rhs: [{ f: "H₂O", en: "Water", fr: "Eau", a: { H: 2, O: 1 } }] },
+    { em: "🧂", en: "2. Make Salt", fr: "2. Fabriquer du sel",
+      lhs: [{ f: "Na", en: "Sodium", fr: "Sodium", a: { Na: 1 } }, { f: "Cl₂", en: "Chlorine", fr: "Chlore", a: { Cl: 2 } }],
+      rhs: [{ f: "NaCl", en: "Salt", fr: "Sel", a: { Na: 1, Cl: 1 } }] },
+    { em: "✨", en: "3. Sparkler Glow", fr: "3. Étincelle magique",
+      lhs: [{ f: "Mg", en: "Magnesium", fr: "Magnésium", a: { Mg: 1 } }, { f: "O₂", en: "Oxygen", fr: "Oxygène", a: { O: 2 } }],
+      rhs: [{ f: "MgO", en: "Spark Ash", fr: "Cendre", a: { Mg: 1, O: 1 } }] },
+    { em: "🫧", en: "4. Fizzy Bubbles", fr: "4. Bulles pétillantes",
+      lhs: [{ f: "H₂O₂", en: "Peroxide", fr: "Peroxyde", a: { H: 2, O: 2 } }],
+      rhs: [{ f: "H₂O", en: "Water", fr: "Eau", a: { H: 2, O: 1 } }, { f: "O₂", en: "Oxygen", fr: "Oxygène", a: { O: 2 } }] },
+    { em: "🌱", en: "5. Plant Food", fr: "5. Engrais des plantes",
+      lhs: [{ f: "N₂", en: "Nitrogen", fr: "Azote", a: { N: 2 } }, { f: "H₂", en: "Hydrogen", fr: "Hydrogène", a: { H: 2 } }],
+      rhs: [{ f: "NH₃", en: "Ammonia", fr: "Ammoniac", a: { N: 1, H: 3 } }] },
+    { em: "🔥", en: "6. Campfire Flame", fr: "6. Feu de camp",
+      lhs: [{ f: "CH₄", en: "Fuel Gas", fr: "Gaz", a: { C: 1, H: 4 } }, { f: "O₂", en: "Oxygen", fr: "Oxygène", a: { O: 2 } }],
+      rhs: [{ f: "CO₂", en: "CO₂ Air", fr: "CO₂", a: { C: 1, O: 2 } }, { f: "H₂O", en: "Water", fr: "Eau", a: { H: 2, O: 1 } }] }
   ];
 
   var lvBar = document.getElementById("eq-levels");
@@ -66,7 +58,8 @@
   var prevBtn = document.getElementById("eq-prev");
   var nextBtn = document.getElementById("eq-next");
 
-  var idx = 0, coeffs = [], solved = {}, tilt = 0, targetTilt = 0, sparks = [], hintMsg = "";
+  var idx = 0, coeffs = [], solved = {}, tilt = 0, targetTilt = 0, sparks = [];
+  var hintMsg = "", hintTargetCi = -1;
   var ac = null;
 
   function playTone(freqs) {
@@ -119,35 +112,62 @@
     var lv = LEVELS[idx];
     coeffs = lv.lhs.concat(lv.rhs).map(function () { return 1; });
     hintMsg = "";
+    hintTargetCi = -1;
     render();
   }
 
-  function computeHint() {
+  function triggerHint() {
     var fr = isFr(), lv = LEVELS[idx];
     var L = sumSide(lv.lhs, 0), R = sumSide(lv.rhs, lv.lhs.length);
     var els = Object.keys(L);
+    hintTargetCi = -1;
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
+      var st = ATOM_STYLE[e] || { en: e, fr: e };
       if (L[e] < R[e]) {
-        return fr
-          ? ("💡 Indice : La gauche a " + L[e] + " " + e + " mais la droite en a " + R[e] + " — augmente une molécule contenant " + e + " à GAUCHE !")
-          : ("💡 Hint: Left has " + L[e] + " " + e + " while Right has " + R[e] + " — try increasing a molecule with " + e + " on the LEFT!");
+        // Find molecule on LEFT containing e
+        for (var li = 0; li < lv.lhs.length; li++) {
+          if (lv.lhs[li].a[e]) {
+            hintTargetCi = li;
+            var nm = fr ? lv.lhs[li].fr : lv.lhs[li].en;
+            hintMsg = fr
+              ? ("💡 AVANT a besoin de plus de boules " + st.fr + "s (" + e + ") — touche + sur " + nm + " !")
+              : ("💡 BEFORE needs more " + st.en + " (" + e + ") balls — try tapping + on " + nm + "!");
+            return;
+          }
+        }
       }
       if (L[e] > R[e]) {
-        return fr
-          ? ("💡 Indice : La droite a " + R[e] + " " + e + " mais la gauche en a " + L[e] + " — augmente une molécule contenant " + e + " à DROITE !")
-          : ("💡 Hint: Right only has " + R[e] + " " + e + " while Left has " + L[e] + " — try increasing a molecule with " + e + " on the RIGHT!");
+        for (var ri = 0; ri < lv.rhs.length; ri++) {
+          if (lv.rhs[ri].a[e]) {
+            hintTargetCi = lv.lhs.length + ri;
+            var nm2 = fr ? lv.rhs[ri].fr : lv.rhs[ri].en;
+            hintMsg = fr
+              ? ("💡 APRÈS a besoin de plus de boules " + st.fr + "s (" + e + ") — touche + sur " + nm2 + " !")
+              : ("💡 AFTER needs more " + st.en + " (" + e + ") balls — try tapping + on " + nm2 + "!");
+            return;
+          }
+        }
       }
     }
-    return fr ? "🎉 C'est déjà parfaitement équilibré !" : "🎉 It's already perfectly balanced!";
+    hintMsg = fr ? "🎉 C'est déjà parfaitement équilibré !" : "🎉 It's already perfectly balanced!";
+  }
+
+  function makeDots(count, col) {
+    var shown = Math.min(8, count), out = "";
+    for (var i = 0; i < shown; i++) {
+      out += '<span style="width:11px;height:11px;border-radius:999px;background:' + col + ';border:1px solid #475569;display:inline-block;margin:0 1px"></span>';
+    }
+    if (count > 8) out += " +" + (count - 8);
+    return out;
   }
 
   function render() {
     var fr = isFr(), lv = LEVELS[idx];
     if (prevBtn) prevBtn.textContent = fr ? "⬅️ Préc." : "⬅️ Prev";
     if (nextBtn) nextBtn.textContent = fr ? "Suiv. ➡️" : "Next ➡️";
-    if (hintBtn) hintBtn.textContent = fr ? "💡 Indice chimiste" : "💡 Chemist Hint";
-    if (resetBtn) resetBtn.textContent = fr ? "🔄 Réinitialiser" : "🔄 Reset";
+    if (hintBtn) hintBtn.textContent = fr ? "💡 Indice" : "💡 Hint";
+    if (resetBtn) resetBtn.textContent = fr ? "🔄 Zéro" : "🔄 Reset";
 
     if (lvBar) {
       lvBar.innerHTML = LEVELS.map(function (item, i) {
@@ -164,15 +184,27 @@
     rowEl.innerHTML = "";
     function addMol(m, ci, isLast, side) {
       var box = document.createElement("div");
-      box.className = "logic-switch";
-      box.style.display = "inline-flex"; box.style.alignItems = "center"; box.style.gap = "6px";
+      box.className = "logic-switch" + (ci === hintTargetCi ? " clue-pulse" : "");
+      box.style.display = "inline-flex"; box.style.flexDirection = "column"; box.style.alignItems = "center"; box.style.gap = "2px";
+      if (ci === hintTargetCi) box.style.borderColor = "#f59e0b";
+
+      var topRow = document.createElement("div");
+      topRow.style.display = "inline-flex"; topRow.style.alignItems = "center"; topRow.style.gap = "6px";
       var minus = document.createElement("button"); minus.type = "button"; minus.className = "mini-btn"; minus.textContent = "−";
-      var num = document.createElement("strong"); num.textContent = coeffs[ci] + " " + m.f; num.style.fontSize = "1.12rem";
+      var num = document.createElement("strong"); num.textContent = coeffs[ci] + "× " + m.f; num.style.fontSize = "1.12rem";
       var plus = document.createElement("button"); plus.type = "button"; plus.className = "mini-btn"; plus.textContent = "+";
-      minus.addEventListener("click", function () { if (coeffs[ci] > 1) { coeffs[ci]--; hintMsg = ""; render(); } });
-      plus.addEventListener("click", function () { if (coeffs[ci] < 8) { coeffs[ci]++; hintMsg = ""; render(); } });
-      box.appendChild(minus); box.appendChild(num); box.appendChild(plus);
+      if (ci === hintTargetCi) { plus.style.background = "#f59e0b"; plus.style.color = "#0f172a"; }
+      minus.addEventListener("click", function () { if (coeffs[ci] > 1) { coeffs[ci]--; hintMsg = ""; hintTargetCi = -1; render(); } });
+      plus.addEventListener("click", function () { if (coeffs[ci] < 6) { coeffs[ci]++; hintMsg = ""; hintTargetCi = -1; render(); } });
+      topRow.appendChild(minus); topRow.appendChild(num); topRow.appendChild(plus);
+
+      var sub = document.createElement("span");
+      sub.textContent = fr ? m.fr : m.en;
+      sub.style.fontSize = "0.78rem"; sub.style.opacity = "0.8"; sub.style.fontWeight = "700";
+      box.appendChild(topRow);
+      box.appendChild(sub);
       rowEl.appendChild(box);
+
       if (!isLast) {
         var sep = document.createElement("strong"); sep.textContent = " + "; rowEl.appendChild(sep);
       } else if (side === "lhs") {
@@ -188,15 +220,18 @@
     cntEl.innerHTML = els.map(function (e) {
       var ok = L[e] === R[e];
       if (!ok) balanced = false;
-      var st = ATOM_STYLE[e] || { col: "#94a3b8", txt: "#0f172a" };
-      return '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;margin:2px 4px;border-radius:999px;border:2px solid ' +
+      var st = ATOM_STYLE[e] || { col: "#94a3b8", en: e, fr: e };
+      return '<div style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;margin:3px 5px;border-radius:999px;border:2px solid ' +
         (ok ? "#16a34a" : "#f59e0b") + ';background:' + (ok ? "rgba(22,163,74,0.14)" : "rgba(245,158,11,0.14)") + ';font-weight:800">' +
-        '<span style="width:12px;height:12px;border-radius:999px;background:' + st.col + ';border:1px solid #475569;display:inline-block"></span>' +
-        e + ": " + L[e] + (ok ? " = " : " ≠ ") + R[e] + (ok ? " ✅" : " ⚠️") + "</span>";
+        '<span>' + e + ':</span> ' +
+        makeDots(L[e], st.col) + " (" + L[e] + ")" +
+        '<span style="opacity:0.7">' + (ok ? " = " : " vs ") + "</span>" +
+        makeDots(R[e], st.col) + " (" + R[e] + ") " +
+        (ok ? "✅" : "⚠️") + "</div>";
     }).join("");
 
     var diff = totalAtoms(R) - totalAtoms(L);
-    targetTilt = balanced ? 0 : Math.max(-0.22, Math.min(0.22, diff * 0.035));
+    targetTilt = balanced ? 0 : Math.max(-0.22, Math.min(0.22, diff * 0.04));
 
     if (balanced) {
       var isNew = !solved[idx];
@@ -205,49 +240,45 @@
       if (isNew) {
         playTone([523, 659, 784]);
         spawnSparks();
-        if (sc >= 4 && window.HodderNet && window.HodderNet.markStar) {
+        if (sc >= 3 && window.HodderNet && window.HodderNet.markStar) {
           window.HodderNet.markStar("equation-balancer");
         }
       }
       scEl.textContent = fr
-        ? ("⚖️ PARFAITEMENT ÉQUILIBRÉ ! " + lv.em + " (" + sc + " / " + LEVELS.length + (sc >= 4 ? " ⭐" : " — 4 pour l'étoile !") + ")")
-        : ("⚖️ PERFECTLY BALANCED! " + lv.em + " (" + sc + " / " + LEVELS.length + (sc >= 4 ? " ⭐" : " — balance 4 for a ⭐!") + ")");
+        ? ("🎉 BRAVO ! Les deux côtés sont égaux ! " + lv.em + " (" + sc + " / " + LEVELS.length + (sc >= 3 ? " ⭐" : " — 3 pour l'étoile !") + ")")
+        : ("🎉 AWESOME! Both sides match! " + lv.em + " (" + sc + " / " + LEVELS.length + (sc >= 3 ? " ⭐" : " — solve 3 for a ⭐!") + ")");
       if (titleEl) titleEl.textContent = lv.em + " " + (fr ? lv.fr : lv.en) + " ✅";
     } else {
       scEl.textContent = hintMsg || (fr
-        ? ("Équilibrées : " + Object.keys(solved).length + " / " + LEVELS.length + " — ajuste + / − jusqu'à ce que la balance soit droite !")
-        : ("Balanced: " + Object.keys(solved).length + " / " + LEVELS.length + " — adjust + / − until the scale snaps level!"));
+        ? ("🎯 Règle : Mets le MÊME nombre de boules de chaque couleur à AVANT et APRÈS ! (Besoin d'aide ? Touche 💡 Indice !)")
+        : ("🎯 Goal: Make the SAME number of each color ball on BEFORE and AFTER! (Stuck? Tap 💡 Hint!)"));
     }
   }
 
-  /* Draw a miniature bonded molecule cluster at (cx, cy) */
   function drawMoleculeCluster(mol, cx, cy) {
     var atoms = [];
     Object.keys(mol.a).forEach(function (el) {
       for (var k = 0; k < mol.a[el]; k++) atoms.push(el);
     });
-    // Sort heavier atoms to center
     atoms.sort(function (a, b) { return ((ATOM_STYLE[b] || { r: 9 }).r) - ((ATOM_STYLE[a] || { r: 9 }).r); });
     var positions = [];
     atoms.forEach(function (el, i) {
       if (i === 0) positions.push({ el: el, x: cx, y: cy });
       else {
         var ang = ((i - 1) / Math.max(1, atoms.length - 1)) * Math.PI * 2 - Math.PI / 2;
-        var dist = atoms.length <= 2 ? 12 : 14;
+        var dist = atoms.length <= 2 ? 14 : 16;
         positions.push({ el: el, x: cx + Math.cos(ang) * dist, y: cy + Math.sin(ang) * dist });
       }
     });
-    // Bonds
-    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
     for (var b = 1; b < positions.length; b++) {
       ctx.beginPath(); ctx.moveTo(positions[0].x, positions[0].y); ctx.lineTo(positions[b].x, positions[b].y); ctx.stroke();
     }
-    // Atoms
     positions.forEach(function (p) {
-      var st = ATOM_STYLE[p.el] || { col: "#94a3b8", stroke: "#334155", txt: "#fff", r: 9 };
-      ctx.fillStyle = st.col; ctx.strokeStyle = st.stroke; ctx.lineWidth = 1.6;
+      var st = ATOM_STYLE[p.el] || { col: "#94a3b8", stroke: "#334155", txt: "#fff", r: 10 };
+      ctx.fillStyle = st.col; ctx.strokeStyle = st.stroke; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = st.txt; ctx.font = "bold 8px system-ui"; ctx.textAlign = "center";
+      ctx.fillStyle = st.txt; ctx.font = "bold 9px system-ui"; ctx.textAlign = "center";
       ctx.fillText(p.el, p.x, p.y + 3);
     });
   }
@@ -260,15 +291,12 @@
     var balanced = Object.keys(L).every(function (k) { return L[k] === R[k]; });
 
     ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
-
-    // Base & Stand
     ctx.fillStyle = "#475569";
     ctx.fillRect(cx - 8, py, 16, 118);
     ctx.fillRect(cx - 86, 238, 172, 14);
     ctx.fillStyle = balanced ? "#22c55e" : "#f59e0b";
     ctx.beginPath(); ctx.arc(cx, py, 12, 0, Math.PI * 2); ctx.fill();
 
-    // Tilting Beam
     var halfLen = 185;
     var bx = halfLen * Math.cos(tilt), by = halfLen * Math.sin(tilt);
     ctx.strokeStyle = balanced ? "#4ade80" : "#f59e0b";
@@ -278,7 +306,6 @@
     ctx.shadowBlur = 0;
 
     function drawPan(px, py2, mols, offset, label) {
-      // Chains & Pan
       ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(px, py2); ctx.lineTo(px - 68, py2 + 44);
@@ -286,28 +313,26 @@
       ctx.stroke();
       ctx.fillStyle = balanced ? "#22c55e" : "#fbbf24";
       ctx.beginPath(); ctx.ellipse(px, py2 + 46, 86, 11, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center";
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 13px system-ui"; ctx.textAlign = "center";
       ctx.fillText(label, px, py2 + 72);
 
-      // Build list of molecule instances on this pan
       var list = [];
       mols.forEach(function (m, i) {
         for (var c = 0; c < coeffs[offset + i]; c++) list.push(m);
       });
-      var cols = Math.min(4, Math.max(1, list.length));
+      var cols = Math.min(3, Math.max(1, list.length));
       list.forEach(function (m, k) {
         var col = k % cols;
         var row = Math.floor(k / cols);
-        var mx = px - ((cols - 1) * 34) / 2 + col * 34;
-        var my = py2 + 24 - row * 30;
+        var mx = px - ((cols - 1) * 44) / 2 + col * 44;
+        var my = py2 + 22 - row * 34;
         drawMoleculeCluster(m, mx, my);
       });
     }
 
-    drawPan(cx - bx, py - by, lv.lhs, 0, fr ? "GAUCHE (Réactifs)" : "LEFT (Reactants)");
-    drawPan(cx + bx, py + by, lv.rhs, lv.lhs.length, fr ? "DROITE (Produits)" : "RIGHT (Products)");
+    drawPan(cx - bx, py - by, lv.lhs, 0, fr ? "⬅️ AVANT" : "⬅️ BEFORE");
+    drawPan(cx + bx, py + by, lv.rhs, lv.lhs.length, fr ? "➡️ APRÈS" : "➡️ AFTER");
 
-    // Celebration sparks
     sparks.forEach(function (s) {
       s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.life -= 0.025;
       if (s.life > 0) {
@@ -325,7 +350,7 @@
   if (prevBtn) prevBtn.addEventListener("click", function () { load(idx - 1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { load(idx + 1); });
   if (resetBtn) resetBtn.addEventListener("click", function () { load(idx); });
-  if (hintBtn) hintBtn.addEventListener("click", function () { hintMsg = computeHint(); render(); });
+  if (hintBtn) hintBtn.addEventListener("click", function () { triggerHint(); render(); });
   document.addEventListener("hoddernet:langchange", render);
   window.addEventListener("hoddernet:langchange", render);
 

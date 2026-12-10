@@ -6,11 +6,13 @@ These guidelines define the UX and visual design standards for all HodderNet pag
 
 ## 1. Who We Are Designing For
 
-HodderNet is built for curious kids (ages 5–12), with special care for **AuDHD + gifted learners**:
-- **High intellectual curiosity**: Wants real science, real math, real systems, and deep rabbit holes — never watered-down or babyish content.
-- **Sensory sensitivity**: Too many competing borders, emojis, bright pills, or stacked banners cause visual overwhelm.
-- **Executive-function support**: Too many choices upfront cause initiation paralysis; predictable structure and 1-click entry into flow make starting effortless.
-- **Impulsive-click safety**: Destructive or parent/admin actions must never sit in the main browsing flow.
+**Primary Target Audience: Gifted children ages 8–13 with AuDHD (Autism + ADHD).**
+Every feature, lab, copy choice, and layout decision moving forward must be designed with this exact audience in mind:
+- **High intellectual curiosity, zero high-school jargon wall**: Wants real science, real math, real systems, and deep rabbit holes — never watered-down or babyish, **AND** always introduced through clear, plain, visual-first intuition (e.g., countable colored atom dots & `BEFORE / AFTER` before textbook jargon like `Reactants / Products`).
+- **Action-first, fast-skimming instinct**: Tends to scroll straight to interactive labs and tap controls rapidly. Labs must make the goal visually obvious in 1 second, reward thoughtful experimentation (with gentle anti-mashing pauses & clue highlights), and pair reading/listening (`Fact Deck`, `Read To Me`, `Clue Hunter`) with tangible feedback.
+- **Sensory sensitivity**: Too many competing borders, emojis, bright pills, or stacked banners cause visual overwhelm; always keep a 1-tap `🔊 / 🔇` global mute and `🌬️ Calm Corner` accessible.
+- **Executive-function support**: Too many choices upfront cause initiation paralysis; predictable structure, bite-sized 1-card-at-a-time facts, Undo safety, and 1-click entry into flow make starting effortless.
+- **Impulsive-click safety**: Destructive or parent/admin actions must never sit in the main browsing flow; presets that overwrite work (like Turtle Coder examples) must be visually separated from building blocks and push to an Undo stack.
 
 ---
 
@@ -49,11 +51,12 @@ HodderNet is built for curious kids (ages 5–12), with special care for **AuDHD
 
 ---
 
-## 5. Gifted-Friendly Depth & Interactive Lab Rules
+## 5. Gifted-Friendly Depth & Interactive Lab Rules (Ages 8–13 AuDHD)
 
-1. **Layer depth naturally**: Structure mini-sites as **Fun Facts → Click-to-Reveal Q&As → 🚀 Genius Deep Dive → Quiz or Interactive Lab** so younger kids enjoy the surface while gifted readers can dive deep.
-2. **Hands-on first**: Whenever a topic lends itself to experimentation (circuits, chemistry, cellular automata, logic, physics), build an interactive sandbox with presets/stamps so kids can see something cool in 1 click, then tinker freely.
-3. **Award ⭐ stars for meaningful milestones**: Custom labs should call `window.HodderNet.markStar("slug")` when the user completes a challenge or explores deeply.
+1. **Layer depth naturally**: Structure mini-sites as **Bite-Sized Fact Deck (1 card at a time + Read Aloud) → Click-to-Reveal Q&As → 🚀 Genius Deep Dive → Interactive Lab** so kids aren't hit by a wall of text, while gifted readers can dive as deep as they want.
+2. **Hands-on first, crystal-clear goal**: Every interactive lab should be immediately understandable to an 8–13 year old without reading a manual — pair real science/math with plain labels, visual manipulatives, gentle hints that highlight *where* to look, and `Undo` / `Reset` safety.
+3. **Never auto-complete challenges on load**: Initial slider/demo states must require genuine user interaction to solve Challenge #1.
+4. **Award ⭐ stars for meaningful milestones**: Custom labs should call `window.HodderNet.markStar("slug")` when the user completes a challenge or explores deeply (triggering the global Star Earned celebration banner + next-lab suggestion).
 
 ---
 

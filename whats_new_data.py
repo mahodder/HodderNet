@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="kid-upgrades-catapult-arcade-mood-savefact",
+        date="2026-12-09",
+        emoji="☄️",
+        title="NEW: Castle Catapult Physics, Secret 🕹️ Arcade Theme, Mood Picker & Save Facts!",
+        summary="Launch boulders at a castle tower in Knights & Castles, unlock the secret Neon Arcade theme at 15 ⭐ stars (plus new 👾🦄🌌🏆 Avatars!), jump straight into Create / Physics / Puzzle moods, and save your favorite weird facts straight to your Notebook!",
+        link="sites/knights-castles/index.html",
+        link_label="Fire the Catapult →",
+    ),
+    dict(
         id="ux-audit-safe-clear-dark-canvas-elements",
         date="2026-12-09",
         emoji="🛡️",

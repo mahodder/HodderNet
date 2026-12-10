@@ -64,6 +64,13 @@
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
 </div>
 
+<div class="mood-bar" id="mood-bar" role="group" aria-label="Pick a lab by mood">
+  <span class="recent-strip-label" id="mood-label">🎯 In the mood for:</span>
+  <button class="mini-btn" type="button" data-mood="create" id="mood-create">🎨 Create &amp; Art</button>
+  <button class="mini-btn" type="button" data-mood="physics" id="mood-physics">🧪 Physics &amp; Space</button>
+  <button class="mini-btn" type="button" data-mood="puzzle" id="mood-puzzle">🧩 Brain Puzzles</button>
+</div>
+
 <div id="empty-state" class="empty-state" hidden>
   <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
@@ -189,15 +196,16 @@
   <a class="tile" href="sites/focus-executive-skills/index.html" data-slug="focus-executive-skills" data-cat="people" data-lab="1" data-tags="executive function focus time blindness planning side quests adhd audhd organization procrastination"><span class="tile-fav" aria-hidden="true"></span><span class="tile-badge" aria-hidden="true"></span><span class="emoji">🧭</span><span class="name">Brain Mission Control</span></a>
 </div>
 
-  <section class="whats-new-card" id="whats-new-card" data-latest-id="ux-audit-safe-clear-dark-canvas-elements" aria-label="What's New in HodderNet">
+  <section class="whats-new-card" id="whats-new-card" data-latest-id="kid-upgrades-catapult-arcade-mood-savefact" aria-label="What's New in HodderNet">
     <div class="wn-head">
       <h3>🆕 What's New in HodderNet <span class="wn-new-pill" id="wn-new-pill" hidden>NEW!</span></h3>
-      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (42)</button>
+      <button type="button" class="mini-btn" id="wn-toggle">📜 All Updates (43)</button>
     </div>
     <div class="wn-list">
+      <div class="wn-item" data-wn-id="kid-upgrades-catapult-arcade-mood-savefact"><div class="wn-body"><strong>☄️ <span class="wn-title-text">NEW: Castle Catapult Physics, Secret 🕹️ Arcade Theme, Mood Picker &amp; Save Facts!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Launch boulders at a castle tower in Knights &amp; Castles, unlock the secret Neon Arcade theme at 15 ⭐ stars (plus new 👾🦄🌌🏆 Avatars!), jump straight into Create / Physics / Puzzle moods, and save your favorite weird facts straight to your Notebook!</div></div><a class="mini-btn wn-link" href="sites/knights-castles/index.html">Fire the Catapult →</a></div>
       <div class="wn-item" data-wn-id="ux-audit-safe-clear-dark-canvas-elements"><div class="wn-body"><strong>🛡️ <span class="wn-title-text">2-Tap Safe Clear, Dark-Mode Canvas Polish &amp; Elements Memory Challenge!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Creative labs now use a 2-tap Safe Clear so impulsive clicks never wipe your work, 6 canvases now adapt cleanly to Space Dark Mode, iPad touch-scrolling is locked on interactive canvases, and Memory Match has a new ⚛️ Elements Symbol ↔ Name Challenge deck!</div></div><a class="mini-btn wn-link" href="sites/memory-match/index.html">Play Elements Memory →</a></div>
       <div class="wn-item" data-wn-id="equation-balancer-v2"><div class="wn-body"><strong>⚖️ <span class="wn-title-text">Visual Atom Equation Balancer v2.0 (Tilting Scale, Drawn Molecules &amp; 8 Levels!)</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Watch colorful bonded molecules stack on a live tilting balance scale, see color-coded atom badges, tap 💡 Chemist Hint for smart step-by-step nudges, and conquer 8 real reactions from Water to Propane Grill Boss!</div></div><a class="mini-btn wn-link" href="sites/equation-balancer/index.html">Open Equation Balancer v2.0 →</a></div>
-      <div class="wn-item" data-wn-id="turtle-fractals-v3"><div class="wn-body"><strong>🌌 <span class="wn-title-text">Turtle Studio v3.0: Multi-Turtle Kaleidoscope (1×/4×/6×), Mandelbrot Zoom &amp; 3-Slot Logo Saves!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Spawn 4 or 6 synchronized turtles to draw glowing kaleidoscopes, tap anywhere on the live Mandelbrot Fractal to zoom 2.5× deeper (up to 50,000×!), and save up to 3 custom Logo programs offline!</div></div><a class="mini-btn wn-link" href="sites/turtle-fractals/index.html">Open Turtle Studio v3.0 →</a></div>
+      <div class="wn-item wn-extra" data-wn-id="turtle-fractals-v3" hidden><div class="wn-body"><strong>🌌 <span class="wn-title-text">Turtle Studio v3.0: Multi-Turtle Kaleidoscope (1×/4×/6×), Mandelbrot Zoom &amp; 3-Slot Logo Saves!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Spawn 4 or 6 synchronized turtles to draw glowing kaleidoscopes, tap anywhere on the live Mandelbrot Fractal to zoom 2.5× deeper (up to 50,000×!), and save up to 3 custom Logo programs offline!</div></div><a class="mini-btn wn-link" href="sites/turtle-fractals/index.html">Open Turtle Studio v3.0 →</a></div>
       <div class="wn-item wn-extra" data-wn-id="turtle-fractals-v2" hidden><div class="wn-body"><strong>🐢 <span class="wn-title-text">Turtle Graphics &amp; Fractals Studio v2.0 (Animated Turtle, Live Fractals &amp; Logo Coder!)</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Watch an animated 🐢 turtle walk &amp; draw with Walk/Fast/Instant speeds, morph 5 Fractals (including Dragon Curve!) with live Recursion Depth &amp; Branch Angle sliders, code real Logo programs in Tab 3, pick 4 Neon palettes &amp; Save PNG!</div></div><a class="mini-btn wn-link" href="sites/turtle-fractals/index.html">Open Turtle Studio v2.0 →</a></div>
       <div class="wn-item wn-extra" data-wn-id="electromagnet-faraday-v3" hidden><div class="wn-body"><strong>🧲 <span class="wn-title-text">Electromagnet &amp; Faraday Physics Lab v3.0 (Draggable Compass, Iron Filings &amp; Generator!)</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Drag the 360° Compass around the magnet, sprinkle 110 Iron Filings into live field arcs, watch electrons flow &amp; coils heat up, lift &amp; drop mixed metals (see why Aluminum &amp; Copper don&#x27;t stick!), and drag a Bar Magnet through a coil in Tab 2 to light Faraday&#x27;s Bulb!</div></div><a class="mini-btn wn-link" href="sites/electricity-magnets/index.html">Open Electromagnet v3.0 →</a></div>
       <div class="wn-item wn-extra" data-wn-id="ux-polish-star-toast-swipe-recent" hidden><div class="wn-body"><strong>⭐ <span class="wn-title-text">Star Earned Celebration, Swipeable Fact Deck, Reading Glow &amp; Jump Back In!</span></strong> <span class="wn-date">2026-12-09</span><div class="wn-summary">Swipe left/right (or use arrow keys) on Fact Cards, watch cards auto-advance &amp; glow while being read aloud, celebrate every new ⭐ Star with a Next-Lab suggestion, and jump straight back into your 3 Recently Played labs from a cleaner Home screen!</div></div></div>
@@ -259,6 +267,7 @@
         <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
         <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
         <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+        <button class="theme-btn" type="button" data-theme-set="arcade" title="Secret Neon Arcade Theme (15 ⭐)">🕹️ Arcade</button>
       </div>
     </div>
     <div class="display-group">

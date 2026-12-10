@@ -44,6 +44,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
       <button class="theme-btn" type="button" data-theme-set="pastel" title="Pastel Rainbow">🌈 Pastel</button>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
       <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
+      <button class="theme-btn" type="button" data-theme-set="arcade" title="Secret Neon Arcade Theme (15 ⭐)">🕹️ Arcade</button>
     </div>
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
   </div>
@@ -145,6 +146,13 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   <button class="surprise-btn" id="surprise-btn" type="button">🎲 Surprise Me!</button>
 </div>
 
+<div class="mood-bar" id="mood-bar" role="group" aria-label="Pick a lab by mood">
+  <span class="recent-strip-label" id="mood-label">🎯 In the mood for:</span>
+  <button class="mini-btn" type="button" data-mood="create" id="mood-create">🎨 Create &amp; Art</button>
+  <button class="mini-btn" type="button" data-mood="physics" id="mood-physics">🧪 Physics &amp; Space</button>
+  <button class="mini-btn" type="button" data-mood="puzzle" id="mood-puzzle">🧩 Brain Puzzles</button>
+</div>
+
 <div id="empty-state" class="empty-state" hidden>
   <p>🔍 Hmm, nothing matched your search or filter! Try another word or pick a category above.</p>
   <button type="button" class="mini-btn" id="reset-search">✨ Show Everything</button>
@@ -175,6 +183,7 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
         <button class="theme-btn" type="button" data-theme-set="pastel">🌈 Pastel</button>
         <button class="theme-btn" type="button" data-theme-set="space">🌌 Space Dark</button>
         <button class="theme-btn" type="button" data-theme-set="calm">🌿 Calm Focus</button>
+        <button class="theme-btn" type="button" data-theme-set="arcade" title="Secret Neon Arcade Theme (15 ⭐)">🕹️ Arcade</button>
       </div>
     </div>
     <div class="display-group">

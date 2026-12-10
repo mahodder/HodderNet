@@ -44,6 +44,10 @@ UI_FR = {
     # Search & empty state
     "search_placeholder": "🔎 Chercher parmi {count} endroits amusants... (essaie « minecraft », « atomes », « lego »)",
     "surprise-btn": "🎲 Surprends-moi !",
+    "mood-label": "🎯 Envie de :",
+    "mood-create": "🎨 Créer et art",
+    "mood-physics": "🧪 Physique et espace",
+    "mood-puzzle": "🧩 Casse-têtes",
     "empty_text": "🔍 Oups, rien ne correspond à ta recherche ! Essaie un autre mot ou choisis une catégorie ci-dessus.",
     "reset-search": "✨ Tout afficher",
     "more_tools": "➕ Plus d'outils ({n})",
@@ -202,6 +206,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "kid-upgrades-catapult-arcade-mood-savefact": {
+        "title": "NOUVEAU : Catapulte de château, Thème 🕹️ Arcade secret, Humeurs et Carnet de faits !",
+        "summary": "Lance des rochers sur une tour dans Chevaliers et châteaux, débloque le thème Néon Arcade à 15 ⭐ étoiles (et de nouveaux avatars 👾🦄🌌🏆 !), choisis ton humeur en 1 clic et garde tes faits préférés dans ton Carnet !",
+        "link_label": "Tirer à la catapulte →",
+    },
     "ux-audit-safe-clear-dark-canvas-elements": {
         "title": "Effacement sécuritaire en 2 clics, Mode sombre doux et Défi Mémoire Éléments !",
         "summary": "Les studios créatifs protègent maintenant ton travail avec un Effacer en 2 clics, 6 toiles s'adaptent au mode Espace sombre sans éblouir, le tactile iPad est amélioré et Mémoire propose un nouveau défi ⚛️ Symbole ↔ Élément !",

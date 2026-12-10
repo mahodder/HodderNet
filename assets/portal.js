@@ -58,7 +58,7 @@
 
   /* ---------- Theme Switcher ---------- */
   function applyTheme(name) {
-    var theme = (name === "space" || name === "calm") ? name : "pastel";
+    var theme = (name === "space" || name === "calm" || name === "arcade") ? name : "pastel";
     if (theme === "pastel") document.body.removeAttribute("data-theme");
     else document.body.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
@@ -66,9 +66,26 @@
     });
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
   }
+  function updatePortalArcadeUnlock() {
+    var starsCnt = 0;
+    try {
+      var pr = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (pr && Array.isArray(pr.stars)) starsCnt = pr.stars.length;
+    } catch (e) {}
+    document.querySelectorAll('[data-theme-set="arcade"]').forEach(function (btn) {
+      var locked = starsCnt < 15;
+      btn.disabled = locked;
+      btn.style.opacity = locked ? "0.55" : "";
+      btn.textContent = locked ? "🔒 🕹️ Arcade (15⭐)" : "🕹️ Arcade";
+    });
+  }
   try { applyTheme(localStorage.getItem(THEME_KEY) || "pastel"); } catch (e) { applyTheme("pastel"); }
+  updatePortalArcadeUnlock();
   document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
-    btn.addEventListener("click", function () { applyTheme(btn.dataset.themeSet); });
+    btn.addEventListener("click", function () {
+      if (btn.disabled) return;
+      applyTheme(btn.dataset.themeSet);
+    });
   });
 
   /* ---------- Favorites helpers ---------- */
@@ -104,6 +121,25 @@
     });
   }
   renderFavorites();
+
+  /* ---------- Mood Picker ("What are you in the mood for?") ---------- */
+  (function initMoodBar() {
+    var bar = document.getElementById("mood-bar");
+    if (!bar) return;
+    var POOLS = {
+      create: ["pixel-art-studio", "art", "turtle-fractals", "chiptune-synth", "music", "shapes-patterns", "ancient-egypt", "knights-castles"],
+      physics: ["black-holes-quantum", "electricity-magnets", "ocean-depth-lab", "bridge-builder", "rocket-launch-sim", "volcanoes", "weather", "sound-waves-lab", "equation-balancer"],
+      puzzle: ["robot-maze", "redstone-logic", "riddles", "logic-minesweeper", "game-2048", "tower-of-hanoi", "world-war-codebreakers", "laser-optics", "dna-genetics-lab"]
+    };
+    bar.querySelectorAll("[data-mood]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var list = POOLS[btn.dataset.mood] || [];
+        if (!list.length) return;
+        var pick = list[Math.floor(Math.random() * list.length)];
+        window.location.href = "sites/" + pick + "/index.html";
+      });
+    });
+  })();
 
   /* ---------- Recently Played ("Jump Back In") Strip ---------- */
   (function initRecentStrip() {
@@ -2084,8 +2120,12 @@
       { icon: "🦊", req: 0 },
       { icon: "⚡", req: 3 },
       { icon: "🛸", req: 6 },
-      { icon: "🐉", req: 9 },
-      { icon: "👑", req: 12 }
+      { icon: "🐉", req: 10 },
+      { icon: "👑", req: 15 },
+      { icon: "👾", req: 25 },
+      { icon: "🦄", req: 40 },
+      { icon: "🌌", req: 60 },
+      { icon: "🏆", req: 80 }
     ];
     var prof = { avatar: "🧑‍🚀", name: "", title: "Chief Science Explorer" };
     try {

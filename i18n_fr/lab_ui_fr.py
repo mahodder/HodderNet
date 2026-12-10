@@ -121,7 +121,7 @@ LAB_UI_FR = {
         "h2": "🏛️ Convertisseur de chiffres romains",
     },
     "knights-castles": {
-        "h2": "🛡️ Studio de blason et bouclier de chevalier",
+        "h2": "☄️ Catapulte de château et studio de blason v2.0",
     },
     "vikings": {
         "h2": "🪓 Graveur de pierre runique viking (Futhark)",

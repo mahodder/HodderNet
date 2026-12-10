@@ -154,7 +154,7 @@
 
   /* ---------- Theme persistence ---------- */
   function applyTheme(name) {
-    var theme = (name === "space" || name === "calm") ? name : "pastel";
+    var theme = (name === "space" || name === "calm" || name === "arcade") ? name : "pastel";
     if (theme === "pastel") document.body.removeAttribute("data-theme");
     else document.body.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
@@ -162,9 +162,22 @@
     });
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
   }
+  function updateArcadeUnlock() {
+    var starsCnt = loadProgress().stars.length;
+    document.querySelectorAll('[data-theme-set="arcade"]').forEach(function (btn) {
+      var locked = starsCnt < 15;
+      btn.disabled = locked;
+      btn.style.opacity = locked ? "0.55" : "";
+      btn.textContent = locked ? "🔒 🕹️ Arcade (15⭐)" : "🕹️ Arcade";
+    });
+  }
   try { applyTheme(localStorage.getItem(THEME_KEY) || "pastel"); } catch (e) { applyTheme("pastel"); }
+  updateArcadeUnlock();
   document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
-    btn.addEventListener("click", function () { applyTheme(btn.dataset.themeSet); });
+    btn.addEventListener("click", function () {
+      if (btn.disabled) return;
+      applyTheme(btn.dataset.themeSet);
+    });
   });
 
   /* ---------- Progress helpers ---------- */
@@ -506,6 +519,7 @@
         '<span class="fact-deck-count" id="fd-count">1 / ' + facts.length + '</span>' +
         '<button class="mini-btn" type="button" id="fd-next">Next ➡️</button>' +
         '<button class="mini-btn" type="button" id="fd-hear">🗣️ Hear Card</button>' +
+        '<button class="mini-btn" type="button" id="fd-save">📓 Save Fact</button>' +
         '<button class="mini-btn" type="button" id="fd-all">📋 Show All</button>' +
       '</div>' +
       '<span class="clue-pill' + (clueUnlocked ? " unlocked" : "") + '" id="fd-clue"></span>';
@@ -515,6 +529,7 @@
     var nextBtn = bar.querySelector("#fd-next");
     var countEl = bar.querySelector("#fd-count");
     var hearBtn = bar.querySelector("#fd-hear");
+    var saveFactBtn = bar.querySelector("#fd-save");
     var allBtn = bar.querySelector("#fd-all");
     var clueEl = bar.querySelector("#fd-clue");
 
@@ -554,6 +569,7 @@
       nextBtn.textContent = fr ? "Suiv. ➡️" : "Next ➡️";
       countEl.textContent = (fr ? "Fait " : "Fact ") + (curIdx + 1) + " / " + facts.length;
       if (hearBtn) hearBtn.textContent = fr ? "🗣️ Écouter" : "🗣️ Hear Card";
+      if (saveFactBtn) { saveFactBtn.hidden = showAll; saveFactBtn.textContent = fr ? "📓 Garder" : "📓 Save Fact"; }
       allBtn.textContent = showAll
         ? (fr ? "🃏 Mode carte" : "🃏 Card Mode")
         : (fr ? "📋 Tout voir" : "📋 Show All");
@@ -626,6 +642,25 @@
       grid.classList.toggle("deck-mode", !showAll);
       renderDeck();
     });
+    if (saveFactBtn) {
+      saveFactBtn.addEventListener("click", function () {
+        var txt = facts[curIdx] ? facts[curIdx].textContent.trim() : "";
+        if (!txt) return;
+        try {
+          var arr = JSON.parse(localStorage.getItem("hoddernet-notebook") || "[]");
+          if (!Array.isArray(arr)) arr = [];
+          var siteTitle = (document.body.dataset.emoji || "✨") + " " + (document.body.dataset.title || slug);
+          arr.push({ title: siteTitle, body: txt, when: new Date().toLocaleDateString() });
+          localStorage.setItem("hoddernet-notebook", JSON.stringify(arr));
+        } catch (e) {}
+        playChime([523, 659], 0.14);
+        saveFactBtn.textContent = isFr() ? "✅ Dans le carnet !" : "✅ Saved!";
+        setTimeout(function () {
+          saveFactBtn.textContent = isFr() ? "📓 Garder" : "📓 Save Fact";
+        }, 1600);
+        recordClue("save-" + curIdx);
+      });
+    }
     if (hearBtn) {
       hearBtn.addEventListener("click", function () {
         if (!("speechSynthesis" in window)) return;

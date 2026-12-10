@@ -1957,6 +1957,42 @@ footer.portal-footer { text-align: center; padding: 14px 16px 40px; color: var(-
   border-color: #7c3aed;
 }
 .portal-hero { padding-top: 14px; padding-bottom: 10px; }
+.mood-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1120px;
+  margin: 0 auto 10px;
+  padding: 6px 12px;
+}
+
+/* Secret Unlockable Retro Arcade Theme (15+ stars!) */
+body[data-theme="arcade"] {
+  --bg: #0b0618;
+  --surface: #150c2e;
+  --card: #150c2e;
+  --ink: #f8fafc;
+  --text: #f8fafc;
+  --muted: #c4b5fd;
+  --border: #d946ef;
+  --pill-bg: rgba(34, 211, 238, 0.14);
+  background: radial-gradient(circle at top, #1e1044 0%, #090414 70%);
+  color: #f8fafc;
+}
+body[data-theme="arcade"] .card,
+body[data-theme="arcade"] .tile,
+body[data-theme="arcade"] .modal-panel {
+  background: #150c2e;
+  border-color: #d946ef;
+  box-shadow: 0 0 18px rgba(217, 70, 239, 0.22);
+}
+body[data-theme="arcade"] .fact {
+  background: #1f1142;
+  border-color: #22d3ee;
+  color: #f8fafc;
+}
 
 /* ---------- Printable Worksheet Mode ---------- */
 @media print {

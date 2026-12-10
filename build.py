@@ -110,7 +110,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
     <span class="progress-banner" id="progress-banner" aria-live="polite"></span>
     <span class="daily-quest-card" id="daily-quest-card"></span>
     <button class="theme-btn" type="button" id="tool-campaigns" title="4-Step Guided Story Adventures across Labs">🗺️ Campaigns (0/8)</button>
-    <button class="theme-btn" type="button" id="tool-tour" title="Watch a playful animated tour of HodderNet">🎬 Watch Tour</button>
     <a class="theme-btn resume-pill" id="resume-last-btn" href="#" hidden></a>
   </div>
   <div class="quest-drawer" id="quest-drawer" hidden></div>
@@ -471,25 +470,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
   </div>
 </div>
 
-<!-- In-App Animated Tour Modal -->
-<div class="modal" id="modal-tour" role="dialog" aria-modal="true" aria-labelledby="tour-modal-title">
-  <div class="modal-panel modal-panel-wide">
-    <button class="modal-close" type="button" aria-label="Close">✖</button>
-    <h2 id="tour-modal-title">🎬 HodderNet Animated Tour</h2>
-    <div id="tour-step-title" style="text-align:center;font-weight:900;font-size:1.1rem;margin-bottom:8px"></div>
-    <canvas id="tour-canvas" width="640" height="300" style="width:100%;max-width:640px;display:block;margin:0 auto 10px;border-radius:16px;border:2px solid var(--border)"></canvas>
-    <div class="mastery-bar" style="max-width:640px;margin:0 auto 10px"><div id="tour-prog" class="mastery-fill" style="width:12%"></div></div>
-    <div class="fact" id="tour-caption" style="text-align:center;font-weight:700;margin-bottom:10px" aria-live="polite"></div>
-    <div class="game-controls">
-      <button class="game-pill" type="button" id="tour-prev">⬅️ Back</button>
-      <button class="game-pill active" type="button" id="tour-play">⏸️ Pause</button>
-      <button class="game-pill" type="button" id="tour-next">Next ➡️</button>
-      <button class="game-pill" type="button" id="tour-vo">🗣️ Voice: ON</button>
-      <button class="game-pill" type="button" id="tour-mus">🎵 Music: ON</button>
-    </div>
-  </div>
-</div>
-
 <!-- Draw Pad Modal -->
 <div class="modal" id="modal-draw" role="dialog" aria-modal="true" aria-labelledby="draw-title">
   <div class="modal-panel modal-panel-wide">
@@ -509,7 +489,6 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 <script src="assets/i18n-fr.js"></script>
 <script src="assets/portal.js"></script>
 <script src="assets/campaigns-passport.js"></script>
-<script src="assets/site-tour.js"></script>
 <script src="assets/i18n.js"></script>
 </body>
 </html>

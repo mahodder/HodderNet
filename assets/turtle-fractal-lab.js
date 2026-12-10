@@ -65,7 +65,7 @@
         { id: "hex", desc: "Draw a HEXAGON! (Hint: 360° ÷ 6 = 60°, Repeat ≥ 6)", test: function (s) { return s.tab === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
         { id: "star", desc: "Draw a 5-POINT STAR! (Hint: Turn 144°, Repeat ≥ 5, Grow 0)", test: function (s) { return s.tab === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
         { id: "spiral", desc: "Draw a GROWING SPIRAL! (Hint: Repeat ≥ 24 and Spiral Grow ≥ 3)", test: function (s) { return s.tab === "loop" && s.rep >= 24 && s.grow >= 3; } },
-        { id: "frac", desc: "Morph a FRACTAL to Depth 4+ or run Logo Code!", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
+        { id: "frac", desc: "Morph a FRACTAL to Depth 4+ or run Turtle Code!", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
       ]
     },
     fr: {
@@ -114,7 +114,7 @@
         { id: "hex", desc: "Dessine un HEXAGONE ! (Astuce : 360° ÷ 6 = 60°, Répéter ≥ 6)", test: function (s) { return s.tab === "loop" && s.ang === 60 && s.rep >= 6 && s.grow === 0; } },
         { id: "star", desc: "Dessine une ÉTOILE À 5 BRANCHES ! (Astuce : Angle 144°, Répéter ≥ 5, Spirale 0)", test: function (s) { return s.tab === "loop" && s.ang === 144 && s.rep >= 5 && s.grow === 0; } },
         { id: "spiral", desc: "Dessine une SPIRALE ! (Astuce : Répéter ≥ 24 et Spirale ≥ 3)", test: function (s) { return s.tab === "loop" && s.rep >= 24 && s.grow >= 3; } },
-        { id: "frac", desc: "Pousse une FRACTALE à profondeur 4+ ou lance du code Logo !", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
+        { id: "frac", desc: "Pousse une FRACTALE à profondeur 4+ ou lance du code Tortue !", test: function (s) { return (s.tab === "frac" && s.depth >= 4) || s.tab === "code"; } }
       ]
     }
   };

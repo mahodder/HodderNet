@@ -23,7 +23,8 @@
   /* Catapult Physics Constants & State */
   var W = cvs.width, H = cvs.height, GROUND_Y = H - 32;
   var LAUNCH_X = 86, LAUNCH_Y = GROUND_Y - 42;
-  var angle = 45, power = 65, armSwing = 0, frameCount = 0;
+  var START_ANGLE = 25, START_POWER = 38;
+  var angle = START_ANGLE, power = START_POWER, armSwing = 0, frameCount = 0;
   var ammo = "stone"; // "stone" | "fire" | "iron"
   var aimAssist = true;
   var levelIdx = 0; // 0..4 challenges, 5 = sandbox
@@ -49,33 +50,35 @@
       build: function () {
         var g = GROUND_Y;
         return [
-          mkBlock(410, g - 26, 36, 26, "stone"),
-          mkBlock(450, g - 26, 36, 26, "stone"),
-          mkBlock(410, g - 52, 36, 26, "wood"),
-          mkBlock(450, g - 52, 36, 26, "wood"),
-          mkBlock(430, g - 78, 36, 26, "wood"),
-          mkBlock(434, g - 104, 28, 26, "crown")
+          mkBlock(430, g - 26, 36, 26, "stone"),
+          mkBlock(470, g - 26, 36, 26, "stone"),
+          mkBlock(430, g - 52, 36, 26, "wood"),
+          mkBlock(470, g - 52, 36, 26, "wood"),
+          mkBlock(450, g - 78, 36, 26, "wood"),
+          mkBlock(454, g - 104, 28, 26, "crown")
         ];
       }
     },
     {
       id: 1, wind: 0, par: 3,
       en: "2. The High Wall", fr: "2. Le grand mur",
-      goalEn: "Lob HIGH (55°–70°) over the stone wall to hit the keep!",
-      goalFr: "Tire HAUT (55°–70°) par-dessus le mur de pierre !",
+      goalEn: "Lob HIGH (60°–72°) over the giant stone wall to hit the keep!",
+      goalFr: "Tire HAUT (60°–72°) par-dessus le grand mur de pierre !",
       build: function () {
         var g = GROUND_Y;
         return [
-          // Tall front shield wall
-          mkBlock(330, g - 28, 28, 28, "stone"),
-          mkBlock(330, g - 56, 28, 28, "stone"),
-          mkBlock(330, g - 84, 28, 28, "stone"),
-          mkBlock(330, g - 112, 28, 28, "stone"),
+          // Tall 6-block front shield wall (blocks flat/45° shots!)
+          mkBlock(290, g - 28, 28, 28, "stone"),
+          mkBlock(290, g - 56, 28, 28, "stone"),
+          mkBlock(290, g - 84, 28, 28, "stone"),
+          mkBlock(290, g - 112, 28, 28, "stone"),
+          mkBlock(290, g - 140, 28, 28, "stone"),
+          mkBlock(290, g - 168, 28, 28, "stone"),
           // Keep tucked behind the wall
-          mkBlock(432, g - 26, 38, 26, "wood"),
-          mkBlock(474, g - 26, 38, 26, "wood"),
-          mkBlock(452, g - 52, 38, 26, "wood"),
-          mkBlock(457, g - 78, 28, 26, "crown")
+          mkBlock(426, g - 26, 38, 26, "wood"),
+          mkBlock(468, g - 26, 38, 26, "wood"),
+          mkBlock(446, g - 52, 38, 26, "wood"),
+          mkBlock(451, g - 78, 28, 26, "crown")
         ];
       }
     },
@@ -88,34 +91,36 @@
         var g = GROUND_Y;
         return [
           // Raised stone hill base
-          mkBlock(410, g - 28, 42, 28, "stone"),
-          mkBlock(454, g - 28, 42, 28, "stone"),
-          mkBlock(410, g - 56, 42, 28, "stone"),
-          mkBlock(454, g - 56, 42, 28, "stone"),
+          mkBlock(420, g - 28, 42, 28, "stone"),
+          mkBlock(464, g - 28, 42, 28, "stone"),
+          mkBlock(420, g - 56, 42, 28, "stone"),
+          mkBlock(464, g - 56, 42, 28, "stone"),
           // Upper wood tower
-          mkBlock(424, g - 82, 30, 26, "wood"),
-          mkBlock(456, g - 82, 30, 26, "wood"),
-          mkBlock(440, g - 108, 30, 26, "wood"),
-          mkBlock(441, g - 134, 28, 26, "crown")
+          mkBlock(434, g - 82, 30, 26, "wood"),
+          mkBlock(466, g - 82, 30, 26, "wood"),
+          mkBlock(450, g - 108, 30, 26, "wood"),
+          mkBlock(451, g - 134, 28, 26, "crown")
         ];
       }
     },
     {
       id: 3, wind: 1, par: 3,
       en: "4. Powder Keg Keep", fr: "4. Fortin à poudre",
-      goalEn: "Hit the 🛢️ Powder Keg inside for a chain-reaction BOOM!",
-      goalFr: "Touche le 🛢️ Baril de poudre pour une explosion en chaîne !",
+      goalEn: "Use 💣 Iron Ball or 🔥 Firepot to trigger the 🛢️ Powder Keg inside!",
+      goalFr: "Utilise 💣 Boulet ou 🔥 Pot de feu pour faire sauter le 🛢️ Baril !",
       build: function () {
         var g = GROUND_Y;
         return [
-          mkBlock(392, g - 26, 32, 26, "stone"),
-          mkBlock(428, g - 26, 30, 26, "keg"),
-          mkBlock(462, g - 26, 32, 26, "stone"),
-          mkBlock(392, g - 52, 32, 26, "stone"),
-          mkBlock(428, g - 52, 30, 26, "wood"),
-          mkBlock(462, g - 52, 32, 26, "stone"),
-          mkBlock(424, g - 78, 38, 26, "wood"),
-          mkBlock(429, g - 104, 28, 26, "crown")
+          // Armored stone front wall + stone roof protecting the keg
+          mkBlock(384, g - 26, 32, 26, "stone"),
+          mkBlock(384, g - 52, 32, 26, "stone"),
+          mkBlock(384, g - 78, 32, 26, "stone"),
+          mkBlock(420, g - 26, 30, 26, "keg"),
+          mkBlock(454, g - 26, 32, 26, "stone"),
+          mkBlock(420, g - 52, 30, 26, "stone"),
+          mkBlock(454, g - 52, 32, 26, "stone"),
+          mkBlock(420, g - 78, 36, 26, "stone"),
+          mkBlock(424, g - 104, 28, 26, "crown")
         ];
       }
     },
@@ -128,18 +133,19 @@
         var g = GROUND_Y;
         return [
           // Outer guard tower + keg
-          mkBlock(348, g - 26, 30, 26, "stone"),
-          mkBlock(348, g - 52, 30, 26, "keg"),
-          mkBlock(348, g - 78, 30, 26, "wood"),
+          mkBlock(338, g - 26, 30, 26, "stone"),
+          mkBlock(338, g - 52, 30, 26, "stone"),
+          mkBlock(338, g - 78, 30, 26, "keg"),
+          mkBlock(338, g - 104, 30, 26, "wood"),
           // Main keep
-          mkBlock(426, g - 26, 36, 26, "stone"),
-          mkBlock(466, g - 26, 36, 26, "stone"),
-          mkBlock(426, g - 52, 36, 26, "stone"),
-          mkBlock(466, g - 52, 36, 26, "keg"),
-          mkBlock(426, g - 78, 36, 26, "wood"),
-          mkBlock(466, g - 78, 36, 26, "wood"),
-          mkBlock(446, g - 104, 36, 26, "stone"),
-          mkBlock(450, g - 130, 28, 26, "crown")
+          mkBlock(430, g - 26, 36, 26, "stone"),
+          mkBlock(470, g - 26, 36, 26, "stone"),
+          mkBlock(430, g - 52, 36, 26, "stone"),
+          mkBlock(470, g - 52, 36, 26, "keg"),
+          mkBlock(430, g - 78, 36, 26, "wood"),
+          mkBlock(470, g - 78, 36, 26, "wood"),
+          mkBlock(450, g - 104, 36, 26, "stone"),
+          mkBlock(454, g - 130, 28, 26, "crown")
         ];
       }
     },
@@ -235,7 +241,11 @@
     levelIdx = idx;
     ball = null;
     curTrail = [];
-    if (!keepTrail) lastTrail = [];
+    if (!keepTrail) {
+      lastTrail = [];
+      angle = START_ANGLE;
+      power = START_POWER;
+    }
     shots = 0;
     levelWon = false;
     armSwing = 0;

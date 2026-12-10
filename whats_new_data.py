@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="castle-catapult-v3-challenges-ammo-wind",
+        date="2026-12-09",
+        emoji="☄️",
+        title="Castle Catapult v3.0: 5 Siege Challenges, 3 Ammo Types, Wind & Powder Kegs!",
+        summary="Conquer 5 castle physics levels (plus Free Play Sandbox!) using 🪨 Stone Boulders, 🔥 Firepots, and piercing 💣 Iron Balls, watch the live wind flag and ghost-arc trail, detonate 🛢️ Powder Kegs, and fly your custom Shield emblem on your catapult!",
+        link="sites/knights-castles/index.html",
+        link_label="Play Catapult v3.0 →",
+    ),
+    dict(
         id="kid-upgrades-catapult-arcade-mood-savefact",
         date="2026-12-09",
         emoji="☄️",

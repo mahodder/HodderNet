@@ -206,6 +206,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "castle-catapult-v3-challenges-ammo-wind": {
+        "title": "Catapulte de château v3.0 : 5 défis de siège, 3 munitions, vent et barils de poudre !",
+        "summary": "Relève 5 défis de physique (plus le mode Libre !) avec 🪨 Pierre, 🔥 Pot de feu et 💣 Boulet en fer perforant, observe le drapeau du vent et la trace du tir précédent, fais sauter les 🛢️ Barils de poudre et affiche ton blason sur ta catapulte !",
+        "link_label": "Jouer à Catapulte v3.0 →",
+    },
     "kid-upgrades-catapult-arcade-mood-savefact": {
         "title": "NOUVEAU : Catapulte de château, Thème 🕹️ Arcade secret, Humeurs et Carnet de faits !",
         "summary": "Lance des rochers sur une tour dans Chevaliers et châteaux, débloque le thème Néon Arcade à 15 ⭐ étoiles (et de nouveaux avatars 👾🦄🌌🏆 !), choisis ton humeur en 1 clic et garde tes faits préférés dans ton Carnet !",

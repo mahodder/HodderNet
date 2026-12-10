@@ -142,10 +142,10 @@ SITES = [{'slug': 'ancient-egypt',
                'An army surrounds a castle and waits it out, cutting off food until the people inside give '
                'up. Smart generals knew patience won sieges!')],
   'custom_game': {'html': '<section class="card">\n'
-                          '    <h2>🛡️ Coat of Arms Shield Designer</h2>\n'
-                          '    <canvas id="knt-canvas" width="560" height="220" '
+                          '    <h2>☄️ Castle Catapult Physics &amp; Shield Studio</h2>\n'
+                          '    <canvas id="knt-canvas" width="560" height="280" '
                           'style="width:100%;max-width:560px;display:block;margin:0 auto '
-                          '10px;border-radius:14px;border:2px solid var(--border)"></canvas>\n'
+                          '10px;border-radius:14px;border:2px solid var(--border);touch-action:none"></canvas>\n'
                           '    <div class="game-controls" id="knt-ctrls" style="margin-bottom:8px"></div>\n'
                           '    <div class="fact" id="knt-info" style="text-align:center;margin-top:8px" '
                           'aria-live="polite"></div>\n'

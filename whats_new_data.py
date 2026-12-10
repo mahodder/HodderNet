@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="equation-balancer-v2",
+        date="2026-12-09",
+        emoji="⚖️",
+        title="Visual Atom Equation Balancer v2.0 (Tilting Scale, Drawn Molecules & 8 Levels!)",
+        summary="Watch colorful bonded molecules stack on a live tilting balance scale, see color-coded atom badges, tap 💡 Chemist Hint for smart step-by-step nudges, and conquer 8 real reactions from Water to Propane Grill Boss!",
+        link="sites/equation-balancer/index.html",
+        link_label="Open Equation Balancer v2.0 →",
+    ),
+    dict(
         id="turtle-fractals-v3",
         date="2026-12-09",
         emoji="🌌",

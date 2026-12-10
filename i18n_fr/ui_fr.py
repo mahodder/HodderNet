@@ -202,6 +202,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "equation-balancer-v2": {
+        "title": "Balanceur d'équations chimiques v2.0 (Balance animée, molécules dessinées et 8 niveaux !)",
+        "summary": "Regarde des molécules liées s'empiler sur une balance qui penche en direct, repère chaque atome en couleur, clique sur 💡 Indice chimiste et réussis 8 réactions jusqu'au Boss Propane !",
+        "link_label": "Ouvrir Balanceur v2.0 →",
+    },
     "turtle-fractals-v3": {
         "title": "Studio Tortue v3.0 : Kaléidoscope 1×/4×/6×, Zoom Mandelbrot et 3 emplacements Logo !",
         "summary": "Fais dessiner 4 ou 6 tortues synchronisées en kaléidoscope néon, touche la fractale de Mandelbrot pour zoomer 2,5× plus profond (jusqu'à 50 000× !) et sauvegarde jusqu'à 3 programmes Logo hors ligne !",

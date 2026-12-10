@@ -74,18 +74,24 @@
     <details class="reveal deep-reveal"><summary>🧠 Endothermic vs. Exothermic Bond Accounting</summary><p>Total atoms stay identical, yet energy changes! Breaking old chemical bonds costs energy, while snapping atoms into tighter new bonds releases energy — if new bonds release more than breaking cost, the reaction warms up (exothermic)!</p></details>
   </section>
   <section id="sec-lab" class="card">
-    <h2>⚖️ Visual Atom Equation Balancer (6 Levels!)</h2>
-    <p style="margin-bottom:10px">Click <strong>+ / −</strong> to adjust the big numbers in front of each molecule until BOTH sides have the exact same atom counts! Balance 4 equations for a ⭐ star!</p>
-    <div class="card-head" style="margin-bottom:8px">
+    <h2>⚖️ Visual Atom Equation Balancer v2.0 (8 Levels!)</h2>
+    <div class="game-controls" id="eq-levels" style="margin-bottom:6px"></div>
+    <div class="card-head" style="margin-bottom:6px">
       <h3 id="eq-title" style="color:var(--pink-dark);margin:0"></h3>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="mini-btn" type="button" id="eq-prev">⬅️ Prev</button>
         <button class="mini-btn" type="button" id="eq-next">Next ➡️</button>
+        <button class="game-pill" type="button" id="eq-hint">💡 Chemist Hint</button>
+        <button class="mini-btn" type="button" id="eq-reset">🔄 Reset</button>
       </div>
     </div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="eq-canvas" width="640" height="260" style="max-width:100%;border:3px solid var(--pink);border-radius:16px;background:#0f172a"></canvas>
+    </div>
     <div id="eq-row" class="logic-bench"></div>
-    <div id="eq-counts" class="fact" style="text-align:center;font-family:monospace;font-size:1.05rem"></div>
-    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:10px">Balanced: 0 / 6 (Balance 4 for a ⭐ star!)</div>
+    <div id="eq-counts" class="fact" style="text-align:center;margin-top:6px"></div>
+    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:8px"></div>
+    <script src="../../assets/equation-balancer-lab.js"></script>
   </section>
   <section class="card card-related" id="sec-related">
     <h2>✨ If you liked this, try next…</h2>
@@ -106,83 +112,5 @@
 <script>window.HODDERNET_SITE_FR = {"title": "Équilibreur d’équations chimiques", "intro_title": "Compte chaque atome — la matière ne disparaît jamais!", "facts": ["⚖️ La loi de conservation de la masse dit que les atomes ne sont JAMAIS créés ni détruits dans une réaction chimique — chaque atome du côté gauche DOIT réapparaître du côté droit!", "🧱 Équilibrer une équation chimique, c’est exactement comme démonter un vaisseau spatial LEGO pour rebâtir une auto LEGO : tu dois te retrouver avec EXACTEMENT le même compte de chaque brique!", "💧 L’eau est H₂O (2 hydrogènes + 1 oxygène), tandis que le gaz oxygène flotte par paires (O₂) — donc pour fabriquer de l’eau proprement sans atomes en trop, il faut 2 H₂ + 1 O₂ → 2 H₂O!", "🔢 Les grands chiffres DEVANT une formule (les coefficients) multiplient TOUTE la molécule — ne change jamais les petits chiffres en indice en bas, sinon tu inventerais un tout autre produit chimique!", "🔥 Brûler du gaz méthane (CH₄) dans l’oxygène (O₂) réarrange exactement les mêmes atomes de carbone, d’hydrogène et d’oxygène en dioxyde de carbone (CO₂) et en vapeur d’eau (H₂O)!", "🧪 Le chimiste français Antoine Lavoisier a prouvé la conservation de la masse dans les années 1780 en pesant des flacons de verre scellés avant et après y avoir brûlé des substances!", "🌿 Les plantes exécutent l’une des plus grandes équations équilibrées de la Terre chaque jour ensoleillé grâce à la photosynthèse : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ (sucre glucose) + 6 O₂!", "🍰 Faire cuire un gâteau, c’est aussi de la chimie! Le bicarbonate de soude se décompose quand on le chauffe : 2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂ — libérant des bulles de dioxyde de carbone qui font lever le gâteau éponge!", "🔩 La rouille du fer est une réaction d’oxydation lente avec l’oxygène dans l’air humide : 4 Fe + 3 O₂ → 2 Fe₂O₃ — remarque comment 4 atomes de fer et 6 atomes d’oxygène correspondent des deux côtés!", "⚡ Dans une vraie équation chimique, des flèches et des symboles montrent aussi les états de la matière : (s) pour solide, (l) pour liquide, (g) pour gaz et (aq) pour dissous dans l’eau (« aqueux »)!", "💎 Un tout petit grain de sel de table contient plus de 10¹⁸ atomes de sodium et de chlore — c’est pourquoi les chimistes comptent les foules géantes d’atomes en paquets de 6,022 × 10²³ appelés une « mole »!", "💨 Pourquoi un feu de camp ouvert semble-t-il perdre de la masse quand le bois devient de la cendre légère? Les atomes manquants n’ont pas disparu — ils se sont envolés dans le ciel sous forme de gaz CO₂ et H₂O invisibles!"], "reveals": [["Pourquoi O₂ a-t-il un petit « 2 » après lui?", "Les atomes d’oxygène sont instables tout seuls, donc deux atomes d’oxygène s’unissent toujours en une molécule jumelle (O₂) — les chimistes les appellent des molécules « diatomiques » (H₂, N₂, O₂, F₂, Cl₂)!"], ["Que se passe-t-il si tu changes H₂O en H₂O₂?", "Tu n’as pas équilibré l’eau — tu as accidentellement transformé de l’eau potable inoffensive en peroxyde d’hydrogène (eau oxygénée / antiseptique)! C’est pour ça qu’on ne change que les grands chiffres devant!"], ["Comment les vrais chimistes équilibrent-ils les équations compliquées?", "Commence par l’élément le plus rare (comme le carbone ou le fer), équilibre l’hydrogène ensuite et garde le O₂ solitaire pour la toute fin!"], ["Qu’est-ce qu’un « réactif limitant » en chimie?", "Exactement comme faire des sandwichs au fromage avec 10 tranches de pain et seulement 2 tranches de fromage — tu ne peux faire que 2 sandwichs! L’ingrédient qui manque en premier limite la quantité de produit formée."], ["Pourquoi les chimistes écrivent-ils les rapports de nombres entiers les plus simples pour les équations équilibrées?", "Autant « 4 H₂ + 2 O₂ → 4 H₂O » que « 2 H₂ + O₂ → 2 H₂O » équilibrent les atomes, alors les chimistes divisent tous les coefficients par leur plus grand commun diviseur (ici, 2) pour garder la recette la plus propre possible!"], ["Comment la respiration cellulaire dans ton corps reflète-t-elle la photosynthèse?", "Tes cellules exécutent exactement la recette inverse : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie utilisable — en respirant l’oxygène fabriqué par les plantes et en expirant du CO₂ que les plantes réutilisent!"]], "deep_dive": [["La stœchiométrie dans les moteurs de fusée", "Les ingénieurs de fusées de la NASA utilisent des équations chimiques équilibrées (2 H₂ + O₂ → 2 H₂O) pour calculer le rapport EXACT entre les réservoirs d’hydrogène liquide et d’oxygène liquide afin qu’aucun carburant ne s’épuise trop tôt pendant le décollage!"], ["Équilibrer des équations avec l’algèbre linéaire!", "Chaque équation chimique est en fait un système d’équations linéaires! Écris une équation par élément (en égalant les atomes entrants aux atomes sortants), et tu peux résoudre systématiquement même des réactions monstrueuses à 8 molécules grâce à la réduction de matrices!"], ["Bilan énergétique des liaisons : endothermique vs exothermique", "Le nombre total d’atomes reste identique, pourtant l’énergie change! Briser d’anciennes liaisons chimiques coûte de l’énergie, tandis que réassembler les atomes dans de nouvelles liaisons plus serrées libère de l’énergie — si les nouvelles liaisons libèrent plus d’énergie que le bris n’en a coûté, la réaction réchauffe (exothermique)!"]], "quiz": []};</script>
 <script src="../../assets/kidnet.js"></script>
 <script src="../../assets/i18n.js"></script>
-<script>
-(function(){
-  var levels=[
-    {name:"Level 1: Make Water!",lhs:[{f:"H₂",a:{H:2}},{f:"O₂",a:{O:2}}],rhs:[{f:"H₂O",a:{H:2,O:1}}]},
-    {name:"Level 2: Table Salt!",lhs:[{f:"Na",a:{Na:1}},{f:"Cl₂",a:{Cl:2}}],rhs:[{f:"NaCl",a:{Na:1,Cl:1}}]},
-    {name:"Level 3: Burning Magnesium!",lhs:[{f:"Mg",a:{Mg:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"MgO",a:{Mg:1,O:1}}]},
-    {name:"Level 4: Ammonia Synthesis!",lhs:[{f:"N₂",a:{N:2}},{f:"H₂",a:{H:2}}],rhs:[{f:"NH₃",a:{N:1,H:3}}]},
-    {name:"Level 5: Burning Methane!",lhs:[{f:"CH₄",a:{C:1,H:4}},{f:"O₂",a:{O:2}}],rhs:[{f:"CO₂",a:{C:1,O:2}},{f:"H₂O",a:{H:2,O:1}}]},
-    {name:"Level 6: Iron Rusting (Boss!)",lhs:[{f:"Fe",a:{Fe:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"Fe₂O₃",a:{Fe:2,O:3}}]}
-  ];
-  var idx=0,coeffs=[],solved={};
-  var titleEl=document.getElementById("eq-title"),rowEl=document.getElementById("eq-row");
-  var cntEl=document.getElementById("eq-counts"),scEl=document.getElementById("eq-score");
-
-  function load(n){
-    idx=(n+levels.length)%levels.length;
-    var lv=levels[idx];
-    coeffs=lv.lhs.concat(lv.rhs).map(function(){return 1;});
-    render();
-  }
-  function sumSide(mols,offset){
-    var tot={};
-    mols.forEach(function(m,i){
-      var c=coeffs[offset+i];
-      Object.keys(m.a).forEach(function(el){tot[el]=(tot[el]||0)+m.a[el]*c;});
-    });
-    return tot;
-  }
-  function render(){
-    var lv=levels[idx];
-    titleEl.textContent=lv.name+(solved[idx]?" ✅":"");
-    rowEl.innerHTML="";
-    function addMol(m,ci,isLast,side){
-      var box=document.createElement("div");
-      box.className="logic-switch";
-      box.style.display="inline-flex";box.style.alignItems="center";box.style.gap="6px";
-      var minus=document.createElement("button");minus.type="button";minus.className="mini-btn";minus.textContent="−";
-      var num=document.createElement("strong");num.textContent=coeffs[ci]+" "+m.f;num.style.fontSize="1.15rem";
-      var plus=document.createElement("button");plus.type="button";plus.className="mini-btn";plus.textContent="+";
-      minus.addEventListener("click",function(){if(coeffs[ci]>1){coeffs[ci]--;render();}});
-      plus.addEventListener("click",function(){if(coeffs[ci]<6){coeffs[ci]++;render();}});
-      box.appendChild(minus);box.appendChild(num);box.appendChild(plus);
-      rowEl.appendChild(box);
-      if(!isLast){
-        var sep=document.createElement("strong");sep.textContent=" + ";rowEl.appendChild(sep);
-      }else if(side==="lhs"){
-        var arr=document.createElement("strong");arr.textContent=" ➡️ ";rowEl.appendChild(arr);
-      }
-    }
-    lv.lhs.forEach(function(m,i){addMol(m,i,i===lv.lhs.length-1,"lhs");});
-    lv.rhs.forEach(function(m,i){addMol(m,lv.lhs.length+i,i===lv.rhs.length-1,"rhs");});
-
-    var L=sumSide(lv.lhs,0),R=sumSide(lv.rhs,lv.lhs.length);
-    var els=Object.keys(L);
-    var balanced=true;
-    var parts=els.map(function(e){
-      var ok=L[e]===R[e];
-      if(!ok)balanced=false;
-      return e+": "+L[e]+" vs "+R[e]+(ok?" ✅":" ❌");
-    });
-    cntEl.textContent="Atom Counts (Left vs Right):  "+parts.join("   |   ");
-    if(balanced){
-      var isNew=!solved[idx];
-      solved[idx]=true;
-      var sc=Object.keys(solved).length,extra="";
-      if(sc===4&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
-      else if(sc===levels.length&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🏆 MASTER CHEMIST!";}
-      scEl.textContent="⚖️ PERFECTLY BALANCED! ("+sc+" / "+levels.length+")"+extra;
-      titleEl.textContent=lv.name+" ✅";
-    }else{
-      scEl.textContent="Balanced: "+Object.keys(solved).length+" / "+levels.length+" — adjust the + / − numbers until every atom has ✅!";
-    }
-  }
-  document.getElementById("eq-prev").addEventListener("click",function(){load(idx-1);});
-  document.getElementById("eq-next").addEventListener("click",function(){load(idx+1);});
-  load(0);
-})();
-</script>
 </body>
 </html>

@@ -3466,95 +3466,26 @@ SITES.append(dict(
     ],
     custom_game=dict(
         html='''<section class="card">
-    <h2>⚖️ Visual Atom Equation Balancer (6 Levels!)</h2>
-    <p style="margin-bottom:10px">Click <strong>+ / −</strong> to adjust the big numbers in front of each molecule until BOTH sides have the exact same atom counts! Balance 4 equations for a ⭐ star!</p>
-    <div class="card-head" style="margin-bottom:8px">
+    <h2>⚖️ Visual Atom Equation Balancer v2.0 (8 Levels!)</h2>
+    <div class="game-controls" id="eq-levels" style="margin-bottom:6px"></div>
+    <div class="card-head" style="margin-bottom:6px">
       <h3 id="eq-title" style="color:var(--pink-dark);margin:0"></h3>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="mini-btn" type="button" id="eq-prev">⬅️ Prev</button>
         <button class="mini-btn" type="button" id="eq-next">Next ➡️</button>
+        <button class="game-pill" type="button" id="eq-hint">💡 Chemist Hint</button>
+        <button class="mini-btn" type="button" id="eq-reset">🔄 Reset</button>
       </div>
     </div>
+    <div style="text-align:center;margin:6px 0">
+      <canvas id="eq-canvas" width="640" height="260" style="max-width:100%;border:3px solid var(--pink);border-radius:16px;background:#0f172a"></canvas>
+    </div>
     <div id="eq-row" class="logic-bench"></div>
-    <div id="eq-counts" class="fact" style="text-align:center;font-family:monospace;font-size:1.05rem"></div>
-    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:10px">Balanced: 0 / 6 (Balance 4 for a ⭐ star!)</div>
+    <div id="eq-counts" class="fact" style="text-align:center;margin-top:6px"></div>
+    <div class="quiz-score" id="eq-score" aria-live="polite" style="margin-top:8px"></div>
+    <script src="../../assets/equation-balancer-lab.js"></script>
   </section>''',
-        js='''(function(){
-  var levels=[
-    {name:"Level 1: Make Water!",lhs:[{f:"H₂",a:{H:2}},{f:"O₂",a:{O:2}}],rhs:[{f:"H₂O",a:{H:2,O:1}}]},
-    {name:"Level 2: Table Salt!",lhs:[{f:"Na",a:{Na:1}},{f:"Cl₂",a:{Cl:2}}],rhs:[{f:"NaCl",a:{Na:1,Cl:1}}]},
-    {name:"Level 3: Burning Magnesium!",lhs:[{f:"Mg",a:{Mg:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"MgO",a:{Mg:1,O:1}}]},
-    {name:"Level 4: Ammonia Synthesis!",lhs:[{f:"N₂",a:{N:2}},{f:"H₂",a:{H:2}}],rhs:[{f:"NH₃",a:{N:1,H:3}}]},
-    {name:"Level 5: Burning Methane!",lhs:[{f:"CH₄",a:{C:1,H:4}},{f:"O₂",a:{O:2}}],rhs:[{f:"CO₂",a:{C:1,O:2}},{f:"H₂O",a:{H:2,O:1}}]},
-    {name:"Level 6: Iron Rusting (Boss!)",lhs:[{f:"Fe",a:{Fe:1}},{f:"O₂",a:{O:2}}],rhs:[{f:"Fe₂O₃",a:{Fe:2,O:3}}]}
-  ];
-  var idx=0,coeffs=[],solved={};
-  var titleEl=document.getElementById("eq-title"),rowEl=document.getElementById("eq-row");
-  var cntEl=document.getElementById("eq-counts"),scEl=document.getElementById("eq-score");
-
-  function load(n){
-    idx=(n+levels.length)%levels.length;
-    var lv=levels[idx];
-    coeffs=lv.lhs.concat(lv.rhs).map(function(){return 1;});
-    render();
-  }
-  function sumSide(mols,offset){
-    var tot={};
-    mols.forEach(function(m,i){
-      var c=coeffs[offset+i];
-      Object.keys(m.a).forEach(function(el){tot[el]=(tot[el]||0)+m.a[el]*c;});
-    });
-    return tot;
-  }
-  function render(){
-    var lv=levels[idx];
-    titleEl.textContent=lv.name+(solved[idx]?" ✅":"");
-    rowEl.innerHTML="";
-    function addMol(m,ci,isLast,side){
-      var box=document.createElement("div");
-      box.className="logic-switch";
-      box.style.display="inline-flex";box.style.alignItems="center";box.style.gap="6px";
-      var minus=document.createElement("button");minus.type="button";minus.className="mini-btn";minus.textContent="−";
-      var num=document.createElement("strong");num.textContent=coeffs[ci]+" "+m.f;num.style.fontSize="1.15rem";
-      var plus=document.createElement("button");plus.type="button";plus.className="mini-btn";plus.textContent="+";
-      minus.addEventListener("click",function(){if(coeffs[ci]>1){coeffs[ci]--;render();}});
-      plus.addEventListener("click",function(){if(coeffs[ci]<6){coeffs[ci]++;render();}});
-      box.appendChild(minus);box.appendChild(num);box.appendChild(plus);
-      rowEl.appendChild(box);
-      if(!isLast){
-        var sep=document.createElement("strong");sep.textContent=" + ";rowEl.appendChild(sep);
-      }else if(side==="lhs"){
-        var arr=document.createElement("strong");arr.textContent=" ➡️ ";rowEl.appendChild(arr);
-      }
-    }
-    lv.lhs.forEach(function(m,i){addMol(m,i,i===lv.lhs.length-1,"lhs");});
-    lv.rhs.forEach(function(m,i){addMol(m,lv.lhs.length+i,i===lv.rhs.length-1,"rhs");});
-
-    var L=sumSide(lv.lhs,0),R=sumSide(lv.rhs,lv.lhs.length);
-    var els=Object.keys(L);
-    var balanced=true;
-    var parts=els.map(function(e){
-      var ok=L[e]===R[e];
-      if(!ok)balanced=false;
-      return e+": "+L[e]+" vs "+R[e]+(ok?" ✅":" ❌");
-    });
-    cntEl.textContent="Atom Counts (Left vs Right):  "+parts.join("   |   ");
-    if(balanced){
-      var isNew=!solved[idx];
-      solved[idx]=true;
-      var sc=Object.keys(solved).length,extra="";
-      if(sc===4&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🌟 Star earned!";}
-      else if(sc===levels.length&&isNew&&window.HodderNet){window.HodderNet.markStar("equation-balancer");window.HodderNet.celebrate();extra=" 🏆 MASTER CHEMIST!";}
-      scEl.textContent="⚖️ PERFECTLY BALANCED! ("+sc+" / "+levels.length+")"+extra;
-      titleEl.textContent=lv.name+" ✅";
-    }else{
-      scEl.textContent="Balanced: "+Object.keys(solved).length+" / "+levels.length+" — adjust the + / − numbers until every atom has ✅!";
-    }
-  }
-  document.getElementById("eq-prev").addEventListener("click",function(){load(idx-1);});
-  document.getElementById("eq-next").addEventListener("click",function(){load(idx+1);});
-  load(0);
-})();'''
+        js=""
     ),
 ))
 

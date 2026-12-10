@@ -298,12 +298,7 @@ LAB_UI_FR = {
         },
     },
     "equation-balancer": {
-        "h2": "⚖️ Balanceur visuel d'équations chimiques (6 niveaux !)",
-        "p": "Clique sur + / − pour ajuster les grands nombres devant chaque molécule jusqu'à avoir le même nombre d'atomes des deux côtés !",
-        "btns": {
-            "⬅️ Prev": "⬅️ Préc.",
-            "Next ➡️": "Suiv. ➡️",
-        },
+        "h2": "⚖️ Balanceur visuel d'équations chimiques v2.0 (8 niveaux !)",
     },
     "states-of-matter": {
         "h2": "🌡️ États de la matière et chambre à piston v2.0",

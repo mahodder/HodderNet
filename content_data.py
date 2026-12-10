@@ -967,11 +967,11 @@ SITES.append(dict(
     <h2>🎮 Math Challenge Machine</h2>
     <p style="margin-bottom:12px">Pick a mode and tap the right answer — get 5 in a row to earn a ⭐ star!</p>
     <div class="game-controls" id="math-modes">
-      <button class="game-pill active" data-mode="add">➕ Add</button>
-      <button class="game-pill" data-mode="sub">➖ Subtract</button>
-      <button class="game-pill" data-mode="mul">✖️ Multiply</button>
-      <button class="game-pill" data-mode="mix">🎲 Mix</button>
-      <button class="game-pill" id="math-diff" data-diff="easy">🌱 Easy</button>
+      <button class="game-pill active" type="button" data-mode="add">➕ Add</button>
+      <button class="game-pill" type="button" data-mode="sub">➖ Subtract</button>
+      <button class="game-pill" type="button" data-mode="mul">✖️ Multiply</button>
+      <button class="game-pill" type="button" data-mode="mix">🎲 Mix</button>
+      <button class="game-pill" type="button" id="math-diff" data-diff="easy">🌱 Easy</button>
     </div>
     <p id="sumq" class="game-prompt"></p>
     <div class="quiz-opts" id="sumopts" style="justify-content:center"></div>
@@ -1077,10 +1077,11 @@ SITES.append(dict(
     <h2>🎮 Emoji Memory Match</h2>
     <p style="margin-bottom:12px">Flip two cards to find all 6 matching pairs in as few moves as you can!</p>
     <div class="game-controls" id="mem-controls">
-      <button class="game-pill active" data-theme="animals">🐾 Animals</button>
-      <button class="game-pill" data-theme="space">🚀 Space</button>
-      <button class="game-pill" data-theme="food">🍎 Food</button>
-      <button class="game-pill" id="mem-restart">🔄 Play Again</button>
+      <button class="game-pill active" type="button" data-theme="elements">⚛️ Elements (8–13!)</button>
+      <button class="game-pill" type="button" data-theme="animals">🐾 Animals</button>
+      <button class="game-pill" type="button" data-theme="space">🚀 Space</button>
+      <button class="game-pill" type="button" data-theme="food">🍎 Food</button>
+      <button class="game-pill" type="button" id="mem-restart">🔄 Play Again</button>
     </div>
     <div id="memgrid" class="memgrid"></div>
     <div class="quiz-score" id="memscore">Moves: 0 · Pairs: 0 / 6</div>
@@ -1088,52 +1089,71 @@ SITES.append(dict(
         js='''(function(){
   var grid=document.getElementById("memgrid"),score=document.getElementById("memscore");
   var controls=document.getElementById("mem-controls"),restartBtn=document.getElementById("mem-restart");
+  var isFr=function(){return window.HODDERNET_LANG==="fr";};
   var themes={
     animals:["🐶","🐱","🦊","🐸","🐵","🦁"],
     space:["🪐","🚀","🌙","⭐","🛸","☄️"],
     food:["🍎","🍕","🍩","🍓","🌮","🍦"]
   };
-  var theme="animals",first=null,lock=false,matched=0,moves=0;
+  var elemPairs=[
+    {k:"Au",a:"Au",en:"Gold",fr:"Or"},
+    {k:"Fe",a:"Fe",en:"Iron",fr:"Fer"},
+    {k:"O2",a:"O₂",en:"Oxygen",fr:"Oxygène"},
+    {k:"Na",a:"Na",en:"Sodium",fr:"Sodium"},
+    {k:"He",a:"He",en:"Helium",fr:"Hélium"},
+    {k:"C",a:"C",en:"Carbon",fr:"Carbone"}
+  ];
+  var theme="elements",first=null,lock=false,matched=0,moves=0;
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function start(){
+    var fr=isFr();
     grid.innerHTML="";
     first=null;lock=false;matched=0;moves=0;
-    score.textContent="Moves: 0 · Pairs: 0 / 6";
-    var deck=shuffle(themes[theme].concat(themes[theme]));
-    deck.forEach(function(e){
+    score.textContent=fr?"Coups : 0 · Paires : 0 / 6":"Moves: 0 · Pairs: 0 / 6";
+    var deck=[];
+    if(theme==="elements"){
+      elemPairs.forEach(function(p){
+        deck.push({key:p.k,face:p.a});
+        deck.push({key:p.k,face:fr?p.fr:p.en});
+      });
+    }else{
+      themes[theme].forEach(function(e){deck.push({key:e,face:e});deck.push({key:e,face:e});});
+    }
+    shuffle(deck).forEach(function(item){
       var c=document.createElement("button");
       c.type="button";
       c.className="memcard";
       c.textContent="❓";
+      if(theme==="elements")c.style.fontSize="1.05rem";
       c.setAttribute("aria-label","Hidden card");
       c.addEventListener("click",function(){
         if(lock||c.dataset.done||c===first)return;
-        c.textContent=e;
-        c.dataset.face=e;
+        c.textContent=item.face;
+        c.dataset.key=item.key;
         c.classList.add("flipped");
-        c.setAttribute("aria-label","Card "+e);
+        c.setAttribute("aria-label","Card "+item.face);
         if(!first){first=c;return;}
         moves++;
         lock=true;
         var a=first,b=c;first=null;
-        if(a.dataset.face===b.dataset.face){
+        if(a.dataset.key===b.dataset.key){
           a.dataset.done=b.dataset.done="1";
           a.classList.add("matched");b.classList.add("matched");
           matched++;lock=false;
           if(matched===6){
-            score.textContent="🏆 YOU WIN! All 6 pairs in "+moves+" moves!";
+            score.textContent=isFr()?("🏆 BRAVO ! 6 paires en "+moves+" coups !"):("🏆 YOU WIN! All 6 pairs in "+moves+" moves!");
             if(window.HodderNet&&window.HodderNet.markStar)window.HodderNet.markStar("memory-match");
           }else{
-            score.textContent="🎉 Pair found! Moves: "+moves+" · Pairs: "+matched+" / 6";
+            score.textContent=isFr()?("🎉 Paire trouvée ! Coups : "+moves+" · Paires : "+matched+" / 6"):("🎉 Pair found! Moves: "+moves+" · Pairs: "+matched+" / 6");
           }
         }else{
-          score.textContent="Moves: "+moves+" · Pairs: "+matched+" / 6";
+          score.textContent=isFr()?("Coups : "+moves+" · Paires : "+matched+" / 6"):("Moves: "+moves+" · Pairs: "+matched+" / 6");
           setTimeout(function(){
             a.textContent="❓";b.textContent="❓";
             a.classList.remove("flipped");b.classList.remove("flipped");
             a.setAttribute("aria-label","Hidden card");b.setAttribute("aria-label","Hidden card");
             lock=false;
-          },700);
+          },750);
         }
       });
       grid.appendChild(c);
@@ -1149,6 +1169,7 @@ SITES.append(dict(
     btn.classList.add("active");
     start();
   });
+  document.addEventListener("hoddernet:langchange",function(){if(theme==="elements")start();});
   start();
 })();'''
     ),
@@ -1767,7 +1788,7 @@ SITES.append(dict(
       </select>
     </div>
     <div style="text-align:center;margin:8px 0">
-      <canvas id="piano-wave" width="440" height="68" style="max-width:100%;border:2px solid var(--purple);border-radius:12px;background:#0f172a"></canvas>
+      <canvas id="piano-wave" width="440" height="68" style="max-width:100%;border:2px solid var(--purple);border-radius:12px;background:#0f172a;touch-action:none"></canvas>
     </div>
     <div id="melody-dots" style="text-align:center;font-size:1.1rem;min-height:1.4em;margin-bottom:6px"></div>
     <div class="piano-keys" id="piano-keys"></div>
@@ -3377,7 +3398,7 @@ SITES.append(dict(
     custom_game=dict(
         html='''<section class="card">
     <h2>🤖 Robot Maze Coder v2.0 (12 Levels · F1 · Loops · IF · Maze Maker!)</h2>
-    <p style="margin-bottom:10px">Write real algorithms using <strong>MAIN</strong>, a reusable <strong>🧩 F1 Function</strong>, <strong>🔁 Loop multipliers</strong>, and <strong>👁️ IF Sensors</strong>! Beat Par for <strong>⭐⭐⭐</strong>!</p>
+    <p style="margin-bottom:10px">Write step-by-step code (real algorithms!) using <strong>MAIN</strong>, a reusable <strong>🧩 F1 Function</strong>, <strong>🔁 Loop multipliers</strong>, and <strong>👁️ IF Sensors</strong>! Beat Par for <strong>⭐⭐⭐</strong>!</p>
     <div class="card-head" style="margin-bottom:6px">
       <h3 id="maze-lvl-title" style="color:var(--pink-dark);margin:0"></h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -5020,7 +5041,7 @@ SITES.append(dict(
     <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
     <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
     <div style="text-align:center;margin:6px 0">
-      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f;cursor:crosshair"></canvas>
+      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f;cursor:crosshair;touch-action:none"></canvas>
     </div>
     <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
     <div id="tur-pane-loop">

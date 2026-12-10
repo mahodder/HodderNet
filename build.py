@@ -44,7 +44,6 @@ SITE_TEMPLATE = """<!DOCTYPE html>
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
       <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
     </div>
-    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
   </div>
   <h1>{emoji} {title}</h1>

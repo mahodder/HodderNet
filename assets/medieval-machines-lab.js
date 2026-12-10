@@ -19,8 +19,9 @@
       }
     }
     var W = cvs.width, H = cvs.height, cx = 200, cy = 115, R = 64;
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#ecfeff"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = dark ? "#0f172a" : "#ecfeff"; ctx.fillRect(0, 0, W, H);
     // River water
     ctx.fillStyle = "#0ea5e9"; ctx.fillRect(0, 155, W, 65);
     // Waterwheel

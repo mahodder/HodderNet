@@ -23,7 +23,6 @@
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
       <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
     </div>
-    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
   </div>
   <h1>🃏 Memory Matching Game</h1>
@@ -74,10 +73,11 @@
     <h2>🎮 Emoji Memory Match</h2>
     <p style="margin-bottom:12px">Flip two cards to find all 6 matching pairs in as few moves as you can!</p>
     <div class="game-controls" id="mem-controls">
-      <button class="game-pill active" data-theme="animals">🐾 Animals</button>
-      <button class="game-pill" data-theme="space">🚀 Space</button>
-      <button class="game-pill" data-theme="food">🍎 Food</button>
-      <button class="game-pill" id="mem-restart">🔄 Play Again</button>
+      <button class="game-pill active" type="button" data-theme="elements">⚛️ Elements (8–13!)</button>
+      <button class="game-pill" type="button" data-theme="animals">🐾 Animals</button>
+      <button class="game-pill" type="button" data-theme="space">🚀 Space</button>
+      <button class="game-pill" type="button" data-theme="food">🍎 Food</button>
+      <button class="game-pill" type="button" id="mem-restart">🔄 Play Again</button>
     </div>
     <div id="memgrid" class="memgrid"></div>
     <div class="quiz-score" id="memscore">Moves: 0 · Pairs: 0 / 6</div>
@@ -105,52 +105,71 @@
 (function(){
   var grid=document.getElementById("memgrid"),score=document.getElementById("memscore");
   var controls=document.getElementById("mem-controls"),restartBtn=document.getElementById("mem-restart");
+  var isFr=function(){return window.HODDERNET_LANG==="fr";};
   var themes={
     animals:["🐶","🐱","🦊","🐸","🐵","🦁"],
     space:["🪐","🚀","🌙","⭐","🛸","☄️"],
     food:["🍎","🍕","🍩","🍓","🌮","🍦"]
   };
-  var theme="animals",first=null,lock=false,matched=0,moves=0;
+  var elemPairs=[
+    {k:"Au",a:"Au",en:"Gold",fr:"Or"},
+    {k:"Fe",a:"Fe",en:"Iron",fr:"Fer"},
+    {k:"O2",a:"O₂",en:"Oxygen",fr:"Oxygène"},
+    {k:"Na",a:"Na",en:"Sodium",fr:"Sodium"},
+    {k:"He",a:"He",en:"Helium",fr:"Hélium"},
+    {k:"C",a:"C",en:"Carbon",fr:"Carbone"}
+  ];
+  var theme="elements",first=null,lock=false,matched=0,moves=0;
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function start(){
+    var fr=isFr();
     grid.innerHTML="";
     first=null;lock=false;matched=0;moves=0;
-    score.textContent="Moves: 0 · Pairs: 0 / 6";
-    var deck=shuffle(themes[theme].concat(themes[theme]));
-    deck.forEach(function(e){
+    score.textContent=fr?"Coups : 0 · Paires : 0 / 6":"Moves: 0 · Pairs: 0 / 6";
+    var deck=[];
+    if(theme==="elements"){
+      elemPairs.forEach(function(p){
+        deck.push({key:p.k,face:p.a});
+        deck.push({key:p.k,face:fr?p.fr:p.en});
+      });
+    }else{
+      themes[theme].forEach(function(e){deck.push({key:e,face:e});deck.push({key:e,face:e});});
+    }
+    shuffle(deck).forEach(function(item){
       var c=document.createElement("button");
       c.type="button";
       c.className="memcard";
       c.textContent="❓";
+      if(theme==="elements")c.style.fontSize="1.05rem";
       c.setAttribute("aria-label","Hidden card");
       c.addEventListener("click",function(){
         if(lock||c.dataset.done||c===first)return;
-        c.textContent=e;
-        c.dataset.face=e;
+        c.textContent=item.face;
+        c.dataset.key=item.key;
         c.classList.add("flipped");
-        c.setAttribute("aria-label","Card "+e);
+        c.setAttribute("aria-label","Card "+item.face);
         if(!first){first=c;return;}
         moves++;
         lock=true;
         var a=first,b=c;first=null;
-        if(a.dataset.face===b.dataset.face){
+        if(a.dataset.key===b.dataset.key){
           a.dataset.done=b.dataset.done="1";
           a.classList.add("matched");b.classList.add("matched");
           matched++;lock=false;
           if(matched===6){
-            score.textContent="🏆 YOU WIN! All 6 pairs in "+moves+" moves!";
+            score.textContent=isFr()?("🏆 BRAVO ! 6 paires en "+moves+" coups !"):("🏆 YOU WIN! All 6 pairs in "+moves+" moves!");
             if(window.HodderNet&&window.HodderNet.markStar)window.HodderNet.markStar("memory-match");
           }else{
-            score.textContent="🎉 Pair found! Moves: "+moves+" · Pairs: "+matched+" / 6";
+            score.textContent=isFr()?("🎉 Paire trouvée ! Coups : "+moves+" · Paires : "+matched+" / 6"):("🎉 Pair found! Moves: "+moves+" · Pairs: "+matched+" / 6");
           }
         }else{
-          score.textContent="Moves: "+moves+" · Pairs: "+matched+" / 6";
+          score.textContent=isFr()?("Coups : "+moves+" · Paires : "+matched+" / 6"):("Moves: "+moves+" · Pairs: "+matched+" / 6");
           setTimeout(function(){
             a.textContent="❓";b.textContent="❓";
             a.classList.remove("flipped");b.classList.remove("flipped");
             a.setAttribute("aria-label","Hidden card");b.setAttribute("aria-label","Hidden card");
             lock=false;
-          },700);
+          },750);
         }
       });
       grid.appendChild(c);
@@ -166,6 +185,7 @@
     btn.classList.add("active");
     start();
   });
+  document.addEventListener("hoddernet:langchange",function(){if(theme==="elements")start();});
   start();
 })();
 </script>

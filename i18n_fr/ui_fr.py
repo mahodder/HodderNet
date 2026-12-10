@@ -202,6 +202,11 @@ UI_FR = {
 }
 
 WHATS_NEW_FR = {
+    "ux-audit-safe-clear-dark-canvas-elements": {
+        "title": "Effacement sécuritaire en 2 clics, Mode sombre doux et Défi Mémoire Éléments !",
+        "summary": "Les studios créatifs protègent maintenant ton travail avec un Effacer en 2 clics, 6 toiles s'adaptent au mode Espace sombre sans éblouir, le tactile iPad est amélioré et Mémoire propose un nouveau défi ⚛️ Symbole ↔ Élément !",
+        "link_label": "Jouer à Mémoire Éléments →",
+    },
     "equation-balancer-v2": {
         "title": "Balanceur d'équations chimiques v2.0 (Balance animée, molécules dessinées et 8 niveaux !)",
         "summary": "Regarde des molécules liées s'empiler sur une balance qui penche en direct, repère chaque atome en couleur, clique sur 💡 Indice chimiste et réussis 8 réactions jusqu'au Boss Propane !",

@@ -14,8 +14,9 @@
 
   function draw() {
     var W = cvs.width, H = cvs.height, cx = W / 2;
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = dark ? "#0f172a" : "#f1f5f9"; ctx.fillRect(0, 0, W, H);
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx - 75, 24); ctx.lineTo(cx + 75, 24);

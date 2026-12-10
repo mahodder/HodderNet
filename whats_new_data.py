@@ -14,6 +14,15 @@
 
 WHATS_NEW = [
     dict(
+        id="ux-audit-safe-clear-dark-canvas-elements",
+        date="2026-12-09",
+        emoji="🛡️",
+        title="2-Tap Safe Clear, Dark-Mode Canvas Polish & Elements Memory Challenge!",
+        summary="Creative labs now use a 2-tap Safe Clear so impulsive clicks never wipe your work, 6 canvases now adapt cleanly to Space Dark Mode, iPad touch-scrolling is locked on interactive canvases, and Memory Match has a new ⚛️ Elements Symbol ↔ Name Challenge deck!",
+        link="sites/memory-match/index.html",
+        link_label="Play Elements Memory →",
+    ),
+    dict(
         id="equation-balancer-v2",
         date="2026-12-09",
         emoji="⚖️",

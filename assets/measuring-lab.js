@@ -21,8 +21,9 @@
 
   function draw() {
     var W = cvs.width, H = cvs.height, item = ITEMS[cur], guess = +slider.value;
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = dark ? "#0f172a" : "#f8fafc"; ctx.fillRect(0, 0, W, H);
     // Object bar scaled: 0..30 cm -> x=30..530 (16.66 px per cm)
     var pxPerCm = 500 / 30;
     var objW = item.cm * pxPerCm;

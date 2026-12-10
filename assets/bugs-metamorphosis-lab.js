@@ -52,8 +52,9 @@
   function draw() {
     t0 += 0.05;
     var W = cvs.width, H = cvs.height;
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#ecfdf5"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = dark ? "#0f172a" : "#ecfdf5"; ctx.fillRect(0, 0, W, H);
     // Branch & leaf
     ctx.strokeStyle = "#78350f"; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(40, 150); ctx.quadraticCurveTo(280, 115, 520, 145); ctx.stroke();

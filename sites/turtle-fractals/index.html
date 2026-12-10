@@ -23,7 +23,6 @@
       <button class="theme-btn" type="button" data-theme-set="space" title="Space Dark Mode">🌌 Space</button>
       <button class="theme-btn" type="button" data-theme-set="calm" title="Calm Focus Mode">🌿 Calm</button>
     </div>
-    <button class="theme-btn" type="button" data-sfx-toggle aria-pressed="true" title="Toggle sound effects">🔊 SFX</button>
     <button class="theme-btn" type="button" data-read-comfort aria-pressed="false" title="Larger text &amp; wide spacing">Aa+ Comfort</button>
   </div>
   <h1>🐢 Turtle Graphics &amp; Fractals Lab</h1>
@@ -68,7 +67,7 @@
     <div class="game-controls" id="tur-ch-bar" style="margin-bottom:6px"></div>
     <div id="tur-status" class="quiz-score" style="text-align:center;margin-bottom:6px" aria-live="polite"></div>
     <div style="text-align:center;margin:6px 0">
-      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f;cursor:crosshair"></canvas>
+      <canvas id="tur-canvas" width="640" height="360" style="max-width:100%;border:3px solid var(--purple);border-radius:16px;background:#090d1f;cursor:crosshair;touch-action:none"></canvas>
     </div>
     <div id="tur-code" class="periodic-detail" style="text-align:center;font-family:monospace;font-weight:700;margin-bottom:8px"></div>
     <div id="tur-pane-loop">

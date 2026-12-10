@@ -207,6 +207,7 @@ LAB_UI_FR = {
         "h2": "🎮 Jeu de mémoire d'émojis",
         "p": "Retourne deux cartes pour trouver les 6 paires identiques en aussi peu de coups que possible !",
         "btns": {
+            "⚛️ Elements (8–13!)": "⚛️ Éléments (8–13 !)",
             "🐾 Animals": "🐾 Animaux",
             "🚀 Space": "🚀 Espace",
             "🍎 Food": "🍎 Nourriture",

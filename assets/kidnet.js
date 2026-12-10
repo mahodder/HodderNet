@@ -774,5 +774,29 @@
         toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
       }
     }, true);
+
+    // 2-Tap Impulsive-Click Safe Clear Guard for creative sandboxes (zero browser popups!)
+    var SAFE_CLEAR_IDS = { "art-clear": 1, "px-clear": 1, "chip-clear": 1, "br-clear": 1, "tur-clear": 1, "ocn-clr": 1 };
+    secLab.addEventListener("click", function (e) {
+      var cb = e.target && e.target.closest("button");
+      if (!cb) return;
+      if (!SAFE_CLEAR_IDS[cb.id] && !cb.hasAttribute("data-clr")) return;
+      if (cb.dataset.clearArmed === "1") {
+        cb.dataset.clearArmed = "0";
+        if (cb.dataset.origLabel) cb.textContent = cb.dataset.origLabel;
+        return; // Allow the second deliberate tap through!
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      cb.dataset.origLabel = cb.textContent;
+      cb.dataset.clearArmed = "1";
+      cb.textContent = isFr() ? "⚠️ Retouche pour effacer !" : "⚠️ Tap again to clear!";
+      setTimeout(function () {
+        if (cb.dataset.clearArmed === "1") {
+          cb.dataset.clearArmed = "0";
+          if (cb.dataset.origLabel) cb.textContent = cb.dataset.origLabel;
+        }
+      }, 3200);
+    }, true);
   })();
 })();

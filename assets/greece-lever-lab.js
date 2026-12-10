@@ -20,8 +20,9 @@
     var lifted = torqueEffort >= torqueLoad;
     var angle = lifted ? 0.16 : -0.14;
 
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#e0f2fe"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = dark ? "#0f172a" : "#e0f2fe"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "#d97706"; ctx.fillRect(0, H - 30, W, 30);
 
     var fx = 60 + (W - 120) * leftArm, fy = H - 30;

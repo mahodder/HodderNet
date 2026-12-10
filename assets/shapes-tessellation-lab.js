@@ -90,16 +90,17 @@
   }
 
   function draw() {
+    var dark = document.body.getAttribute("data-theme") === "space";
     ctx.clearRect(0, 0, cvs.width, cvs.height);
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = dark ? "#0f172a" : "#f8fafc";
     ctx.fillRect(0, 0, cvs.width, cvs.height);
     cells().forEach(function (cell) {
       ctx.beginPath();
       cell.pts.forEach(function (p, i) { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
       ctx.closePath();
-      ctx.fillStyle = grid[cell.id] || "#ffffff";
+      ctx.fillStyle = grid[cell.id] || (dark ? "#1e293b" : "#ffffff");
       ctx.fill();
-      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeStyle = dark ? "#475569" : "#cbd5e1";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     });

@@ -265,10 +265,15 @@ class TestHodderNet(unittest.TestCase):
             self.assertEqual(res.returncode, 0, f"JS syntax error in assets/{fname}: {res.stderr}")
 
     def test_all_lab_scripts_cached_in_sw(self):
-        """Every external lab script referenced by content_data.py must be cached in sw.js."""
+        """Every external lab script and all 90 mini-site HTML pages must be precached in sw.js."""
         with open(os.path.join(ROOT, "sw.js"), encoding="utf-8") as fh:
             sw = fh.read()
         for site in content_data.SITES:
+            self.assertIn(
+                f'"./sites/{site["slug"]}/index.html"',
+                sw,
+                f"{site['slug']}: site HTML page is missing from sw.js CORE_ASSETS",
+            )
             cg = site.get("custom_game") or {}
             html = cg.get("html", "")
             for m in re.findall(r'src="\.\./\.\./(assets/[^"]+\.js)"', html):

@@ -29,7 +29,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build static site (injecting optional GTM_ID secret)
+      - name: Validate & run automated test suite
+        run: |
+          python3 build.py --check
+          python3 build.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Build deployable site (injecting optional GTM_ID secret)
         env:
           GTM_ID: ${{ secrets.GTM_ID }}
         run: python3 build.py

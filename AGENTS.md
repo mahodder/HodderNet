@@ -39,7 +39,7 @@ This document gives AI coding assistants everything needed to work safely, accur
 
 | File | Role | Edit directly? |
 |---|---|---|
-| `content_data.py` | `CATEGORIES` and `SITES` definitions | **Yes** |
+| `content_data.py` + `data/*.py` | `CATEGORIES` aggregator + per-category `SITES` modules (`data/science.py`, etc.) | **Yes** |
 | `content_expansions.py` | Per-site expanded facts, reveals, deep dives & quizzes | **Yes** |
 | `facts_data.py` | Wild Fact Machine `FACTS` list (1,216 facts) | **Yes** |
 | `elements_data.py` | Full 118-element Periodic Table `ELEMENTS` list | **Yes** |

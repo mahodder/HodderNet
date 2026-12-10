@@ -1,5 +1,28 @@
 /* ============ HodderNet shared site engine (themes, favorites, quizzes, progress, nav) ============ */
 (function () {
+  /* ---------- Background-Tab Battery Saver (pauses rAF loops while tab is hidden) ---------- */
+  (function initRafBatterySaver() {
+    var nativeRaf = window.requestAnimationFrame;
+    if (!nativeRaf || nativeRaf._hodderGuarded) return;
+    var pending = [];
+    function guardedRaf(cb) {
+      if (document.hidden) {
+        pending.push(cb);
+        return -pending.length;
+      }
+      return nativeRaf.call(window, cb);
+    }
+    guardedRaf._hodderGuarded = true;
+    window.requestAnimationFrame = guardedRaf;
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && pending.length) {
+        var q = pending.slice();
+        pending = [];
+        q.forEach(function (fn) { nativeRaf.call(window, fn); });
+      }
+    });
+  })();
+
   var PROGRESS_KEY = "hoddernet-progress";
   var THEME_KEY = "hoddernet-theme";
   var FAV_KEY = "hoddernet-favorites";

@@ -52,6 +52,8 @@
       lblSaves: "💾 My Saves:",
       undoBtn: "↩️ Undo",
       blankBtn: "📄 Blank",
+      wrapBtn: "🔁 Wrap My Code",
+      codeSummary: "🐢 Turtle Coder · {s} steps · {l} repeat loop(s)",
       cheat: "Commands: FD (forward) · BK (back) · RT / LT (turn°) · PU / PD (pen) · REPEAT N [ ... ]",
       codeTpl: "REPEAT {r} [ FORWARD {l} (+{g}) ; RIGHT {a}° ]",
       chDone: "🏆 Challenge Complete! ({n}/6)",
@@ -99,6 +101,8 @@
       lblSaves: "💾 Mes sauvegardes :",
       undoBtn: "↩️ Annuler",
       blankBtn: "📄 Vide",
+      wrapBtn: "🔁 Répéter mon code",
+      codeSummary: "🐢 Codeur Tortue · {s} étapes · {l} boucle(s)",
       cheat: "Commandes : FD (avancer) · BK (reculer) · RT / LT (tourner°) · PU / PD (crayon) · REPEAT N [ ... ]",
       codeTpl: "RÉPÉTER {r} [ AVANCER {l} (+{g}) ; DROITE {a}° ]",
       chDone: "🏆 Défi réussi ! ({n}/6)",
@@ -181,6 +185,9 @@
     fang: 28,
     speed: 0,          // 0=Walk, 1=Fast, 2=Instant
     sym: 1,            // 1, 4, or 6 synchronized kaleidoscope turtles!
+    wrapN: 4,          // Repeat count for Wrap My Code
+    lastCodeSteps: 0,
+    lastCodeLoops: 0,
     pal: 0,
     glow: true,
     mCx: -0.5,
@@ -494,9 +501,14 @@
     return out;
   }
 
-  /* Mini Logo Interpreter (supports FD, BK, RT, LT, PU, PD, nested REPEAT N [ ... ]) */
+  /* Mini Logo Interpreter (supports FD, BK, RT, LT, PU, PD, nested REPEAT N [ ... ] + auto-closes missing ]) */
   function buildLogoSegs(src) {
     var tokens = String(src || "").toUpperCase().replace(/\[/g, " [ ").replace(/\]/g, " ] ").trim().split(/\s+/).filter(Boolean);
+    // Auto-close any missing closing ']' brackets so kids' code still runs cleanly!
+    var openB = 0;
+    tokens.forEach(function (t) { if (t === "[") openB++; else if (t === "]") openB = Math.max(0, openB - 1); });
+    while (openB > 0) { tokens.push("]"); openB--; }
+    var loopCount = tokens.filter(function (t) { return t === "REPEAT" || t === "REPETER" || t === "RÉPÉTER"; }).length;
     var out = [], x = canvas.width / 2, y = canvas.height / 2, h = -90, pen = true, steps = 0;
     function exec(toks) {
       var i = 0;
@@ -539,6 +551,8 @@
       }
     }
     exec(tokens);
+    state.lastCodeSteps = steps;
+    state.lastCodeLoops = loopCount;
     return out;
   }
 
@@ -580,8 +594,7 @@
     { en: "⬆️ FD 60", fr: "⬆️ FD 60", code: " FD 60" },
     { en: "⬇️ BK 40", fr: "⬇️ BK 40", code: " BK 40" },
     { en: "↪️ RT 90", fr: "↪️ RT 90", code: " RT 90" },
-    { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60" },
-    { en: "🔁 REPEAT 4 [ ]", fr: "🔁 REPEAT 4 [ ]", code: " REPEAT 4 [ FD 60 RT 90 ]" }
+    { en: "↩️ LT 60", fr: "↩️ LT 60", code: " LT 60" }
   ];
 
   var EXAMPLE_PRESETS = [
@@ -683,10 +696,17 @@
     if (cheatEl) cheatEl.textContent = tr.cheat;
 
     if (chipsEl) {
+      var optsHtml = [2, 3, 4, 5, 6, 8, 12].map(function (n) {
+        return '<option value="' + n + '"' + (state.wrapN === n ? " selected" : "") + ">×" + n + "</option>";
+      }).join("");
       chipsEl.innerHTML = '<span style="font-weight:800;font-size:0.86rem;opacity:0.85">' + tr.lblAdd + "</span>" +
         ADD_BLOCKS.map(function (c, i) {
           return '<button class="game-pill" type="button" data-add="' + i + '">' + (fr ? c.fr : c.en) + "</button>";
         }).join("") +
+        '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;border:1.5px solid var(--border);background:var(--card)">' +
+          '<select id="tur-rep-n" aria-label="Repeat count" style="border:none;background:transparent;color:var(--text);font-weight:800;font-size:0.88rem">' + optsHtml + "</select>" +
+          '<button class="game-pill active" type="button" id="tur-wrap" style="padding:4px 10px">' + tr.wrapBtn + "</button>" +
+        "</span>" +
         '<button class="mini-btn" type="button" id="tur-undo"' + (undoStack.length ? "" : " disabled style=\"opacity:0.45\"") + ">" + tr.undoBtn + "</button>" +
         '<button class="mini-btn" type="button" id="tur-blank">' + tr.blankBtn + "</button>";
       chipsEl.querySelectorAll("[data-add]").forEach(function (b) {
@@ -697,6 +717,22 @@
           editorEl.value = (editorEl.value + blk.code).trim();
           runCurrent(false);
         });
+      });
+      var selN = document.getElementById("tur-rep-n");
+      if (selN) selN.addEventListener("change", function () { state.wrapN = +selN.value || 4; });
+      var wb = document.getElementById("tur-wrap");
+      if (wb) wb.addEventListener("click", function () {
+        if (!editorEl) return;
+        pushUndo();
+        var n = state.wrapN || 4;
+        var cur = editorEl.value.trim();
+        if (cur) {
+          editorEl.value = "REPEAT " + n + " [ " + cur + " ]";
+        } else {
+          var ang = Math.round(360 / n);
+          editorEl.value = "REPEAT " + n + " [ FD 60 RT " + ang + " ]";
+        }
+        runCurrent(false);
       });
       var ub = document.getElementById("tur-undo");
       if (ub) ub.addEventListener("click", function () {
@@ -743,7 +779,9 @@
           codeBox.textContent = "FRACTAL( " + state.frac.toUpperCase() + ", depth=" + state.depth + (state.frac === "tree" ? (", angle=" + state.fang + "°") : "") + " )";
         }
       } else {
-        codeBox.textContent = "LOGO > " + (editorEl ? editorEl.value.slice(0, 64) : "");
+        codeBox.textContent = tr.codeSummary
+          .replace("{s}", state.lastCodeSteps)
+          .replace("{l}", state.lastCodeLoops);
       }
     }
 

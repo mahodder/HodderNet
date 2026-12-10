@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+{gtm_head}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — HodderNet</title>
 <link rel="stylesheet" href="../../assets/kidnet.css">
@@ -88,7 +88,7 @@ SITE_TEMPLATE = """<!DOCTYPE html>
 PORTAL_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+{gtm_head}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HodderNet — Your Friendly Offline Corner of the Internet</title>
 <link rel="manifest" href="manifest.json">
@@ -495,6 +495,22 @@ PORTAL_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def build_gtm_head():
+    """Return optional async GTM snippet only when GTM_ID env var is set at deploy time."""
+    gtm_id = os.environ.get("GTM_ID", "").strip()
+    if not gtm_id:
+        return ""
+    safe_id = esc(gtm_id)
+    return (
+        f'<script async src="https://www.googletagmanager.com/gtm.js?id={safe_id}"></script>\n'
+        '<script>\n'
+        '  window.dataLayer = window.dataLayer || [];\n'
+        '  function gtag(){dataLayer.push(arguments);}\n'
+        '  gtag(\'js\', new Date());\n'
+        '</script>\n'
+    )
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -661,6 +677,7 @@ def build_site(site, prev_site, next_site, cat_map, sites_fr=None, all_sites=Non
     site_fr = (sites_fr or {}).get(site["slug"], {})
     site_fr_json = json.dumps(site_fr, ensure_ascii=False).replace("</", "<\\/")
     out = SITE_TEMPLATE.format(
+        gtm_head=build_gtm_head(),
         slug=esc(site["slug"]),
         title=esc(site["title"]),
         emoji=site["emoji"],
@@ -773,6 +790,7 @@ def build_portal(categories, sites, whats_new):
         )
 
     out = PORTAL_TEMPLATE.format(
+        gtm_head=build_gtm_head(),
         site_count=len(sites),
         whats_new=build_whats_new_card(whats_new),
         filter_buttons=filter_buttons,
